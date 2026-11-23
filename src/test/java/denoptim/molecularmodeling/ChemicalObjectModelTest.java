@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.vecmath.Point3d;
@@ -47,6 +48,10 @@ import denoptim.molecularmodeling.zmatrix.ZMatrixAtom;
 public class ChemicalObjectModelTest
 {
     private Logger logger = Logger.getLogger("TestLogger");
+
+    {
+        logger.setLevel(Level.SEVERE);
+    }
     
 //------------------------------------------------------------------------------
     
