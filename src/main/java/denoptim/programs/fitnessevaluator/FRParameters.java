@@ -20,11 +20,11 @@ package denoptim.programs.fitnessevaluator;
 
 import java.io.File;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
-import denoptim.logging.StaticLogger;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
@@ -37,6 +37,12 @@ import denoptim.programs.RunTimeParameters;
 
 public class FRParameters extends RunTimeParameters
 {
+    /**
+     * Logger meant to escape configured logging.
+     */
+    public static final Logger staticLogger = Logger.getLogger(
+            FRParameters.class.getName());
+
     /**
      * Working directory for this fitness run.
      */
@@ -203,7 +209,7 @@ public class FRParameters extends RunTimeParameters
         FileUtils.addToRecentFiles(outFile, FileFormat.GRAPHSDF);
         processOtherParameters();
         
-        StaticLogger.appLogger.log(Level.INFO, "Output files associated with "
+        staticLogger.log(Level.INFO, "Output files associated with "
                 + "the current run are located in " + workDir);
     }
     

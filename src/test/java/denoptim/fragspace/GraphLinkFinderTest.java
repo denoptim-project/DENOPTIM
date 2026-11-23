@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+import java.util.logging.Level;
 
 import org.junit.jupiter.api.Test;
 
@@ -57,12 +58,19 @@ public class GraphLinkFinderTest
     
     private FragmentSpace prepare() throws DENOPTIMException
     {
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+
         APCA = APClass.make("A", 0);
         APCB = APClass.make("B", 0);
         APCC = APClass.make("C", 0);
         APCD = APClass.make("D", 99);
         APCE = APClass.make("E", 13);
         APCF = APClass.make("F", 17);
+
+        APClass.logger.setLevel(previousLevel);
         
         HashMap<APClass,List<APClass>> cpMap = 
                 new HashMap<APClass,List<APClass>>();

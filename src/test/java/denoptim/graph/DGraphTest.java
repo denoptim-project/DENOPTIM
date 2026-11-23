@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
@@ -78,11 +79,18 @@ public class DGraphTest
     
     public static FragmentSpace prepare() throws DENOPTIMException
     {
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+        
         APCA = APClass.make(a, 0);
         APCB = APClass.make(b, 0);
         APCC = APClass.make(c, 0);
         APCD = APClass.make(d, 99);
         CAPP = APClass.make(cap, 1);
+        
+        APClass.logger.setLevel(previousLevel);
         
         HashMap<APClass,List<APClass>> cpMap = 
                 new HashMap<APClass,List<APClass>>();

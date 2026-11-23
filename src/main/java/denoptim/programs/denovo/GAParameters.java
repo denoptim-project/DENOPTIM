@@ -25,13 +25,13 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.graph.rings.RingClosureParameters;
 import denoptim.logging.Monitor;
-import denoptim.logging.StaticLogger;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.MutationType;
@@ -44,6 +44,11 @@ import denoptim.utils.MutationType;
  */
 public class GAParameters extends RunTimeParameters
 {
+    /**
+     * Logger mant to escape configured logging.
+     */
+    public static final Logger staticLogger = Logger.getLogger(
+            GAParameters.class.getName());
 
     private static void writeField(RunTimeParameters owner, String field,
             Object value)
@@ -1617,7 +1622,7 @@ public class GAParameters extends RunTimeParameters
         
         if (isMaster)
         {    
-            StaticLogger.appLogger.log(Level.INFO, "Program log file: " 
+            staticLogger.log(Level.INFO, "Program log file: " 
                     + logFile + DENOPTIMConstants.EOL 
                     + "Output files associated with the current run are "
                     + "located in " + dataDir);

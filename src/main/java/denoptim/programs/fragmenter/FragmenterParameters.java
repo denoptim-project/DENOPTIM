@@ -33,6 +33,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
@@ -45,7 +46,6 @@ import denoptim.graph.Template.ContractLevel;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
 import denoptim.io.DenoptimIO;
-import denoptim.logging.StaticLogger;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.FormulaUtils;
@@ -59,6 +59,12 @@ import denoptim.utils.FormulaUtils;
 
 public class FragmenterParameters extends RunTimeParameters
 {
+    /**
+     * Logger meant to escape configured logging.
+     */
+    public static final Logger staticLogger = Logger.getLogger(
+            FragmenterParameters.class.getName());
+
     /**
      * Working directory. Empty text is stored.
      */
@@ -1994,7 +2000,7 @@ public class FragmenterParameters extends RunTimeParameters
        
 		if (isMaster)
 		{
-            StaticLogger.appLogger.log(Level.INFO, "Program log file: " 
+            staticLogger.log(Level.INFO, "Program log file: " 
                     + logFile + DENOPTIMConstants.EOL 
                     + "Output files associated with the current run are "
                     + "located in " + workDir);

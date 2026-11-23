@@ -24,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -89,7 +90,13 @@ public class ParallelFragmentationAlgorithmTest
         settings.setCheckFormula(true);
         settings.setNumTasks(3);
         settings.checkParameters();
+
+        // Suppress independent logging from FragmenterParameters to clean up
+        // logs from unit test
+        Level previousLevel = FragmenterParameters.staticLogger.getLevel();
+        FragmenterParameters.staticLogger.setLevel(Level.SEVERE);
         settings.processParameters();
+        FragmenterParameters.staticLogger.setLevel(previousLevel);
         
         IteratingAtomContainerReader reader = new IteratingAtomContainerReader
                         (new File(settings.getStructuresFile()));

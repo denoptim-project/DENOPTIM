@@ -26,7 +26,9 @@ import static org.junit.jupiter.api.condition.OS.WINDOWS;
 
 import java.io.File;
 import java.util.List;
+import java.util.logging.Handler;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.DisabledOnOs;
@@ -108,36 +110,66 @@ public class GAParametersTest
         GAParameters gaParams = new GAParameters();
         String uniqueString = "UNIQUESTRING@LOG";
         int[] expectedCounts = new int[] {0, 0, 1, 2, 3, 4, 5, 6, 6, 6};
-        
-        for (int i=0; i<10; i++)
+
+        // startProgramSpecificLogger raises the root logger and its console
+        // handler with the verbosity. Put them back so later tests do not
+        // print JDK FINE logs such as AWT mixing traces.
+        Logger root = Logger.getLogger("");
+        Level previousRootLevel = root.getLevel();
+        Handler[] rootHandlers = root.getHandlers();
+        Level[] previousHandlerLevels = new Level[rootHandlers.length];
+        for (int h = 0; h < rootHandlers.length; h++)
         {
-            int verbosity = i-4;
-            String pathname = tempDir.getAbsolutePath() + SEP + i;
-            FileUtils.createDirectory(pathname);
-            gaParams.setWorkingDirectory(pathname);
-            gaParams.readParameterLine(ParametersType.GA_PARAMS.getKeywordRoot()
-                    +"VERBOSITY="+verbosity);
-            gaParams.processParameters();
-            gaParams.startProgramSpecificLogger("UnitTestLogger");
-            assertNotNull(gaParams.getLogger());
-            gaParams.getLogger().log(Level.SEVERE,"msg-severe "+uniqueString);
-            gaParams.getLogger().log(Level.WARNING,"msg-warning "+uniqueString);
-            gaParams.getLogger().log(Level.INFO,"msg-info "+uniqueString);
-            gaParams.getLogger().log(Level.FINE,"msg-fine "+uniqueString);
-            gaParams.getLogger().log(Level.FINER,"msg-finer "+uniqueString);
-            gaParams.getLogger().log(Level.FINEST,"msg-finest "+uniqueString);
-            String logFileString = gaParams.getLogFilePathname();
-            assertTrue(FileUtils.checkExists(logFileString));
-            String dataFolder = gaParams.getDataDirectory();
-            assertTrue(FileUtils.checkExists(dataFolder));
-            List<String> lines = DenoptimIO.readList(logFileString, true);
-            int counter = 0;
-            for (String line : lines)
+            previousHandlerLevels[h] = rootHandlers[h].getLevel();
+        }
+
+        try
+        {
+            for (int i=0; i<10; i++)
             {
-                if (line.contains(uniqueString))
-                    counter++;
+                int verbosity = i-4;
+                String pathname = tempDir.getAbsolutePath() + SEP + i;
+                FileUtils.createDirectory(pathname);
+                gaParams.setWorkingDirectory(pathname);
+                gaParams.readParameterLine(ParametersType.GA_PARAMS.getKeywordRoot()
+                        +"VERBOSITY="+verbosity);
+
+                // Suppress independent logging from GAParameters to clean up 
+                // logs from unit test
+                Level previousLevel = GAParameters.staticLogger.getLevel();
+                GAParameters.staticLogger.setLevel(Level.SEVERE);
+                gaParams.processParameters();
+                GAParameters.staticLogger.setLevel(previousLevel);
+
+                gaParams.startProgramSpecificLogger("UnitTestLogger");
+                assertNotNull(gaParams.getLogger());
+                gaParams.getLogger().log(Level.SEVERE,"msg-severe "+uniqueString);
+                gaParams.getLogger().log(Level.WARNING,"msg-warning "+uniqueString);
+                gaParams.getLogger().log(Level.INFO,"msg-info "+uniqueString);
+                gaParams.getLogger().log(Level.FINE,"msg-fine "+uniqueString);
+                gaParams.getLogger().log(Level.FINER,"msg-finer "+uniqueString);
+                gaParams.getLogger().log(Level.FINEST,"msg-finest "+uniqueString);
+                String logFileString = gaParams.getLogFilePathname();
+                assertTrue(FileUtils.checkExists(logFileString));
+                String dataFolder = gaParams.getDataDirectory();
+                assertTrue(FileUtils.checkExists(dataFolder));
+                List<String> lines = DenoptimIO.readList(logFileString, true);
+                int counter = 0;
+                for (String line : lines)
+                {
+                    if (line.contains(uniqueString))
+                        counter++;
+                }
+                assertEquals(expectedCounts[i],counter);
             }
-            assertEquals(expectedCounts[i],counter);
+        }
+        finally
+        {
+            root.setLevel(previousRootLevel);
+            for (int h = 0; h < rootHandlers.length; h++)
+            {
+                rootHandlers[h].setLevel(previousHandlerLevels[h]);
+            }
         }
     }
     

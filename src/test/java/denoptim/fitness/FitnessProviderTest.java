@@ -48,6 +48,7 @@ import denoptim.constants.DENOPTIMConstants;
 import denoptim.fitness.descriptors.SocketProvidedDescriptorTest;
 import denoptim.fitness.descriptors.TanimotoMolSimilarity;
 import denoptim.io.DenoptimIO;
+import denoptim.utils.MoleculeUtils;
 
 /**
  * Unit test for internal fitness provider.
@@ -261,7 +262,11 @@ public class FitnessProviderTest
         
         IAtomContainer mol = sp.parseSmiles("COc1ccccc1");
         
+        // Suppress logging from MoleculeUtils
+        Level previousLevel = MoleculeUtils.logger.getLevel();
+        MoleculeUtils.logger.setLevel(Level.SEVERE);
         fp.getFitness(mol);
+        MoleculeUtils.logger.setLevel(previousLevel);
         
         String[] expectedProps = new String[] {DENOPTIMConstants.FITNESSTAG,
                 "Zagreb","taniBis","taniSym","aHyb_1","aHyb_2"};

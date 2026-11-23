@@ -30,6 +30,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
 
 import org.junit.jupiter.api.Test;
 
@@ -101,8 +102,17 @@ public class APClassTest
         assertTrue(a==c,"a==c operator");
         assertTrue(c==b,"c==b operator");
         
+
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+
         APClass d = APClass.make("a",0, BondType.UNDEFINED);
         APClass e = APClass.make("b",1, BondType.UNDEFINED);
+        
+        APClass.logger.setLevel(previousLevel);
+        
         assertFalse(a.equals(d));
         assertFalse(a.equals(e));
     }
@@ -112,10 +122,17 @@ public class APClassTest
     @Test
     public void testListContains() throws Exception
     {
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+        
         APClass a = APClass.make("a",1, APClass.DEFAULTBT);
         APClass b = APClass.make("a:1");
         APClass c = APClass.make("a",1);
         APClass d = a;
+
+        APClass.logger.setLevel(previousLevel);
         
         List<APClass> list = new ArrayList<APClass>();
         list.add(a);

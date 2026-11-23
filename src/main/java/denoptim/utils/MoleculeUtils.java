@@ -87,7 +87,6 @@ import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
 import denoptim.graph.rings.RingClosingAttractor;
 import denoptim.io.DenoptimIO;
-import denoptim.logging.StaticLogger;
 import io.github.dan2097.jnainchi.InchiFlag;
 import io.github.dan2097.jnainchi.InchiOptions;
 import io.github.dan2097.jnainchi.InchiStatus;
@@ -100,6 +99,12 @@ import io.github.dan2097.jnainchi.InchiStatus;
  */
 public class MoleculeUtils
 {
+    /**
+     * Logger for this class.
+     */
+    public static final Logger logger = Logger.getLogger(
+            MoleculeUtils.class.getName());
+
     private static final StructureDiagramGenerator SDG = 
             new StructureDiagramGenerator();
     private static final SmilesGenerator SMGEN = new SmilesGenerator(
@@ -820,7 +825,7 @@ public class MoleculeUtils
         try {
             ensureNoUnsetBondOrders(iac);
         } catch (CDKException e) {
-            StaticLogger.appLogger.log(Level.WARNING, "Kekulization failed. "
+            logger.log(Level.WARNING, "Kekulization failed. "
                     + "Bond orders will be unreliable as all unset bonds are"
                     + "now converted to single-order bonds.");
         }

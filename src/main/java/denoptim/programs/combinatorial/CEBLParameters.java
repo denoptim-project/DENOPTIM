@@ -23,6 +23,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import denoptim.combinatorial.CEBLUtils;
 import denoptim.combinatorial.CheckPoint;
@@ -32,7 +33,6 @@ import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
 import denoptim.graph.DGraph;
 import denoptim.io.DenoptimIO;
-import denoptim.logging.StaticLogger;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
@@ -46,6 +46,12 @@ import denoptim.programs.RunTimeParameters;
 
 public class CEBLParameters extends RunTimeParameters
 {
+    /**
+     * Logger meant to escape configured logging.
+     */
+    public static final Logger staticLogger = Logger.getLogger(
+            CEBLParameters.class.getName());
+
     /**
      * Working directory. A master run replaces this with a timestamped folder.
      */
@@ -532,7 +538,7 @@ public class CEBLParameters extends RunTimeParameters
     	    msg = "Number of processors (" + numCPU + ") is not valid. "
     		  + "Setting its value to 1.";
     	    set(NUMBER_OF_PROCESSORS, Integer.valueOf(1));
-    	    StaticLogger.appLogger.info(msg);
+    	    staticLogger.info(msg);
     	}
 
         if (maxLevel < 0)
@@ -598,7 +604,7 @@ public class CEBLParameters extends RunTimeParameters
 
 		if (isMaster)
 		{
-            StaticLogger.appLogger.log(Level.INFO, "Program log file: " 
+            staticLogger.log(Level.INFO, "Program log file: " 
                     + logFile + DENOPTIMConstants.EOL 
                     + "Output files associated with the current run are "
                     + "located in " + workDir);

@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import javax.vecmath.Point3d;
@@ -26,6 +27,10 @@ import denoptim.graph.Vertex.BBType;
  */
 public class ConformerExtractorTaskTest
 {
+    private static final Logger staticLogger = Logger.getLogger("DummyLog");
+    {
+        staticLogger.setLevel(Level.SEVERE);
+    }
 
     /**
      * Private builder of atom containers
@@ -44,10 +49,16 @@ public class ConformerExtractorTaskTest
         mol1.addAtom(new Atom("H", new Point3d(1,1,1)));
         mol1.addAtom(new Atom("O", new Point3d(3,1,1)));
         Fragment frag1 = new Fragment(mol1, BBType.UNDEFINED);
+
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+        
         frag1.addAP(0, APClass.make("A:0"), new Point3d(3,0,0));
         frag1.addAP(1, APClass.make("B:0"), new Point3d(3,2,0));
         frag1.setProperty(DENOPTIMConstants.ISOMORPHICFAMILYID, isoFamId);
-
+        
         Fragment frag1clone = frag1.clone();
         frag1clone.setProperty(DENOPTIMConstants.ISOMORPHICFAMILYID, isoFamId);
 
@@ -83,6 +94,8 @@ public class ConformerExtractorTaskTest
         frag5.addAP(1, APClass.make("B:0"), new Point3d(0,3,2));
         frag5.addAP(2, APClass.make("A:0"), new Point3d(0,3,0));
         frag5.setProperty(DENOPTIMConstants.ISOMORPHICFAMILYID, "barfoo");
+
+        APClass.logger.setLevel(previousLevel);
         
         List<IAtomContainer> lst = new ArrayList<IAtomContainer>();
         lst.add(frag1.getIAtomContainer());
@@ -94,7 +107,7 @@ public class ConformerExtractorTaskTest
         
         List<ClusterableFragment> sample = 
                 ConformerExtractorTask.extractClusterableFragments(
-                        lst.iterator(), isoFamId, Logger.getLogger("DummyLog"));
+                        lst.iterator(), isoFamId, staticLogger);
         
         // Not all are extracted: two have different isomorphic family ID.
         assertEquals(4,sample.size());

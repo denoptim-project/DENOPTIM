@@ -36,11 +36,14 @@ import org.openscience.cdk.modeling.builder3d.TemplateHandler3D;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
 import org.openscience.cdk.smiles.SmilesParser;
 import org.openscience.cdk.tools.CDKHydrogenAdder;
+import org.openscience.cdk.tools.ILoggingTool;
+import org.openscience.cdk.tools.LoggingToolFactory;
 import org.openscience.cdk.tools.manipulator.AtomContainerManipulator;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.integration.rdkit.RdkitServerClient;
 import denoptim.utils.MoleculeUtils;
+import denoptim.utils.SilentCdkLogger;
 
 
 /**
@@ -226,7 +229,21 @@ public class SmilesTo3DConverter
                         TemplateHandler3D.getInstance(),
                         "mmff94",
                         builder);
-                mol = mb3d.generate3DCoordinates(mol, false);
+                        
+                // The first call reads ringTemplateStructures.sdf.gz. Its
+                // M ISO lines have a negative mass, and the reader writes
+                // each one to stderr. Silence only that read.
+                Class<? extends ILoggingTool> previousLogger =
+                        LoggingToolFactory.getLoggingToolClass();
+                LoggingToolFactory.setLoggingToolClass(SilentCdkLogger.class);
+                try
+                {
+                    mol = mb3d.generate3DCoordinates(mol, false);
+                }
+                finally
+                {
+                    LoggingToolFactory.setLoggingToolClass(previousLogger);
+                }
                 for (IAtom atom : mol.atoms())
                 {
                     if (atom.getPoint3d() == null)

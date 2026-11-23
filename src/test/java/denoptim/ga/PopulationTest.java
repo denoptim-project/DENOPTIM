@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
 
 import org.junit.jupiter.api.Test;
 
@@ -62,10 +63,17 @@ public class PopulationTest
 
     public static GAParameters prepare() throws DENOPTIMException
     {   
+        // Suppress independent logging from APClass to clean up 
+        // logs from unit test
+        Level previousLevel = APClass.logger.getLevel();
+        APClass.logger.setLevel(Level.SEVERE);
+        
         APCA = APClass.make("A", 0, BondType.SINGLE);
         APCB = APClass.make("B", 0, BondType.SINGLE);
         APCC = APClass.make("C", 0, BondType.SINGLE);
         APCD = APClass.make("D", 99, BondType.DOUBLE);
+        
+        APClass.logger.setLevel(previousLevel);
         
         HashMap<APClass,List<APClass>> cpMap = 
                 new HashMap<APClass,List<APClass>>();
