@@ -18,10 +18,9 @@
 
 package denoptim.programs.isomorphism;
 
-import java.lang.reflect.Field;
-
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 
@@ -32,7 +31,25 @@ import denoptim.programs.RunTimeParameters;
  */
 
 public class IsomorphismParameters extends RunTimeParameters
-{   
+{
+    /**
+     * Input file containing graph A.
+     */
+    public static final ParameterKey<String> INP_GRAPH_A =
+            ParameterKey.<String>replace(ParametersType.ISO_PARAMS,
+                    "INPGRAPHA=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((IsomorphismParameters) owner).inpFileGraphA = value);
+
+    /**
+     * Input file containing graph B.
+     */
+    public static final ParameterKey<String> INP_GRAPH_B =
+            ParameterKey.<String>replace(ParametersType.ISO_PARAMS,
+                    "INPGRAPHB=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((IsomorphismParameters) owner).inpFileGraphB = value);
+
     /**
      * Input file containing graph A
      */
@@ -65,20 +82,11 @@ public class IsomorphismParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-            case "INPGRAPHA=":
-                inpFileGraphA = value;
-                break;
-            case "INPGRAPHB=":
-    	        inpFileGraphB = value;
-                break;
-            default:
-                 msg = "Keyword " + key + " is not a known Isomorphism-"
-                         + "related keyword. Check input files.";
-                 throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known Isomorphism-"
+                    + "related keyword. Check input files.");
         }
     }
 
@@ -128,30 +136,6 @@ public class IsomorphismParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //----------------------------------------------------------------------------
 

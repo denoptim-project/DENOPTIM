@@ -76,12 +76,8 @@ public class OffspringEvaluationTask extends FitnessTask
         super(((FitnessParameters) gaSettings.getParameters(
                 ParametersType.FIT_PARAMS)), offspring);
         this.gaSettings = gaSettings;
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (gaSettings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)gaSettings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = gaSettings.getParameters(
+                ParametersType.FS_PARAMS);
         this.fragSpace = fsParams.getFragmentSpace();
         this.molName = offspring.getName();
         this.workDir = new File(workDir);

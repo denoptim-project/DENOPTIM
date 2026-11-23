@@ -22,8 +22,8 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -37,6 +37,7 @@ import denoptim.fragmenter.BridgeHeadFindingRule;
 import denoptim.graph.APClass;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 
@@ -48,6 +49,280 @@ import denoptim.programs.RunTimeParameters;
 
 public class RingClosureParameters extends RunTimeParameters
 {
+    /**
+     * Default of {@code maxRingSize}. {@link #defaultRingSizeBias()} is built
+     * for this size.
+     */
+    private static final int DEFAULT_MAX_RING_SIZE = 9;
+
+    /**
+     * Verbosity level passed to the shared logger.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.RC_PARAMS);
+
+    /**
+     * Flag activating the ring closing machinery.
+     */
+    public static final ParameterKey<Boolean> CLOSE_RINGS =
+            ParameterKey.flag(ParametersType.RC_PARAMS, "CLOSERINGS")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).closeRings = value);
+
+    /**
+     * Same flag as {@link #CLOSE_RINGS}. Any text, including empty, stores
+     * true.
+     */
+    public static final ParameterKey<Boolean> CLOSE_RINGS_EQ =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "CLOSERINGS=",
+                    Boolean.FALSE,
+                    (owner, current, value) -> Boolean.TRUE)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).closeRings = value);
+
+    /**
+     * Flag activating procedures favoring formation of chelates.
+     */
+    public static final ParameterKey<Boolean> BUILD_CHELATES_MODE =
+            ParameterKey.flag(ParametersType.RC_PARAMS, "BUILDCHELATESMODE")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).buildChelatesMode = value);
+
+    /**
+     * Metal-coordinating APClasses. Each keyword adds one class and turns
+     * chelate building on.
+     */
+    public static final ParameterKey<Set<APClass>> ORPHAN_AP_CLASS =
+            ParameterKey.accumulate(ParametersType.RC_PARAMS, "ORPHANAPCLASS=",
+                    Collections.<APClass>emptySet(),
+                    RingClosureParameters::parseOrphanApClass)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).metalCoordinatingAPClasses =
+                            value);
+
+    /**
+     * Flag activating the biased selection of closable fragment chains.
+     */
+    public static final ParameterKey<Boolean> SELECT_FRAGMENTS_FROM_CLOSABLE_CHAINS =
+            ParameterKey.flag(ParametersType.RC_PARAMS,
+                    "SELECTFRAGMENTSFROMCLOSABLECHAINS")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).selectFragsFromCC = value);
+
+    /**
+     * Ring closability evaluation mode.
+     */
+    public static final ParameterKey<Integer> CLOSABILITY_MODE =
+            ParameterKey.replace(ParametersType.RC_PARAMS,
+                    "EVALUATIONCLOSABILITYMODE=", Integer.valueOf(-1),
+                    RingClosureParameters::parseClosabilityMode)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).rceMode = value);
+
+    /**
+     * Maximum number of rotatable bonds for which conformational space
+     * is explored.
+     */
+    public static final ParameterKey<Integer> MAX_ROT_BONDS =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "MAXROTBONDS=",
+                    Integer.valueOf(7),
+                    RingClosureParameters::parseRequiredInteger)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).maxRotBonds = value);
+
+    /**
+     * Maximum size (number of atoms) in a ring closing chain.
+     */
+    public static final ParameterKey<Integer> MAX_RING_SIZE =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "MAXSIZENEWRINGS=",
+                    Integer.valueOf(DEFAULT_MAX_RING_SIZE),
+                    RingClosureParameters::parseRequiredInteger)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).maxRingSize = value);
+
+    /**
+     * Minimum number of ring-closing attractors of one type in a valid graph.
+     */
+    public static final ParameterKey<Map<String,Integer>> MIN_RCA_PER_TYPE =
+            ParameterKey.accumulate(ParametersType.RC_PARAMS,
+                    "MINRCAPERTYPEPERGRAPH=",
+                    Collections.<String,Integer>emptyMap(),
+                    RingClosureParameters::parseRcaPerType)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).minRcaPerType = value);
+
+    /**
+     * Maximum number of ring-closing attractors of one type in a valid graph.
+     */
+    public static final ParameterKey<Map<String,Integer>> MAX_RCA_PER_TYPE =
+            ParameterKey.accumulate(ParametersType.RC_PARAMS,
+                    "MAXRCAPERTYPEPERGRAPH=",
+                    Collections.<String,Integer>emptyMap(),
+                    RingClosureParameters::parseRcaPerType)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).maxRcaPerType = value);
+
+    /**
+     * Minimum number of ring closures in a valid graph.
+     */
+    public static final ParameterKey<Integer> MIN_RING_CLOSURES =
+            ParameterKey.replace(ParametersType.RC_PARAMS,
+                    "MINNUMBEROFRINGCLOSURES=", Integer.valueOf(0),
+                    RingClosureParameters::parseRequiredInteger)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).minRingClosures = value);
+
+    /**
+     * Maximum number of ring closures in a valid graph.
+     */
+    public static final ParameterKey<Integer> MAX_RING_CLOSURES =
+            ParameterKey.replace(ParametersType.RC_PARAMS,
+                    "MAXNUMBERRINGCLOSURES=", Integer.valueOf(50),
+                    RingClosureParameters::parseRequiredInteger)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).maxRingClosures = value);
+
+    /**
+     * Maximum value for a non-flat bond angle (degrees).
+     */
+    public static final ParameterKey<Double> LINEARITY_LIMIT =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "LINEARITYLIMIT=",
+                    Double.valueOf(178.5),
+                    RingClosureParameters::parseRequiredDouble)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).linearityLimit = value);
+
+    /**
+     * Tolerance factor for interatomic distances.
+     */
+    public static final ParameterKey<Double> DISTANCE_TOLERANCE_FACTOR =
+            ParameterKey.replace(ParametersType.RC_PARAMS,
+                    "DISTANCETOLERANCEFACTOR=", Double.valueOf(0.33),
+                    RingClosureParameters::parseRequiredDouble)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).rcTolDist = value);
+
+    /**
+     * Extra tolerance factor used for discrete torsion scans.
+     */
+    public static final ParameterKey<Double> EXTRA_DISTANCE_TOLERANCE_FACTOR =
+            ParameterKey.replace(ParametersType.RC_PARAMS,
+                    "EXTRADISTANCETOLERANCEFACTOR=", Double.valueOf(1.1),
+                    RingClosureParameters::parseRequiredDouble)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).pathConfSearchExtraTol =
+                            value);
+
+    /**
+     * Maximum dot product between normalized head and tail attachment vectors.
+     */
+    public static final ParameterKey<Double> MAX_DOT_PROD =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "MAXDOTPROD=",
+                    Double.valueOf(-0.75),
+                    RingClosureParameters::parseRequiredDouble)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).rcMaxDot = value);
+
+    /**
+     * Torsion angle step for the conformational scan of a candidate chain.
+     */
+    public static final ParameterKey<Double> CONF_SEARCH_STEP =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "CONFSEARCHSTEP=",
+                    Double.valueOf(12.0),
+                    RingClosureParameters::parseRequiredDouble)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).pathConfSearchStep = value);
+
+    /**
+     * Relative weight of ring sizes. Each keyword sets one size's weight.
+     */
+    public static final ParameterKey<List<Integer>> RING_SIZE_BIAS =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "RINGSIZEBIAS=",
+                    defaultRingSizeBias(),
+                    RingClosureParameters::parseRingSizeBias)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).ringSizeBias = value);
+
+    /**
+     * SMARTS defining constitution-based ring closability. Each keyword adds
+     * one query.
+     */
+    public static final ParameterKey<Map<String,String>> CLOSABLE_RING_SMARTS =
+            ParameterKey.accumulate(ParametersType.RC_PARAMS,
+                    "CLOSABLERINGSMARTS=",
+                    Collections.<String,String>emptyMap(),
+                    RingClosureParameters::parseClosableRingSmarts)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).ringClosabCondAsSMARTS =
+                            value);
+
+    /**
+     * Elemental symbols required in closable chains. Each keyword adds one.
+     */
+    public static final ParameterKey<Set<String>> REQUIRED_ELEMENT_IN_RINGS =
+            ParameterKey.accumulate(ParametersType.RC_PARAMS,
+                    "REQUIREDELEMENTINRINGS=",
+                    Collections.<String>emptySet(),
+                    RingClosureParameters::parseRequiredElement)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).reqElInRings = value);
+
+    /**
+     * Pathname of the ring-closing conformation index file.
+     */
+    public static final ParameterKey<String> RCC_INDEX =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "RCCINDEX=", "",
+                    ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).rccIndex = value);
+
+    /**
+     * Turns serialization of ring-closing conformations on. Set by
+     * {@code RCCFOLDER=}. Not a user keyword.
+     */
+    public static final ParameterKey<Boolean> SERIALIZE_RCCS =
+            ParameterKey.flag(ParametersType.RC_PARAMS, "INTERNAL_SERIALIZERCCS")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).serializeRCCs = value);
+
+    /**
+     * Root folder of the ring-closing conformation archive. Seeing this
+     * keyword also turns serialization on.
+     */
+    public static final ParameterKey<String> RCC_FOLDER =
+            ParameterKey.replace(ParametersType.RC_PARAMS, "RCCFOLDER=", "",
+                    RingClosureParameters::parseRccFolder)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).rccFolder = value);
+
+    /**
+     * Flag controlling exhaustive conformational search.
+     */
+    public static final ParameterKey<Boolean> EXHAUSTIVE_CONF_SEARCH =
+            ParameterKey.flag(ParametersType.RC_PARAMS, "EXHAUSTIVECONFSEARCH")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).exhaustiveConfSrch = value);
+
+    /**
+     * Flag requiring evaluation of interdependent chains.
+     */
+    public static final ParameterKey<Boolean> CHECK_INTERDEPENDENT_CHAINS =
+            ParameterKey.flag(ParametersType.RC_PARAMS,
+                    "CHECKINTERDEPENDENTCHAINS")
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).checkInterdepPaths = value);
+
+    /**
+     * Rules that identify atoms that can become bridge heads.
+     */
+    public static final ParameterKey<List<BridgeHeadFindingRule>>
+            BRIDGE_HEAD_FINDING_RULES = ParameterKey.<List<BridgeHeadFindingRule>>replace(
+                    ParametersType.RC_PARAMS, "BRIDGEHEADFINDINGRULESFILE=",
+                    null, RingClosureParameters::parseBridgeHeadRules)
+            .mirroredBy((owner, value) ->
+                    ((RingClosureParameters) owner).bridgeHeadFindingRules =
+                            value);
+
     /**
      * Flag activating the ring closing machinery.
      */
@@ -99,7 +374,7 @@ public class RingClosureParameters extends RunTimeParameters
      * Maximum size (number of atoms) in ring closing chain. 
      * The shortest path is considered.
      */
-    protected int maxRingSize = 9;
+    protected int maxRingSize = DEFAULT_MAX_RING_SIZE;
 
     /**
      * Minimum number of <code>RingClosingAttractor</code>s in a valid graph.
@@ -167,27 +442,7 @@ public class RingClosureParameters extends RunTimeParameters
      * Relative weight of ring sizes to bias the selection of a ring 
      * combination among the various alternatives.
      */
-    protected List<Integer> ringSizeBias = new ArrayList<Integer>()
-        {
-            /**
-             * Version ID
-             */
-            private static final long serialVersionUID = 1L;
-            {
-                for (int i=0; i<maxRingSize+1; i++)
-                {
-                    add(0);
-                }
-        	    if (maxRingSize>=7)
-        	    {
-                        // WARNING: if the default value of maxRingSize is changed
-                        // also the default content of this array has to change
-                        set(5,2);
-                        set(6,4);
-                        set(7,1);
-        	    }
-            }
-        };
+    protected List<Integer> ringSizeBias = defaultRingSizeBias();
 
     /**
      * SMARTS defining the constitution-based ring closability condition.
@@ -260,10 +515,10 @@ public class RingClosureParameters extends RunTimeParameters
 
         try
         {
-            bridgeHeadFindingRules = DenoptimIO.readBridgeHesFindingRules(
+            set(BRIDGE_HEAD_FINDING_RULES, DenoptimIO.readBridgeHesFindingRules(
                     new BufferedReader(new InputStreamReader(
                             this.getClass().getClassLoader().getResourceAsStream(
-                                        "data/bridge-head_finding_rules.json"))));
+                                        "data/bridge-head_finding_rules.json")))));
         } catch (IOException e)
         {
             // should never happen
@@ -315,7 +570,7 @@ public class RingClosureParameters extends RunTimeParameters
      */
     public void setRingSizeBias(List<Integer> biases)
     {
-        ringSizeBias = biases;
+        set(RING_SIZE_BIAS, biases);
     }
 
 //------------------------------------------------------------------------------
@@ -383,7 +638,7 @@ public class RingClosureParameters extends RunTimeParameters
     public void setConstitutionalClosabilityConds(
             Map<String,String> ringClosabCondAsSMARTS)
     {
-        this.ringClosabCondAsSMARTS = ringClosabCondAsSMARTS;
+        set(CLOSABLE_RING_SMARTS, ringClosabCondAsSMARTS);
     }
 
 //----------------------------------------------------------------------------
@@ -397,7 +652,9 @@ public class RingClosureParameters extends RunTimeParameters
 
     public void allowRingClosures(boolean value)
     {
-        closeRings = value;
+        Boolean stored = Boolean.valueOf(value);
+        set(CLOSE_RINGS, stored);
+        set(CLOSE_RINGS_EQ, stored);
     }
     
 //-----------------------------------------------------------------------------
@@ -517,281 +774,11 @@ public class RingClosureParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-            case "VERBOSITY=":
-    		    try
-    		    {
-    	            verbosity = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "CLOSERINGS":
-                closeRings = true;
-                break;
-            case "CLOSERINGS=":
-                closeRings = true;
-                break;
-            case "BUILDCHELATESMODE":
-                buildChelatesMode = true;
-                break;
-            case "ORPHANAPCLASS=":
-                buildChelatesMode = true;
-                metalCoordinatingAPClasses.add(APClass.make(value));
-                break;
-            case "SELECTFRAGMENTSFROMCLOSABLECHAINS":
-        	    selectFragsFromCC = true;
-        	    break;
-            case "EVALUATIONCLOSABILITYMODE=":
-            	switch (value.toUpperCase())
-            	{
-    	        	case "RING_SIZE":
-    	    			rceMode = -1;
-    	    			break;
-    	    			
-            		case "CONSTITUTION":
-            			rceMode = 0;
-            			break;
-            			
-            		case "3D-CONFORMATION":
-            			rceMode = 1;
-            			break;
-            			
-            		case "CONSTITUTION_AND_3D-CONFORMATION":
-            			rceMode = 2;
-            			break;
-            			
-            		default:
-            			msg = "Unable to understand value '" + value + "'";
-            	        throw new DENOPTIMException(msg);
-            	}
-                break;
-            case "MAXROTBONDS=":
-                try
-                {
-                    maxRotBonds = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MAXSIZENEWRINGS=":
-                try
-                {
-                    maxRingSize = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MINRCAPERTYPEPERGRAPH=":
-                try
-                {
-                    String[] words = value.trim().split("\\s+");
-                    if (words.length!=2)
-                    {
-                        msg = "Unable to understand value '" + value + "'";
-                        throw new DENOPTIMException(msg);
-                    }
-                    minRcaPerType.put(words[1],Integer.parseInt(words[0]));
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MAXRCAPERTYPEPERGRAPH=":
-                try
-                {
-                    String[] words = value.trim().split("\\s+");
-                    if (words.length!=2)
-                    {
-                        msg = "Unable to understand value '" + value + "'";
-                        throw new DENOPTIMException(msg);
-                    }
-                    maxRcaPerType.put(words[1],Integer.parseInt(words[0]));
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MINNUMBEROFRINGCLOSURES=":
-                try
-                {
-                    minRingClosures = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MAXNUMBERRINGCLOSURES=":
-                try
-                {
-                    maxRingClosures = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "LINEARITYLIMIT=":
-                try
-                {
-                    linearityLimit = Double.parseDouble(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "DISTANCETOLERANCEFACTOR=":
-                try
-                {
-                    rcTolDist = Double.parseDouble(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "EXTRADISTANCETOLERANCEFACTOR=":
-                try
-                {
-                    pathConfSearchExtraTol = Double.parseDouble(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "MAXDOTPROD=":
-                try
-                {
-                    rcMaxDot = Double.parseDouble(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "CONFSEARCHSTEP=":
-                try
-                {
-                    pathConfSearchStep = Double.parseDouble(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
-            case "RINGSIZEBIAS=":
-                String[] words = value.split("\\s+");
-                if (words.length != 2)
-                {
-                     msg = "Unable to read ring size and bias weight from "
-                                 + "'" + value + "'. Expected syntax is: "
-                                 + "'5 2' as to specify that 5-member rings "
-                                 + "are given a weight of 2.";
-                    throw new DENOPTIMException(msg);
-                }
-                int size = -1;
-                int weight = 0;
-                try
-                {
-                    size = Integer.parseInt(words[0]);
-                } catch (Throwable t)
-                {
-                	throw new DENOPTIMException("Ring size must be an integer");
-                }
-                try
-                {
-                    weight = Integer.parseInt(words[1]);
-                } catch (Throwable t)
-                {
-                	throw new DENOPTIMException("Bias weight must be an integer");
-                }
-                if (size < 0)
-                {
-                    msg = "Ring size must be >= 0";
-                    throw new DENOPTIMException(msg);
-                }
-                if (weight < 0)
-                {
-                    msg = "Bias for ring size must be >= 0";
-                    throw new DENOPTIMException(msg);
-                }
-                if (size > maxRingSize)
-                {
-                    for (int i=maxRingSize+1; i<size; i++)
-                    {
-                        ringSizeBias.add(0);
-                    }
-                    ringSizeBias.add(weight);
-                    maxRingSize = size;
-                }
-                else
-                {
-                    ringSizeBias.set(size,weight);
-                }
-                break;
-                
-            case "CLOSABLERINGSMARTS=":
-                int id = ringClosabCondAsSMARTS.size();
-                ringClosabCondAsSMARTS.put("q"+id,value);
-                break;
-                
-            case "REQUIREDELEMENTINRINGS=":
-                reqElInRings.add(value);
-                break;
-                
-            case "RCCINDEX=":
-                rccIndex = value;
-                break;
-                
-            case "RCCFOLDER=":
-            	serializeRCCs = true;
-                rccFolder = value;
-                break;
-                
-            case "EXHAUSTIVECONFSEARCH":
-            	exhaustiveConfSrch = true;
-            	break;
-            	
-            case "CHECKINTERDEPENDENTCHAINS":
-            	checkInterdepPaths = true;
-            	break;
-            	
-            case "BRIDGEHEADFINDINGRULESFILE=":
-            {
-                bridgeHeadFindingRules = DenoptimIO.readBridgeHesFindingRules(
-                        value);
-                break;
-            }
-            	
-            default:
-                msg = "Keyword '" + key + "' is not a known ring closure-"
-                        + "related keyword. Check input files.";
-                throw new DENOPTIMException(msg);
+            String msg = "Keyword '" + key + "' is not a known ring closure-"
+                    + "related keyword. Check input files.";
+            throw new DENOPTIMException(msg);
         }
     }
 
@@ -866,7 +853,7 @@ public class RingClosureParameters extends RunTimeParameters
 
     	if (checkInterdepPaths && !exhaustiveConfSrch)
     	{
-    	    exhaustiveConfSrch = true;
+    	    set(EXHAUSTIVE_CONF_SEARCH, Boolean.TRUE);
     	}
     
     	if (exhaustiveConfSrch)
@@ -904,29 +891,211 @@ public class RingClosureParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Weights for ring sizes {@code 0} through {@link #DEFAULT_MAX_RING_SIZE}.
+     * WARNING: if the default maximum ring size changes, this list has to
+     * change with it.
+     */
+    private static List<Integer> defaultRingSizeBias()
     {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
+        List<Integer> bias = new ArrayList<Integer>();
+        for (int i = 0; i < DEFAULT_MAX_RING_SIZE + 1; i++)
         {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
+            bias.add(0);
         }
-        for (RunTimeParameters otherCollector : otherParameters.values())
+        if (DEFAULT_MAX_RING_SIZE >= 7)
         {
-            sb.append(otherCollector.getPrintedList());
+            bias.set(5, 2);
+            bias.set(6, 4);
+            bias.set(7, 1);
         }
-        return sb.toString();
+        return bias;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Integer parseRequiredInteger(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        try
+        {
+            return Integer.valueOf(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException(
+                    "Unable to understand value '" + value + "'");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Double parseRequiredDouble(RunTimeParameters owner,
+            Double current, String value) throws DENOPTIMException
+    {
+        try
+        {
+            return Double.valueOf(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException(
+                    "Unable to understand value '" + value + "'");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Integer parseClosabilityMode(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        switch (value.toUpperCase())
+        {
+            case "RING_SIZE":
+                return Integer.valueOf(-1);
+            case "CONSTITUTION":
+                return Integer.valueOf(0);
+            case "3D-CONFORMATION":
+                return Integer.valueOf(1);
+            case "CONSTITUTION_AND_3D-CONFORMATION":
+                return Integer.valueOf(2);
+            default:
+                throw new DENOPTIMException(
+                        "Unable to understand value '" + value + "'");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Map<String,Integer> parseRcaPerType(RunTimeParameters owner,
+            Map<String,Integer> current, String value) throws DENOPTIMException
+    {
+        try
+        {
+            String[] words = value.trim().split("\\s+");
+            if (words.length != 2)
+            {
+                throw new IllegalArgumentException();
+            }
+            Map<String,Integer> next = new HashMap<String,Integer>(current);
+            next.put(words[1], Integer.valueOf(words[0]));
+            return next;
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException(
+                    "Unable to understand value '" + value + "'");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<Integer> parseRingSizeBias(RunTimeParameters owner,
+            List<Integer> current, String value) throws DENOPTIMException
+    {
+        String[] words = value.split("\\s+");
+        if (words.length != 2)
+        {
+            throw new DENOPTIMException(
+                    "Unable to read ring size and bias weight from "
+                    + "'" + value + "'. Expected syntax is: "
+                    + "'5 2' as to specify that 5-member rings "
+                    + "are given a weight of 2.");
+        }
+        int size;
+        int weight;
+        try
+        {
+            size = Integer.parseInt(words[0]);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Ring size must be an integer");
+        }
+        try
+        {
+            weight = Integer.parseInt(words[1]);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Bias weight must be an integer");
+        }
+        if (size < 0)
+        {
+            throw new DENOPTIMException("Ring size must be >= 0");
+        }
+        if (weight < 0)
+        {
+            throw new DENOPTIMException("Bias for ring size must be >= 0");
+        }
+        List<Integer> next = new ArrayList<Integer>(current);
+        RingClosureParameters rc = (RingClosureParameters) owner;
+        if (size > rc.maxRingSize)
+        {
+            for (int i = rc.maxRingSize + 1; i < size; i++)
+            {
+                next.add(0);
+            }
+            next.add(weight);
+            owner.set(MAX_RING_SIZE, Integer.valueOf(size));
+        }
+        else
+        {
+            next.set(size, weight);
+        }
+        return next;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Map<String,String> parseClosableRingSmarts(
+            RunTimeParameters owner, Map<String,String> current, String value)
+    {
+        Map<String,String> next = new HashMap<String,String>(current);
+        next.put("q" + next.size(), value);
+        return next;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Set<String> parseRequiredElement(RunTimeParameters owner,
+            Set<String> current, String value)
+    {
+        Set<String> next = new HashSet<String>(current);
+        next.add(value);
+        return next;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Set<APClass> parseOrphanApClass(RunTimeParameters owner,
+            Set<APClass> current, String value) throws DENOPTIMException
+    {
+        owner.set(BUILD_CHELATES_MODE, Boolean.TRUE);
+        Set<APClass> next = new HashSet<APClass>(current);
+        next.add(APClass.make(value));
+        return next;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static String parseRccFolder(RunTimeParameters owner, String current,
+            String value) throws DENOPTIMException
+    {
+        owner.set(SERIALIZE_RCCS, Boolean.TRUE);
+        return ParameterKey.stringAlways().parse(owner, current, value);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<BridgeHeadFindingRule> parseBridgeHeadRules(
+            RunTimeParameters owner, List<BridgeHeadFindingRule> current,
+            String value) throws DENOPTIMException
+    {
+        return DenoptimIO.readBridgeHesFindingRules(value);
     }
 
 //------------------------------------------------------------------------------

@@ -103,20 +103,10 @@ public class GeneOpsRunner extends ProgramTask
         
         this.logger = goParams.getLogger();
         this.settings = goParams;       
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         this.fragSpace = fsParams.getFragmentSpace();
-        if (settings.containsParameters(ParametersType.GA_PARAMS))
-        {
-            this.gaParams = (GAParameters) settings.getParameters(
-                    ParametersType.GA_PARAMS);
-        } else {
-            this.gaParams = new GAParameters();
-        }
+        this.gaParams = settings.getParameters(ParametersType.GA_PARAMS);
         
         switch (goParams.operatorToTest)
         {
@@ -151,12 +141,7 @@ public class GeneOpsRunner extends ProgramTask
         
         //Just in case we used some keyword to set something that affects 
         //mutation operations
-        GAParameters gaParams = new GAParameters();
-        if (settings.containsParameters(ParametersType.GA_PARAMS))
-        {
-            gaParams = ((GAParameters) settings.getParameters(
-                    ParametersType.GA_PARAMS));
-        }
+        GAParameters gaParams = settings.getParameters(ParametersType.GA_PARAMS);
         if (settings.containsParameters(ParametersType.FS_PARAMS))
         {
             gaParams.setParameters(((FragmentSpaceParameters) 

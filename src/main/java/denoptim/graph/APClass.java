@@ -25,6 +25,8 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -40,6 +42,12 @@ import denoptim.graph.rings.RingClosingAttractor;
 
 public class APClass implements Cloneable,Comparable<APClass>
 {
+    /**
+     * Logger shared by every instance of this class. Its level controls
+     * whether bond-type changes and default bond-type assignments are reported.
+     */
+    public static final Logger logger = Logger.getLogger(APClass.class.getName());
+
     /**
      * The main feature of the APClass. This would usually correspond to the
      * cutting rule that generated APs belonging to this class.
@@ -293,7 +301,7 @@ public class APClass implements Cloneable,Comparable<APClass>
                 // For non-RCA APClasses we do update the bond type.
                 if (bt != newApc.bndTyp && !RingClosingAttractor.RCAAPCLASSSET.contains(newApc))
                 {
-                    System.err.println("WARNING! Changing bond order of "
+                    logger.log(Level.WARNING, "Changing bond order of "
                             + "APClass " + newApc + ": " + newApc.bndTyp 
                             + " -> " + bt);
                     newApc.setBondType(bt);
@@ -553,7 +561,7 @@ public class APClass implements Cloneable,Comparable<APClass>
                 }
                 if (!found)
                 {
-                    System.out.println("WARNING! Setting " + DEFAULTBT 
+                    logger.log(Level.WARNING, "Setting " + DEFAULTBT 
                             + " for "+rule+":"+subClass);
                     apc = getUnique(jo.get("rule").getAsString(),
                         jo.get("subClass").getAsInt(), DEFAULTBT);

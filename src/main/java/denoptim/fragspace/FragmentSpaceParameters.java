@@ -20,8 +20,8 @@ package denoptim.fragspace;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -35,7 +35,9 @@ import denoptim.graph.APClass;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
 import denoptim.io.DenoptimIO;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
+import denoptim.programs.RunTimeParameters.ParametersType;
 
 
 /**
@@ -47,83 +49,109 @@ import denoptim.programs.RunTimeParameters;
 public class FragmentSpaceParameters extends RunTimeParameters
 {
     /**
-     * Pathname of the file containing the molecular representation of
-     * building blocks: scaffolds section - fragments that can be used
-     * as seed to grow a new molecule.
+     * Pathname of the rotatable-bonds definition file.
      */
-    protected String scaffoldLibFile = "";
+    public static final ParameterKey<String> ROT_SPACE_FILE = ParameterKey.replace(
+            ParametersType.FS_PARAMS, "ROTBONDSDEFFILE=", "",
+            ParameterKey.stringAlways());
 
     /**
-     * PathName of the file containing the molecular representation of
-     * building blocks: fragment section - fragments for general use
+     * Pathname of the rotatable-bond constraints definition file.
      */
-    protected String fragmentLibFile = "";
+    public static final ParameterKey<String> ROT_CONSTRAINTS_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "ROTCONSTRDEFFILE=",
+                    "", ParameterKey.stringAlways());
 
     /**
-     * Pathname of the file containing the molecular representation of
-     * building blocks: capping group section - fragments with only
-     * one attachment point used to saturate unused attachment
-     * points on a graph.
+     * Pathname of the scaffold library.
      */
-    protected String cappingLibFile = "";
+    public static final ParameterKey<String> SCAFFOLD_LIB_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "SCAFFOLDLIBFILE=",
+                    "", ParameterKey.stringAlways());
 
     /**
-     * Pathname of the file containing the compatibility matrix, bond
-     * order to AP-class relation, and forbidden ends list.
+     * Pathname of the fragment library.
      */
-    protected String compMatrixFile = "";
+    public static final ParameterKey<String> FRAGMENT_LIB_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "FRAGMENTLIBFILE=",
+                    "", ParameterKey.stringAlways());
 
     /**
-     * Pathname of the file containing the RC-compatibility matrix
+     * Pathname of the capping-group library.
      */
-    protected String rcCompMatrixFile = "";
+    public static final ParameterKey<String> CAPPING_LIB_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS,
+                    "CAPPINGFRAGMENTLIBFILE=", "", ParameterKey.stringAlways());
 
     /**
-     * Rotatable bonds definition file
+     * Pathname of the compatibility matrix.
      */
-    protected String rotBndsFile = "";
+    public static final ParameterKey<String> COMP_MATRIX_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "COMPMATRIXFILE=",
+                    "", ParameterKey.stringAlways());
 
     /**
-     * Rotatable bonds constraints definition file
+     * Pathname of the ring-closure compatibility matrix.
      */
-    protected String rotConstraintsFile = "";
+    public static final ParameterKey<String> RC_COMP_MATRIX_FILE =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "RCCOMPMATRIXFILE=",
+                    "", ParameterKey.stringAlways());
 
     /**
-     * Maximum number of heavy (non-hydrogen) atoms accepted
+     * Maximum number of heavy atoms accepted.
      */
-    protected int maxHeavyAtom = 100;
+    public static final ParameterKey<Integer> MAX_HEAVY_ATOM =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "MAXHEAVYATOM=",
+                    Integer.valueOf(100), ParameterKey.integerOrKeep());
 
     /**
-     * Maximum number of rotatable bonds accepted
+     * Maximum number of rotatable bonds accepted.
      */
-    protected int maxRotatableBond = 20;
+    public static final ParameterKey<Integer> MAX_ROTATABLE_BOND =
+            ParameterKey.replace(ParametersType.FS_PARAMS, "MAXROTATABLEBOND=",
+                    Integer.valueOf(20), ParameterKey.integerOrKeep());
 
     /**
-     * Maximum molecular weight accepted
+     * Maximum molecular weight accepted.
      */
-    protected double maxMW = 500;
+    public static final ParameterKey<Double> MAX_MW = ParameterKey.replace(
+            ParametersType.FS_PARAMS, "MAXMW=", Double.valueOf(500),
+            ParameterKey.doubleOrKeep());
 
     /**
-     * Flag enforcing constitutional symmetry
+     * Enforce constitutional symmetry.
      */
-    protected boolean enforceSymmetry = false;
+    public static final ParameterKey<Boolean> ENFORCE_SYMMETRY =
+            ParameterKey.flag(ParametersType.FS_PARAMS, "ENFORCESYMMETRY");
 
     /**
-     * Flag for application of selected constitutional symmetry constraints
+     * Apply the constitutional-symmetry constraints collected by
+     * {@link #SYMMETRY_CONSTRAINTS}.
      */
-    protected boolean symmetryConstraints = false;
+    public static final ParameterKey<Boolean> USE_SYMMETRY_CONSTRAINTS =
+            ParameterKey.flag(ParametersType.FS_PARAMS,
+                    "INTERNAL_USE_SYMMETRY_CONSTRAINTS");
 
     /**
-     * List of constitutional symmetry constraints.
+     * AP-class probabilities that constrain constitutional symmetry.
+     * Each occurrence of the keyword adds one entry.
      */
-    private HashMap<APClass, Double> symmConstraintsMap = 
-            new HashMap<APClass, Double>();
-    
+    public static final ParameterKey<Map<APClass, Double>> SYMMETRY_CONSTRAINTS =
+            ParameterKey.accumulate(ParametersType.FS_PARAMS, "CONSTRAINSYMMETRY=",
+                    Collections.<APClass, Double>emptyMap(),
+                    FragmentSpaceParameters::parseSymmetryConstraint);
+
+    /**
+     * Verbosity of logs produced while handling this fragment space.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.FS_PARAMS);
+
     /**
      * Fragment space linked to these parameters.
      */
     private FragmentSpace buildingBlocksSpace = null;
-    
+
 //------------------------------------------------------------------------------
 
     /**
@@ -134,7 +162,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
         super(paramType);
         buildingBlocksSpace = new FragmentSpace(this);
     }
-    
+
 //------------------------------------------------------------------------------
 
     /**
@@ -144,79 +172,114 @@ public class FragmentSpaceParameters extends RunTimeParameters
     {
         this(ParametersType.FS_PARAMS);
     }
-    
+
 //------------------------------------------------------------------------------
 
     public int getMaxHeavyAtom()
     {
-        return maxHeavyAtom;
+        return get(MAX_HEAVY_ATOM);
     }
 
 //------------------------------------------------------------------------------
 
     public int getMaxRotatableBond()
     {
-        return maxRotatableBond;
+        return get(MAX_ROTATABLE_BOND);
     }
 
 //------------------------------------------------------------------------------
 
     public double getMaxMW()
     {
-        return maxMW;
+        return get(MAX_MW);
     }
 
 //------------------------------------------------------------------------------
-    
+
     public boolean enforceSymmetry()
     {
-    	return enforceSymmetry;
+        return get(ENFORCE_SYMMETRY);
     }
 
 //------------------------------------------------------------------------------
 
     public boolean symmetryConstraints()
     {
-        return symmetryConstraints;
+        return get(USE_SYMMETRY_CONSTRAINTS);
     }
 
 //------------------------------------------------------------------------------
 
     public String getRotSpaceDefFile()
     {
-        return rotBndsFile;
+        return get(ROT_SPACE_FILE);
     }
 
 //------------------------------------------------------------------------------
 
     public String getRotConstraintDefFile()
     {
-        return rotConstraintsFile;
+        return get(ROT_CONSTRAINTS_FILE);
     }
-    
+
 //------------------------------------------------------------------------------
-    
+
+    public String getScaffoldLibFile()
+    {
+        return get(SCAFFOLD_LIB_FILE);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getFragmentLibFile()
+    {
+        return get(FRAGMENT_LIB_FILE);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getCappingLibFile()
+    {
+        return get(CAPPING_LIB_FILE);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getCompMatrixFile()
+    {
+        return get(COMP_MATRIX_FILE);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getRCCompMatrixFile()
+    {
+        return get(RC_COMP_MATRIX_FILE);
+    }
+
+//------------------------------------------------------------------------------
+
     public String getPathnameToAppendedFragments()
     {
-        File libFile = new File(fragmentLibFile);
+        File libFile = new File(get(FRAGMENT_LIB_FILE));
         return libFile.getAbsolutePath() + "_addedFragments.sdf";
     }
-    
+
 //------------------------------------------------------------------------------
-    
+
     public String getPathnameToAppendedScaffolds()
     {
-        File libFile = new File(scaffoldLibFile);
+        File libFile = new File(get(SCAFFOLD_LIB_FILE));
         return libFile.getAbsolutePath() + "_addedScaffolds.sdf";
     }
-    
+
 //------------------------------------------------------------------------------
-    
+
     /**
-     * This is the only way to get the {@link FragmentSpace} instance. 
+     * This is the only way to get the {@link FragmentSpace} instance.
      * This constraint ensure that the {@link FragmentSpaceParameters} are
-     * associated with a single {@link FragmentSpace} instance, even if the 
-     * content of the fragment space, may be altered (usually for testing 
+     * associated with a single {@link FragmentSpace} instance, even if the
+     * content of the fragment space, may be altered (usually for testing
      * purposes only).
      * @return the fragment space linked to these parameters.
      */
@@ -227,138 +290,31 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
-    public void interpretKeyword(String key, String value) 
+    @Override
+    public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-        case "SCAFFOLDLIBFILE=":
-            scaffoldLibFile = value;
-            break;
-        case "FRAGMENTLIBFILE=":
-            fragmentLibFile = value;
-            break;
-        case "CAPPINGFRAGMENTLIBFILE=":
-            cappingLibFile = value;
-            break;
-        case "COMPMATRIXFILE=":
-            compMatrixFile = value;
-            break;
-        case "RCCOMPMATRIXFILE=":
-            rcCompMatrixFile = value;
-            break;
-        case "ROTBONDSDEFFILE=":
-            rotBndsFile = value;
-            break;
-        case "ROTCONSTRDEFFILE=":
-            rotConstraintsFile = value;
-            break;
-        case "MAXHEAVYATOM=":
-            try
-            {
-                if (value.length() > 0)
-                    maxHeavyAtom = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value '" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "MAXROTATABLEBOND=":
-            try
-            {
-                if (value.length() > 0)
-                    maxRotatableBond = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value '" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "MAXMW=":
-            try
-            {
-                if (value.length() > 0)
-                    maxMW = Double.parseDouble(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value '" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "ENFORCESYMMETRY":
-            enforceSymmetry = true;
-            break;
-    	case "CONSTRAINSYMMETRY=":
-    	    symmetryConstraints = true;
-    	    try
-    	    {
-                if (value.length() > 0)
-        		{
-        		    String[] words = value.trim().split("\\s+");
-        		    if (words.length != 2)
-        		    {
-                        msg = "Keyword " + key + " requires two arguments: " 
-                              + "[APClass (String)] [probability (Double)].";
-                        throw new DENOPTIMException(msg);
-        		    }
-        		    APClass apClass = APClass.make(words[0]);
-        		    double prob = 0.0;
-        		    try
-        		    {
-        		        prob = Double.parseDouble(words[1]);
-        		    }
-        		    catch (Throwable t2)
-        		    {
-        		        msg = "Unable to convert '" + words[1] + "' into a "
-        			      + "double.";
-                                throw new DENOPTIMException(msg);
-        		    }
-                    symmConstraintsMap.put(apClass,prob);
-        		}
-        		else
-        		{
-        		    msg = "Keyword '" + key + "' requires two arguments: " 
-        			         + "[APClass (String)] [probability (Double)].";
-                            throw new DENOPTIMException(msg);
-        		}
-    	    }
-    	    catch (Throwable t)
-    	    {
-        		if (msg.equals(""))
-        		{
-        		    msg = "Unable to understand value '" + value + "'";
-        		}
-                throw new DENOPTIMException(msg);
-    	    }
-    	    break;
-    	case "VERBOSITY=":
-    	    try
-    	    {
-    	        verbosity = Integer.parseInt(value);
-    	    }
-    	    catch (Throwable t)
-    	    {
-    	        msg = "Unable to understand value '" + value + "'";
-                    throw new DENOPTIMException(msg);
-    	    }
-    	    break;
-        default:
-             msg = "Keyword " + key + " is not a known fragment space-"
-                     + "related keyword. Check input files.";
+            String msg = "Keyword " + key + " is not a known fragment space-"
+                    + "related keyword. Check input files.";
             throw new DENOPTIMException(msg);
         }
     }
 
 //------------------------------------------------------------------------------
 
+    @Override
     public void checkParameters() throws DENOPTIMException
     {
         String msg = "";
+        String scaffoldLibFile = get(SCAFFOLD_LIB_FILE);
+        String fragmentLibFile = get(FRAGMENT_LIB_FILE);
+        String cappingLibFile = get(CAPPING_LIB_FILE);
+        String compMatrixFile = get(COMP_MATRIX_FILE);
+        String rcCompMatrixFile = get(RC_COMP_MATRIX_FILE);
+        String rotBndsFile = get(ROT_SPACE_FILE);
+        String rotConstraintsFile = get(ROT_CONSTRAINTS_FILE);
         if (scaffoldLibFile.length() == 0)
         {
             getLogger().log(Level.WARNING,"No scaffolds library file specified.");
@@ -395,7 +351,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
         {
             if (!FileUtils.checkExists(compMatrixFile))
             {
-                msg = "Cannot find the compatibility matrix file: " 
+                msg = "Cannot find the compatibility matrix file: "
                       + compMatrixFile;
                 throw new DENOPTIMException(msg);
             }
@@ -413,21 +369,21 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
         if (rotBndsFile.length()>0 && !FileUtils.checkExists(rotBndsFile))
         {
-            msg = "Cannot find file with definitions of rotatable bonds: " 
+            msg = "Cannot find file with definitions of rotatable bonds: "
                   + rotBndsFile;
             throw new DENOPTIMException(msg);
         }
 
         if (rotConstraintsFile.length()>0 && !FileUtils.checkExists(rotConstraintsFile))
         {
-            msg = "Cannot find file with definitions of constrained rotatable bonds: " 
+            msg = "Cannot find file with definitions of constrained rotatable bonds: "
                   + rotConstraintsFile;
             throw new DENOPTIMException(msg);
         }
-        
+
         checkOtherParameters();
     }
-    
+
 //------------------------------------------------------------------------------
 
     /**
@@ -435,9 +391,17 @@ public class FragmentSpaceParameters extends RunTimeParameters
      * and create the fragment space accordingly.
      * @throws DENOPTIMException
      */
+    @Override
     public void processParameters() throws DENOPTIMException
     {
-        HashMap<APClass, List<APClass>> cpMap = 
+        String compMatrixFile = get(COMP_MATRIX_FILE);
+        String rcCompMatrixFile = get(RC_COMP_MATRIX_FILE);
+        String cappingLibFile = get(CAPPING_LIB_FILE);
+        String fragmentLibFile = get(FRAGMENT_LIB_FILE);
+        String scaffoldLibFile = get(SCAFFOLD_LIB_FILE);
+        Map<APClass, Double> symmConstraintsMap = get(SYMMETRY_CONSTRAINTS);
+
+        HashMap<APClass, List<APClass>> cpMap =
                 new HashMap<APClass, List<APClass>>();
         HashMap<APClass, APClass> capMap = new HashMap<APClass, APClass>();
         HashSet<APClass> forbEnds = new HashSet<APClass>();
@@ -447,13 +411,13 @@ public class FragmentSpaceParameters extends RunTimeParameters
                     forbEnds);
         }
 
-        HashMap<APClass, List<APClass>> rcCpMap = 
+        HashMap<APClass, List<APClass>> rcCpMap =
                 new HashMap<APClass, List<APClass>>();
         if (rcCompMatrixFile != null && rcCompMatrixFile.length() > 0)
         {
             DenoptimIO.readRCCompatibilityMatrix(rcCompMatrixFile, rcCpMap);
         }
-        
+
         List<Vertex> cappLib = new ArrayList<Vertex>();
         if (cappingLibFile.length() > 0)
         {
@@ -472,7 +436,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
                         + "groups from file '" + cappingLibFile + "'.", e);
             }
         }
-        
+
         List<Vertex> fragLib = new ArrayList<Vertex>();
         if (fragmentLibFile != null && fragmentLibFile.length() > 0)
         {
@@ -491,7 +455,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
                         + "from file '" + fragmentLibFile + "'.", e);
             }
         }
-        
+
         List<Vertex> scaffLib = new ArrayList<Vertex>();
         if (scaffoldLibFile != null && scaffoldLibFile.length() > 0)
         {
@@ -512,7 +476,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
         }
 
         Map<APClass, Double> isolatedSymCnstrMap = new HashMap<APClass, Double>();
-        if (!symmConstraintsMap.isEmpty())
+        if (symmConstraintsMap != null && !symmConstraintsMap.isEmpty())
         {
             for (APClass apClass : symmConstraintsMap.keySet())
             {
@@ -520,42 +484,71 @@ public class FragmentSpaceParameters extends RunTimeParameters
             }
         }
 
-        buildingBlocksSpace.define(scaffLib, fragLib, cappLib, cpMap, capMap, forbEnds, 
+        buildingBlocksSpace.define(scaffLib, fragLib, cappLib, cpMap, capMap, forbEnds,
                 rcCpMap, isolatedSymCnstrMap);
         processOtherParameters();
     }
-    
+
 //------------------------------------------------------------------------------
 
-    /**
-     * Returns the list of parameters in a string with newline characters as
-     * delimiters.
-     * @return the list of parameters in a string with newline characters as
-     * delimiters.
-     */
-    public String getPrintedList()
+    private static Map<APClass, Double> parseSymmetryConstraint(
+            RunTimeParameters owner, Map<APClass, Double> current, String value)
+            throws DENOPTIMException
     {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
+        owner.set(USE_SYMMETRY_CONSTRAINTS, Boolean.TRUE);
+        String msg = "";
+        try
         {
-            try
+            if (value != null && value.length() > 0)
             {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
+                String[] words = value.trim().split("\\s+");
+                if (words.length != 2)
+                {
+                    msg = "Keyword CONSTRAINSYMMETRY= requires two arguments: "
+                          + "[APClass (String)] [probability (Double)].";
+                    throw new DENOPTIMException(msg);
+                }
+                APClass apClass = APClass.make(words[0]);
+                double prob = 0.0;
+                try
+                {
+                    prob = Double.parseDouble(words[1]);
+                }
+                catch (Throwable t2)
+                {
+                    msg = "Unable to convert '" + words[1] + "' into a "
+                          + "double.";
+                    throw new DENOPTIMException(msg);
+                }
+                Map<APClass, Double> updated = new HashMap<APClass, Double>();
+                if (current != null)
+                {
+                    updated.putAll(current);
+                }
+                updated.put(apClass, Double.valueOf(prob));
+                return updated;
             }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
+            msg = "Keyword 'CONSTRAINSYMMETRY=' requires two arguments: "
+                    + "[APClass (String)] [probability (Double)].";
+            throw new DENOPTIMException(msg);
         }
-        for (RunTimeParameters otherCollector : otherParameters.values())
+        catch (Throwable t)
         {
-            sb.append(otherCollector.getPrintedList());
+            if (msg.equals(""))
+            {
+                msg = "Unable to understand value '" + value + "'";
+            }
+            throw new DENOPTIMException(msg);
         }
-        return sb.toString();
+    }
+
+//------------------------------------------------------------------------------
+
+    @Override
+    protected void copyOwnValues(RunTimeParameters source)
+    {
+        FragmentSpaceParameters src = (FragmentSpaceParameters) source;
+        buildingBlocksSpace.copyContentFrom(src.buildingBlocksSpace);
     }
 
 //------------------------------------------------------------------------------

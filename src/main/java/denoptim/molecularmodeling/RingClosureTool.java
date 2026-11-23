@@ -417,12 +417,8 @@ public class RingClosureTool
     public void closeRings(ChemicalObjectModel mol, Set<ObjectPair> rcaCombination)
     {
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
         
         // Collect candidate RingClosures
         List<RingClosure> candidatesClosures = new ArrayList<RingClosure>();

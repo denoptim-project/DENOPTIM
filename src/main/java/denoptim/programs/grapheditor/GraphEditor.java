@@ -66,12 +66,8 @@ public class GraphEditor extends ProgramTask
         // string-based encoding. Therefore, we read the graph after.
         geParams.readInputGraphs();
         
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (geParams.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)geParams.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = geParams.getParameters(
+                ParametersType.FS_PARAMS);
 
         List<DGraph> modGraphs = new ArrayList<DGraph>();
         for (DGraph graph : geParams.getInputGraphs())

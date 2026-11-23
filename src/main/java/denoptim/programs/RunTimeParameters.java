@@ -22,8 +22,15 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.lang.reflect.Constructor;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.Consumer;
 import java.util.logging.ConsoleHandler;
 import java.util.logging.FileHandler;
 import java.util.logging.Handler;
@@ -35,6 +42,7 @@ import java.util.logging.StreamHandler;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
 import denoptim.fitness.FitnessParameters;
+import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
 import denoptim.graph.rings.RingClosureParameters;
 import denoptim.main.Main.RunType;
@@ -109,10 +117,39 @@ public abstract class RunTimeParameters
     protected int verbosity = 0;
     
     /**
-     * Collection of other parameters by type.
+     * Collection of other parameters by type. A group is stored here both when
+     * the user configured it and when a reader asked for its defaults.
      */
     protected Map<ParametersType, RunTimeParameters> otherParameters = 
             new HashMap<ParametersType, RunTimeParameters>();
+
+    /**
+     * Groups that were read from input or installed with
+     * {@link #setParameters(RunTimeParameters)}. Materializing a default does
+     * not add the type here.
+     */
+    private final Set<ParametersType> explicitTypes =
+            new HashSet<ParametersType>();
+
+    /**
+     * Stored settings for this group, addressed by {@link ParameterKey}.
+     */
+    private final Map<ParameterKey<?>, Object> values =
+            new HashMap<ParameterKey<?>, Object>();
+
+    /**
+     * Groups already entered by {@link #checkOtherParameters()} on this thread.
+     * Gene-ops reinstalls its own settings on the GA group, so the tree can
+     * contain a back-edge.
+     */
+    private static final ThreadLocal<Set<RunTimeParameters>> CHECKING =
+            new ThreadLocal<Set<RunTimeParameters>>();
+
+    /**
+     * Groups already entered by {@link #processOtherParameters()} on this thread.
+     */
+    private static final ThreadLocal<Set<RunTimeParameters>> PROCESSING =
+            new ThreadLocal<Set<RunTimeParameters>>();
     
     /**
      * The type of parameters collected in this instance.
@@ -249,22 +286,6 @@ public abstract class RunTimeParameters
         }
     }
     
-    /*
-     * TODO: if we want a general Parameter class it will have to define
-     * - unique name of the parameter
-     * - java type used to collect the value
-     * - default value
-     * - description of what the parameter is or what it controls
-     * - code for parsing the value from input files
-     * - code for checking
-     * - core for processing the parameter
-     * - what else?
-     * 
-     *  Challenge: what about parameters that depend on other parameters?
-     *  Need to control order of processing the parameters, in some occasions.
-     */
-    
-    
     /**
      * New line character
      */
@@ -362,11 +383,7 @@ public abstract class RunTimeParameters
      */
     private void setLogger(Logger logger)
     {
-        this.logger = logger;
-        for (RunTimeParameters innerParams : otherParameters.values())
-        {
-            innerParams.setLogger(logger);
-        }
+        visitTree(group -> group.logger = logger);
     }
 
 //-----------------------------------------------------------------------------
@@ -596,6 +613,13 @@ public abstract class RunTimeParameters
      */
     public void setVerbosity(int l)
     {
+        visitTree(group -> group.applyVerbosity(l));
+    }
+
+//-----------------------------------------------------------------------------
+
+    private void applyVerbosity(int l)
+    {
         this.verbosity = l;
         if (logger!=null)
         {
@@ -604,11 +628,6 @@ public abstract class RunTimeParameters
             {
                 logger.getHandlers()[iH].setLevel(verbosityTologLevel());
             }
-        }
-        
-        for (RunTimeParameters innerParams : otherParameters.values())
-        {
-            innerParams.setVerbosity(l);
         }
     }
 
@@ -663,11 +682,43 @@ public abstract class RunTimeParameters
      */
     public void setRandomizer(Randomizer rng)
     {
-        this.rng = rng;
-        for (RunTimeParameters innerParams : otherParameters.values())
+        visitTree(group -> group.rng = rng);
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Applies {@code action} to this group and each embedded group once.
+     * A group reachable through more than one path is visited once, including
+     * a group that contains one of its own ancestors.
+     */
+    private void visitTree(Consumer<RunTimeParameters> action)
+    {
+        visitTree(action, newIdentitySet());
+    }
+
+//-----------------------------------------------------------------------------
+
+    private void visitTree(Consumer<RunTimeParameters> action,
+            Set<RunTimeParameters> seen)
+    {
+        if (!seen.add(this))
         {
-            innerParams.setRandomizer(rng);
+            return;
         }
+        action.accept(this);
+        for (RunTimeParameters child : otherParameters.values())
+        {
+            child.visitTree(action, seen);
+        }
+    }
+
+//-----------------------------------------------------------------------------
+
+    private static Set<RunTimeParameters> newIdentitySet()
+    {
+        return Collections.newSetFromMap(
+                new IdentityHashMap<RunTimeParameters, Boolean>());
     }
 
 //-----------------------------------------------------------------------------
@@ -772,8 +823,10 @@ public abstract class RunTimeParameters
                         RunTimeParameters otherParams = 
                                 RunTimeParameters.getInstanceFor(parType);
                         otherParams.isMaster = false;
+                        adoptChildRuntime(otherParams);
                         otherParameters.put(parType, otherParams);
                     }
+                    explicitTypes.add(parType);
                     otherParameters.get(parType).interpretKeyword(line);
                 }
             }
@@ -806,64 +859,340 @@ public abstract class RunTimeParameters
 //------------------------------------------------------------------------------
     
     /**
+     * @return the kind of parameters collected in this instance
+     */
+    public ParametersType getParametersType()
+    {
+        return paramType;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
      * @param type the type of parameter to search for.
-     * @return <code>true</code> if the parameter is found among those 
-     * collections of embedded parameters that are contained in this instance.
+     * @return <code>true</code> when that group was read from input or
+     * installed with {@link #setParameters(RunTimeParameters)}. Asking for
+     * defaults with {@link #getParameters(ParametersType)} does not count.
      */
     public boolean containsParameters(ParametersType type)
     {
-        return otherParameters.containsKey(type);
+        return explicitTypes.contains(type);
     }
     
 //------------------------------------------------------------------------------
     
     /**
+     * Returns the embedded group of the given type, creating it from its
+     * registered implementation when this tree does not have one yet. The
+     * created group is a child of this one and inherits the logger and, when
+     * already chosen, the randomizer. Creation does not mark the group as
+     * explicitly configured.
      * @param type the type of embedded parameters to search for.
-     * @return the requested parameter, or null.
+     * @return the stored group, never {@code null}
      */
-    public RunTimeParameters getParameters(ParametersType type)
+    @SuppressWarnings("unchecked")
+    public <P extends RunTimeParameters> P getParameters(ParametersType type)
     {
-        return otherParameters.get(type);
+        RunTimeParameters existing = otherParameters.get(type);
+        if (existing == null)
+        {
+            existing = getInstanceFor(type);
+            if (existing == null)
+            {
+                throw new IllegalStateException(
+                        "Cannot create parameters for " + type);
+            }
+            existing.isMaster = false;
+            adoptChildRuntime(existing);
+            otherParameters.put(type, existing);
+        }
+        return (P) existing;
     }
     
 //------------------------------------------------------------------------------
     
     /**
      * @param otherParams the parameters to add/set as other in this collection.
+     * The group is marked as explicitly configured.
      */
     public void setParameters(RunTimeParameters otherParams)
     {
         otherParams.isMaster = false;
         otherParameters.put(otherParams.paramType, otherParams);
+        explicitTypes.add(otherParams.paramType);
     }
-    
+
 //------------------------------------------------------------------------------
-    
-// TODO: consider this mechanism for retrieving parameters once all parameters
-//       will be of type Parameter.
-//
-//    /**
-//     * @param type the type of embedded parameters to search for.
-//     * @return the requested parameter, or null.
-//     */
-//    public RunTimeParameters getParameter(ParametersType type, 
-//            String parName)
-//    {
-//        if (!containsParameters(type))
-//        {
-//            otherParams.isMaster = false;
-//            otherParameters.put(type, getInstanceFor(type)); 
-//        }
-//
-//        return otherParameters.get(type).get(parName);
-//    }
-//    
-////----------------------------------------------------------------------------
-//    
-//    public Parameter get(String parameterName)
-//    {
-//        return ...;
-//    }
+
+    /**
+     * Gives a newly attached child the logger of this group and, when this
+     * group already has one, the same randomizer.
+     */
+    private void adoptChildRuntime(RunTimeParameters child)
+    {
+        child.adoptLogger(getLogger());
+        if (rng != null)
+        {
+            child.rng = rng;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads one setting from an embedded group, creating that group with its
+     * defaults when it was not configured.
+     * @param type the group that owns {@code key}
+     * @param key the setting to read
+     * @return the stored value, or the key's default
+     */
+    public <T> T getParameter(ParametersType type, ParameterKey<T> key)
+    {
+        if (key.group() != type)
+        {
+            throw new IllegalArgumentException("Parameter " + key.keyword()
+                    + " belongs to " + key.group() + ", not " + type + ".");
+        }
+        RunTimeParameters group = getParameters(type);
+        return group.get(key);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @param key a setting that belongs to this group
+     * @return the stored value, or the key's default when nothing was stored
+     */
+    @SuppressWarnings("unchecked")
+    public <T> T get(ParameterKey<T> key)
+    {
+        requireOwnKey(key);
+        if (values.containsKey(key))
+        {
+            return (T) values.get(key);
+        }
+        return key.defaultValue();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Stores one setting of this group and updates any field mirrored by the
+     * key.
+     * @param key a setting that belongs to this group
+     * @param value the value to store
+     */
+    public <T> void set(ParameterKey<T> key, T value)
+    {
+        requireOwnKey(key);
+        values.put(key, value);
+        key.mirror(this, value);
+    }
+
+//------------------------------------------------------------------------------
+
+    private void requireOwnKey(ParameterKey<?> key)
+    {
+        if (key.group() != paramType)
+        {
+            throw new IllegalArgumentException("Parameter " + key.keyword()
+                    + " belongs to " + key.group()
+                    + " and cannot be stored on " + paramType + ".");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Interprets a keyword declared as a {@link ParameterKey} of this group.
+     * @param key the keyword text, including a trailing {@code =} when the
+     * keyword takes a value
+     * @param value the text after the keyword
+     * @return {@code true} when this group defines {@code key}
+     * @throws DENOPTIMException when the value cannot be parsed
+     */
+    protected boolean applyRegisteredKeyword(String key, String value)
+            throws DENOPTIMException
+    {
+        ParameterKey<?> found = ParameterKey.find(paramType, key);
+        if (found == null)
+        {
+            return false;
+        }
+        found.apply(this, value);
+        return true;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * The fragment space owned by this tree's fragment-space parameters.
+     * The group is created with its defaults when it was not configured.
+     * @return the fragment space linked to {@link ParametersType#FS_PARAMS}
+     */
+    public FragmentSpace getFragmentSpace()
+    {
+        FragmentSpaceParameters fsParams = getParameters(ParametersType.FS_PARAMS);
+        return fsParams.getFragmentSpace();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Deep copy of this parameter tree. Scalar settings and nested groups are
+     * copied. The logger and the randomizer are shared with the source.
+     * Library path strings are copied as strings; this method does not read
+     * those files.
+     * @return an independent parameter tree seeded from this one
+     */
+    public RunTimeParameters copy()
+    {
+        return copy(new IdentityHashMap<RunTimeParameters, RunTimeParameters>());
+    }
+
+//------------------------------------------------------------------------------
+
+    private RunTimeParameters copy(
+            Map<RunTimeParameters, RunTimeParameters> seen)
+    {
+        RunTimeParameters existing = seen.get(this);
+        if (existing != null)
+        {
+            return existing;
+        }
+        RunTimeParameters dst = getInstanceFor(paramType);
+        if (dst == null)
+        {
+            throw new IllegalStateException(
+                    "Cannot copy parameters of type " + paramType);
+        }
+        seen.put(this, dst);
+        dst.isMaster = this.isMaster;
+        dst.workDir = this.workDir;
+        dst.logFile = this.logFile;
+        dst.verbosity = this.verbosity;
+        dst.adoptLogger(this.logger);
+        if (this.rng != null)
+        {
+            dst.rng = this.rng;
+        }
+        for (Map.Entry<ParameterKey<?>, Object> entry : values.entrySet())
+        {
+            dst.storeCopiedValue(entry.getKey(),
+                    copySettingValue(entry.getValue()));
+        }
+        dst.explicitTypes.addAll(this.explicitTypes);
+        for (Map.Entry<ParametersType, RunTimeParameters> entry
+                : otherParameters.entrySet())
+        {
+            boolean alreadyCopied = seen.containsKey(entry.getValue());
+            RunTimeParameters child = entry.getValue().copy(seen);
+            if (!alreadyCopied)
+            {
+                child.isMaster = false;
+            }
+            dst.otherParameters.put(entry.getKey(), child);
+        }
+        dst.copyOwnValues(this);
+        return dst;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Copies group-specific state that is not a {@link ParameterKey}. The
+     * default does nothing. {@link FragmentSpaceParameters} uses this to give
+     * the copy its own fragment space seeded from the current libraries.
+     * @param source the instance {@link #copy()} is cloning
+     */
+    protected void copyOwnValues(RunTimeParameters source)
+    {
+    }
+
+//------------------------------------------------------------------------------
+
+    @SuppressWarnings("unchecked")
+    private <T> void storeCopiedValue(ParameterKey<T> key, Object value)
+    {
+        set(key, (T) value);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Object copySettingValue(Object value)
+    {
+        if (value instanceof Map<?, ?>)
+        {
+            Map<Object, Object> copy = new HashMap<Object, Object>();
+            for (Map.Entry<?, ?> entry : ((Map<?, ?>) value).entrySet())
+            {
+                copy.put(entry.getKey(), copySettingValue(entry.getValue()));
+            }
+            return copy;
+        }
+        if (value instanceof List<?>)
+        {
+            List<Object> copy = new ArrayList<Object>();
+            for (Object item : (List<?>) value)
+            {
+                copy.add(item);
+            }
+            return copy;
+        }
+        if (value instanceof Set<?>)
+        {
+            return new HashSet<Object>((Set<?>) value);
+        }
+        if (value instanceof double[])
+        {
+            return ((double[]) value).clone();
+        }
+        if (value instanceof int[])
+        {
+            return ((int[]) value).clone();
+        }
+        return value;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Prints the settings stored under {@link ParameterKey}s of this group
+     * and then each embedded group.
+     * @return the printable list
+     */
+    protected String printStoredParameters()
+    {
+        return appendPrinted(newIdentitySet());
+    }
+
+//------------------------------------------------------------------------------
+
+    private String appendPrinted(Set<RunTimeParameters> seen)
+    {
+        if (!seen.add(this))
+        {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" ").append(paramTypeName()).append(" ").append(NL);
+        sb.append("workDir = ").append(workDir).append(NL);
+        sb.append("logFile = ").append(logFile).append(NL);
+        sb.append("verbosity = ").append(verbosity).append(NL);
+        for (ParameterKey<?> key : ParameterKey.keysFor(paramType))
+        {
+            if ("VERBOSITY=".equals(key.keyword()))
+            {
+                continue;
+            }
+            sb.append(key.keyword()).append(" = ").append(get(key)).append(NL);
+        }
+        for (RunTimeParameters otherCollector : otherParameters.values())
+        {
+            sb.append(otherCollector.appendPrinted(seen));
+        }
+        return sb.toString();
+    }
 
 //-----------------------------------------------------------------------------
 
@@ -922,10 +1251,7 @@ public abstract class RunTimeParameters
      */
     protected void checkOtherParameters() throws DENOPTIMException
     {
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            otherCollector.checkParameters();
-        }
+        visitEmbeddedOnce(CHECKING);
     }
     
 //------------------------------------------------------------------------------
@@ -944,9 +1270,75 @@ public abstract class RunTimeParameters
      */
     protected void processOtherParameters() throws DENOPTIMException
     {
-        for (RunTimeParameters otherCollector : otherParameters.values())
+        Set<RunTimeParameters> seen = PROCESSING.get();
+        boolean owner = seen == null;
+        if (owner)
         {
-            otherCollector.processParameters();
+            seen = newIdentitySet();
+            PROCESSING.set(seen);
+        }
+        try
+        {
+            if (!seen.add(this))
+            {
+                return;
+            }
+            for (RunTimeParameters otherCollector : otherParameters.values())
+            {
+                if (seen.contains(otherCollector))
+                {
+                    continue;
+                }
+                otherCollector.processParameters();
+            }
+        }
+        finally
+        {
+            if (owner)
+            {
+                PROCESSING.remove();
+            }
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Runs {@link #checkParameters()} on each embedded group once. The visited
+     * set is shared for the outermost call so a back-edge does not check the
+     * same group again.
+     */
+    private void visitEmbeddedOnce(ThreadLocal<Set<RunTimeParameters>> trail)
+            throws DENOPTIMException
+    {
+        Set<RunTimeParameters> seen = trail.get();
+        boolean owner = seen == null;
+        if (owner)
+        {
+            seen = newIdentitySet();
+            trail.set(seen);
+        }
+        try
+        {
+            if (!seen.add(this))
+            {
+                return;
+            }
+            for (RunTimeParameters otherCollector : otherParameters.values())
+            {
+                if (seen.contains(otherCollector))
+                {
+                    continue;
+                }
+                otherCollector.checkParameters();
+            }
+        }
+        finally
+        {
+            if (owner)
+            {
+                trail.remove();
+            }
         }
     }
     
@@ -958,37 +1350,10 @@ public abstract class RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    //NB: this must be abstract because the superclass cannot look into the
-    // private fields of the subclass. When the parameters will be stored as
-    // objects rather then fields, then we should be able to have the 
-    // public String getPrintedList only in this class.
-    public abstract String getPrintedList();
-    /*
     public String getPrintedList()
     {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
+        return printStoredParameters();
     }
-    */
     
 //----------------------------------------------------------------------------
 

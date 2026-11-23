@@ -732,8 +732,10 @@ public class FragmentSpaceTest
     public void testFusedRingAddedToFragmentLibrary() throws Exception 
     {
         FragmentSpaceParameters fsp = buildFragmentSpaceParameters();
-        fsp.fragmentLibFile = "dummyFilename_DenoptimTest_Frag";
-        fsp.scaffoldLibFile = "dummyFilename_DenoptimTest_Scaff";
+        fsp.set(FragmentSpaceParameters.FRAGMENT_LIB_FILE,
+                "dummyFilename_DenoptimTest_Frag");
+        fsp.set(FragmentSpaceParameters.SCAFFOLD_LIB_FILE,
+                "dummyFilename_DenoptimTest_Scaff");
         FragmentSpace fs = fsp.getFragmentSpace();
         
         TestCase testCase = getTestCase();
@@ -765,8 +767,10 @@ public class FragmentSpaceTest
     public void testFusedRingAddedToScaffoldLibrary() throws Exception 
     {
         FragmentSpaceParameters fsp = buildFragmentSpaceParameters();
-        fsp.fragmentLibFile = "dummyFilename_DenoptimTest_Frag";
-        fsp.scaffoldLibFile = "dummyFilename_DenoptimTest_Scaff";
+        fsp.set(FragmentSpaceParameters.FRAGMENT_LIB_FILE,
+                "dummyFilename_DenoptimTest_Frag");
+        fsp.set(FragmentSpaceParameters.SCAFFOLD_LIB_FILE,
+                "dummyFilename_DenoptimTest_Scaff");
         FragmentSpace fs = fsp.getFragmentSpace();
         TestCase testCase = getTestCase();
         testCase.graph.getVertexList().get(0)
@@ -795,8 +799,10 @@ public class FragmentSpaceTest
     public void testFusedRingOnlyAddedOnce() throws DENOPTIMException
     {
         FragmentSpaceParameters fsp = buildFragmentSpaceParameters();
-        fsp.fragmentLibFile = "dummyFilename_DenoptimTest_Frag";
-        fsp.scaffoldLibFile = "dummyFilename_DenoptimTest_Scaff";
+        fsp.set(FragmentSpaceParameters.FRAGMENT_LIB_FILE,
+                "dummyFilename_DenoptimTest_Frag");
+        fsp.set(FragmentSpaceParameters.SCAFFOLD_LIB_FILE,
+                "dummyFilename_DenoptimTest_Scaff");
         FragmentSpace fs = fsp.getFragmentSpace();
         TestCase testCase = getTestCase();
         final int TRY_ADDING = 10;

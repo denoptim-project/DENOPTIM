@@ -19,13 +19,13 @@
 package denoptim.programs.fitnessevaluator;
 
 import java.io.File;
-import java.lang.reflect.Field;
 import java.util.logging.Level;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 
@@ -37,6 +37,61 @@ import denoptim.programs.RunTimeParameters;
 
 public class FRParameters extends RunTimeParameters
 {
+    /**
+     * Working directory for this fitness run.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.FR_PARAMS, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * File with input for the fitness provider.
+     */
+    public static final ParameterKey<File> INPUT_FILE =
+            ParameterKey.<File>replace(ParametersType.FR_PARAMS, "INPUT=",
+                    null, (owner, current, value) -> new File(value))
+            .mirroredBy((owner, value) ->
+                    ((FRParameters) owner).inpFile = value);
+
+    /**
+     * File where the results of the fitness evaluation are printed.
+     */
+    public static final ParameterKey<File> OUTPUT_FILE =
+            ParameterKey.replace(ParametersType.FR_PARAMS, "OUTPUT=",
+                    new File("output.sdf"),
+                    (owner, current, value) -> new File(value))
+            .mirroredBy((owner, value) ->
+                    ((FRParameters) owner).outFile = value);
+
+    /**
+     * Maximum number of seconds to wait for the fitness provider.
+     */
+    public static final ParameterKey<Integer> WALL_TIME =
+            ParameterKey.replace(ParametersType.FR_PARAMS, "WALLTIME=",
+                    Integer.valueOf(5),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((FRParameters) owner).walltime = value.intValue());
+
+    /**
+     * Attempt to add templates to the building-block libraries.
+     */
+    public static final ParameterKey<Boolean> EXTRACT_TEMPLATES =
+            ParameterKey.flag(ParametersType.FR_PARAMS, "EXTRACTTEMPLATES")
+            .mirroredBy((owner, value) ->
+                    ((FRParameters) owner).addTemplatesToLibraries =
+                            value.booleanValue());
+
+    /**
+     * Verbosity of this fitness run.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.FR_PARAMS);
+
     /**
      * File with input for fitness provider
      */
@@ -95,39 +150,11 @@ public class FRParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-        case "WORKDIR=":
-            workDir = value;
-            break;
-		case "INPUT=":
-		    inpFile = new File(value);
-		    break;
-        case "OUTPUT=":
-            outFile = new File(value);
-            break;
-        case "WALLTIME=":
-            walltime = Integer.parseInt(value);
-            break;
-        case "EXTRACTTEMPLATES":
-            addTemplatesToLibraries = true;
-            break;
-        case "VERBOSITY=":
-            try
-            {
-                verbosity = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        default:
-             msg = "Keyword " + key + " is not a known " 
-            		 + "related keyword for FitnessRunner. Check input files.";
-            throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known "
+                    + "related keyword for FitnessRunner. Check input files.");
         }
     }
 
@@ -188,30 +215,6 @@ public class FRParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //----------------------------------------------------------------------------
 

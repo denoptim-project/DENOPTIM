@@ -381,12 +381,8 @@ public class EAUtils
             int choiceOfOffstring, GAParameters settings, 
             int maxCandidatesToReturn) throws DENOPTIMException 
     {   
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
         mnt.increase(CounterID.XOVERATTEMPTS);
@@ -635,12 +631,8 @@ public class EAUtils
             List<Candidate> eligibleParents, Monitor mnt, 
             GAParameters settings) throws DENOPTIMException
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
         mnt.increase(CounterID.MUTATTEMPTS);
@@ -934,12 +926,8 @@ public class EAUtils
     protected static Candidate buildCandidateFromScratch(Monitor mnt, 
             GAParameters settings) throws DENOPTIMException
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
         mnt.increase(CounterID.BUILDANEWATTEMPTS);
@@ -1034,20 +1022,12 @@ public class EAUtils
     public static Candidate buildCandidateByFragmentingMolecule(IAtomContainer mol,
             Monitor mnt, GAParameters settings, int index) throws DENOPTIMException
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters) settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
-        FragmenterParameters frgParams = new FragmenterParameters();
-        if (settings.containsParameters(ParametersType.FRG_PARAMS))
-        {
-            frgParams = (FragmenterParameters) settings.getParameters(
-                    ParametersType.FRG_PARAMS);
-        }
+        FragmenterParameters frgParams = settings.getParameters(
+                ParametersType.FRG_PARAMS);
 
         // Hand-built or late-attached fragmenter settings keep DummyLogger
         // unless they are pointed at the GA logger here.
@@ -1197,15 +1177,7 @@ public class EAUtils
         FragmenterParameters frgParams, boolean cleanupAPProperties) 
         throws DENOPTIMException
     {
-        FragmentSpace fragSpace = null;
-        if (frgParams.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fragSpace = ((FragmentSpaceParameters) frgParams.getParameters(
-                    ParametersType.FS_PARAMS)).getFragmentSpace();
-        } else {
-            FragmentSpaceParameters fsp = new FragmentSpaceParameters();
-            fragSpace = fsp.getFragmentSpace();
-        }
+        FragmentSpace fragSpace = frgParams.getFragmentSpace();
         return FragmenterTools.makeGraphFromFragmentationOfMol(mol, frgParams, 
             fragSpace, cleanupAPProperties);
     }
@@ -1428,12 +1400,8 @@ public class EAUtils
         if (parentA == null)
             return null;
         
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         List<Candidate> matesCompatibleWithFirst = population.getXoverPartners(
                 parentA, eligibleParents, fragSpace);
@@ -1538,9 +1506,9 @@ public class EAUtils
         denoptim.files.FileUtils.createDirectory(dirName);
         File fileDir = new File(dirName);
         
-        boolean intermediateCandidatesAreOnDisk = 
-                ((FitnessParameters) settings.getParameters(
-                ParametersType.FIT_PARAMS)).writeCandidatesOnDisk();
+        boolean intermediateCandidatesAreOnDisk = settings.getParameter(
+                ParametersType.FIT_PARAMS,
+                FitnessParameters.DONT_WRITE_CANDIDATES_ON_DISK);
 
         for (int i=0; i<popln.size(); i++)
         {
@@ -1716,12 +1684,8 @@ public class EAUtils
     protected static DGraph buildGraph(GAParameters settings) 
             throws DENOPTIMException
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
         DGraph graph = new DGraph();
@@ -1766,12 +1730,8 @@ public class EAUtils
         }
         
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
 //TODO this works only for scaffolds at the moment. make the preference for 
 // fragments that lead to known closable chains operate also when fragments are
 // the "turning point".
@@ -1812,18 +1772,10 @@ public class EAUtils
             GAParameters settings) throws DENOPTIMException
     {
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
         if (!fragSpace.useAPclassBasedApproach())
@@ -1848,12 +1800,8 @@ public class EAUtils
         }
         
         // Set rotatability property as property of IBond
-        String rotoSpaceFile = "";
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            rotoSpaceFile = ((FragmentSpaceParameters) settings.getParameters(
-                    ParametersType.FS_PARAMS)).getRotSpaceDefFile();
-        }
+        String rotoSpaceFile = settings.getParameter(ParametersType.FS_PARAMS,
+                FragmentSpaceParameters.ROT_SPACE_FILE);
         RotationalSpaceUtils.defineRotatableBonds(mol, rotoSpaceFile, true,
                 true, settings.getLogger());
         
@@ -2393,18 +2341,10 @@ public class EAUtils
     public static List<List<RelatedAPPair>> searchRingFusionSites(
             DGraph graph, GAParameters gaParams) throws DENOPTIMException
     { 
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (gaParams.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)gaParams.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (gaParams.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)gaParams.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        RingClosureParameters rcParams = gaParams.getParameters(
+                ParametersType.RC_PARAMS);
+        FragmentSpaceParameters fsParams = gaParams.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         Randomizer rng = gaParams.getRandomizer();
         boolean projectOnSymmetricAPs = rng.nextBoolean(

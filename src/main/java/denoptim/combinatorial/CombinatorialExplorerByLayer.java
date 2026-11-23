@@ -131,12 +131,7 @@ public class CombinatorialExplorerByLayer
         this.verbosity = settings.getVerbosity();
         this.restartFromChkPt = settings.restartFromCheckPoint();
         
-        fsSettings = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsSettings = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        fsSettings = settings.getParameters(ParametersType.FS_PARAMS);
         
         submittedAndFutures = new HashMap<GraphBuildingTask,Future<Object>>();
         submitted = new ArrayList<GraphBuildingTask>();

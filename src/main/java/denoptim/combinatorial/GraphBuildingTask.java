@@ -118,12 +118,8 @@ public class GraphBuildingTask extends FitnessTask
                 new Candidate(molGraph.clone()));
         this.ceblSettings = settings;
         // NB: we also ensure the fragment space parameters are not null
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         this.fragSpace = fsParams.getFragmentSpace();
         
         dGraph.setGraphId(GraphUtils.getUniqueGraphIndex());

@@ -6099,18 +6099,10 @@ public class DGraph implements Cloneable
     public Object[] checkConsistency(RunTimeParameters settings, boolean permissive)
             throws DENOPTIMException
     {
-        RingClosureParameters rcSettings = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcSettings = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
-        FragmentSpaceParameters fsSettings = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsSettings = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        RingClosureParameters rcSettings = settings.getParameters(
+                ParametersType.RC_PARAMS);
+        FragmentSpaceParameters fsSettings = settings.getParameters(
+                ParametersType.FS_PARAMS);
 
         // Graph-only filters first, then a molecular model without JSON.
         // Graph/vertex JSON is deferred to fitness/SDF writing of survivors.
@@ -6330,18 +6322,10 @@ public class DGraph implements Cloneable
             RunTimeParameters settings)
             throws DENOPTIMException 
     {
-        RingClosureParameters rcSettings = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcSettings = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
-        FragmentSpaceParameters fsSettings = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsSettings = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        RingClosureParameters rcSettings = settings.getParameters(
+                ParametersType.RC_PARAMS);
+        FragmentSpaceParameters fsSettings = settings.getParameters(
+                ParametersType.FS_PARAMS);
         List<DGraph> lstGraphs = new ArrayList<>();
 
         boolean rcnEnabled = fsSettings.getFragmentSpace()

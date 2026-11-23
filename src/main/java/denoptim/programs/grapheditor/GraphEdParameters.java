@@ -19,8 +19,8 @@
 package denoptim.programs.grapheditor;
 
 import java.io.File;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 
@@ -32,6 +32,7 @@ import denoptim.files.FileUtils;
 import denoptim.graph.DGraph;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.GraphEdit;
 
@@ -43,7 +44,101 @@ import denoptim.utils.GraphEdit;
  */
 
 public class GraphEdParameters extends RunTimeParameters
-{   
+{
+    /**
+     * Working directory.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.GE_PARAMS, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * File with input graphs.
+     */
+    public static final ParameterKey<String> INPUT_GRAPHS_FILE =
+            ParameterKey.<String>replace(ParametersType.GE_PARAMS,
+                    "INPUTGRAPHS=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).inGraphsFile = value);
+
+    /**
+     * Graphs loaded from {@link #INPUT_GRAPHS_FILE}.
+     */
+    public static final ParameterKey<List<DGraph>> INPUT_GRAPHS =
+            ParameterKey.<List<DGraph>>replace(ParametersType.GE_PARAMS,
+                    "INTERNAL_INPUT_GRAPHS", Collections.<DGraph>emptyList(),
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).inGraphs = value);
+
+    /**
+     * Keep constitutional symmetry when the value is YES or Y.
+     */
+    public static final ParameterKey<Boolean> ENFORCE_SYMMETRY =
+            ParameterKey.replace(ParametersType.GE_PARAMS, "ENFORCESYMMETRY=",
+                    Boolean.FALSE, GraphEdParameters::parseEnforceSymmetry)
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).symmetry = value.booleanValue());
+
+    /**
+     * File with the list of edit tasks.
+     */
+    public static final ParameterKey<String> GRAPH_EDITS_FILE =
+            ParameterKey.<String>replace(ParametersType.GE_PARAMS,
+                    "GRAPHSEDITSFILE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).graphEditsFile = value);
+
+    /**
+     * Editing tasks loaded from {@link #GRAPH_EDITS_FILE}.
+     */
+    public static final ParameterKey<List<GraphEdit>> GRAPH_EDITS =
+            ParameterKey.<List<GraphEdit>>replace(ParametersType.GE_PARAMS,
+                    "INTERNAL_GRAPH_EDITS", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).graphEdits = value);
+
+    /**
+     * File with output graphs.
+     */
+    public static final ParameterKey<String> OUTPUT_GRAPHS =
+            ParameterKey.<String>replace(ParametersType.GE_PARAMS,
+                    "OUTPUTGRAPHS=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).outGraphsFile = value);
+
+    /**
+     * Format of {@link #OUTPUT_GRAPHS}.
+     */
+    public static final ParameterKey<FileFormat> OUTPUT_GRAPHS_FORMAT =
+            ParameterKey.replace(ParametersType.GE_PARAMS,
+                    "OUTPUTGRAPHSFORMAT=", FileFormat.GRAPHSDF,
+                    GraphEdParameters::parseOutputFormat)
+            .mirroredBy((owner, value) ->
+                    ((GraphEdParameters) owner).outGraphsFormat = value);
+
+    /**
+     * Log file.
+     */
+    public static final ParameterKey<String> LOG_FILE =
+            ParameterKey.replace(ParametersType.GE_PARAMS, "LOGFILE=", "unset",
+                    (owner, current, value) -> {
+                        ((GraphEdParameters) owner).logFile = value;
+                        return value;
+                    }).mirroredBy((owner, value) ->
+                            ((GraphEdParameters) owner).logFile = value);
+
+    /**
+     * Verbosity of the graph editor.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.GE_PARAMS);
+
     /**
      * File with input graphs
      */
@@ -144,62 +239,43 @@ public class GraphEdParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
                                                       throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-        case "WORKDIR=":
-            workDir = value;
-            break;
-        case "INPUTGRAPHS=":
-            inGraphsFile = value;
-            break;
-        case "ENFORCESYMMETRY=":
-            if (value.toUpperCase().equals("YES") 
-                || value.toUpperCase().equals("Y"))
-            {
-                symmetry = true;
-            }
-            break;
-        case "GRAPHSEDITSFILE=":
-            graphEditsFile = value;
-            break;
-        case "OUTPUTGRAPHS=":
-            outGraphsFile = value;
-            break;
-        case "OUTPUTGRAPHSFORMAT=":
-            switch (value.toUpperCase())
-            {
-                case "SDF":
-                    outGraphsFormat = FileFormat.GRAPHSDF;
-                    break;
-                case "JSON":
-                    outGraphsFormat = FileFormat.GRAPHJSON;
-                    break;
-                default:
-                    outGraphsFormat = FileFormat.valueOf(value.toUpperCase());
-            }
-            break;
-    	case "LOGFILE=":
-    	    logFile = value;
-            break;
-        case "VERBOSITY=":
-            try
-            {
-                verbosity = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        default:
-             msg = "Keyword " + key + " is not a known GraphEditor-"
-                                       + "related keyword. Check input files.";
-            throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known GraphEditor-"
+                    + "related keyword. Check input files.");
         }
     }
-    
+
+//------------------------------------------------------------------------------
+
+    private static Boolean parseEnforceSymmetry(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        if (value.toUpperCase().equals("YES")
+                || value.toUpperCase().equals("Y"))
+        {
+            return Boolean.TRUE;
+        }
+        return current;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static FileFormat parseOutputFormat(RunTimeParameters owner,
+            FileFormat current, String value)
+    {
+        switch (value.toUpperCase())
+        {
+            case "SDF":
+                return FileFormat.GRAPHSDF;
+            case "JSON":
+                return FileFormat.GRAPHJSON;
+            default:
+                return FileFormat.valueOf(value.toUpperCase());
+        }
+    }
+
 //------------------------------------------------------------------------------
 
     /**
@@ -208,30 +284,6 @@ public class GraphEdParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //-----------------------------------------------------------------------------
 
@@ -290,7 +342,7 @@ public class GraphEdParameters extends RunTimeParameters
         
         if (outGraphsFile == null)
         {
-            outGraphsFile = inGraphsFile + ".mod" ;
+            set(OUTPUT_GRAPHS, inGraphsFile + ".mod");
             if (FileUtils.checkExists(outGraphsFile))
             {
                 String msg = "Output file '" + outGraphsFile + "' exists already!";
@@ -302,8 +354,8 @@ public class GraphEdParameters extends RunTimeParameters
         {
             try
             {
-                graphEdits = DenoptimIO.readDENOPTIMGraphEditFromFile( 
-                                                               graphEditsFile);
+                set(GRAPH_EDITS, DenoptimIO.readDENOPTIMGraphEditFromFile(
+                                                               graphEditsFile));
             }
             catch (Throwable t)
             {
@@ -319,8 +371,8 @@ public class GraphEdParameters extends RunTimeParameters
     {
         try
         {
-            inGraphs = DenoptimIO.readDENOPTIMGraphsFromFile(new File(
-                    inGraphsFile));
+            set(INPUT_GRAPHS, DenoptimIO.readDENOPTIMGraphsFromFile(new File(
+                    inGraphsFile)));
         }
         catch (Throwable t)
         {

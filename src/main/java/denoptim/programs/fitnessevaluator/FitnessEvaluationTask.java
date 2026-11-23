@@ -77,13 +77,7 @@ public class FitnessEvaluationTask extends FitnessTask
     {
     	super((FitnessParameters) settings.getParameters(
                 ParametersType.FIT_PARAMS), candidate);
-    	FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
-        this.fragSpace = fsParams.getFragmentSpace();
+        this.fragSpace = settings.getFragmentSpace();
         this.workDir = new File(workDir);
         this.frSettings = settings;
         fitProvMol = iac;

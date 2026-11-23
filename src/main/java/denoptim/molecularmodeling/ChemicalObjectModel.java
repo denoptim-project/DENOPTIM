@@ -444,7 +444,7 @@ public class ChemicalObjectModel
                     double c = nba.x*nac.x + nba.y*nac.y + nba.z*nac.z;
                     if (Math.abs(c) > (1.0 - smallDble))
                     {
-                        logger.log(Level.WARNING, "WARNING! close-to-linear system "
+                        logger.log(Level.WARNING, "Close-to-linear system "
                             + "in the definition of atom " + i + ". "
                             + "You better use dummy atoms to avoid linearities.");
                     }
@@ -464,7 +464,7 @@ public class ChemicalObjectModel
                         a = a / ci;
                         b = b / ci;
                         ci = 0.0;
-                        logger.log(Level.WARNING, "WARNING! close-to-linear system "
+                        logger.log(Level.WARNING, "Close-to-linear system "
                             + "in the definition of atom " + i + ". "
                             + "You better use dummy atoms to avoid linearities.");
                     }

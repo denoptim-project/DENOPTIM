@@ -19,7 +19,6 @@
 
 package denoptim.programs.moldecularmodelbuilder;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +26,7 @@ import java.util.List;
 import denoptim.exception.DENOPTIMException;
 import denoptim.integration.tinker.TinkerUtils;
 import denoptim.molecularmodeling.MMBuilderUtils;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 /**
@@ -37,6 +37,244 @@ import denoptim.programs.RunTimeParameters;
  */
 public class MMBuilderParameters extends RunTimeParameters
 {
+    /**
+     * Pathname to Tinker's pssrot executable.
+     */
+    public static final ParameterKey<String> TOOL_PSSROT =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "TOOLPSSROT=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).toolPSSROT = value);
+
+    /**
+     * Pathname to Tinker's xyzint executable.
+     */
+    public static final ParameterKey<String> TOOL_XYZINT =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "TOOLXYZINT=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).toolXYZINT = value);
+
+    /**
+     * Pathname to Tinker's intxyz executable.
+     */
+    public static final ParameterKey<String> TOOL_INTXYZ =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "TOOLINTXYZ=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).toolINTXYZ = value);
+
+    /**
+     * Pathname to the force-field parameters file.
+     */
+    public static final ParameterKey<String> FORCE_FIELD_FILE =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "FORCEFIELDFILE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).forceFieldFile = value);
+
+    /**
+     * Pathname to the keywords file for conformational search.
+     */
+    public static final ParameterKey<String> KEY_FILE =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM, "KEYFILE=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).keyFile = value);
+
+    /**
+     * Pathname to the keywords file for ring-closing conformational search.
+     */
+    public static final ParameterKey<String> RC_KEY_FILE =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM, "RCKEYFILE=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rsKeyFile = value);
+
+    /**
+     * Verbosity of the 3D builder.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.MMB_PARAM);
+
+    /**
+     * Turn debug output on. The text after the keyword is ignored.
+     */
+    public static final ParameterKey<Boolean> DEBUG =
+            ParameterKey.replace(ParametersType.MMB_PARAM, "DEBUG=",
+                    Boolean.FALSE, (owner, current, value) -> Boolean.TRUE)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).debug = value.booleanValue());
+
+    /**
+     * Pathname to the PSSROT parameters file.
+     */
+    public static final ParameterKey<String> PSSROT_PARAMS_FILE =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "PSSROTPARAMS=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).pssrotFile = value);
+
+    /**
+     * Pathname to the ring-closing PSSROT parameters file.
+     */
+    public static final ParameterKey<String> RC_PSSROT_PARAMS_FILE =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "RCPSSROTPARAMS=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rsPssrotFile = value);
+
+    /**
+     * Keep dummy atoms in the output geometry.
+     */
+    public static final ParameterKey<Boolean> KEEP_DUMMY_ATOMS =
+            ParameterKey.flag(ParametersType.MMB_PARAM, "KEEPDUMMYATOMS")
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).keepDummy =
+                            value.booleanValue());
+
+    /**
+     * Criterion used to reorder atom lists. 1 is branch-oriented, 2 is
+     * layer-oriented.
+     */
+    public static final ParameterKey<Integer> ATOM_ORDERING_SCHEME =
+            ParameterKey.replace(ParametersType.MMB_PARAM,
+                    "ATOMORDERINGSCHEME=", Integer.valueOf(1),
+                    (owner, current, value) -> parseIntKeyword(
+                            "ATOMORDERINGSCHEME=", value))
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).atomOrderingScheme =
+                            value.intValue());
+
+    /**
+     * Pathname of the input SDF file.
+     */
+    public static final ParameterKey<String> INPUT_SDF =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM, "INPSDF=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).inpSDFFile = value);
+
+    /**
+     * Pathname of the output SDF file.
+     */
+    public static final ParameterKey<String> OUTPUT_SDF =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM, "OUTSDF=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).outSDFFile = value);
+
+    /**
+     * Working directory.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.MMB_PARAM, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * Hostname of the ring-closure optimization server.
+     */
+    public static final ParameterKey<String> RCO_SERVER_HOSTNAME =
+            ParameterKey.replace(ParametersType.MMB_PARAM, "RCOSERVERHOSTNAME=",
+                    "localhost", ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rcoServerHostname = value);
+
+    /**
+     * Port of the ring-closure optimization server.
+     */
+    public static final ParameterKey<Integer> RCO_SERVER_PORT =
+            ParameterKey.replace(ParametersType.MMB_PARAM, "RCOSERVERPORT=",
+                    Integer.valueOf(5972),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rcoServerPort = value);
+
+    /**
+     * Pathname of the file that records requests sent to the RCO server.
+     */
+    public static final ParameterKey<String> RECORD_RCO_SERVER_REQUESTS =
+            ParameterKey.<String>replace(ParametersType.MMB_PARAM,
+                    "RECORDRCOSERVERREQUESTSTOFILE=", null,
+                    ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rcoServerRequestsFileName =
+                            value);
+
+    /**
+     * Parameters for the PSS part of Tinker's PSSROT step.
+     */
+    public static final ParameterKey<List<String>> PSSROT_PARAMS_INIT =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_PSSROT_PARAMS_INIT", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).pssrotParams_Init = value);
+
+    /**
+     * Parameters for the linear-search part of Tinker's PSSROT step.
+     */
+    public static final ParameterKey<List<String>> PSSROT_PARAMS_REST =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_PSSROT_PARAMS_REST", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).pssrotParams_Rest = value);
+
+    /**
+     * Keywords for Tinker's conformational search.
+     */
+    public static final ParameterKey<List<String>> KEY_FILE_PARAMS =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_KEY_FILE_PARAMS", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).keyFileParams = value);
+
+    /**
+     * Parameters for the PSS part of the ring-closing PSSROT step.
+     */
+    public static final ParameterKey<List<String>> RS_PSSROT_PARAMS_INIT =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_RS_PSSROT_PARAMS_INIT", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rsPssrotParams_Init = value);
+
+    /**
+     * Parameters for the linear-search part of the ring-closing PSSROT step.
+     */
+    public static final ParameterKey<List<String>> RS_PSSROT_PARAMS_REST =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_RS_PSSROT_PARAMS_REST", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rsPssrotParams_Rest = value);
+
+    /**
+     * Keywords for Tinker's ring-closing conformational search.
+     */
+    public static final ParameterKey<List<String>> RS_KEY_FILE_PARAMS =
+            ParameterKey.<List<String>>replace(ParametersType.MMB_PARAM,
+                    "INTERNAL_RS_KEY_FILE_PARAMS", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).rsKeyFileParams = value);
+
+    /**
+     * Atom-type map read from the force-field file.
+     */
+    public static final ParameterKey<HashMap<String, Integer>> TINKER_MAP =
+            ParameterKey.<HashMap<String, Integer>>replace(
+                    ParametersType.MMB_PARAM, "INTERNAL_TINKER_MAP", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((MMBuilderParameters) owner).tinkerMap = value);
+
     /**
      * Flag controlling debug verbosity
      */
@@ -127,7 +365,7 @@ public class MMBuilderParameters extends RunTimeParameters
     /**
      * Atom type map for Tinker
      */    
-    protected HashMap<String, Integer> TINKER_MAP;
+    protected HashMap<String, Integer> tinkerMap;
 
     /**
      * Unique task identifier
@@ -286,7 +524,7 @@ public class MMBuilderParameters extends RunTimeParameters
 
     public HashMap<String, Integer> getTinkerMap()
     {
-        return TINKER_MAP;
+        return tinkerMap;
     }
 
 //------------------------------------------------------------------------------
@@ -326,90 +564,27 @@ public class MMBuilderParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
         throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-        case "TOOLPSSROT=":            
-            toolPSSROT = value;
-            break;
-        case "TOOLXYZINT=":
-            toolXYZINT = value;
-            break;
-        case "TOOLINTXYZ=":
-            toolINTXYZ = value;
-            break;
-        case "FORCEFIELDFILE=":
-            forceFieldFile = value;
-            break;
-        case "KEYFILE=":
-            keyFile = value;
-            break;
-        case "RCKEYFILE=":
-            rsKeyFile = value;
-            break;
-        case "VERBOSITY=":
-            try
-            {
-                verbosity = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "DEBUG=":
-            debug = true;
-            break;
-        case "PSSROTPARAMS=":
-            pssrotFile = value;
-            break;
-        case "RCPSSROTPARAMS=":
-            rsPssrotFile = value;
-            break;
-        case "KEEPDUMMYATOMS":
-            keepDummy = true;
-            break;
-        case "ATOMORDERINGSCHEME=":
-            try
-            {
-                atomOrderingScheme = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "INPSDF=":
-            inpSDFFile = value;
-            break;
-        case "OUTSDF=":
-            outSDFFile = value;
-            break;
-        case "WORKDIR=":
-            workDir = value;
-            break;
-        case "RCOSERVERHOSTNAME=":
-            rcoServerHostname = value;
-            break;
-        case "RCOSERVERPORT=":
-            rcoServerPort = Integer.parseInt(value);
-            break;
-        case "RECORDRCOSERVERREQUESTSTOFILE=":
-            rcoServerRequestsFileName = value;
-            break;
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known keyword for the "
+                    + "3d-molecular model builder. Check input files.");
+        }
+    }
 
-/*
-        case "=":
-            = value;
-            break;
-*/
+//------------------------------------------------------------------------------
 
-        default:
-             msg = "Keyword " + key + " is not a known keyword for the "
-                     + "3d-molecular model builder. Check input files.";
-            throw new DENOPTIMException(msg);
+    private static Integer parseIntKeyword(String keyword, String value)
+            throws DENOPTIMException
+    {
+        try
+        {
+            return Integer.valueOf(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to understand value " + keyword
+                    + "'" + value + "'");
         }
     }
 
@@ -445,41 +620,23 @@ public class MMBuilderParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
     
 //------------------------------------------------------------------------------
 
     public void processParameters() throws DENOPTIMException
     {
-        pssrotParams_Init = new ArrayList<>();
-        pssrotParams_Rest = new ArrayList<>();
-        keyFileParams = new ArrayList<>();
-        rsPssrotParams_Init = new ArrayList<>();
-        rsPssrotParams_Rest = new ArrayList<>();
-        rsKeyFileParams = new ArrayList<>();
+        List<String> pssrotInit = new ArrayList<String>();
+        List<String> pssrotRest = new ArrayList<String>();
+        List<String> keyParams = new ArrayList<String>();
+        List<String> rsPssrotInit = new ArrayList<String>();
+        List<String> rsPssrotRest = new ArrayList<String>();
+        List<String> rsKeyParams = new ArrayList<String>();
+        set(PSSROT_PARAMS_INIT, pssrotInit);
+        set(PSSROT_PARAMS_REST, pssrotRest);
+        set(KEY_FILE_PARAMS, keyParams);
+        set(RS_PSSROT_PARAMS_INIT, rsPssrotInit);
+        set(RS_PSSROT_PARAMS_REST, rsPssrotRest);
+        set(RS_KEY_FILE_PARAMS, rsKeyParams);
         
         if (keyFile!=null)
         {
@@ -492,10 +649,10 @@ public class MMBuilderParameters extends RunTimeParameters
         }
         if (forceFieldFile!=null)
         {
-            TINKER_MAP = TinkerUtils.readTinkerAtomTypes(forceFieldFile);
+            set(TINKER_MAP, TinkerUtils.readTinkerAtomTypes(forceFieldFile));
         }
 
-        if (otherParameters.containsKey(ParametersType.RC_PARAMS))
+        if (containsParameters(ParametersType.RC_PARAMS))
         {
             if (rsPssrotFile!=null)
             {

@@ -18,12 +18,13 @@
 
 package denoptim.fitness;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 /**
@@ -34,6 +35,120 @@ import denoptim.programs.RunTimeParameters;
 
 public class FitnessParameters extends RunTimeParameters
 {
+    /**
+     * Use an external fitness provider. Cleared when {@link #EQUATION} is read.
+     */
+    public static final ParameterKey<Boolean> USE_EXTERNAL_FITNESS =
+            ParameterKey.replace(ParametersType.FIT_PARAMS,
+                    "INTERNAL_USE_EXTERNAL_FITNESS", Boolean.TRUE,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).useExternalFitness =
+                            value.booleanValue());
+
+    /**
+     * Pathname of an external fitness provider executable.
+     */
+    public static final ParameterKey<String> SOURCE =
+            ParameterKey.replace(ParametersType.FIT_PARAMS, "SOURCE=", "",
+                    ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).externalExe = value);
+
+    /**
+     * Interpreter for the external fitness provider.
+     */
+    public static final ParameterKey<String> INTERPRETER =
+            ParameterKey.replace(ParametersType.FIT_PARAMS, "INTERPRETER=",
+                    "bash", ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).interpreterExternalExe = value);
+
+    /**
+     * Formulation of the internally provided fitness. Also selects the
+     * internal provider.
+     */
+    public static final ParameterKey<String> EQUATION =
+            ParameterKey.replace(ParametersType.FIT_PARAMS, "EQUATION=", "",
+                    FitnessParameters::parseEquation)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).fitnessExpression = value);
+
+    /**
+     * Custom variable definitions. Each occurrence of the keyword adds one
+     * line.
+     */
+    public static final ParameterKey<List<String>> DESCRIPTOR_SPECS =
+            ParameterKey.<List<String>>accumulate(ParametersType.FIT_PARAMS,
+                    "DESCRIPTORSPECS=", Collections.<String>emptyList(),
+                    FitnessParameters::addDescriptorSpec)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).customVarDescExpressions = value);
+
+    /**
+     * Descriptors produced while processing {@link #EQUATION}.
+     */
+    public static final ParameterKey<List<DescriptorForFitness>> DESCRIPTORS =
+            ParameterKey.<List<DescriptorForFitness>>replace(
+                    ParametersType.FIT_PARAMS, "INTERNAL_DESCRIPTORS",
+                    Collections.<DescriptorForFitness>emptyList(),
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).descriptors = value);
+
+    /**
+     * Produce a picture for each candidate.
+     */
+    public static final ParameterKey<Boolean> MAKE_PICTURES =
+            ParameterKey.flag(ParametersType.FIT_PARAMS, "MAKEPICTURES")
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).makePictures =
+                            value.booleanValue());
+
+    /**
+     * Skip the 3D-tree molecular model.
+     */
+    public static final ParameterKey<Boolean> NO_3D_TREE_MODEL =
+            ParameterKey.replace(ParametersType.FIT_PARAMS, "NO3DTREEMODEL",
+                    Boolean.TRUE, (owner, current, value) -> Boolean.FALSE)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).make3DTrees =
+                            value.booleanValue());
+
+    /**
+     * Do not write one file per evaluated candidate.
+     */
+    public static final ParameterKey<Boolean> DONT_WRITE_CANDIDATES_ON_DISK =
+            ParameterKey.replace(ParametersType.FIT_PARAMS,
+                    "DONTWRITECANDIDATESONDISK", Boolean.TRUE,
+                    (owner, current, value) -> Boolean.FALSE)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).writeCandidatesOnDisk =
+                            value.booleanValue());
+
+    /**
+     * The choice of {@link #CHECK_PRE_FITNESS_UID} was written in the input.
+     */
+    public static final ParameterKey<Boolean> CHECK_UID_FROM_INPUT =
+            ParameterKey.replace(ParametersType.FIT_PARAMS,
+                    "INTERNAL_CHECK_PRE_FITNESS_UID_FROM_INPUT", Boolean.FALSE,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).checkPreFitnessUIDFromInput =
+                            value.booleanValue());
+
+    /**
+     * Test uniqueness from the molecular UID before calling the fitness
+     * provider.
+     */
+    public static final ParameterKey<Boolean> CHECK_PRE_FITNESS_UID =
+            ParameterKey.replace(ParametersType.FIT_PARAMS,
+                    "CHECKUIDBEFOREFITNESS=", Boolean.TRUE,
+                    FitnessParameters::parseCheckUid)
+            .mirroredBy((owner, value) ->
+                    ((FitnessParameters) owner).checkPreFitnessUID =
+                            value.booleanValue());
+
     /**
      * Flag indication we want to use external fitness provider
      */
@@ -210,48 +325,40 @@ public class FitnessParameters extends RunTimeParameters
 
     public void interpretKeyword(String key, String value) throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-            case "SOURCE=":
-            	externalExe = value;
-                break;
-                
-            case "INTERPRETER=":
-            	interpreterExternalExe = value;
-                break;
-                
-            case "EQUATION=":
-            	fitnessExpression = value;
-            	useExternalFitness = false;
-                break;
-                
-            case "DESCRIPTORSPECS=":
-            	customVarDescExpressions.add(value);
-            	break;
-                
-            case "MAKEPICTURES":
-    	        makePictures = true;
-    	        break;
-    	        
-            case "NO3DTREEMODEL":
-            	make3DTrees = false;
-            	break;
-            	
-            case "DONTWRITECANDIDATESONDISK":
-                writeCandidatesOnDisk = false;
-                break;
-            	
-            case "CHECKUIDBEFOREFITNESS=":
-                checkPreFitnessUID = readYesNoTrueFalse(value);
-                checkPreFitnessUIDFromInput = true;
-                break;
-    
-            default:
-                 msg = "Keyword " + key + " is not a known fitness-related "
-                 		+ "keyword. Check input files.";
-                throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known fitness-related "
+                    + "keyword. Check input files.");
         }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static String parseEquation(RunTimeParameters owner, String current,
+            String value)
+    {
+        owner.set(USE_EXTERNAL_FITNESS, Boolean.FALSE);
+        return value;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<String> addDescriptorSpec(RunTimeParameters owner,
+            List<String> current, String value)
+    {
+        List<String> next = new ArrayList<String>(current);
+        next.add(value);
+        return next;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Boolean parseCheckUid(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        owner.set(CHECK_UID_FROM_INPUT, Boolean.TRUE);
+        return Boolean.valueOf(RunTimeParameters.readYesNoTrueFalse(value));
     }
 
 //------------------------------------------------------------------------------
@@ -276,10 +383,10 @@ public class FitnessParameters extends RunTimeParameters
     	{
 	        FitnessExpressionParser fep = new FitnessExpressionParser();
     	    fep.parse(fitnessExpression, customVarDescExpressions);
-    	    descriptors = fep.getDescriptors();
+    	    set(DESCRIPTORS, fep.getDescriptors());
     	}
     	if (!checkPreFitnessUIDFromInput && useExternalFitness)
-    	    checkPreFitnessUID = false;
+    	    set(CHECK_PRE_FITNESS_UID, Boolean.FALSE);
     	    
     	processOtherParameters();
     }
@@ -292,30 +399,6 @@ public class FitnessParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
     
 //------------------------------------------------------------------------------
 

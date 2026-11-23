@@ -331,10 +331,14 @@ public class EAUtilsTest
     public void testBuildByXOver_Embedded_Free() throws Exception
     {
         GAParameters gaparams = PopulationTest.prepare();
-        gaparams.maxXoverEndPointsCombinations = 100;
-        gaparams.maxXoverEndPointsPermutations = 100;
-        gaparams.maxAPMappingCombinations = 100;
-        gaparams.maxCompatibleVrtxPairs = 100; 
+        gaparams.set(GAParameters.MAX_XOVER_END_POINTS_COMBINATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_XOVER_END_POINTS_PERMUTATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_AP_MAPPING_COMBINATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_COMPATIBLE_VRTX_PAIRS,
+                Integer.valueOf(100)); 
         Population population = new Population(gaparams);
 
         DGraph[] pair = PopulationTest.getPairOfTestGraphsB();
@@ -443,10 +447,14 @@ public class EAUtilsTest
     public void testBuildByXOver_Embedded_FixedStructure() throws Exception
     {
         GAParameters gaparams = PopulationTest.prepare();
-        gaparams.maxXoverEndPointsCombinations = 100;
-        gaparams.maxXoverEndPointsPermutations = 100;
-        gaparams.maxAPMappingCombinations = 100;
-        gaparams.maxCompatibleVrtxPairs = 100; 
+        gaparams.set(GAParameters.MAX_XOVER_END_POINTS_COMBINATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_XOVER_END_POINTS_PERMUTATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_AP_MAPPING_COMBINATIONS,
+                Integer.valueOf(100));
+        gaparams.set(GAParameters.MAX_COMPATIBLE_VRTX_PAIRS,
+                Integer.valueOf(100)); 
         Population population = new Population(gaparams);
 
         DGraph[] pair = PopulationTest.getPairOfTestGraphsB();

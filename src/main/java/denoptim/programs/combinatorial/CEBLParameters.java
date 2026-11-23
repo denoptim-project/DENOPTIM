@@ -19,7 +19,6 @@
 package denoptim.programs.combinatorial;
 
 import java.io.File;
-import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
@@ -31,10 +30,10 @@ import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
-import denoptim.fitness.FitnessParameters;
 import denoptim.graph.DGraph;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 
 
@@ -47,6 +46,183 @@ import denoptim.programs.RunTimeParameters;
 
 public class CEBLParameters extends RunTimeParameters
 {
+    /**
+     * Working directory. A master run replaces this with a timestamped folder.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * Exploration starts from the graphs in this file.
+     */
+    public static final ParameterKey<Boolean> USE_GIVEN_ROOTS =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "INTERNAL_USE_GIVEN_ROOTS", Boolean.FALSE,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).useGivenRoots =
+                            value.booleanValue());
+
+    /**
+     * File with the user-defined list of root graphs. Also selects
+     * {@link #USE_GIVEN_ROOTS}.
+     */
+    public static final ParameterKey<String> ROOT_GRAPHS_FILE =
+            ParameterKey.<String>replace(ParametersType.CEBL_PARAMS,
+                    "ROOTGRAPHS=", null, CEBLParameters::parseRootGraphs)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).rootGraphsFile = value);
+
+    /**
+     * Root graphs loaded from {@link #ROOT_GRAPHS_FILE}.
+     */
+    public static final ParameterKey<List<DGraph>> ROOT_GRAPHS =
+            ParameterKey.<List<DGraph>>replace(ParametersType.CEBL_PARAMS,
+                    "INTERNAL_ROOT_GRAPHS", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).rootGraphs = value);
+
+    /**
+     * Unique-identifier file.
+     */
+    public static final ParameterKey<String> UID_FILE =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "UIDFILE=",
+                    "UID.txt", ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).uidFile = value);
+
+    /**
+     * Restart from the checkpoint named by this keyword.
+     */
+    public static final ParameterKey<Boolean> RESTART_FROM_CHECKPOINT =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "INTERNAL_RESTART_FROM_CHECKPOINT", Boolean.FALSE,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).chkptRestart =
+                            value.booleanValue());
+
+    /**
+     * Checkpoint file. When the keyword is read, restart is enabled.
+     */
+    public static final ParameterKey<String> CHECKPOINT_FILE =
+            ParameterKey.<String>replace(ParametersType.CEBL_PARAMS,
+                    "RESTARTFROMCHECKPOINT=", null,
+                    CEBLParameters::parseRestart)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).chkptFile = value);
+
+    /**
+     * Checkpoint restored or created for this run.
+     */
+    public static final ParameterKey<CheckPoint> CHECKPOINT =
+            ParameterKey.<CheckPoint>replace(ParametersType.CEBL_PARAMS,
+                    "INTERNAL_CHECKPOINT", null,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).chkpt = value);
+
+    /**
+     * Prepare checkpoint and serialized-graph files for the test suite.
+     * The text after the keyword is ignored.
+     */
+    public static final ParameterKey<Boolean> PREPARE_FILES_FOR_TESTS =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "DEVEL-PREPAREFILESFORTESTS=", Boolean.FALSE,
+                    (owner, current, value) -> Boolean.TRUE)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).prepareChkAndSerForTests =
+                            value.booleanValue());
+
+    /**
+     * Number of combinations between checkpoint writes.
+     */
+    public static final ParameterKey<Integer> CHECKPOINT_STEP_LENGTH =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "CHECKPOINTSTEPLENGTH=", Integer.valueOf(100),
+                    (owner, current, value) -> parseIntKeyword(
+                            "CHECKPOINTSTEPLENGTH=", value))
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).chkptStep = value.intValue());
+
+    /**
+     * Folder that stores generated graphs sorted by level.
+     */
+    public static final ParameterKey<String> DB_ROOT_FOLDER =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "DBROOTFOLDER=",
+                    ".", ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).dbRootDir = value);
+
+    /**
+     * Number of processors.
+     */
+    public static final ParameterKey<Integer> NUMBER_OF_PROCESSORS =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "NUMOFPROCESSORS=", Integer.valueOf(1),
+                    (owner, current, value) -> parseIntKeyword(
+                            "NUMOFPROCESSORS=", value))
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).numCPU = value.intValue());
+
+    /**
+     * Maximum wait for completion of a level, in milliseconds. The keyword
+     * value is a number of seconds.
+     */
+    public static final ParameterKey<Long> MAX_WAIT =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "MAXWAIT=",
+                    Long.valueOf(600000L),
+                    (owner, current, value) -> parseSecondsAsMillis(
+                            "MAXWAIT=", value))
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).maxWait = value.longValue());
+
+    /**
+     * Time between checks for completion of a level, in milliseconds. The
+     * keyword value is a number of seconds.
+     */
+    public static final ParameterKey<Long> WAIT_STEP =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "WAITSTEP=",
+                    Long.valueOf(5000L),
+                    (owner, current, value) -> parseSecondsAsMillis(
+                            "WAITSTEP=", value))
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).waitStep = value.longValue());
+
+    /**
+     * Maximum level, counted as fragment-fragment bonds from the scaffold.
+     */
+    public static final ParameterKey<Integer> MAX_LEVEL =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS, "MAXLEVEL=",
+                    Integer.valueOf(2),
+                    (owner, current, value) -> parseIntKeyword("MAXLEVEL=",
+                            value))
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).maxLevel = value.intValue());
+
+    /**
+     * Run a fitness evaluation on each accepted graph.
+     */
+    public static final ParameterKey<Boolean> RUN_FITNESS_TASK =
+            ParameterKey.replace(ParametersType.CEBL_PARAMS,
+                    "INTERNAL_RUN_FITNESS_TASK", Boolean.FALSE,
+                    (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((CEBLParameters) owner).runFitnessTask =
+                            value.booleanValue());
+
+    /**
+     * Verbosity of the combinatorial exploration.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.CEBL_PARAMS);
+
     /**
      * File with user defined list of root graphs
      */
@@ -172,7 +348,7 @@ public class CEBLParameters extends RunTimeParameters
     
     public void setDBRoot(String pathname)
     {
-        this.dbRootDir = pathname;
+        set(DB_ROOT_FOLDER, pathname);
     }
 
 //-----------------------------------------------------------------------------
@@ -256,100 +432,61 @@ public class CEBLParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-        case "WORKDIR=":
-            workDir = value;
-            break;
-		case "ROOTGRAPHS=":
-		    rootGraphsFile = value;
-		    useGivenRoots = true;
-		    break;
-        case "UIDFILE=":
-            uidFile = value;
-            break;
-		case "RESTARTFROMCHECKPOINT=":
-		    chkptFile = value;
-		    chkptRestart = true;
-		    break;
-		case "DEVEL-PREPAREFILESFORTESTS=":
-		    prepareChkAndSerForTests = true;
-		    break;
-        case "CHECKPOINTSTEPLENGTH=":
-            try
-            {
-                chkptStep = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-		case "DBROOTFOLDER=":
-			//NB: this key 'DBROOTFOLDER' is hard coded also in CombinatorialExplorerByLayer
-		    dbRootDir = value;
-		    break;
-        case "NUMOFPROCESSORS=":
-            try
-            {
-                numCPU = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "MAXWAIT=":
-            try
-            {
-                maxWait = Long.parseLong(value, 10) * 1000L;
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "WAITSTEP=":
-            try
-            {
-                waitStep = Long.parseLong(value, 10) * 1000L;
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "MAXLEVEL=":
-            try
-            {
-                maxLevel = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        case "VERBOSITY=":
-            try
-            {
-                verbosity = Integer.parseInt(value);
-            }
-            catch (Throwable t)
-            {
-                msg = "Unable to understand value " + key + "'" + value + "'";
-                throw new DENOPTIMException(msg);
-            }
-            break;
-        default:
-             msg = "Keyword " + key + " is not a known FragmentSpaceExplorer-" 
-            		 + "related keyword. Check input files.";
-            throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known FragmentSpaceExplorer-"
+                    + "related keyword. Check input files.");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static String parseRootGraphs(RunTimeParameters owner,
+            String current, String value)
+    {
+        owner.set(USE_GIVEN_ROOTS, Boolean.TRUE);
+        return value;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static String parseRestart(RunTimeParameters owner, String current,
+            String value)
+    {
+        owner.set(RESTART_FROM_CHECKPOINT, Boolean.TRUE);
+        return value;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Integer parseIntKeyword(String keyword, String value)
+            throws DENOPTIMException
+    {
+        try
+        {
+            return Integer.valueOf(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to understand value " + keyword
+                    + "'" + value + "'");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Long parseSecondsAsMillis(String keyword, String value)
+            throws DENOPTIMException
+    {
+        try
+        {
+            return Long.valueOf(Long.parseLong(value, 10) * 1000L);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to understand value " + keyword
+                    + "'" + value + "'");
         }
     }
 
@@ -364,14 +501,9 @@ public class CEBLParameters extends RunTimeParameters
     {
         String msg = "";
 
-        if (otherParameters.containsKey(ParametersType.FIT_PARAMS))
+        if (containsParameters(ParametersType.FIT_PARAMS))
         {
-            runFitnessTask = true;
-        } else {
-            // We ensure there is a fitness parameters because we'll take the 
-            // logger and default settings from there in GraphBuildingTask
-            otherParameters.put(ParametersType.FIT_PARAMS, 
-                    new FitnessParameters());
+            set(RUN_FITNESS_TASK, Boolean.TRUE);
         }
 
     	if (!workDir.equals(".") && !FileUtils.checkExists(workDir))
@@ -399,7 +531,7 @@ public class CEBLParameters extends RunTimeParameters
     	{
     	    msg = "Number of processors (" + numCPU + ") is not valid. "
     		  + "Setting its value to 1.";
-    	    numCPU = 1;
+    	    set(NUMBER_OF_PROCESSORS, Integer.valueOf(1));
     	    StaticLogger.appLogger.info(msg);
     	}
 
@@ -444,8 +576,8 @@ public class CEBLParameters extends RunTimeParameters
 		{
             try
             {
-                rootGraphs = DenoptimIO.readDENOPTIMGraphsFromFile(
-                        new File(rootGraphsFile));
+                set(ROOT_GRAPHS, DenoptimIO.readDENOPTIMGraphsFromFile(
+                        new File(rootGraphsFile)));
             }
             catch (Throwable t)
             {
@@ -456,12 +588,12 @@ public class CEBLParameters extends RunTimeParameters
 	
 		if (chkptRestart)
 		{
-		    chkpt = CEBLUtils.deserializeCheckpoint(chkptFile);
+		    set(CHECKPOINT, CEBLUtils.deserializeCheckpoint(chkptFile));
 		}
         else
         {
-            chkpt = new CheckPoint();
-            chkptFile = workDir + ".chk";
+            set(CHECKPOINT, new CheckPoint());
+            set(CHECKPOINT_FILE, workDir + ".chk");
         }
 
 		if (isMaster)
@@ -484,13 +616,13 @@ public class CEBLParameters extends RunTimeParameters
         {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddkkmmss");
             String str = "FSE" + sdf.format(new Date());
-            workDir = curDir + fileSep + str;
+            set(WORK_DIRECTORY, curDir + fileSep + str);
             success = FileUtils.createDirectory(workDir);
         }
         FileUtils.addToRecentFiles(workDir, FileFormat.FSE_RUN);
         if (dbRootDir.equals(".") || dbRootDir.equals(""))
         {
-            dbRootDir = workDir;
+            set(DB_ROOT_FOLDER, workDir);
         }
         logFile = workDir + ".log";
     }
@@ -503,30 +635,6 @@ public class CEBLParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //----------------------------------------------------------------------------
 

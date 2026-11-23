@@ -18,14 +18,14 @@
 
 package denoptim.programs.genetweeker;
 
-import java.lang.reflect.Field;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
-import denoptim.programs.denovo.GAParameters;
 import denoptim.utils.CrossoverType;
 import denoptim.utils.MutationType;
 
@@ -42,6 +42,239 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
      * Testable Operators. {@link #XOVER} is an alias for {@link #CROSSOVER}
      */
     protected enum Operator {MUTATION, XOVER, CROSSOVER}
+
+    /**
+     * Chosen operator.
+     */
+    public static final ParameterKey<Operator> OPERATOR =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "OP=",
+                    Operator.XOVER,
+                    (owner, current, value) ->
+                            Operator.valueOf(value.toUpperCase()))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).operatorToTest = value);
+
+    /**
+     * Input file. Alias of {@link #INPUT_FILE_MALE}.
+     */
+    public static final ParameterKey<String> INPUT_FILE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS, "INPFILE=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).inpFileM = value);
+
+    /**
+     * Output file. Alias of {@link #OUTPUT_FILE_MALE}.
+     */
+    public static final ParameterKey<String> OUTPUT_FILE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS, "OUTFILE=",
+                    null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).outFileM = value);
+
+    /**
+     * Target vertex id for mutation. Comma-separated ids mark embedding.
+     */
+    public static final ParameterKey<int[]> MUTATION_TARGET =
+            ParameterKey.<int[]>replace(ParametersType.GO_PARAMS,
+                    "MUTATIONTARGET=", null, GeneOpsRunnerParameters::parseIdPath)
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).mutationTarget = value);
+
+    /**
+     * Attachment point already on the mutation target. Zero-based.
+     */
+    public static final ParameterKey<Integer> AP_ID_ON_TARGET_VERTEX =
+            ParameterKey.replace(ParametersType.GO_PARAMS,
+                    "APIDONTARGETVERTEX=", Integer.valueOf(-1),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).idTargetAP =
+                            value.intValue());
+
+    /**
+     * Type of mutation to perform.
+     */
+    public static final ParameterKey<MutationType> MUTATION_TYPE =
+            ParameterKey.<MutationType>replace(ParametersType.GO_PARAMS,
+                    "MUTATIONTYPE=", null,
+                    (owner, current, value) -> MutationType.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).mutationType = value);
+
+    /**
+     * Vertex id supplied to the mutation. Zero-based.
+     */
+    public static final ParameterKey<Integer> NEW_VERTEX_MOL_ID =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWVERTEXMOLID=",
+                    Integer.valueOf(-1),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).idNewVrt =
+                            value.intValue());
+
+    /**
+     * Attachment-point id supplied to the mutation. Zero-based.
+     */
+    public static final ParameterKey<Integer> NEW_AP_ID =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWAPID=",
+                    Integer.valueOf(-1),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).idNewAP =
+                            value.intValue());
+
+    /**
+     * Working directory.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * Male input file. Alias of {@link #INPUT_FILE}.
+     */
+    public static final ParameterKey<String> INPUT_FILE_MALE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "INPFILEMALE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).inpFileM = value);
+
+    /**
+     * Female input file.
+     */
+    public static final ParameterKey<String> INPUT_FILE_FEMALE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "INPFILEFEMALE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).inpFileF = value);
+
+    /**
+     * Male vertex id for crossover. Comma-separated ids mark embedding.
+     */
+    public static final ParameterKey<int[]> VERTEX_MALE =
+            ParameterKey.<int[]>replace(ParametersType.GO_PARAMS, "VERTEXMALE=",
+                    null, GeneOpsRunnerParameters::parseIdPath)
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverSrcMale = value);
+
+    /**
+     * End of the male subgraph swapped by crossover. Repeated keywords add
+     * endpoints.
+     */
+    public static final ParameterKey<List<int[]>> SUBGRAPH_END_MALE =
+            ParameterKey.<List<int[]>>accumulate(ParametersType.GO_PARAMS,
+                    "SUBGRAPHENDMALE=", Collections.<int[]>emptyList(),
+                    GeneOpsRunnerParameters::addSubGraphEnd)
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverSubGraphEndMale =
+                            value);
+
+    /**
+     * End of the female subgraph swapped by crossover. Repeated keywords add
+     * endpoints.
+     */
+    public static final ParameterKey<List<int[]>> SUBGRAPH_END_FEMALE =
+            ParameterKey.<List<int[]>>accumulate(ParametersType.GO_PARAMS,
+                    "SUBGRAPHENDFEMALE=", Collections.<int[]>emptyList(),
+                    GeneOpsRunnerParameters::addSubGraphEnd)
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverSubGraphEndFemale =
+                            value);
+
+    /**
+     * Male attachment-point index for crossover.
+     */
+    public static final ParameterKey<Integer> AP_MALE =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "APMALE=",
+                    Integer.valueOf(0),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).mapid = value.intValue());
+
+    /**
+     * Type of crossover to perform.
+     */
+    public static final ParameterKey<CrossoverType> XOVER_TYPE =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "XOVERTYPE=",
+                    CrossoverType.BRANCH,
+                    (owner, current, value) -> CrossoverType.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverType = value);
+
+    /**
+     * Type of crossover to perform. Alias of {@link #XOVER_TYPE}.
+     */
+    public static final ParameterKey<CrossoverType> CROSSOVER_TYPE =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "CROSSOVERTYPE=",
+                    CrossoverType.BRANCH,
+                    (owner, current, value) -> CrossoverType.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverType = value);
+
+    /**
+     * Female vertex id for crossover. Comma-separated ids mark embedding.
+     */
+    public static final ParameterKey<int[]> VERTEX_FEMALE =
+            ParameterKey.<int[]>replace(ParametersType.GO_PARAMS,
+                    "VERTEXFEMALE=", null, GeneOpsRunnerParameters::parseIdPath)
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).xoverSrcFemale = value);
+
+    /**
+     * Female attachment-point index for crossover.
+     */
+    public static final ParameterKey<Integer> AP_FEMALE =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "APFEMALE=",
+                    Integer.valueOf(0),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).fapid = value.intValue());
+
+    /**
+     * Male output file. Alias of {@link #OUTPUT_FILE}.
+     */
+    public static final ParameterKey<String> OUTPUT_FILE_MALE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "OUTFILEMALE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).outFileM = value);
+
+    /**
+     * Female output file.
+     */
+    public static final ParameterKey<String> OUTPUT_FILE_FEMALE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "OUTFILEFEMALE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner).outFileF = value);
+
+    /**
+     * File of precomputed Reinvent answers, used by tests.
+     */
+    public static final ParameterKey<String> PRECOMPUTED_REINVENT_ANSWER_FILE =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "PRECOMPUTEDREINVENTANSWERFILE=", null,
+                    ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner)
+                            .precomputedReinventAnswerFile = value);
+
+    /**
+     * Pathname where answers from the Reinvent server are recorded. An empty
+     * value leaves the current pathname in place.
+     */
+    public static final ParameterKey<String> RECORD_REINVENT_ANSWERS =
+            ParameterKey.<String>replace(ParametersType.GO_PARAMS,
+                    "RECORDREINVENTANSWERSTOFILE=", null,
+                    ParameterKey.stringOrKeep())
+            .mirroredBy((owner, value) ->
+                    ((GeneOpsRunnerParameters) owner)
+                            .reinventServerAnswersPathname = value);
     
     /**
      * Chosen operator
@@ -202,123 +435,36 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";        
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-            case "OP=":
-                operatorToTest = Operator.valueOf(value.toUpperCase());
-                break;
-            case "INPFILE=":
-                inpFileM = value;
-                break;
-            case "OUTFILE=":
-                outFileM = value;
-                break;
-            case "MUTATIONTARGET=":
-            {
-                String[] parts = value.split(",");
-                mutationTarget = new int[parts.length];
-                for (int i=0; i<parts.length; i++)
-                {
-                    mutationTarget[i] = Integer.parseInt(parts[i].trim());
-                }
-                break;
-            }
-            case "APIDONTARGETVERTEX=":
-                idTargetAP = Integer.parseInt(value);
-                break;
-            case "MUTATIONTYPE=":
-                mutationType = MutationType.valueOf(value);
-                break;
-            case "NEWVERTEXMOLID=":
-                idNewVrt = Integer.parseInt(value);
-                break;
-            case "NEWAPID=":
-                idNewAP = Integer.parseInt(value);
-                break;
-            case "WORKDIR=":
-                workDir = value;
-                break;
-            case "INPFILEMALE=":
-                inpFileM = value;
-                break;
-            case "INPFILEFEMALE=":
-    	        inpFileF = value;
-                break;
-            case "VERTEXMALE=":
-            {
-                String[] parts = value.split(",");
-                xoverSrcMale = new int[parts.length];
-                for (int i=0; i<parts.length; i++)
-                {
-                    xoverSrcMale[i] = Integer.parseInt(parts[i].trim());
-                }
-                break;
-            }
-            case "SUBGRAPHENDMALE=":
-            {
-                String[] parts = value.split(",");
-                int[] idList = new int[parts.length];
-                for (int i=0; i<parts.length; i++)
-                {
-                    idList[i] = Integer.parseInt(parts[i].trim());
-                }
-                xoverSubGraphEndMale.add(idList);
-                break;
-            }
-            case "SUBGRAPHENDFEMALE=":
-            {
-                String[] parts = value.split(",");
-                int[] idList = new int[parts.length];
-                for (int i=0; i<parts.length; i++)
-                {
-                    idList[i] = Integer.parseInt(parts[i].trim());
-                }
-                xoverSubGraphEndFemale.add(idList);
-                break;
-            }
-            case "APMALE=":
-                mapid = Integer.parseInt(value);
-                break;
-            case "XOVERTYPE=":
-                xoverType = CrossoverType.valueOf(value);
-                break;
-            case "CROSSOVERTYPE=":
-                xoverType = CrossoverType.valueOf(value);
-                break;
-            case "VERTEXFEMALE=":
-            {
-                String[] parts = value.split(",");
-                xoverSrcFemale = new int[parts.length];
-                for (int i=0; i<parts.length; i++)
-                {
-                    xoverSrcFemale[i] = Integer.parseInt(parts[i].trim());
-                }
-                break;
-            }
-            case "APFEMALE=":
-                fapid = Integer.parseInt(value);
-                break;
-            case "OUTFILEMALE=":
-                outFileM = value;
-                break;
-            case "OUTFILEFEMALE=":
-                outFileF = value;
-                break;
-            case "PRECOMPUTEDREINVENTANSWERFILE=":
-                precomputedReinventAnswerFile = value;
-                break;
-            case "RECORDREINVENTANSWERSTOFILE=":
-                if (value.length() > 0)
-                {
-                    reinventServerAnswersPathname = value;
-                }
-                break;
-            default:
-                 msg = "Keyword " + key + " is not a known TestOperator-"
-                                       + "related keyword. Check input files.";
-                 throw new DENOPTIMException(msg);
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known TestOperator-"
+                    + "related keyword. Check input files.");
         }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static int[] parseIdPath(RunTimeParameters owner, int[] current,
+            String value)
+    {
+        String[] parts = value.split(",");
+        int[] ids = new int[parts.length];
+        for (int i = 0; i < parts.length; i++)
+        {
+            ids[i] = Integer.parseInt(parts[i].trim());
+        }
+        return ids;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<int[]> addSubGraphEnd(RunTimeParameters owner,
+            List<int[]> current, String value)
+    {
+        List<int[]> next = new ArrayList<int[]>(current);
+        next.add(parseIdPath(owner, null, value));
+        return next;
     }
 
 //-----------------------------------------------------------------------------
@@ -375,11 +521,6 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
 
     public void processParameters() throws DENOPTIMException
     {
-        if (!this.containsParameters(ParametersType.GA_PARAMS))
-        {
-            GAParameters gaPars = new GAParameters();
-            setParameters(gaPars);
-        }
         processOtherParameters();
     }
     
@@ -391,30 +532,6 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //----------------------------------------------------------------------------
 

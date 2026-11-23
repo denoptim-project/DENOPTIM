@@ -32,6 +32,7 @@ import denoptim.files.FileFormat;
 import denoptim.graph.rings.RingClosureParameters;
 import denoptim.logging.Monitor;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.MutationType;
 
@@ -43,6 +44,442 @@ import denoptim.utils.MutationType;
  */
 public class GAParameters extends RunTimeParameters
 {
+
+    private static void writeField(RunTimeParameters owner, String field,
+            Object value)
+    {
+        try
+        {
+            java.lang.reflect.Field f = GAParameters.class.getDeclaredField(field);
+            f.setAccessible(true);
+            f.set(owner, value);
+        }
+        catch (ReflectiveOperationException e)
+        {
+            throw new IllegalStateException("Cannot store " + field, e);
+        }
+    }
+
+    private static <T> ParameterKey<T> keyed(String field, String keyword,
+            T defaultValue, ParameterKey.Parser<T> parser)
+    {
+        return ParameterKey.replace(ParametersType.GA_PARAMS, keyword,
+                defaultValue, parser).mirroredBy(
+                        (owner, value) -> writeField(owner, field, value));
+    }
+
+    private static ParameterKey<Integer> gaInt(String field, String keyword,
+            int defaultValue)
+    {
+        return keyed(field, keyword, Integer.valueOf(defaultValue),
+                ParameterKey.integerOrKeep());
+    }
+
+    private static ParameterKey<Double> gaDouble(String field, String keyword,
+            double defaultValue)
+    {
+        return keyed(field, keyword, Double.valueOf(defaultValue),
+                ParameterKey.doubleOrKeep());
+    }
+
+    private static ParameterKey<String> gaString(String field, String keyword,
+            String defaultValue)
+    {
+        return keyed(field, keyword, defaultValue, ParameterKey.stringOrKeep());
+    }
+
+    private static ParameterKey<Boolean> gaYesNo(String field, String keyword,
+            boolean defaultValue, boolean keepOnEmpty)
+    {
+        ParameterKey.Parser<Boolean> parser = keepOnEmpty
+                ? ParameterKey.yesNoOrKeep()
+                : (owner, current, value) -> Boolean.valueOf(
+                        readYesNoTrueFalse(value == null ? "" : value));
+        return keyed(field, keyword, Boolean.valueOf(defaultValue), parser);
+    }
+
+    private static ParameterKey<Boolean> gaFlag(String field, String keyword)
+    {
+        return ParameterKey.flag(ParametersType.GA_PARAMS, keyword).mirroredBy(
+                (owner, value) -> writeField(owner, field, value));
+    }
+
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.GA_PARAMS);
+
+    public static final ParameterKey<Integer> NUM_PARALLEL_TASKS =
+            gaInt("numParallelTasks", "NUMPARALLELTASKS=", 0);
+    public static final ParameterKey<Integer> PARALLELIZATION_SCHEME =
+            keyed("parallelizationScheme", "PARALLELIZATION=", Integer.valueOf(1),
+                    GAParameters::parseParallelization);
+    public static final ParameterKey<Integer> PRECISION_LEVEL =
+            gaInt("precisionLevel", "PRECISIONLEVEL=", 3);
+    public static final ParameterKey<String> UID_FILE_IN =
+            gaString("uidFileIn", "UIDFILEIN=", "");
+    public static final ParameterKey<String> UID_FILE_OUT =
+            gaString("uidFileOut", "UIDFILEOUT=", "");
+    public static final ParameterKey<String> MONITOR_FILE =
+            gaString("monitorFile", "MONITORFILE=", "");
+    public static final ParameterKey<Boolean> RECORD_MATE_SELECTION =
+            gaYesNo("recordMateSelection", "RECORDMATESELECTION=", false, true);
+    public static final ParameterKey<Boolean> DUMP_MONITOR =
+            gaFlag("dumpMonitor", "INTERNAL_DUMP_MONITOR");
+    public static final ParameterKey<Integer> MONITOR_DUMP_STEP =
+            keyed("monitorDumpStep", "MONITORDUMPSTEP=", Integer.valueOf(50),
+                    GAParameters::parseMonitorDumpStep);
+    public static final ParameterKey<Long> SEED =
+            keyed("seed", "RANDOMSEED=", Long.valueOf(0L),
+                    ParameterKey.longOrKeep());
+    public static final ParameterKey<Integer> MAX_TRIES_PER_POP =
+            gaInt("maxTriesPerPop", "MAXTRIESPERPOPULATION=", 25);
+    public static final ParameterKey<Integer> MAX_GENETIC_OP_ATTEMPTS =
+            gaInt("maxGeneticOpAttempts", "MAXGENETICOPSATTEMPTS=", 100);
+    public static final ParameterKey<String> INIT_POPLN_FILE =
+            gaString("initPoplnFile", "INITPOPLNFILE=", "");
+    public static final ParameterKey<String> INIT_MOLS_TO_FRAGMENT_FILE =
+            gaString("initMolsToFragmentFile", "INITMOLSTOFRAGMENTFILE=", null);
+    public static final ParameterKey<Boolean> SORT_ORDER_DECREASING =
+            keyed("sortOrderDecreasing", "SORTBYINCREASINGFITNESS",
+                    Boolean.TRUE,
+                    (owner, current, value) -> Boolean.FALSE);
+    public static final ParameterKey<Boolean> NAN_FITNESS_KILLS_EXPERIMENT =
+            gaFlag("nanFitnessKillsExperiment", "NANFITNESSKILLSEXPERIMENT");
+    public static final ParameterKey<Boolean> USE_LEVEL_BASED_PROB =
+            gaFlag("useLevelBasedProb", "INTERNAL_USE_LEVEL_BASED_PROB");
+    public static final ParameterKey<Double> LVL_GROWTH_MULTIPLIER =
+            keyed("lvlGrowthMultiplier", "LEVELGROWTHMULTIPLIER=",
+                    Double.valueOf(0.5), GAParameters::parseLevelGrowthDouble);
+    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_STEEPNESS =
+            keyed("lvlGrowthSigmaSteepness", "LEVELGROWTHSIGMASTEEPNESS=",
+                    Double.valueOf(1.0), GAParameters::parseLevelGrowthDouble);
+    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_MIDDLE =
+            keyed("lvlGrowthSigmaMiddle", "LEVELGROWTHSIGMAMIDDLE=",
+                    Double.valueOf(2.5), GAParameters::parseLevelGrowthDouble);
+    public static final ParameterKey<Integer> LVL_GROWTH_PROBABILITY_SCHEME =
+            keyed("lvlGrowthProbabilityScheme", "LEVELGROWTHPROBSCHEME=",
+                    Integer.valueOf(0), GAParameters::parseLevelGrowthScheme);
+    public static final ParameterKey<Boolean> USE_MOL_SIZE_BASED_PROB =
+            gaFlag("useMolSizeBasedProb", "INTERNAL_USE_MOL_SIZE_BASED_PROB");
+    public static final ParameterKey<Double> MOL_GROWTH_MULTIPLIER =
+            keyed("molGrowthMultiplier", "MOLGROWTHMULTIPLIER=",
+                    Double.valueOf(0.5), GAParameters::parseMolGrowthDouble);
+    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_STEEPNESS =
+            keyed("molGrowthSigmaSteepness", "MOLGROWTHSIGMASTEEPNESS=",
+                    Double.valueOf(0.2), GAParameters::parseMolGrowthDouble);
+    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_MIDDLE =
+            keyed("molGrowthSigmaMiddle", "MOLGROWTHSIGMAMIDDLE=",
+                    Double.valueOf(25), GAParameters::parseMolGrowthDouble);
+    public static final ParameterKey<Integer> MOL_GROWTH_PROBABILITY_SCHEME =
+            keyed("molGrowthProbabilityScheme", "MOLGROWTHPROBSCHEME=",
+                    Integer.valueOf(2), GAParameters::parseMolGrowthScheme);
+    public static final ParameterKey<Double> CROWDING_MULTIPLIER =
+            gaDouble("crowdingMultiplier", "CROWDMULTIPLIER=", 0.5);
+    public static final ParameterKey<Double> CROWDING_SIGMA_STEEPNESS =
+            gaDouble("crowdingSigmaSteepness", "CROWDSIGMASTEEPNESS=", 1.0);
+    public static final ParameterKey<Double> CROWDING_SIGMA_MIDDLE =
+            gaDouble("crowdingSigmaMiddle", "CROWDSIGMAMIDDLE=", 2.5);
+    public static final ParameterKey<Double> SYMMETRIC_SUB_PROBABILITY =
+            gaDouble("symmetricSubProbability", "SYMMETRYPROBABILITY=", 0.8);
+    public static final ParameterKey<Integer> CROWDING_PROBABILITY_SCHEME =
+            keyed("crowdingProbabilityScheme", "CROWDPROBSCHEME=",
+                    Integer.valueOf(3), GAParameters::parseScheme);
+    public static final ParameterKey<Integer> NUM_GENERATIONS =
+            gaInt("numGenerations", "NUMGENERATIONS=", 100);
+    public static final ParameterKey<Integer> NUM_OF_CHILDREN =
+            gaInt("numOfChildren", "NUMCHILDREN=", 5);
+    public static final ParameterKey<Double> CROSSOVER_WEIGHT =
+            gaDouble("crossoverWeight", "CROSSOVERWEIGHT=", 1.0);
+    public static final ParameterKey<Double> MUTATION_WEIGHT =
+            gaDouble("mutationWeight", "MUTATIONWEIGHT=", 1.0);
+    public static final ParameterKey<Boolean> COUPLE_MUTATION_AND_CROSSOVER =
+            gaYesNo("coupleMutationAndCrossover", "COUPLEMUTATIONTOCROSSOVER=",
+                    false, true);
+    public static final ParameterKey<Boolean> PARENTS_SURVIVE =
+            gaYesNo("parentsSurvive", "PARENTSSURVIVE=", true, true);
+    public static final ParameterKey<List<MutationType>> EXCLUDED_MUTATION_TYPES =
+            ParameterKey.accumulate(ParametersType.GA_PARAMS, "EXCLUDEMUTATIONTYPE=",
+                    java.util.Collections.<MutationType>emptyList(),
+                    GAParameters::parseExcludedMutation).mirroredBy(
+                            (owner, value) -> writeField(owner,
+                                    "excludedMutationTypes", value));
+    public static final ParameterKey<Double> BUILT_ANEW_WEIGHT =
+            gaDouble("builtAnewWeight", "CONSTRUCTIONWEIGHT=", 1.0);
+    public static final ParameterKey<Integer> REPLACEMENT_STRATEGY =
+            keyed("replacementStrategy", "REPLACEMENTSTRATEGY=",
+                    Integer.valueOf(1), GAParameters::parseReplacement);
+    public static final ParameterKey<Integer> POPULATION_SIZE =
+            gaInt("populationSize", "POPULATIONSIZE=", 50);
+    public static final ParameterKey<Integer> NUM_CONV_GEN =
+            gaInt("numConvGen", "NUMCONVGEN=", 5);
+    public static final ParameterKey<Integer> MAX_RINGS_ADDED_BY_MUTATION =
+            gaInt("maxRingsAddedByMutation", "MAXRINGSADDEDBYMUTATION=", 1);
+    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_NON_SCAFF =
+            gaFlag("saveRingSystemsAsTemplatesNonScaff", "KEEPNEWRINGSYSTEMVERTEXES");
+    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_SCAFFOLDS =
+            gaFlag("saveRingSystemsAsTemplatesScaffolds", "KEEPNEWRINGSYSTEMSCAFFOLDS");
+    public static final ParameterKey<Double> SAVE_RING_SYSTEMS_FITNESS_THRESHOLD =
+            gaDouble("saveRingSystemsFitnessThreshold",
+                    "KEEPNEWRINGSYSTEMFITNESSTRSH=", 0.10);
+    public static final ParameterKey<double[]> MULTI_SITE_MUTATION_WEIGHTS =
+            keyed("mutliSiteMutationWeights", "MULTISITEMUTATIONWEIGHTS=",
+                    new double[]{0, 10, 1}, GAParameters::parseMultiSiteWeights);
+    public static final ParameterKey<String> STR_XOVER_SELECTION_MODE =
+            keyed("strXoverSelectionMode", "INTERNAL_XOVER_SELECTION_MODE",
+                    "3", ParameterKey.stringAlways());
+    public static final ParameterKey<Integer> XOVER_SELECTION_MODE =
+            keyed("xoverSelectionMode", "XOVERSELECTIONMODE=", Integer.valueOf(3),
+                    GAParameters::parseXoverSelection);
+    public static final ParameterKey<Integer> SELECTIVE_PRESSURE =
+            gaInt("selectivePressure", "SELECTIVEPRESSURE=", -1);
+    public static final ParameterKey<Integer> MAX_OFFSPRINT_FROM_XOVER =
+            keyed("maxOffsprintFromXover", "NUMOFFSPRINGFROMXOVER=",
+                    Integer.valueOf(1), GAParameters::parseNumOffspring);
+    public static final ParameterKey<Boolean> KEEP_BEST_SIBLING =
+            gaYesNo("keepBestSibling", "KEEPBESTSIBLING=", false, false);
+    public static final ParameterKey<Boolean> MUTATED_GRAPH_FAILED_EVAL_TOLERANT =
+            gaYesNo("mutatedGraphFailedEvalTolerant",
+                    "MUTATEDGRAPHCHECKFAILTOLERANT=", true, false);
+    public static final ParameterKey<Boolean> XOVER_GRAPH_FAILED_EVAL_TOLERANT =
+            gaYesNo("xoverGraphFailedEvalTolerant",
+                    "XOVERGRAPHCHECKFAILTOLERANT=", true, false);
+    public static final ParameterKey<Boolean> MUTATION_FAILURE_TOLERANT =
+            gaYesNo("mutationFailureTolerant", "MUTATIONFAILURETOLERANT=",
+                    true, false);
+    public static final ParameterKey<Boolean> XOVER_FAILURE_TOLERANT =
+            gaYesNo("xoverFailureTolerant", "XOVERFAILURETOLERANT=", true, false);
+    public static final ParameterKey<Boolean> BUILD_ANEW_FAILURE_TOLERANT =
+            gaYesNo("buildAnewFailureTolerant", "BUILDFAILURETOLERANT=",
+                    true, false);
+    public static final ParameterKey<Integer> MAX_XOVERABLE_SUBGRAPH_SIZE =
+            gaInt("maxXOverableSubGraphSize", "MAXXOVERSUBGRAPHSIZE=", 20);
+    public static final ParameterKey<Integer> MAX_COMPATIBLE_VRTX_PAIRS =
+            gaInt("maxCompatibleVrtxPairs", "MAXXOVERCOMPATVRTXPAIRS=", 20);
+    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_COMBINATIONS =
+            gaInt("maxXoverEndPointsCombinations",
+                    "MAXXOVERENDPOINTSCOMBINATIONS=", 50);
+    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_PERMUTATIONS =
+            gaInt("maxXoverEndPointsPermutations",
+                    "MAXXOVERENDPOINTSPERMUTATIONS=", 10);
+    public static final ParameterKey<Integer> MAX_AP_MAPPING_COMBINATIONS =
+            gaInt("maxAPMappingCombinations", "MAXAPMAPPINGCOMBINATIONS=", 250);
+    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_BRIDGES =
+            gaInt("maxAddFusedRingBridges", "MAXADDFUSEDRINGBRIDGES=",
+                    Integer.MAX_VALUE);
+    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_SITES =
+            gaInt("maxAddFusedRingSites", "MAXADDFUSEDRINGSITES=",
+                    Integer.MAX_VALUE);
+    public static final ParameterKey<String> REINVENT_SERVER_HOSTNAME =
+            gaString("reinventServerHostname", "REINVENTSERVERHOSTNAME=",
+                    "localhost");
+    public static final ParameterKey<Integer> REINVENT_SERVER_PORT =
+            gaInt("reinventServerPort", "REINVENTSERVERPORT=", 5973);
+    public static final ParameterKey<String> REINVENT_SERVER_REQUESTS_PATHNAME =
+            gaString("reinventServerRequestsPathname",
+                    "RECORDREINVENTREQUESTSTOFILE=", null);
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_CONSTRUCTION =
+            gaYesNo("useReinventForConstruction", "USEREINVENTFORCONSTRUCTION=",
+                    false, false);
+    public static final ParameterKey<String> REINVENT_DE_NOVO_CONFIG_PATHNAME =
+            gaString("reinventDeNovoConfigPathname", "REINVENTDENOVOCONFIGFILE=",
+                    null);
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_GROWTH =
+            gaYesNo("useReinventForGrowth", "USEREINVENTFORGROWTH=", false, false);
+    public static final ParameterKey<String> REINVENT_GROWTH_CONFIG_PATHNAME =
+            gaString("reinventGrowthConfigPathname", "REINVENTGROWTHCONFIGFILE=",
+                    null);
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_LINKERS =
+            gaYesNo("useReinventForLinkers", "USEREINVENTFORLINKERS=", false,
+                    false);
+    public static final ParameterKey<String> REINVENT_LINKERS_CONFIG_PATHNAME =
+            gaString("reinventLinkersConfigPathname",
+                    "REINVENTLINKERSCONFIGFILE=", null);
+    public static final ParameterKey<Boolean> WRITE_POP_ON_DISK =
+            gaFlag("writePopOnDisk", "WRITEPOPULATIONTOFILE");
+    public static final ParameterKey<String> DATA_DIR =
+            keyed("dataDir", "INTERNAL_DATA_DIR",
+                    System.getProperty("user.dir"), ParameterKey.stringAlways());
+    public static final ParameterKey<String> INTERFACE_DIR =
+            keyed("interfaceDir", "INTERNAL_INTERFACE_DIR", null,
+                    ParameterKey.stringAlways());
+    public static final ParameterKey<String> TIME_STAMP =
+            keyed("timeStamp", "INTERNAL_TIME_STAMP", "NOTIMESTAMP",
+                    ParameterKey.stringAlways());
+
+
+    private static Integer parseParallelization(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        switch (value.toUpperCase())
+        {
+            case "SYNCHRONOUS":
+                return Integer.valueOf(1);
+            case "ASYNCHRONOUS":
+                return Integer.valueOf(2);
+            default:
+                throw new DENOPTIMException("Unknown parallelization scheme.");
+        }
+    }
+
+    private static Integer parseMonitorDumpStep(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        owner.set(DUMP_MONITOR, Boolean.TRUE);
+        return Integer.valueOf(value.trim());
+    }
+
+    private static Double parseLevelGrowthDouble(RunTimeParameters owner,
+            Double current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        owner.set(USE_LEVEL_BASED_PROB, Boolean.TRUE);
+        return Double.valueOf(value.trim());
+    }
+
+    private static Integer parseLevelGrowthScheme(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        owner.set(USE_LEVEL_BASED_PROB, Boolean.TRUE);
+        return Integer.valueOf(convertProbabilityScheme(value));
+    }
+
+    private static Double parseMolGrowthDouble(RunTimeParameters owner,
+            Double current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        owner.set(USE_MOL_SIZE_BASED_PROB, Boolean.TRUE);
+        return Double.valueOf(value.trim());
+    }
+
+    private static Integer parseMolGrowthScheme(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        owner.set(USE_MOL_SIZE_BASED_PROB, Boolean.TRUE);
+        return Integer.valueOf(convertProbabilityScheme(value));
+    }
+
+    private static Integer parseScheme(RunTimeParameters owner, Integer current,
+            String value) throws DENOPTIMException
+    {
+        return Integer.valueOf(convertProbabilityScheme(value));
+    }
+
+    private static List<MutationType> parseExcludedMutation(
+            RunTimeParameters owner, List<MutationType> current, String value)
+            throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        List<MutationType> next = new ArrayList<MutationType>(current);
+        next.add(MutationType.valueOf(value.trim()));
+        return next;
+    }
+
+    private static Integer parseReplacement(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        switch (value.toUpperCase())
+        {
+            case "NONE":
+                return Integer.valueOf(2);
+            case "ELITIST":
+                return Integer.valueOf(1);
+            default:
+                throw new DENOPTIMException("Unknown replacement strategy.");
+        }
+    }
+
+    private static double[] parseMultiSiteWeights(RunTimeParameters owner,
+            double[] current, String value) throws DENOPTIMException
+    {
+        String[] ws = value.split(",|\\s+");
+        List<Double> lst = new ArrayList<Double>();
+        for (String w : ws)
+        {
+            if (!w.trim().equals(""))
+            {
+                lst.add(Double.valueOf(w));
+            }
+        }
+        double[] weights = new double[lst.size()];
+        for (int i = 0; i < lst.size(); i++)
+        {
+            weights[i] = lst.get(i).doubleValue();
+        }
+        return weights;
+    }
+
+    private static Integer parseXoverSelection(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.length() == 0)
+        {
+            return current;
+        }
+        int mode;
+        String label;
+        if (value.compareToIgnoreCase("TS") == 0)
+        {
+            mode = 1;
+            label = "TOURNAMENT";
+        }
+        else if (value.compareToIgnoreCase("RW") == 0)
+        {
+            mode = 2;
+            label = "ROULETTE WHEEL";
+        }
+        else if (value.compareToIgnoreCase("SUS") == 0)
+        {
+            mode = 3;
+            label = "STOCHASTIC UNIVERSAL SAMPLING";
+        }
+        else if (value.compareToIgnoreCase("RANDOM") == 0)
+        {
+            mode = 4;
+            label = "RANDOM";
+        }
+        else
+        {
+            throw new DENOPTIMException("ERROR! String '" + value
+                    + "' cannot be interpreted as a parent selection strategy.");
+        }
+        owner.set(STR_XOVER_SELECTION_MODE, label);
+        return Integer.valueOf(mode);
+    }
+
+    private static Integer parseNumOffspring(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.length() == 0)
+        {
+            return current;
+        }
+        int parsed = Integer.parseInt(value);
+        if (parsed > 2)
+        {
+            throw new DENOPTIMException("ERROR! Can only generate "
+                    + "up to 2 offspring from crossover, but you required "
+                    + parsed);
+        }
+        return Integer.valueOf(parsed);
+    }
+
+
     /**
      * Time stamp identifying this run
      */
@@ -530,6 +967,11 @@ public class GAParameters extends RunTimeParameters
     public GAParameters()
     {
         super(ParametersType.GA_PARAMS);
+        set(EXCLUDED_MUTATION_TYPES, excludedMutationTypes);
+        set(DATA_DIR, dataDir);
+        set(INTERFACE_DIR, interfaceDir);
+        set(TIME_STAMP, timeStamp);
+        set(STR_XOVER_SELECTION_MODE, strXoverSelectionMode);
     }
 
 //------------------------------------------------------------------------------
@@ -638,15 +1080,15 @@ public class GAParameters extends RunTimeParameters
     
     public void setWorkingDirectory(String pathName)
     {
-        dataDir = pathName;
-        monitorFile = dataDir + ".eaMonitor";
-        interfaceDir = pathName + DENOPTIMConstants.FSEP + "interface";
-        
-        logFile = dataDir + ".log";
+        set(DATA_DIR, pathName);
+        set(MONITOR_FILE, pathName + ".eaMonitor");
+        set(INTERFACE_DIR, pathName + DENOPTIMConstants.FSEP + "interface");
 
-        if (uidFileOut.equals(""))
+        logFile = pathName + ".log";
+
+        if (get(UID_FILE_OUT).equals(""))
         {
-            uidFileOut = dataDir + DENOPTIMConstants.FSEP + DEFUIDFILEOUTNAME;
+            set(UID_FILE_OUT, pathName + DENOPTIMConstants.FSEP + DEFUIDFILEOUTNAME);
         }
     }
 
@@ -1056,655 +1498,27 @@ public class GAParameters extends RunTimeParameters
 
     public void interpretKeyword(String key, String value) throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if ("NANFITNESSKILLSEXPERIMENT".equals(key.toUpperCase()))
         {
-            case "VERBOSITY=":
-            {
-                verbosity = Integer.parseInt(value);
-                break;
-            }
-            
-            case "NUMPARALLELTASKS=":
-            {
-                if (value.length() > 0)
-                {
-                    numParallelTasks = Integer.parseInt(value);
-                }
-                break;
-            }
-            
-            case "PARALLELIZATION=":
-            {
-                switch (value.toUpperCase())
-                {
-                    case "SYNCHRONOUS":
-                        parallelizationScheme = 1;
-                        break;
-                    case "ASYNCHRONOUS":
-                        parallelizationScheme = 2;
-                        break;
-                    default:
-                        throw new DENOPTIMException("Unknown parallelization scheme.");
-                }
-                break;
-            }
-        
-            case "PRECISIONLEVEL=":
-            {
-                if (value.length() > 0)
-                {
-                    precisionLevel = Integer.parseInt(value);
-                }
-                break;
-            }
-        
-            case "UIDFILEIN=":
-            {
-                if (value.length() > 0)
-                {
-                    uidFileIn = value;
-                }
-                break;
-            }
-        
-            case "UIDFILEOUT=":
-            {
-                if (value.length() > 0)
-                {
-                    uidFileOut = value;
-                }
-                break;
-            }
-            
-            case "MONITORFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    monitorFile = value;
-                }
-                break;
-            }
-            
-            case "RECORDMATESELECTION=":
-            {
-                if (value.length() > 0)
-                {
-                    recordMateSelection = readYesNoTrueFalse(value);
-                }
-                break;
-            }
-            
-            case "MONITORDUMPSTEP=":
-            {
-                if (value.length() > 0)
-                {
-                    monitorDumpStep = Integer.parseInt(value);
-                    dumpMonitor = true;
-                }
-                break;
-            }
-            
-            case "RANDOMSEED=":
-            {
-                if (value.length() > 0)
-                {
-                    seed = Long.parseLong(value);
-                }
-                break;
-            }
-            
-            case "MAXTRIESPERPOPULATION=":
-            {
-                if (value.length() > 0)
-                    maxTriesPerPop  = Integer.parseInt(value);
-                break;
-            }
-            
-            case "MAXGENETICOPSATTEMPTS=":
-            {
-                if (value.length() > 0)
-                    maxGeneticOpAttempts  = Integer.parseInt(value);
-                break;
-            }
-        
-            case "INITPOPLNFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    initPoplnFile = value;
-                }
-                break;
-            }
-            
-            case "INITMOLSTOFRAGMENTFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    initMolsToFragmentFile = value;
-                }
-                break;
-            }
-        
-            case "SORTBYINCREASINGFITNESS":
-            {
-                sortOrderDecreasing = false;
-                break;
-            }
-            
-            case "NANFITNESSKILLSEXPERIMENT":
-            {
-                nanFitnessKillsExperiment = true;
-            }
-        
-            case "LEVELGROWTHMULTIPLIER=":
-            {
-                if (value.length() > 0)
-                {
-                    lvlGrowthMultiplier = Double.parseDouble(value);
-                    useLevelBasedProb = true;
-                }
-                break;
-            }
-        
-            case "LEVELGROWTHSIGMASTEEPNESS=":
-            {
-                if (value.length() > 0)
-                {
-                    lvlGrowthSigmaSteepness = Double.parseDouble(value);
-                    useLevelBasedProb = true;
-                }
-                break;
-            }
-        
-            case "LEVELGROWTHSIGMAMIDDLE=":
-            {
-                if (value.length() > 0)
-                {
-                    lvlGrowthSigmaMiddle = Double.parseDouble(value);
-                    useLevelBasedProb = true;
-                }
-                break;
-            }
-        
-            case "LEVELGROWTHPROBSCHEME=":
-            {
-                lvlGrowthProbabilityScheme = convertProbabilityScheme(value);
-                useLevelBasedProb = true;
-                break;
-            }
-            
-            case "MOLGROWTHMULTIPLIER=":
-            {
-                if (value.length() > 0)
-                {
-                    molGrowthMultiplier = Double.parseDouble(value);
-                    useMolSizeBasedProb = true;
-                }
-                break;
-            }
-        
-            case "MOLGROWTHSIGMASTEEPNESS=":
-            {
-                if (value.length() > 0)
-                {
-                    molGrowthSigmaSteepness = Double.parseDouble(value);
-                    useMolSizeBasedProb = true;
-                }
-                break;
-            }
-        
-            case "MOLGROWTHSIGMAMIDDLE=":
-            {
-                if (value.length() > 0)
-                {
-                    molGrowthSigmaMiddle = Double.parseDouble(value);
-                    useMolSizeBasedProb = true;
-                }
-                break;
-            }
-        
-            case "MOLGROWTHPROBSCHEME=":
-            {
-                molGrowthProbabilityScheme = convertProbabilityScheme(value);
-                useMolSizeBasedProb = true;
-                break;
-            }
-            
-            case "CROWDMULTIPLIER=":
-            {
-                if (value.length() > 0)
-                {
-                    crowdingMultiplier = Double.parseDouble(value);
-                }
-                break;
-            }
-        
-            case "CROWDSIGMASTEEPNESS=":
-            {
-                if (value.length() > 0)
-                {
-                    crowdingSigmaSteepness = Double.parseDouble(value);
-                }
-                break;
-            }
-        
-            case "CROWDSIGMAMIDDLE=":
-            {
-                if (value.length() > 0)
-                {
-                    crowdingSigmaMiddle = Double.parseDouble(value);
-                }
-                break;
-            }
-            
-            case "SYMMETRYPROBABILITY=":
-            {
-                if (value.length() > 0)
-                {
-                    symmetricSubProbability = Double.parseDouble(value);
-                }
-                break;
-            }
-        
-            case "CROWDPROBSCHEME=":
-            {
-                crowdingProbabilityScheme = convertProbabilityScheme(value);
-                break;
-            }
-        
-            case "NUMGENERATIONS=":
-            {
-                if (value.length() > 0)
-                {
-                    numGenerations = Integer.parseInt(value);
-                }
-                break;
-            }
-        
-            case "NUMCHILDREN=":
-            {
-                if (value.length() > 0)
-                {
-                    numOfChildren = Integer.parseInt(value);
-                }
-                break;
-            }
-        
-            case "CROSSOVERWEIGHT=":
-            {
-                if (value.length() > 0)
-                {
-                    crossoverWeight = Double.parseDouble(value);
-                }
-                break;
-            }
-        
-            case "MUTATIONWEIGHT=":
-            {
-                if (value.length() > 0)
-                {
-                    mutationWeight = Double.parseDouble(value);
-                }
-                break;
-            }
-            
-            case "COUPLEMUTATIONTOCROSSOVER=":
-            {
-                if (value.length() > 0)
-                {
-                    coupleMutationAndCrossover = readYesNoTrueFalse(value);
-                }
-                break;
-            }
-            
-            case "PARENTSSURVIVE=":
-            {
-                if (value.length() > 0)
-                {
-                    parentsSurvive = readYesNoTrueFalse(value);
-                }
-                break;
-            }
-            
-            case "EXCLUDEMUTATIONTYPE=":
-            {
-                if (value.length() > 0)
-                {
-                    excludedMutationTypes.add(MutationType.valueOf(value));
-                }
-                break;
-            }
-            
-            case "CONSTRUCTIONWEIGHT=":
-            {
-                if (value.length() > 0)
-                {
-                    builtAnewWeight = Double.parseDouble(value);
-                }
-                break;
-            }
-            
-            case "REPLACEMENTSTRATEGY=":
-            {
-                switch (value.toUpperCase())
-                {
-                    case "NONE":
-                    	replacementStrategy = 2;
-                        break;
-                    case "ELITIST":
-                        replacementStrategy = 1;
-                        break;
-                    default:
-                        throw new DENOPTIMException("Unknown replacement strategy.");
-                }
-                break;
-            }
-        
-            case "POPULATIONSIZE=":
-            {
-                if (value.length() > 0)
-                {
-                    populationSize = Integer.parseInt(value);
-                }
-                break;
-            }
-        
-            case "NUMCONVGEN=":
-            {
-                if (value.length() > 0)
-                {
-                    numConvGen = Integer.parseInt(value);
-                }
-                break;
-            }
-            
-            case "MAXRINGSADDEDBYMUTATION=":
-            {
-                if (value.length() > 0)
-                {
-                    maxRingsAddedByMutation = Integer.parseInt(value);
-                }
-                break;
-            }
-            
-            case "KEEPNEWRINGSYSTEMVERTEXES":
-            {
-                saveRingSystemsAsTemplatesNonScaff = true;
-                break;
-            }
-            
-            case "KEEPNEWRINGSYSTEMSCAFFOLDS":
-            {
-                saveRingSystemsAsTemplatesScaffolds = true;
-                break;
-            }
-            
-            case "KEEPNEWRINGSYSTEMFITNESSTRSH=":
-            {
-                if (value.length() > 0)
-                {
-                    saveRingSystemsFitnessThreshold = Double.parseDouble(value);
-                }
-                break;
-            }
-            
-            case "MULTISITEMUTATIONWEIGHTS=":
-            {
-                String[] ws = value.split(",|\\s+");
-                List<Double> lst = new ArrayList<Double>();
-                for (String w : ws)
-                {
-                    if (!w.trim().equals(""))
-                        lst.add(Double.parseDouble(w));
-                }
-                mutliSiteMutationWeights = new double[lst.size()];
-                for (int i=0; i<lst.size(); i++)
-                {
-                    mutliSiteMutationWeights[i] = lst.get(i);
-                }
-                break;
-            }
-        
-            case "XOVERSELECTIONMODE=":
-            {
-                if (value.length() > 0)
-                {
-                    xoverSelectionMode = -1;
-                    if (value.compareToIgnoreCase("TS") == 0)
-                    {
-                        xoverSelectionMode = 1;
-                        strXoverSelectionMode = "TOURNAMENT";
-                    } else if (value.compareToIgnoreCase("RW") == 0)
-                    {
-                        xoverSelectionMode = 2;
-                        strXoverSelectionMode = "ROULETTE WHEEL";
-                    } else if (value.compareToIgnoreCase("SUS") == 0)
-                    {
-                        xoverSelectionMode = 3;
-                        strXoverSelectionMode = "STOCHASTIC UNIVERSAL SAMPLING";
-                    } else if (value.compareToIgnoreCase("RANDOM") == 0)
-                    {
-                        xoverSelectionMode = 4;
-                        strXoverSelectionMode = "RANDOM";
-                    } else {
-                        throw new DENOPTIMException("ERROR! String '"
-                                + value + "' cannot be interpreted as a "
-                                + "parent selection strategy.");
-                    }
-                }
-                break;
-            }
-            
-            case "SELECTIVEPRESSURE=":
-            {
-                if (value.length() > 0)
-                {
-                    selectivePressure = Integer.parseInt(value);
-                }
-                break;
-            }
-            
-            
-            case "NUMOFFSPRINGFROMXOVER=":
-            {
-                if (value.length() > 0)
-                {
-                    maxOffsprintFromXover = Integer.parseInt(value);
-                    if (maxOffsprintFromXover>2)
-                        throw new DENOPTIMException("ERROR! Can only generate "
-                                + "up to 2 offspring from crossover, but you "
-                                + "required " + maxOffsprintFromXover);
-                }
-                break;
-            }
-            
-            case "KEEPBESTSIBLING=":
-            {
-                keepBestSibling = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "MUTATEDGRAPHCHECKFAILTOLERANT=":
-            {
-                mutatedGraphFailedEvalTolerant = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "XOVERGRAPHCHECKFAILTOLERANT=":
-            {
-                xoverGraphFailedEvalTolerant = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "MUTATIONFAILURETOLERANT=":
-            {
-                mutationFailureTolerant = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "XOVERFAILURETOLERANT=":
-            {
-                xoverFailureTolerant = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "BUILDFAILURETOLERANT=":
-            {
-                buildAnewFailureTolerant = readYesNoTrueFalse(value);
-                break;
-            }
-            
-            case "MAXXOVERSUBGRAPHSIZE=":
-            {
-                if (value.length() > 0)
-                {
-                    maxXOverableSubGraphSize = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXXOVERCOMPATVRTXPAIRS=":
-            {
-                if (value.length() > 0)
-                {
-                    maxCompatibleVrtxPairs = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXXOVERENDPOINTSCOMBINATIONS=":
-            {
-                if (value.length() > 0)
-                {
-                    maxXoverEndPointsCombinations = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXXOVERENDPOINTSPERMUTATIONS=":
-            {
-                if (value.length() > 0)
-                {
-                    maxXoverEndPointsPermutations = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXAPMAPPINGCOMBINATIONS=":
-            {
-                if (value.length() > 0)
-                {
-                    maxAPMappingCombinations = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXADDFUSEDRINGBRIDGES=":
-            {
-                if (value.length() > 0)
-                {
-                    maxAddFusedRingBridges = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "MAXADDFUSEDRINGSITES=":
-            {
-                if (value.length() > 0)
-                {
-                    maxAddFusedRingSites = Integer.parseInt(value);
-                }
-                break;
-            }
-
-            case "REINVENTSERVERHOSTNAME=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventServerHostname = value;
-                }
-                break;
-            }
-            
-            case "REINVENTSERVERPORT=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventServerPort = Integer.parseInt(value);
-                }
-                break;
-            }
-            
-            case "RECORDREINVENTREQUESTSTOFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventServerRequestsPathname = value;
-                }
-                break;
-            }
-
-            case "USEREINVENTFORCONSTRUCTION=":
-            {
-                useReinventForConstruction = readYesNoTrueFalse(value);
-                break;
-            }
-
-            case "REINVENTDENOVOCONFIGFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventDeNovoConfigPathname = value;
-                }
-                break;
-            }
-
-            case "USEREINVENTFORGROWTH=":
-            {
-                useReinventForGrowth = readYesNoTrueFalse(value);
-                break;
-            }
-
-            case "REINVENTGROWTHCONFIGFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventGrowthConfigPathname = value;
-                }
-                break;
-            }
-
-            case "USEREINVENTFORLINKERS=":
-            {
-                useReinventForLinkers = readYesNoTrueFalse(value);
-                break;
-            }
-
-            case "REINVENTLINKERSCONFIGFILE=":
-            {
-                if (value.length() > 0)
-                {
-                    reinventLinkersConfigPathname = value;
-                }
-                break;
-            }
-
-            case "WRITEPOPULATIONTOFILE":
-            {
-                writePopOnDisk = true;
-                break;
-            }
-            
-            default:
-                msg = "Keyword " + key + " is not a known GeneticAlgorithm-" 
-                        + "related keyword. Check input files.";
-               throw new DENOPTIMException(msg);
+            set(NAN_FITNESS_KILLS_EXPERIMENT, Boolean.TRUE);
+            if (!applyRegisteredKeyword("LEVELGROWTHMULTIPLIER=", value))
+            {
+                throw new DENOPTIMException("Keyword " + key
+                        + " is not a known GeneticAlgorithm-"
+                        + "related keyword. Check input files.");
+            }
+            return;
+        }
+        if (!applyRegisteredKeyword(key, value))
+        {
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known GeneticAlgorithm-"
+                    + "related keyword. Check input files.");
         }
     }
-    
+
 //------------------------------------------------------------------------------
-    
+
     public static int convertProbabilityScheme(String option) 
     		throws DENOPTIMException 
     {
@@ -1744,8 +1558,8 @@ public class GAParameters extends RunTimeParameters
         while (!success)
         {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyyMMddkkmmss");
-            timeStamp = sdf.format(new Date());
-            String str = "RUN" + timeStamp;
+            set(TIME_STAMP, sdf.format(new Date()));
+            String str = "RUN" + get(TIME_STAMP);
             dataDir = cdataDir + DENOPTIMConstants.FSEP + str;
             success = denoptim.files.FileUtils.createDirectory(dataDir);
         }
@@ -1773,7 +1587,7 @@ public class GAParameters extends RunTimeParameters
         if (seed == 0)
         {
             startRandomizer();
-            seed = getRandomSeed();
+            set(SEED, Long.valueOf(getRandomSeed()));
         } else {
             startRandomizer(seed);
         }
@@ -1781,18 +1595,19 @@ public class GAParameters extends RunTimeParameters
         int nproc = Runtime.getRuntime().availableProcessors();
         if (numParallelTasks == 0)
         {
-            numParallelTasks = nproc;
+            set(NUM_PARALLEL_TASKS, Integer.valueOf(nproc));
         }
         
         if (selectivePressure<0)
-            selectivePressure = (int) Math.round(populationSize * 0.2);
+            set(SELECTIVE_PRESSURE, Integer.valueOf(
+                    (int) Math.round(populationSize * 0.2)));
         
         processOtherParameters();
         
         if (containsParameters(ParametersType.RC_PARAMS))
         {
-            RingClosureParameters rcParams = (RingClosureParameters) 
-                    getParameters(ParametersType.RC_PARAMS);
+            RingClosureParameters rcParams = getParameters(
+                    ParametersType.RC_PARAMS);
             if (!rcParams.allowRingClosures())
             {
                 excludedMutationTypes.add(MutationType.ADDRING);
@@ -1814,7 +1629,7 @@ public class GAParameters extends RunTimeParameters
     public void checkParameters() throws DENOPTIMException
     {
         String error = "";
-        //TODO: use something like the following for checking the parameters:
+        //TODO-gg: use something like the following for checking the parameters:
         //ensureIsPositive("GA-NUMOFFSPRING", numOfChildren, "blabla");
         if (numOfChildren <= 0)
         {
@@ -1890,7 +1705,7 @@ public class GAParameters extends RunTimeParameters
                     + "Please, use either of them.";
             throw new DENOPTIMException(error);
         } else if (!useMolSizeBasedProb && !useLevelBasedProb) {
-            useMolSizeBasedProb = true;
+            set(USE_MOL_SIZE_BASED_PROB, Boolean.TRUE);
         }
         checkOtherParameters();
     }
@@ -1903,30 +1718,6 @@ public class GAParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //------------------------------------------------------------------------------
 

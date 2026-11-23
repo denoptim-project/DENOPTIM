@@ -273,8 +273,9 @@ public class EvolutionaryAlgorithm
         }
         initializePopulation(population);
         
-        boolean writeCandsOnDisk = ((FitnessParameters) settings.getParameters(
-                ParametersType.FIT_PARAMS)).writeCandidatesOnDisk();
+        boolean writeCandsOnDisk = settings.getParameter(
+                ParametersType.FIT_PARAMS,
+                FitnessParameters.DONT_WRITE_CANDIDATES_ON_DISK);
         EAUtils.outputPopulationDetails(population, 
                 EAUtils.getPathNameToGenerationDetailsFile(0, settings), 
                 settings, writeCandsOnDisk);
@@ -427,8 +428,10 @@ public class EvolutionaryAlgorithm
             return;
         }
         
-        Monitor mnt = new Monitor("MonitorGen",0,settings.getMonitorFile(),
-                settings.getMonitorDumpStep(), settings.dumpMonitor(),
+        Monitor mnt = new Monitor("MonitorGen",0,
+                settings.getMonitorFile(),
+                settings.getMonitorDumpStep(), 
+                settings.dumpMonitor(),
                 settings.getLogger());
         
         // Screen molecules to be fragmented (these can be very many!)
@@ -442,13 +445,8 @@ public class EvolutionaryAlgorithm
                 if (iterMolsToFragment.getIteratorType().equals(
                         IteratingSMILESReader.class))
                 {
-                    FragmenterParameters frgParams = new FragmenterParameters();
-                    if (settings.containsParameters(ParametersType.FRG_PARAMS))
-                    {
-                        frgParams = (FragmenterParameters) 
-                                settings.getParameters(
-                                        ParametersType.FRG_PARAMS);
-                    }
+                    FragmenterParameters frgParams = settings.getParameters(
+                            ParametersType.FRG_PARAMS);
                     frgParams.setWorkingIn3D(false);
                 }
             } catch (Exception e1)
@@ -679,8 +677,8 @@ public class EvolutionaryAlgorithm
 
         candidate.setGeneration(0);
         
-        if (((FitnessParameters)settings.getParameters(
-                ParametersType.FIT_PARAMS)).checkPreFitnessUID())
+        if (settings.getParameter(ParametersType.FIT_PARAMS,
+                FitnessParameters.CHECK_PRE_FITNESS_UID))
         {
             try
             {
@@ -968,8 +966,8 @@ public class EvolutionaryAlgorithm
                     
                     candidate.setGeneration(genId);
                     
-                    if (((FitnessParameters)settings.getParameters(
-                            ParametersType.FIT_PARAMS)).checkPreFitnessUID())
+                    if (settings.getParameter(ParametersType.FIT_PARAMS,
+                            FitnessParameters.CHECK_PRE_FITNESS_UID))
                     {
                         try
                         {

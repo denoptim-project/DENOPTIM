@@ -21,7 +21,6 @@ package denoptim.programs.mol2graph;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
-import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,10 +30,9 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
 import denoptim.fragmenter.ScaffoldingPolicy;
-import denoptim.fragspace.FragmentSpace;
-import denoptim.fragspace.FragmentSpaceParameters;
 import denoptim.graph.Template.ContractLevel;
 import denoptim.io.DenoptimIO;
+import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.programs.fragmenter.CuttingRule;
 import denoptim.programs.fragmenter.FragmenterParameters;
@@ -47,7 +45,73 @@ import denoptim.programs.fragmenter.FragmenterParameters;
  */
 
 public class Mol2GraphParameters extends RunTimeParameters
-{   
+{
+    /**
+     * File with input molecules.
+     */
+    public static final ParameterKey<String> INPUT_FILE =
+            ParameterKey.<String>replace(ParametersType.M2G_PARAMS,
+                    "INPUTFILE=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((Mol2GraphParameters) owner).inFile = value);
+
+    /**
+     * Molecules loaded from {@link #INPUT_FILE}.
+     */
+    public static final ParameterKey<List<IAtomContainer>> INPUT_MOLECULES =
+            ParameterKey.<List<IAtomContainer>>replace(
+                    ParametersType.M2G_PARAMS, "INTERNAL_INPUT_MOLECULES",
+                    null, (owner, current, value) -> current)
+            .mirroredBy((owner, value) ->
+                    ((Mol2GraphParameters) owner).inMols = value);
+
+    /**
+     * Working directory.
+     */
+    public static final ParameterKey<String> WORK_DIRECTORY =
+            ParameterKey.replace(ParametersType.M2G_PARAMS, "WORKDIR=",
+                    System.getProperty("user.dir"),
+                    (owner, current, value) -> {
+                        owner.setWorkDirectory(value);
+                        return value;
+                    }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
+
+    /**
+     * File with output graphs.
+     */
+    public static final ParameterKey<String> OUTPUT_GRAPHS =
+            ParameterKey.<String>replace(ParametersType.M2G_PARAMS,
+                    "OUTPUTGRAPHS=", null, ParameterKey.stringAlways())
+            .mirroredBy((owner, value) ->
+                    ((Mol2GraphParameters) owner).outGraphsFile = value);
+
+    /**
+     * Format of {@link #OUTPUT_GRAPHS}.
+     */
+    public static final ParameterKey<FileFormat> OUTPUT_GRAPHS_FORMAT =
+            ParameterKey.replace(ParametersType.M2G_PARAMS,
+                    "OUTPUTGRAPHSFORMAT=", FileFormat.GRAPHSDF,
+                    Mol2GraphParameters::parseOutputFormat)
+            .mirroredBy((owner, value) ->
+                    ((Mol2GraphParameters) owner).outGraphsFormat = value);
+
+    /**
+     * Log file.
+     */
+    public static final ParameterKey<String> LOG_FILE =
+            ParameterKey.replace(ParametersType.M2G_PARAMS, "LOGFILE=",
+                    "unset", (owner, current, value) -> {
+                        ((Mol2GraphParameters) owner).logFile = value;
+                        return value;
+                    }).mirroredBy((owner, value) ->
+                            ((Mol2GraphParameters) owner).logFile = value);
+
+    /**
+     * Verbosity of the molecule-to-graph conversion.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.M2G_PARAMS);
+
     /**
      * File with input graphs
      */
@@ -106,9 +170,7 @@ public class Mol2GraphParameters extends RunTimeParameters
     
     public List<CuttingRule> getCuttingRules()
     {
-        ensureFragmenterParams();
-        FragmenterParameters frgParams = (FragmenterParameters) 
-                getParameters(ParametersType.FRG_PARAMS);
+        FragmenterParameters frgParams = getParameters(ParametersType.FRG_PARAMS);
         return frgParams.getCuttingRules();
     }
     
@@ -116,9 +178,7 @@ public class Mol2GraphParameters extends RunTimeParameters
     
     public ScaffoldingPolicy getScaffoldingPolicy()
     {
-        ensureFragmenterParams();
-        FragmenterParameters frgParams = (FragmenterParameters) 
-                getParameters(ParametersType.FRG_PARAMS);
+        FragmenterParameters frgParams = getParameters(ParametersType.FRG_PARAMS);
         return frgParams.getScaffoldingPolicy();
     }
     
@@ -126,9 +186,7 @@ public class Mol2GraphParameters extends RunTimeParameters
     
     public boolean embedRingsInTemplate()
     {
-        ensureFragmenterParams();
-        FragmenterParameters frgParams = (FragmenterParameters) 
-                getParameters(ParametersType.FRG_PARAMS);
+        FragmenterParameters frgParams = getParameters(ParametersType.FRG_PARAMS);
         return frgParams.embedRingsInTemplate();
     }
     
@@ -136,9 +194,7 @@ public class Mol2GraphParameters extends RunTimeParameters
     
     public ContractLevel getEmbeddedRingsContract()
     {
-        ensureFragmenterParams();
-        FragmenterParameters frgParams = (FragmenterParameters) 
-                getParameters(ParametersType.FRG_PARAMS);
+        FragmenterParameters frgParams = getParameters(ParametersType.FRG_PARAMS);
         return frgParams.getEmbeddedRingsContract();
     }
     
@@ -146,41 +202,8 @@ public class Mol2GraphParameters extends RunTimeParameters
     
     public double getLinearAngleLimit()
     {
-        ensureFragmenterParams();
-        FragmenterParameters frgParams = (FragmenterParameters) 
-                getParameters(ParametersType.FRG_PARAMS);
+        FragmenterParameters frgParams = getParameters(ParametersType.FRG_PARAMS);
         return frgParams.getLinearAngleLimit();
-    }
-    
-//-----------------------------------------------------------------------------
-    
-    public FragmentSpace getFragmentSpace()
-    {
-        ensureFragSpaceParams();
-        FragmentSpaceParameters fsParams = (FragmentSpaceParameters) 
-                getParameters(ParametersType.FS_PARAMS);
-        return fsParams.getFragmentSpace();
-    }
-    
-//-----------------------------------------------------------------------------
-    
-    private void ensureFragmenterParams()
-    {
-        if (!containsParameters(ParametersType.FRG_PARAMS))
-        {
-            setParameters(new FragmenterParameters());
-        }
-    }
-    
-//-----------------------------------------------------------------------------
-    
-//TODO-gg replace with better strategy to ensure we have a fragment space defined.
-    private void ensureFragSpaceParams()
-    {
-        if (!containsParameters(ParametersType.FS_PARAMS))
-        {
-            setParameters(new FragmentSpaceParameters());
-        }
     }
     
 //-----------------------------------------------------------------------------
@@ -195,49 +218,27 @@ public class Mol2GraphParameters extends RunTimeParameters
     public void interpretKeyword(String key, String value)
             throws DENOPTIMException
     {
-        String msg = "";
-        switch (key.toUpperCase())
+        if (!applyRegisteredKeyword(key, value))
         {
-            case "INPUTFILE=":
-                inFile = value;
-                break;
-            case "WORKDIR=":
-                workDir = value;
-                break;
-            case "OUTPUTGRAPHS=":
-                outGraphsFile = value;
-                break;
-            case "OUTPUTGRAPHSFORMAT=":
-                switch (value.toUpperCase())
-                {
-                    case "SDF":
-                        outGraphsFormat = FileFormat.GRAPHSDF;
-                        break;
-                    case "JSON":
-                        outGraphsFormat = FileFormat.GRAPHJSON;
-                        break;
-                    default:
-                        outGraphsFormat = FileFormat.valueOf(value.toUpperCase());
-                }
-                break;
-        	case "LOGFILE=":
-        	    logFile = value;
-                break;
-            case "VERBOSITY=":
-                try
-                {
-                    verbosity = Integer.parseInt(value);
-                }
-                catch (Throwable t)
-                {
-                    msg = "Unable to understand value " + key + "'" + value + "'";
-                    throw new DENOPTIMException(msg);
-                }
-                break;
+            throw new DENOPTIMException("Keyword " + key
+                    + " is not a known GraphEditor-"
+                    + "related keyword. Check input files.");
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static FileFormat parseOutputFormat(RunTimeParameters owner,
+            FileFormat current, String value)
+    {
+        switch (value.toUpperCase())
+        {
+            case "SDF":
+                return FileFormat.GRAPHSDF;
+            case "JSON":
+                return FileFormat.GRAPHJSON;
             default:
-                 msg = "Keyword " + key + " is not a known GraphEditor-"
-                                           + "related keyword. Check input files.";
-                throw new DENOPTIMException(msg);
+                return FileFormat.valueOf(value.toUpperCase());
         }
     }
     
@@ -249,30 +250,6 @@ public class Mol2GraphParameters extends RunTimeParameters
      * @return the list of parameters in a string with newline characters as
      * delimiters.
      */
-    public String getPrintedList()
-    {
-        StringBuilder sb = new StringBuilder(1024);
-        sb.append(" " + paramTypeName() + " ").append(NL);
-        for (Field f : this.getClass().getDeclaredFields()) 
-        {
-            try
-            {
-                sb.append(f.getName()).append(" = ").append(
-                            f.get(this)).append(NL);
-            }
-            catch (Throwable t)
-            {
-                sb.append("ERROR! Unable to print " + paramTypeName() 
-                        + " parameters. Cause: " + t);
-                break;
-            }
-        }
-        for (RunTimeParameters otherCollector : otherParameters.values())
-        {
-            sb.append(otherCollector.getPrintedList());
-        }
-        return sb.toString();
-    }
 
 //-----------------------------------------------------------------------------
 
@@ -321,16 +298,14 @@ public class Mol2GraphParameters extends RunTimeParameters
     public void processParameters() throws DENOPTIMException 
     {
         try {
-            inMols = DenoptimIO.readAllAtomContainers(new File(inFile));
+            set(INPUT_MOLECULES, DenoptimIO.readAllAtomContainers(
+                    new File(inFile)));
         } catch (Exception e) {
             throw new DENOPTIMException("Cannot import molecules from '" 
                     + inFile + "'.", e);
         }
         
         processOtherParameters();
-        
-        ensureFragmenterParams();
-        ensureFragSpaceParams();
     }
     
 //-----------------------------------------------------------------------------

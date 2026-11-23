@@ -187,6 +187,56 @@ public class FragmentSpace
 //------------------------------------------------------------------------------
 
     /**
+     * Fills this space from the current contents of {@code src}. Libraries are
+     * new lists that hold the same vertex objects. Path names on the owning
+     * parameters are left unchanged, so a library that has been edited in
+     * memory may diverge from the file it was first read from.
+     * @param src the space whose current libraries and maps are copied
+     */
+    void copyContentFrom(FragmentSpace src)
+    {
+        List<Vertex> scaffolds = src.scaffoldLib == null
+                ? new ArrayList<Vertex>()
+                : new ArrayList<Vertex>(src.scaffoldLib);
+        List<Vertex> fragments = src.fragmentLib == null
+                ? new ArrayList<Vertex>()
+                : new ArrayList<Vertex>(src.fragmentLib);
+        List<Vertex> capping = src.cappingLib == null
+                ? new ArrayList<Vertex>()
+                : new ArrayList<Vertex>(src.cappingLib);
+        Map<APClass, APClass> cappingRules = src.cappingMap == null
+                ? null : new HashMap<APClass, APClass>(src.cappingMap);
+        Set<APClass> forbidden = src.forbiddenEndList == null
+                ? null : new HashSet<APClass>(src.forbiddenEndList);
+        Map<APClass, Double> symmetry = src.symmConstraints == null
+                ? null : new HashMap<APClass, Double>(src.symmConstraints);
+        define(scaffolds, fragments, capping, copyClassMap(src.apClassCompatibilityMatrix),
+                cappingRules, forbidden, copyClassMap(src.rcCompatMap), symmetry);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Map<APClass, List<APClass>> copyClassMap(
+            Map<APClass, List<APClass>> src)
+    {
+        if (src == null)
+        {
+            return null;
+        }
+        Map<APClass, List<APClass>> copy =
+                new HashMap<APClass, List<APClass>>();
+        for (Map.Entry<APClass, List<APClass>> entry : src.entrySet())
+        {
+            List<APClass> values = entry.getValue() == null
+                    ? null : new ArrayList<APClass>(entry.getValue());
+            copy.put(entry.getKey(), values);
+        }
+        return copy;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
      * Change the content of the fragment space according to the given parameters.
      * 
      * @param scaffLib library of fragments used to start the construction of
@@ -205,7 +255,6 @@ public class FragmentSpace
      *                 be left unused neither capped.
      * @param rcCpMap  the APClass compatibility matrix for ring closures.
      * @param symCntrMap map of symmetry probability constraints.
-     * @throws DENOPTIMException
      */
     void define(
             List<Vertex> scaffLib,

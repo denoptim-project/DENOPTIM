@@ -102,12 +102,8 @@ public class MultiMolecularModelBuilder
                   + " #atoms: " + mol.getIAtomContainer().getAtomCount());
         
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
 
         // Evaluate source of isomerism
         // 1: Attempt Ring Closures 
@@ -282,14 +278,14 @@ public class MultiMolecularModelBuilder
         // Collect rotatable bonds defined by fragment-fragment connections
         List<ObjectPair> rotBonds = RotationalSpaceUtils
                 .defineRotatableBonds(reorderedMol,
-                        ((FragmentSpaceParameters) settings.getParameters(
-                                ParametersType.FS_PARAMS)).getRotSpaceDefFile(),
+                        settings.getParameter(ParametersType.FS_PARAMS,
+                                FragmentSpaceParameters.ROT_SPACE_FILE),
                         true, true, settings.getLogger());
 
         //Apply constraints, if any
         RotationalSpaceUtils.processConstrainedRotatableBonds(reorderedMol, 
-            rotBonds, ((FragmentSpaceParameters) settings.getParameters(
-                ParametersType.FS_PARAMS)).getRotConstraintDefFile(), logger);
+            rotBonds, settings.getParameter(ParametersType.FS_PARAMS,
+                    FragmentSpaceParameters.ROT_CONSTRAINTS_FILE), logger);
         
         logger.log(Level.FINE, "Rotatable bonds: "+rotBonds);
         if (logger.isLoggable(Level.FINEST))

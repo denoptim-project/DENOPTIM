@@ -830,12 +830,8 @@ public class GraphOperations
 
         DGraph graph = vertex.getGraphOwner();
 
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
 
         // Define the warheads: the subgraphs to be linked by the linker
         AttachmentPoint parentSubgraphApToLinker = linkerApToParent.getLinkedAP();
@@ -1193,12 +1189,8 @@ public class GraphOperations
             }
         }
 
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
             
         DGraph graph = edge.getSrcAP().getOwner().getGraphOwner();
         int initialNumberOfFragments = graph.getVertexCount();
@@ -1490,12 +1482,8 @@ public class GraphOperations
                     throws DENOPTIMException
     {
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
         Randomizer rng = settings.getRandomizer();
         
         // First of all we remove capping groups in the graph
@@ -1715,12 +1703,8 @@ public class GraphOperations
                     throws DENOPTIMException
     {
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
         
         Randomizer rng = settings.getRandomizer();
         
@@ -2055,12 +2039,8 @@ public class GraphOperations
         GAParameters settings) 
                        throws DENOPTIMException
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
 
         DGraph graph = curVrtx.getGraphOwner();
         int initialNumberOfFragments = graph.getVertexCount();
@@ -2180,18 +2160,10 @@ public class GraphOperations
                        throws DENOPTIMException
     {
         // get settings //TODO: this should happen inside RunTimeParameters
-        RingClosureParameters rcParams = new RingClosureParameters();
-        if (settings.containsParameters(ParametersType.RC_PARAMS))
-        {
-            rcParams = (RingClosureParameters)settings.getParameters(
-                    ParametersType.RC_PARAMS);
-        }
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        RingClosureParameters rcParams = settings.getParameters(
+                ParametersType.RC_PARAMS);
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         int maxHeavyAtoms = fsParams.getMaxHeavyAtom();
 
         DGraph molGraph = curVrtx.getGraphOwner();
@@ -2577,12 +2549,8 @@ public class GraphOperations
                     throws DENOPTIMException
     {
         boolean res = false;
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
 
         // Get candidate fragments
         List<FragForClosabChains> lscFfCc = getFragmentForClosableChain(
@@ -3256,12 +3224,8 @@ public class GraphOperations
                     throws DENOPTIMException
     {
         // TODO: benefir for embedding of parameters in GAParameters
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         
         DGraph graph = vertex.getGraphOwner();
         if (graph == null)

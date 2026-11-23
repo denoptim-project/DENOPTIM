@@ -1,0 +1,160 @@
+/*
+ *   DENOPTIM
+ *   Copyright (C) 2019 Marco Foscato <marco.foscato@uib.no>
+ * 
+ *   This program is free software: you can redistribute it and/or modify
+ *   it under the terms of the GNU Affero General Public License as published
+ *   by the Free Software Foundation, either version 3 of the License, or
+ *   (at your option) any later version.
+ *
+ *   This program is distributed in the hope that it will be useful,
+ *   but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *   GNU Affero General Public License for more details.
+ *
+ *   You should have received a copy of the GNU Affero General Public License
+ *   along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+
+package denoptim.programs;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Collections;
+
+import org.junit.jupiter.api.Test;
+
+import denoptim.fragspace.FragmentSpace;
+import denoptim.fragspace.FragmentSpaceParameters;
+import denoptim.graph.Fragment;
+import denoptim.graph.Vertex.BBType;
+import denoptim.programs.RunTimeParameters.ParametersType;
+import denoptim.programs.combinatorial.CEBLParameters;
+import denoptim.programs.denovo.GAParameters;
+import denoptim.programs.genetweeker.GeneOpsRunnerParameters;
+import denoptim.utils.Randomizer;
+
+
+/**
+ * Behavior of the parameter tree: defaults, explicit groups, and copies.
+ * 
+ * @author Marco Foscato
+ */
+
+public class RunTimeParametersTest
+{
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testGetParametersMaterializesOneGroup()
+    {
+        GAParameters settings = new GAParameters();
+
+        assertFalse(settings.containsParameters(ParametersType.FS_PARAMS));
+
+        FragmentSpaceParameters first = settings.getParameters(
+                ParametersType.FS_PARAMS);
+        FragmentSpaceParameters second = settings.getParameters(
+                ParametersType.FS_PARAMS);
+
+        assertSame(first, second);
+        assertSame(first.getFragmentSpace(), settings.getFragmentSpace());
+        assertFalse(settings.containsParameters(ParametersType.FS_PARAMS));
+
+        settings.setParameters(first);
+        assertTrue(settings.containsParameters(ParametersType.FS_PARAMS));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testRotSpaceFileDefaultsAndParses() throws Exception
+    {
+        GAParameters settings = new GAParameters();
+
+        assertEquals("", settings.getParameter(ParametersType.FS_PARAMS,
+                FragmentSpaceParameters.ROT_SPACE_FILE));
+        assertFalse(settings.containsParameters(ParametersType.FS_PARAMS));
+
+        settings.readParameterLine("FS-ROTBONDSDEFFILE=/tmp/rot.def");
+
+        assertEquals("/tmp/rot.def", settings.getParameter(
+                ParametersType.FS_PARAMS, FragmentSpaceParameters.ROT_SPACE_FILE));
+        assertTrue(settings.containsParameters(ParametersType.FS_PARAMS));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testCopyKeepsEditedLibraryAndIsolatesAppends()
+    {
+        FragmentSpaceParameters source = new FragmentSpaceParameters();
+        source.set(FragmentSpaceParameters.FRAGMENT_LIB_FILE,
+                "does-not-exist.sdf");
+        Fragment kept = new Fragment();
+        source.getFragmentSpace().setFragmentLibrary(
+                Collections.singletonList(kept));
+
+        FragmentSpaceParameters copy =
+                (FragmentSpaceParameters) source.copy();
+        FragmentSpace copiedSpace = copy.getFragmentSpace();
+
+        assertEquals("does-not-exist.sdf", copy.getFragmentLibFile());
+        assertEquals(1, copiedSpace.getFragmentLibrary().size());
+        assertSame(kept, copiedSpace.getFragmentLibrary().get(0));
+        assertFalse(copiedSpace.getFragmentLibrary()
+                == source.getFragmentSpace().getFragmentLibrary());
+
+        Fragment added = new Fragment();
+        copiedSpace.appendVertexToLibrary(added, BBType.FRAGMENT,
+                copiedSpace.getFragmentLibrary());
+
+        assertEquals(1, source.getFragmentSpace().getFragmentLibrary().size());
+        assertEquals(2, copiedSpace.getFragmentLibrary().size());
+        assertSame(added, copiedSpace.getFragmentLibrary().get(1));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testCeblFitnessFlagFollowsExplicitGroup() throws Exception
+    {
+        CEBLParameters bare = new CEBLParameters();
+        bare.checkParameters();
+        assertFalse(bare.submitFitnessTask());
+        assertNotNull(bare.getParameters(ParametersType.FIT_PARAMS));
+
+        CEBLParameters withFitness = new CEBLParameters();
+        withFitness.readParameterLine("FP-MAKEPICTURES");
+        withFitness.checkParameters();
+        assertTrue(withFitness.submitFitnessTask());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testBackEdgeSharesRandomizerOnce()
+    {
+        GeneOpsRunnerParameters settings = new GeneOpsRunnerParameters();
+        GAParameters gaParams = settings.getParameters(ParametersType.GA_PARAMS);
+        gaParams.setParameters(settings);
+
+        Randomizer created = gaParams.getRandomizer();
+
+        assertSame(created, settings.getRandomizer());
+        assertSame(created, gaParams.getRandomizer());
+        assertNotNull(gaParams.getPrintedList());
+
+        GAParameters copied = (GAParameters) gaParams.copy();
+        assertSame(created, copied.getRandomizer());
+        assertSame(copied, copied.getParameters(ParametersType.GO_PARAMS)
+                .getParameters(ParametersType.GA_PARAMS));
+    }
+
+//------------------------------------------------------------------------------
+
+}

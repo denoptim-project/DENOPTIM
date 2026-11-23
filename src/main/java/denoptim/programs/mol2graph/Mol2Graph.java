@@ -66,12 +66,8 @@ public class Mol2Graph extends ProgramTask
         m2gParams.processParameters();
         m2gParams.startProgramSpecificLogger(loggerIdentifier, false); //to STDOUT
         
-        FragmenterParameters frgParams = new FragmenterParameters();
-        if (m2gParams.containsParameters(ParametersType.FRG_PARAMS))
-        {
-            frgParams = (FragmenterParameters) m2gParams.getParameters(
-                    ParametersType.FRG_PARAMS);
-        }
+        FragmenterParameters frgParams = m2gParams.getParameters(
+                ParametersType.FRG_PARAMS);
         if (m2gParams.containsParameters(ParametersType.FS_PARAMS))
         {
             frgParams.setParameters(m2gParams.getParameters(

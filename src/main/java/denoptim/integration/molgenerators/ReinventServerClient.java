@@ -635,20 +635,12 @@ public class ReinventServerClient
         */
 
         //TODO-gg move to GAParameters
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (gaSettings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters) gaSettings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = gaSettings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
         
-        FragmenterParameters frgParams = new FragmenterParameters();
-        if (gaSettings.containsParameters(ParametersType.FRG_PARAMS))
-        {
-            frgParams = (FragmenterParameters) gaSettings.getParameters(
-                    ParametersType.FRG_PARAMS);
-        }
+        FragmenterParameters frgParams = gaSettings.getParameters(
+                ParametersType.FRG_PARAMS);
 
         DGraph graph = null;
         if (templateGraphs == null)
@@ -1409,12 +1401,8 @@ public class ReinventServerClient
      */
     public Map<String, List<DGraph>> getSMILESToDGraphMapForScaffolds(GAParameters settings)
     {
-        FragmentSpaceParameters fsParams = new FragmentSpaceParameters();
-        if (settings.containsParameters(ParametersType.FS_PARAMS))
-        {
-            fsParams = (FragmentSpaceParameters)settings.getParameters(
-                    ParametersType.FS_PARAMS);
-        }
+        FragmentSpaceParameters fsParams = settings.getParameters(
+                ParametersType.FS_PARAMS);
         FragmentSpace fragSpace = fsParams.getFragmentSpace();
 
         Map<String, List<DGraph>> smilesDGraphMap = new HashMap<String, List<DGraph>>();
