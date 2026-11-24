@@ -136,17 +136,6 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     ((GraphListsHandlerParameters) owner).outGraphsFormat = value);
 
     /**
-     * Log file.
-     */
-    public static final ParameterKey<String> LOG_FILE =
-            ParameterKey.replace(ParametersType.GLH_PARAMS, "LOGFILE=",
-                    "unset", (owner, current, value) -> {
-                        ((GraphListsHandlerParameters) owner).logFile = value;
-                        return value;
-                    }).mirroredBy((owner, value) ->
-                            ((GraphListsHandlerParameters) owner).logFile = value);
-
-    /**
      * Verbosity of the graph-list handler.
      */
     public static final ParameterKey<Integer> VERBOSITY =

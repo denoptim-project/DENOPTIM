@@ -130,17 +130,6 @@ public class Mol2GraphParameters extends RunTimeParameters
     }
 
     /**
-     * Log file.
-     */
-    public static final ParameterKey<String> LOG_FILE =
-            ParameterKey.replace(ParametersType.M2G_PARAMS, "LOGFILE=",
-                    "unset", (owner, current, value) -> {
-                        ((Mol2GraphParameters) owner).logFile = value;
-                        return value;
-                    }).mirroredBy((owner, value) ->
-                            ((Mol2GraphParameters) owner).logFile = value);
-
-    /**
      * Verbosity of the molecule-to-graph conversion.
      */
     public static final ParameterKey<Integer> VERBOSITY =

@@ -186,17 +186,6 @@ public class GraphEdParameters extends RunTimeParameters
     }
 
     /**
-     * Log file.
-     */
-    public static final ParameterKey<String> LOG_FILE =
-            ParameterKey.replace(ParametersType.GE_PARAMS, "LOGFILE=", "unset",
-                    (owner, current, value) -> {
-                        ((GraphEdParameters) owner).logFile = value;
-                        return value;
-                    }).mirroredBy((owner, value) ->
-                            ((GraphEdParameters) owner).logFile = value);
-
-    /**
      * Verbosity of the graph editor.
      */
     public static final ParameterKey<Integer> VERBOSITY =

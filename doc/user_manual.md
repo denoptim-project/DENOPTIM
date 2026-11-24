@@ -494,6 +494,7 @@ The following tables list all the keywords grouped according to the main functio
 |`FS-RCCompMatrixFile`|Specifies the pathname of the file containing the compatibility matrix for ring closures.|
 |`FS-RotBondsDefFile`| Specifies the pathname of the file containing the definition of the rotatable bonds by SMARTS.|
 |`FS-RotConstrDefFile`| Specifies the pathname of the file defining the constraints to apply on the rotatable bonds. The files should contain one rule per line, where each rule has the syntax "name  SMARTS value" where "name" is a simple identifier used for logging purposes, "SMARTS" must be a SMARTS matching an ordered list of 4 atoms, which are the atoms identifying the dihedral to be constrained, and "value" is a double with numerical value to be assigned to the dihedral.|
+|`FS-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
 |__Graph filtering criteria__||
 |`FS-MaxHeavyAtom`| Specifies the maximum number of heavy (non-hydrogen) atoms for a candidate.|
 |`FS-MaxMW`| Specifies the maximum molecular weight accepted for a candidate.|
@@ -537,7 +538,10 @@ The following tables list all the keywords grouped according to the main functio
 |`RC-MaxDotProd`| Specifies the maximum value that is considered acceptable for the dot product of the AP-vectors at the two end of a closing chain.|
 |`RC-DistanceToleranceFactor`| Specifies the absolute normal deviation of the ideal value (a value between 0.0 and 1.0) that is considered acceptable for distances when evaluating the 3D ring closability of a conformation.|
 |`RC-ExtraDistanceToleranceFactor`| Specifies the factor multiplying the tolerance for inter-atomic distances when evaluating the closability of a chain by a discrete (vs. continuous) exploration of torsional space.|
-
+|__Chelate formation (Experimental)__||
+|`RC-BuildChelatesMode`| Activates procedures that favor formation of chelates. No value needed. Default is off. Also turned on when `RC-OrphanAPClass` is read.|
+|`RC-OrphanAPClass`| Adds one metal-coordinating attachment-point class and turns chelate building on. Repeat the keyword to add more than one class.|
+|`RC-SelectFragmentsFromClosableChains`| Biases fragment selection toward chains that can close a ring. No value needed. Default is off.|
 
 
 ## GA Runner
@@ -559,10 +563,11 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-NumConvGen`| Specifies the number of identical generations before convergence is reached.|
 |`GA-MaxTriesPerPopulation`| Controls the maximum number of attempts to build a new graph, so that the maximum number of attempts to build a new graph is given by the size of the population, times the factor given by the `GA-MaxTriesPerPopulation` keyword.|
 |`GA-MaxGeneticOpsAttempts`| Controls the maximum number of attempts to perform a genetic operation such as crossover or mutation.|
-|`GA-GrowthProbScheme`| Specifies the growth probability scheme. Acceptable values are: `EXP_DIFF`, `TANH`, `SIGMA`, and `UNRESTRICTED`.See Genetic Operations.|
+|`GA-LevelGrowthProbScheme`| Specifies the graph level-based growth probability scheme. Acceptable values are `EXP_DIFF` (default), `TANH`, `SIGMA`, and `UNRESTRICTED`. Reading this keyword turns level-based growth probability on. See Genetic Operations.|
 |`GA-LevelGrowthMultiplier`| Specifies the value of the factor λ used in graph level-based growth probability schemes `EXP_DIFF`, and `TANH`.|
 |`GA-LevelGrowthSigmaSteepness`| Specifies the value of parameter σ1 used in graph level-based growth probability scheme `SIGMA`.|
 |`GA-LevelGrowthSigmaMiddle`| Specifies the value of parameter σ2 used in graph level-based growth probability scheme `SIGMA`.|
+|`GA-MolGrowthProbScheme`| Specifies the molecular-size growth probability scheme. Acceptable values are `EXP_DIFF`, `TANH`, `SIGMA` (default), and `UNRESTRICTED`. Reading this keyword turns molecular-size growth probability on. See Genetic Operations.|
 |`GA-MolGrowthMultiplier`| Specifies the value of the factor λ used in graph molecular size-based growth probability schemes `EXP_DIFF`, and `TANH`.|
 |`GA-MolGrowthSigmaSteepness`| Specifies the value of parameter σ1 used in graph molecular size-based growth probability scheme `SIGMA`.|
 |`GA-MolGrowthSigmaMiddle`| Specifies the value of parameter σ2 used in graph molecular size-based growth probability scheme `SIGMA`.|
@@ -579,6 +584,7 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-KeepBestSibling`| Use `true` to require that only the best of two sibling produced by a single crossover operation enters the population.|
 |`GA-MutationWeight`| Specifies the relative weight of mutation when generating new candidate population members.|
 |`GA-MultiSiteMutationWeights`| Specifies the relative weight of multi-site mutations, i.e., mutations operations that involve multiple and independent mutations on a single graph. Since each mutation is completely independent, even a previously mutated site can be mutated again. Therefore, this can be seen an a multiple iteration mutation. A graph can be modified, for example, first by the addition of a link, and then by the change of a branch completely unrelated to the first addition. This would be referred as a two-sites mutation.<br><br>Provide values in a comma- or space-separated list. The first value is the weight of one-site mutation, the second the weight of two-sites mutation, and so on. The number of values given as argument determines the maximum number mutation iterations that can a single graph mutation operation perform. For example,<br><br>`GA-MultiSiteMutationWeights=10, 1`<br><br>enables up to two-sites mutation and with a weight that is 1/10 of the single-site mutation.|
+|`GA-ExcludeMutationType`| Specifies a single type of mutation to be excluded. Available mutation types are: `DELETE`, `EXTEND`, `CHANGEBRANCH`, `CHANGELINK`, `ADDLINK`, `ADDRING`, `ADDFUSEDRING`, `DELETELINK`, and `DELETECHAIN`. This keyword can be used multiple times to exclude more than one type of mutation.|
 |`GA-MaxRingsAddedByMutation`| Specifies the number of chords that a single mutation event is allows to form, i.e., the number of fundamental rings that can be closed in a ring by a single rings-adding mutation event. Default is 1.|
 |`GA-CoupleMutationToCrossover`| Use `true` to require that mutation is performed only following crossover and with a frequency controlled by the relation between mutation and crossover weights. Use `false` to allow mutation to operate on population members irrespectively on crossover. Default is `false`.|
 |`GA-ConstructionWeight`| Specifies the relative weight of construction from scratch when generating new candidate population members.|
@@ -594,6 +600,24 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-MaxAPMappingCombinations`| Specifies the maximum number of attachment-point mapping combinations considered when searching for a valid AP-AP mapping (e.g., during crossover involving templates). Default is 250.|
 |`GA-MaxAddFusedRingBridges`| Specifies the maximum number of distinct bridge candidates considered in a single `ADDFUSEDRING` mutation. When more usable bridges are found, a random subset of this size is retained (using the GA random seed) before ring-size biasing. Does not change the relative weight of the `ADDFUSEDRING` mutation type. Default is unlimited (`Integer.MAX_VALUE`).|
 |`GA-MaxAddFusedRingSites`| Specifies the maximum number of ring-fusion site combinations considered when performing or locating sites for `ADDFUSEDRING`. When more sites are found, a random subset of this size is retained (using the GA random seed) before ring-size biasing. Default is unlimited (`Integer.MAX_VALUE`).|
+|`GA-NanFitnessKillsExperiment`| Stops the evolutionary experiment when a candidate is given a NaN fitness. No value needed. Default is off.|
+|`GA-MutatedGraphCheckFailTolerant`| Use `true` (default) to ignore a mutated graph when generation of its SMILES, InChI, or molecular representation fails. Use `false` to treat that failure as fatal.|
+|`GA-XoverGraphCheckFailTolerant`| Use `true` (default) to ignore a crossover product when generation of its SMILES, InChI, or molecular representation fails. Use `false` to treat that failure as fatal.|
+|`GA-MutationFailureTolerant`| Use `true` (default) to ignore an exception raised by a mutation and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
+|`GA-XoverFailureTolerant`| Use `true` (default) to ignore an exception raised by a crossover and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
+|`GA-BuildFailureTolerant`| Use `true` (default) to ignore an exception raised while constructing a graph from scratch and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
+|`GA-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
+|__Reinvent Integration__||
+|`GA-ReinventServerHostName`| Hostname of the Reinvent server used for construction, growth, or linker substitution. Default is `localhost`.|
+|`GA-ReinventServerPort`| Port of the Reinvent server. Default is 5973.|
+|`GA-UseReinventForConstruction`| Use `true` to build the initial population with the Reinvent de novo engine. Default is `false`. The engine configuration is `GA-ReinventDeNovoConfigFile`.|
+|`GA-ReinventDeNovoConfigFile`| Pathname of the configuration file for the Reinvent de novo engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4)).|
+|`GA-UseReinventForGrowth`| Use `true` to extend graphs with the Reinvent growth engine. Default is `false`. The engine configuration is `GA-ReinventGrowthConfigFile`.|
+|`GA-ReinventGrowthConfigFile`| Pathname of the configuration file for the Reinvent growth engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
+|`GA-UseReinventForLinkers`| Use `true` to replace linkers with the Reinvent linker engine. Default is `false`. The engine configuration is `GA-ReinventLinkersConfigFile`.|
+|`GA-ReinventLinkersConfigFile`| Pathname of the configuration file for the Reinvent linker engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
+|`GA-ReinventSmilesTo3DEngine`| Engine that converts Reinvent SMILES into a 3D model. Acceptable values are `RDKIT` (default), `CDK`, and `CACTVS`. `CACTVS` calls the NCI Chemical Identifier Resolver and needs a network connection.|
+|`GA-RecordReinventRequestsToFile`| Pathname of a file where requests sent to the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
 |__Interface__||
 |`GA-InitMolsToFragmentFile`| Specifies the pathname of a file containing molecules to be considered individuals for the initial population. Each molecule is converted to a candidate by fragmentation and assembling of a DENOPTIM's graph representation. The candidate is then sent to the fitness provider. Note that the graph's first vertex, i.e., the scaffold is assigned on-the-fly according to the `FRG-ScaffoldingPolicy`. See also `FRG-EmbedRingsInTemplates` and `FRG-RingEmbeddingContract`. If the number of molecules is lower than the size of the populationDENOPTIM will create additional individuals.|
 |`GA-InitPoplnFile`| Specifies the pathname of a file (can be an SDF file or a text file where each line containing the pathname to a single-molecule SDF file) containing previously evaluated individuals to be added to the initial population. If the number of individuals is lower than the specified population side, DENOPTIM will create additional individuals.|
@@ -618,6 +642,8 @@ The following tables list all the keywords grouped according to the main functio
 |`3DB-OutSDF`| Specifies the pathname of the output SDF file that will contain the generated conformation. __[REQUIRED]__|
 |`3DB-KeepDummyAtoms`| Dummy atoms are used to handle linearities and multi-hapto bonds. By default all dummy atoms are removed before returning the final structure. This keyword prevents removal of the dummy atoms. No value needed.|
 |`3DB-Verbosity`| Specifies the verbosity level and an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity.|
+|`3DB-AtomOrderingScheme`| Criterion used to reorder atom lists. Use `1` (default) to finish one branch before the next, or `2` to finish one layer before the next.|
+|`3DB-Debug`| Turns debug output on. Any text after `=`, including an empty value, stores true. Default is off.|
 |__RCO Service__||
 |`3DB-RCOServerHostName`| Specifies a custom hostname for the ring-closing molecular modeling service (see [RingClosingMM](https://github.com/denoptim-project/RingClosingMM)). By default we use `localhost`.|
 |`3DB-RCOServerPort`| Specifies a custom port for the ring-closing molecular modeling service  (see [RingClosingMM](https://github.com/denoptim-project/RingClosingMM)). By default we use port 5972.|
@@ -664,7 +690,9 @@ The following tables list all the keywords grouped according to the main functio
 | Keyword | Description |
 | :------- | :----------- |
 |__General__  ||
+|`FR-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
 |`FP-No3dTreeModel`| Prevents reporting candidates using a three-dimensional molecular model that is built by aligning each building block to the attachment point vector of its parent building block. Such "three-dimensional tree" (3d-tree) structure is not refined in any way, and is only meant to provide a somewhat preliminary geometry to be further refined. Using this keyword prevents the generation of such 3d-trees, and makes denoptim build a molecular model that uses original Cartesian coordinates of the building blocks as provided in the libraries of scaffolds, fragments and capping groups.|
+|`FP-CheckUIDBeforeFitness`| Use `true` (default) to reject a candidate whose molecular unique identifier was already seen, before calling the fitness provider. Use `false` to skip that check.|
 |__Internal Fitness Provider__||
 |`FP-Equation`| Specifies the expression to be used for calculation of the fitness value from available descriptors (i.e., from CDK library). Descriptor values, i.e., variables, and numerical constants can be combined using operators such as +, -, *, /, % (Modulo/remainder), and parenthesis. The expression must start with `${` and end with `}`. For example,<br><br>    ${0.23*nBase - 1.1*naAromAtom + myVariable}<br><br>is a valid expression where `nBase` and `naAromAtom` are the names of molecular descriptors implemented in the CDK library, and `myVariable` is the name of a user-defined variable. The latter is defined by means of a `FP-DescriptorSpecs` keyword, see below.|
 |`FP-DescriptorSpecs`| Defines a custom descriptors and variable to be used in the expression for the calculation of the fitness value. Examples of custom variables are atom-specific descriptors that are calculated only on a user-defined subset of atoms. To define such atom-specific descriptors use this syntax:<br><br>  ${atomSpecific('&lt;variableName&gt;','&lt;descriptor_name&gt;','&lt;SMARTS&gt;')} <br><br>where: <br> *   `<variableName>` is a string (without spaces) that identifies the custom descriptor in the expression of the fitness given by the `FP-Equation` keyword,<br> *   `<descriptor_name>`, is the name of the descriptor in the CDK implementation, <br> *   `<SMARTS>` is a SMARTS string that specifies which atoms will contribute. If the SMARTS matches multiple atoms, the value of the custom descriptor is calculated as the average of the values for all atoms that match the SMARTS query.|
@@ -733,30 +761,62 @@ The following tables list all the keywords grouped according to the main functio
 | Keyword | Description |
 | :------- | :----------- |
 |__General__  ||
+|`M2G-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
 |`M2G-InputFile`| Pathname of a SDF file containing the molecules to convert into graphs. __[REQUIRED]__|
 |`M2G-OutputGraphs`| Pathname of a file where to put the edited graphs. __[REQUIRED]__|
-|`M2G-OutpotGraphsFormat`| Format of the output. Can be SDF (default) or JSON.|
+|`M2G-OutputGraphsFormat`| Format of the output. Can be SDF (default) or JSON.|
 Default settings apply to the fragmentation process and the management of fragments unless the corresponding `FRG-` and `FS-` keywords are found to specify custom settings (e.g., FRG-ScaffoldingPolicy, FRG-CuttingRulesFile, FRG-FragmentationTemplate).
+|`M2G-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
+
 
 
 
 ## Stand-alone Graph Editor
 
 
-
 | Keyword | Description |
 | :------- | :----------- |
 |__General__  ||
+|`GRAPHEDIT-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
 |`GRAPHEDIT-InputGraphs`| Pathname of a file containing the graphs to edit. __[REQUIRED]__|
 |`GRAPHEDIT-GraphsEditsFile`| Pathname of a file defining the graph edit task. See [Graph Editing Task Files](#GraphEditingTaskFiles). __[REQUIRED]__|
 |`GRAPHEDIT-OutputGraphs`| Pathname of a file where to put the edited graphs. __[REQUIRED]__|
-|`GRAPHEDIT-OutpotGraphsFormat`| Format of the output. Can be SDF or JSON.|
+|`GRAPHEDIT-OutputGraphsFormat`| Format of the output. Can be SDF (default) or JSON.|
 |`GRAPHEDIT-EnforceSymmetry`| Use y/yes to enforce the application of symmetry whenever possible.|
+|`GRAPHEDIT-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
 
+
+### Stand-alone Genetic Operator
+
+
+| Keyword | Description |
+| :------- | :----------- |
+|`TESTGENOPS-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
+|`TESTGENOPS-OP`| Operator to run. Acceptable values are `MUTATION`, `XOVER` (default), and `CROSSOVER`. `XOVER` and `CROSSOVER` select the same operator.|
+|`TESTGENOPS-InpFile`| Pathname of the input graph. Alias of `TESTGENOPS-InpFileMale`.|
+|`TESTGENOPS-OutFile`| Pathname of the output graph. Alias of `TESTGENOPS-OutFileMale`.|
+|`TESTGENOPS-InpFileMale`| Pathname of the male parent graph.|
+|`TESTGENOPS-InpFileFemale`| Pathname of the female parent graph.|
+|`TESTGENOPS-OutFileMale`| Pathname where the male offspring is written.|
+|`TESTGENOPS-OutFileFemale`| Pathname where the female offspring is written.|
+|`TESTGENOPS-MutationType`| Mutation to apply. Acceptable values are the same names accepted by `GA-ExcludeMutationType`.|
+|`TESTGENOPS-MutationTarget`| Comma-separated integer ids that locate the vertex to mutate.|
+|`TESTGENOPS-APIdOnTargetVertex`| Attachment-point id on the mutation target. Default is -1.|
+|`TESTGENOPS-NewVertexMolId`| Zero-based id of the vertex supplied to the mutation. Default is -1.|
+|`TESTGENOPS-NewAPId`| Zero-based id of the attachment point supplied to the mutation. Default is -1.|
+|`TESTGENOPS-XoverType`| Crossover to apply. Acceptable values are `BRANCH` (default) and `SUBGRAPH`.|
+|`TESTGENOPS-CrossoverType`| Alias of `TESTGENOPS-XoverType`.|
+|`TESTGENOPS-VertexMale`| Comma-separated integer ids of the male vertex where crossover starts.|
+|`TESTGENOPS-VertexFemale`| Comma-separated integer ids of the female vertex where crossover starts.|
+|`TESTGENOPS-SubGraphEndMale`| Comma-separated integer ids of one male subgraph end point. Repeat the keyword to add further end points.|
+|`TESTGENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
+|`TESTGENOPS-APMale`| Attachment-point id on the male crossover vertex.|
+|`TESTGENOPS-APFemale`| Attachment-point id on the female crossover vertex.|
+|`TESTGENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests.|
+|`TESTGENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
 
 
 ## Stand-alone Fitness Runner
-
 
 
 | Keyword | Description |
@@ -765,10 +825,10 @@ Default settings apply to the fragmentation process and the management of fragme
 |`FR-Output`|Pathname where results will be saved (see [Fitness Files](#FitnessFiles))|
 |`FR-ExtractTemplates`| Add this keyword to request the extraction of template vertex from the result of the fitness evaluation process. This keyword is meant for testing purposes.|
 |`FR-WallTime`|Wall time (number of secods) the fitness runner waits for a response from the fitness provider.|
+|`FR-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
 
 
 ## Stand-alone Graph Isomorphism Analyzer
-
 
 
 | Keyword | Description |
@@ -776,14 +836,19 @@ Default settings apply to the fragmentation process and the management of fragme
 |`Isomorphism-inpGraphA`| Pathname to one of the graph to be considered for the detection of [DENOPTIM-isomorphism](#GraphIsomorphism).|
 |`Isomorphism-inpGraphB`| Pathname to the other of the graph to be considered for the detection of [DENOPTIM-isomorphism](#GraphIsomorphism)|
 
-## Stand-alone Graph List Comparator
 
+## Stand-alone Graph List Comparator
 
 
 | Keyword | Description |
 | :------- | :----------- |
+|`GRAPHLISTS-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
 |`GRAPHLISTS-InputGraphs-A`| Pathname to the file containing the first list of graphs.|
 |`GRAPHLISTS-InputGraphs-B`| Pathname to the file containing the second list of graphs.|
+|`GRAPHLISTS-OutputGraphs`| Pathname of the file that receives the resulting graphs.|
+|`GRAPHLISTS-OutputGraphsFormat`| Format of `GRAPHLISTS-OutputGraphs`. Acceptable values are `SDF` (default) and `JSON`.|
+|`GRAPHLISTS-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
+
 
 * * *
 
