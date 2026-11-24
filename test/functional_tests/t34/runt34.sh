@@ -54,20 +54,31 @@ done
 paramFiles=($(ls t*.params))
 for paramFile in "${paramFiles[@]}"
     do
-    reinventHostname=$(grep -i 'REINVENTSERVERHOSTNAME' "$paramFile" | awk -F'=' '{print $2}')
-    reinventPort=$(grep -i 'REINVENTSERVERPORT' "$paramFile" | awk -F'=' '{print $2}')
-    if [[ -z "$reinventHostname" ]] || [[ -z "$reinventPort" ]]
+    servers=$(grep -iE '^[[:space:]]*GA-REINVENT(DENOVO|GROWTH|LINKERS)SERVER=' "$paramFile" | awk -F'=' '{print $2}' | tr -d '[:space:]')
+    if [[ -z "$servers" ]]
     then
         echo " "
-        echo "Test 't34' NOT PASSED: Reinvent hostname or port not found in $paramFile"
+        echo "Test 't34' NOT PASSED: Reinvent server not found in $paramFile"
         exit 1
     fi
-    if ! nc -z $reinventHostname $reinventPort > /dev/null 2>&1
-    then
-        echo " "
-        echo "Test 't34' SKIPPED: Reinvent socket server ($reinventHostname:$reinventPort) not reachable"
-        exit 0
-    fi
+    while IFS= read -r server
+    do
+        [[ -z "$server" ]] && continue
+        reinventHostname=${server%:*}
+        reinventPort=${server##*:}
+        if [[ -z "$reinventHostname" ]] || [[ -z "$reinventPort" ]]
+        then
+            echo " "
+            echo "Test 't34' NOT PASSED: Reinvent server must be hostname:port in $paramFile (found '$server')"
+            exit 1
+        fi
+        if ! nc -z "$reinventHostname" "$reinventPort" > /dev/null 2>&1
+        then
+            echo " "
+            echo "Test 't34' SKIPPED: Reinvent socket server ($reinventHostname:$reinventPort) not reachable"
+            exit 0
+        fi
+    done <<< "$servers"
 done
 
 # Now, start the test

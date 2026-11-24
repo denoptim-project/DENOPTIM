@@ -57,6 +57,17 @@
         },
         {
             "type": "java",
+            "name": "GUI display GA",
+            "projectName": "denoptim",
+            "request": "launch",
+            "mainClass": "denoptim.main.Main",
+            "args": [
+                "/Users/marcof/GA_run/GA"
+            ],
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
             "name": "Run test t25",
             "projectName": "denoptim",
             "request": "launch",
@@ -167,14 +178,14 @@
         },
         {
             "type": "java",
-            "name": "Run test t12g",
+            "name": "Run test t12d",
             "projectName": "denoptim",
             "request": "launch",
             "mainClass": "denoptim.main.Main",
             "args": [
-                "-r", "GA", "t12g.params"
+                "-r", "GA", "t12d.params"
             ],
-            "cwd": "/tmp/denoptim_test/t12g",
+            "cwd": "/tmp/denoptim_test/t12d",
             "console": "integratedTerminal"
         },
         {

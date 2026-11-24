@@ -15,6 +15,5 @@ GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-2.json
 # Interface with Reinvent
 GA-UseReinventForGrowth=true
 GA-ReinventGrowthConfigFile=dummy_reinvent_config.json
-GA-ReinventServerHostname=localhost
-GA-ReinventServerPort=9999
+GA-ReinventGrowthServer=localhost:9999
 

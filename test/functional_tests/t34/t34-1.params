@@ -22,9 +22,7 @@ GA-ConstructionWeight=1
 GA-UseReinventForConstruction=true
 GA-ReinventDeNovoConfigFile=OTF_WDIR/reinvent_config_fromScaffold.json
 # There is a default, but we want to ensure this info is shared
-GA-ReinventServerHostname=localhost 
-# There is a default, but we want to ensure this info is shared
-GA-ReinventServerPort=5973
+GA-ReinventDeNovoServer=localhost:5973
 
 # fitness provider
 FP-EQUATION=${3*Zagreb - 0.2*nAtom}

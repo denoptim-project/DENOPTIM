@@ -20,9 +20,7 @@ GA-InitPoplnFile=OTF_WDIR/initial_pop_2.sdf
 GA-UseReinventForConstruction=true
 GA-ReinventDeNovoConfigFile=OTF_WDIR/reinvent_config_denovo.json
 # There is a default, but we want to ensure this info is shared
-GA-ReinventServerHostname=localhost 
-# There is a default, but we want to ensure this info is shared
-GA-ReinventServerPort=5974
+GA-ReinventDeNovoServer=localhost:5974
 
 # fitness provider
 FP-EQUATION=${3*Zagreb - 0.2*nAtom}

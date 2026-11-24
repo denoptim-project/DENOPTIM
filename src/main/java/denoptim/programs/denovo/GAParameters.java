@@ -1195,29 +1195,6 @@ public class GAParameters extends RunTimeParameters
                     Integer.MAX_VALUE);
 
     /**
-     * Hostname of the Reinvent Server
-     */
-    protected String reinventServerHostname = "localhost";
-
-    /**
-     * Parameter key for the hostname of the Reinvent Server.
-     */
-    public static final ParameterKey<String> REINVENT_SERVER_HOSTNAME =
-            gaString("reinventServerHostname", "REINVENTSERVERHOSTNAME=",
-                    "localhost");
-
-    /**
-     * Port of the Reinvent Server
-     */
-    protected Integer reinventServerPort = 5973;
-
-    /**
-     * Parameter key for the port of the Reinvent Server.
-     */
-    public static final ParameterKey<Integer> REINVENT_SERVER_PORT =
-            gaInt("reinventServerPort", "REINVENTSERVERPORT=", 5973);
-
-    /**
      * Pathname to file where to record requests sent to the Reinvent Server.
      * If <code>null</code>, no file is written.
      */
@@ -1243,6 +1220,61 @@ public class GAParameters extends RunTimeParameters
     public static final ParameterKey<Boolean> USE_REINVENT_FOR_CONSTRUCTION =
             gaYesNo("useReinventForConstruction", "USEREINVENTFORCONSTRUCTION=",
                     false, false);
+
+    /**
+     * Reinvent de novo server, stored as {@code hostname:port}.
+     */
+    protected String reinventDeNovoServer = "localhost:5973";
+
+    /**
+     * Parameter key for the Reinvent de novo server ({@code hostname:port}).
+     */
+    public static final ParameterKey<String> REINVENT_DE_NOVO_SERVER =
+            keyed("reinventDeNovoServer", "REINVENTDENOVOSERVER=",
+                    "localhost:5973", GAParameters::parseReinventServer);
+
+    /**
+     * Parser for a Reinvent server given as {@code hostname:port}.
+     */
+    private static String parseReinventServer(RunTimeParameters owner,
+            String current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return current;
+        }
+        String trimmed = value.trim();
+        int colon = trimmed.lastIndexOf(':');
+        if (colon <= 0 || colon == trimmed.length() - 1)
+        {
+            throw new DENOPTIMException("Reinvent server must be given as "
+                    + "hostname:port. Unable to understand value '"
+                    + value + "'");
+        }
+        String host = trimmed.substring(0, colon).trim();
+        String portText = trimmed.substring(colon + 1).trim();
+        if (host.isEmpty())
+        {
+            throw new DENOPTIMException("Reinvent server must be given as "
+                    + "hostname:port. Unable to understand value '"
+                    + value + "'");
+        }
+        try
+        {
+            int port = Integer.parseInt(portText);
+            if (port < 1 || port > 65535)
+            {
+                throw new NumberFormatException("port out of range");
+            }
+            return host + ":" + port;
+        }
+        catch (NumberFormatException e)
+        {
+            throw new DENOPTIMException("Reinvent server port must be an "
+                    + "integer from 1 to 65535. Unable to understand value '"
+                    + value + "'");
+        }
+    }
 
     /**
      * Pathname to file where to store the configuration for the Reinvent de novo
@@ -1271,6 +1303,18 @@ public class GAParameters extends RunTimeParameters
             gaYesNo("useReinventForGrowth", "USEREINVENTFORGROWTH=", false, false);
 
     /**
+     * Reinvent growth server, stored as {@code hostname:port}.
+     */
+    protected String reinventGrowthServer = "localhost:5974";
+
+    /**
+     * Parameter key for the Reinvent growth server ({@code hostname:port}).
+     */
+    public static final ParameterKey<String> REINVENT_GROWTH_SERVER =
+            keyed("reinventGrowthServer", "REINVENTGROWTHSERVER=",
+                    "localhost:5974", GAParameters::parseReinventServer);
+
+    /**
      * Pathname to file where to store the configuration for the Reinvent graph
      * growth engine.
      */
@@ -1296,6 +1340,18 @@ public class GAParameters extends RunTimeParameters
     public static final ParameterKey<Boolean> USE_REINVENT_FOR_LINKERS =
             gaYesNo("useReinventForLinkers", "USEREINVENTFORLINKERS=", false,
                     false);
+
+    /**
+     * Reinvent linker server, stored as {@code hostname:port}.
+     */
+    protected String reinventLinkersServer = "localhost:5975";
+
+    /**
+     * Parameter key for the Reinvent linker server ({@code hostname:port}).
+     */
+    public static final ParameterKey<String> REINVENT_LINKERS_SERVER =
+            keyed("reinventLinkersServer", "REINVENTLINKERSSERVER=",
+                    "localhost:5975", GAParameters::parseReinventServer);
 
     /**
      * Pathname to file where to store the configuration for the Reinvent linker
@@ -1883,16 +1939,58 @@ public class GAParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
-    public String getReinventServerHostname() 
+    public String getReinventDeNovoServerHostname()
     {
-        return reinventServerHostname;
+        return reinventServerHost(reinventDeNovoServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public Integer getReinventServerPort() 
+    public Integer getReinventDeNovoServerPort()
     {
-        return reinventServerPort;
+        return reinventServerPort(reinventDeNovoServer);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getReinventGrowthServerHostname()
+    {
+        return reinventServerHost(reinventGrowthServer);
+    }
+
+//------------------------------------------------------------------------------
+
+    public Integer getReinventGrowthServerPort()
+    {
+        return reinventServerPort(reinventGrowthServer);
+    }
+
+//------------------------------------------------------------------------------
+
+    public String getReinventLinkersServerHostname()
+    {
+        return reinventServerHost(reinventLinkersServer);
+    }
+
+//------------------------------------------------------------------------------
+
+    public Integer getReinventLinkersServerPort()
+    {
+        return reinventServerPort(reinventLinkersServer);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static String reinventServerHost(String server)
+    {
+        return server.substring(0, server.lastIndexOf(':'));
+    }
+
+//------------------------------------------------------------------------------
+
+    private static Integer reinventServerPort(String server)
+    {
+        return Integer.valueOf(server.substring(server.lastIndexOf(':') + 1));
     }
 
 //------------------------------------------------------------------------------

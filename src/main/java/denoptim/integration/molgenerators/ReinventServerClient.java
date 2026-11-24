@@ -219,10 +219,27 @@ public class ReinventServerClient
         ServiceType serviceType, GAParameters gaSettings)
     {
         if (instances.get(serviceType) == null) {
+            String hostname;
+            Integer port;
+            switch (serviceType) {
+                case DE_NOVO:
+                    hostname = gaSettings.getReinventDeNovoServerHostname();
+                    port = gaSettings.getReinventDeNovoServerPort();
+                    break;
+                case GROWTH:
+                    hostname = gaSettings.getReinventGrowthServerHostname();
+                    port = gaSettings.getReinventGrowthServerPort();
+                    break;
+                case LINK:
+                    hostname = gaSettings.getReinventLinkersServerHostname();
+                    port = gaSettings.getReinventLinkersServerPort();
+                    break;
+                default:
+                    throw new IllegalArgumentException(
+                            "Unknown Reinvent service " + serviceType);
+            }
             ReinventServerClient client = new ReinventServerClient(
-                serviceType,
-                gaSettings.getReinventServerHostname(), 
-                gaSettings.getReinventServerPort());
+                serviceType, hostname, port);
             client.randomizer = gaSettings.getRandomizer();
             client.gaSettings = gaSettings;
             switch (serviceType) {

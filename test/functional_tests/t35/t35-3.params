@@ -16,6 +16,5 @@ GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-3.json
 # Interface with Reinvent
 GA-UseReinventForLinkers=true
 GA-ReinventLinkersConfigFile=dummy_reinvent_config.json
-GA-ReinventServerHostname=localhost
-GA-ReinventServerPort=5974
+GA-ReinventLinkersServer=localhost:5974
 

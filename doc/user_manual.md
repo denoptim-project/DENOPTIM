@@ -608,13 +608,14 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-BuildFailureTolerant`| Use `true` (default) to ignore an exception raised while constructing a graph from scratch and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
 |`GA-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
 |__Reinvent Integration__||
-|`GA-ReinventServerHostName`| Hostname of the Reinvent server used for construction, growth, or linker substitution. Default is `localhost`.|
-|`GA-ReinventServerPort`| Port of the Reinvent server. Default is 5973.|
-|`GA-UseReinventForConstruction`| Use `true` to build the initial population with the Reinvent de novo engine. Default is `false`. The engine configuration is `GA-ReinventDeNovoConfigFile`.|
+|`GA-UseReinventForConstruction`| Use `true` to build the initial population with the Reinvent de novo engine. Default is `false`. The server is `GA-ReinventDeNovoServer` and the engine configuration is `GA-ReinventDeNovoConfigFile`.|
+|`GA-ReinventDeNovoServer`| Reinvent server used for de novo construction, given as `hostname:port`. Default is `localhost:5973`.|
 |`GA-ReinventDeNovoConfigFile`| Pathname of the configuration file for the Reinvent de novo engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4)).|
-|`GA-UseReinventForGrowth`| Use `true` to extend graphs with the Reinvent growth engine. Default is `false`. The engine configuration is `GA-ReinventGrowthConfigFile`.|
+|`GA-UseReinventForGrowth`| Use `true` to extend graphs with the Reinvent growth engine. Default is `false`. The server is `GA-ReinventGrowthServer` and the engine configuration is `GA-ReinventGrowthConfigFile`.|
+|`GA-ReinventGrowthServer`| Reinvent server used for graph growth, given as `hostname:port`. Default is `localhost:5974`.|
 |`GA-ReinventGrowthConfigFile`| Pathname of the configuration file for the Reinvent growth engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
-|`GA-UseReinventForLinkers`| Use `true` to replace linkers with the Reinvent linker engine. Default is `false`. The engine configuration is `GA-ReinventLinkersConfigFile`.|
+|`GA-UseReinventForLinkers`| Use `true` to replace linkers with the Reinvent linker engine. Default is `false`. The server is `GA-ReinventLinkersServer` and the engine configuration is `GA-ReinventLinkersConfigFile`.|
+|`GA-ReinventLinkersServer`| Reinvent server used for linker substitution, given as `hostname:port`. Default is `localhost:5975`.|
 |`GA-ReinventLinkersConfigFile`| Pathname of the configuration file for the Reinvent linker engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
 |`GA-ReinventSmilesTo3DEngine`| Engine that converts Reinvent SMILES into a 3D model. Acceptable values are `RDKIT` (default), `CDK`, and `CACTVS`. `CACTVS` calls the NCI Chemical Identifier Resolver and needs a network connection.|
 |`GA-RecordReinventRequestsToFile`| Pathname of a file where requests sent to the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
