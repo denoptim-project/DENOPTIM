@@ -73,6 +73,7 @@ import denoptim.graph.Fragment;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
 import denoptim.io.DenoptimIO;
+import denoptim.molecularmodeling.SmilesTo3DConverter;
 import denoptim.molecularmodeling.ThreeDimTreeBuilder;
 import denoptim.programs.RunTimeParameters.ParametersType;
 import denoptim.programs.denovo.GAParameters;
@@ -643,18 +644,23 @@ public class ReinventServerClient
 
         // Prepare molecular fragmentation
         MoleculeUtils.explicitHydrogens(iac);
-        //TODO-ai make it 3D
-        /*
-        if (gaSettings.getWorkOn3D())
+        Boolean convertTo3D = gaSettings.getParameter(ParametersType.GA_PARAMS,
+            GAParameters.REINVENT_SMILES_TO_3D);
+        if (convertTo3D != null && convertTo3D)
         {
-            MoleculeUtils.make3D(iac);
+            SmilesTo3DConverter.Engine engine = gaSettings.getParameter(
+                    ParametersType.GA_PARAMS,
+                    GAParameters.REINVENT_SMILES_TO_3D_ENGINE);
+            SmilesTo3DConverter smilesTo3DConverter = SmilesTo3DConverter.getInstance();
+            try {
+                iac = smilesTo3DConverter.smilesTo3DMolecule(smiles, engine);
+            } catch (DENOPTIMException e) {
+                //TODO-ai consider counting events in monitor
+                return null;
+            }
         }
-        */
 
-        //TODO-gg move to GAParameters
-        FragmentSpaceParameters fsParams = gaSettings.getParameters(
-                ParametersType.FS_PARAMS);
-        FragmentSpace fragSpace = fsParams.getFragmentSpace();
+        FragmentSpace fragSpace = gaSettings.getFragmentSpace();
         
         FragmenterParameters frgParams = gaSettings.getParameters(
                 ParametersType.FRG_PARAMS);
@@ -671,7 +677,7 @@ public class ReinventServerClient
             }
         } else {
             if (templateGraphs.size() == 1) {
-                graph =parseAtomContainerToGraph(iac, templateGraphs.get(0), 
+                graph = parseAtomContainerToGraph(iac, templateGraphs.get(0), 
                     index, fragSpace, frgParams);
             } else if (templateGraphs.size() == 2) {
                 graph = parseAtomContainerToLinkedGraph(iac, 
@@ -1418,9 +1424,7 @@ public class ReinventServerClient
      */
     public Map<String, List<DGraph>> getSMILESToDGraphMapForScaffolds(GAParameters settings)
     {
-        FragmentSpaceParameters fsParams = settings.getParameters(
-                ParametersType.FS_PARAMS);
-        FragmentSpace fragSpace = fsParams.getFragmentSpace();
+        FragmentSpace fragSpace = settings.getFragmentSpace();
 
         Map<String, List<DGraph>> smilesDGraphMap = new HashMap<String, List<DGraph>>();
         if (fragSpace != null && fragSpace.getScaffoldLibrary() != null 

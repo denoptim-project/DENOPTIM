@@ -18,6 +18,21 @@ jsonStringValue() {
     sed -n 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$2" | head -n 1
 }
 
+# Number of distinct x,y,z triples in the atom block of an SDF file.
+countUniqueCoords() {
+    awk '
+        /^M  *END/ { exit }
+        $4 ~ /^[A-Za-z]/ {
+            key = $1 " " $2 " " $3
+            if (!(key in seen)) {
+                seen[key] = 1
+                n++
+            }
+        }
+        END { print n + 0 }
+    ' "$1"
+}
+
 if [[ "$(uname)" == CYGWIN* ]] || [[ "$(uname)" == MINGW* ]] || [[ "$(uname)" == MSYS* ]]
 then
     echo "Test SKIPPED on Windows"
@@ -92,6 +107,7 @@ do
         echo "Test 't35' NOT PASSED (sympton: wrong number of checks $nChecks in step $i)"
         exit -1
     fi
+
     # Check of graph features
     g=$(grep -A 1 "GraphENC" "graph_mut-$i.sdf" | tail -n 1)
     gRef=$(grep -A 1 "GraphENC" "expected_output/graph_mut-$i.sdf" | tail -n 1)
@@ -106,6 +122,17 @@ do
         fi
     done
 
+    # Check how many distinct coordinate triples the atom block contains.
+    n3D=$(countUniqueCoords "graph_mut-$i.sdf")
+    n3DRef=$(countUniqueCoords "expected_output/graph_mut-$i.sdf")
+    if [ "$n3D" -ne "$n3DRef" ]
+    then
+        echo "Test 't35' NOT PASSED (sympton: wrong number of unique coordinates in step $i: expected=$n3DRef, actual=$n3D)"
+        exit -1
+    fi
+    # Only for debugging
+    #echo "n3D=$n3D, n3DRef=$n3DRef"
+
     totChecks=$((totChecks+1))
 done
 
@@ -118,84 +145,3 @@ fi
 
 echo "Test 't35' PASSED"
 exit 0
-
-#
-# Run first
-#
-testName="t35-1"
-logFile="$testName.log"
-paramFile="$testName.params"
-exec 6>&1
-exec > "$logFile"
-exec 2>&1
-"$javaDENOPTIM" -jar "$denoptimJar" -r GA "$paramFile" > "$logFile" 2>&1
-exec 1>&6 6>&-
-
-runFolder="$(grep "Output files associated with the current run are located in" "$logFile" | awk -F'are located in ' '{print $2}')"
-
-if ! grep -q 'DENOPTIM EA run completed' "$runFolder.log"
-then
-    echo " "
-    echo "Test '$testName' NOT PASSED (symptom: completion msg not found in $runFolder.log)"
-    exit 1
-fi
-
-totalCandidates=$(ls "$runFolder/"Gen*/*.sdf | wc -l)
-expectedTotalCandidates=20
-if [[ "$totalCandidates" -lt "$expectedTotalCandidates" ]]
-then
-   echo " "
-   echo "Test '$testName' NOT PASSED (Found $totalCandidates/$expectedTotalCandidates candidates)"
-   exit 1
-fi
-
-nDeNovoFromReinvent=$(grep -l '"attribute":"Reinvent"' "$runFolder/"Gen*/*.sdf | wc -l)
-if [[ "$nDeNovoFromReinvent" -lt "$expectedTotalCandidates" ]]
-then
-   echo " "
-   echo "Test '$testName' NOT PASSED (Found $nDeNovoFromReinvent/$expectedTotalCandidates de novo candidates from Reinvent)"
-   exit 1
-fi
-
-
-#
-# Run second
-#
-testName="t35-2"
-logFile="$testName.log"
-paramFile="$testName.params"
-exec 6>&1
-exec > "$logFile"
-exec 2>&1
-"$javaDENOPTIM" -jar "$denoptimJar" -r GA "$paramFile" > "$logFile" 2>&1
-exec 1>&6 6>&-
-
-runFolder="$(grep "Output files associated with the current run are located in" "$logFile" | awk -F'are located in ' '{print $2}')"
-
-if ! grep -q 'DENOPTIM EA run completed' "$runFolder.log"
-then
-    echo " "
-    echo "Test '$testName' NOT PASSED (symptom: completion msg not found)"
-    exit 1
-fi
-
-totalCandidates=$(ls "$runFolder/"Gen*/*.sdf | wc -l)
-expectedTotalCandidates=20
-if [[ "$totalCandidates" -lt "$expectedTotalCandidates" ]]
-then
-   echo " "
-   echo "Test '$testName' NOT PASSED (Found $totalCandidates/$expectedTotalCandidates candidates)"
-   exit 1
-fi
-
-nDeNovoFromReinvent=$(grep -l '"attribute":"Reinvent"' "$runFolder"/Gen*/*.sdf | wc -l)
-if [[ "$nDeNovoFromReinvent" -lt "$expectedTotalCandidates" ]]
-then
-   echo " "
-   echo "Test '$testName' NOT PASSED (Found $nDeNovoFromReinvent/$expectedTotalCandidates de novo candidates from Reinvent)"
-   exit 1
-fi
-
-echo "Test 't35' PASSED"
-exit 0
-

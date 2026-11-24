@@ -1422,14 +1422,27 @@ public class GAParameters extends RunTimeParameters
                     ParameterKey.stringAlways());
 
     /**
-     * Engine to use for converting SMILES to 3D.
+     * Convert each Reinvent SMILES into a 3D model before fragmentation.
      */
-    protected SmilesTo3DConverter.Engine reinventSmilesTo3DEngine = null;
+    protected boolean reinventSmilesTo3D = false;
 
     /**
-     * Parameter key for the engine to use for converting SMILES to 3D.
+     * Parameter key for converting Reinvent SMILES into a 3D model.
      */
-    public static final ParameterKey<SmilesTo3DConverter.Engine> REINVENT_SMILES_TO_3D =
+    public static final ParameterKey<Boolean> REINVENT_SMILES_TO_3D =
+            gaYesNo("reinventSmilesTo3D", "REINVENTSMILESTO3D=", false, false);
+
+    /**
+     * Engine to use for converting SMILES to 3D.
+     */
+    protected SmilesTo3DConverter.Engine reinventSmilesTo3DEngine =
+            SmilesTo3DConverter.Engine.RDKIT;
+
+    /**
+     * Parameter key for the engine selected by
+     * {@code GA-ReinventSmilesTo3DEngine}.
+     */
+    public static final ParameterKey<SmilesTo3DConverter.Engine> REINVENT_SMILES_TO_3D_ENGINE =
             keyed("reinventSmilesTo3DEngine",
                     "REINVENTSMILESTO3DENGINE=",
                     SmilesTo3DConverter.Engine.RDKIT,
