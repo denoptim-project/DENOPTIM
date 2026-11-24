@@ -90,6 +90,19 @@ public class RunTimeParametersTest
 //------------------------------------------------------------------------------
 
     @Test
+    public void testGetParameterReadsThisGroupWhenTypesMatch() throws Exception
+    {
+        GAParameters settings = new GAParameters();
+        settings.readParameterLine("GA-REINVENTSMILESTO3D=true");
+
+        assertTrue(settings.getParameter(ParametersType.GA_PARAMS,
+                GAParameters.REINVENT_SMILES_TO_3D));
+        assertFalse(settings.containsParameters(ParametersType.GA_PARAMS));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
     public void testCopyKeepsEditedLibraryAndIsolatesAppends()
     {
         FragmentSpaceParameters source = new FragmentSpaceParameters();

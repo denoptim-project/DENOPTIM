@@ -939,8 +939,9 @@ public abstract class RunTimeParameters
 //------------------------------------------------------------------------------
 
     /**
-     * Reads one setting from an embedded group, creating that group with its
-     * defaults when it was not configured.
+     * Reads one setting from this group when {@code type} is this group's
+     * type, and otherwise from the embedded group of that type. An embedded
+     * group that is missing is created with its defaults.
      * @param type the group that owns {@code key}
      * @param key the setting to read
      * @return the stored value, or the key's default
@@ -951,6 +952,10 @@ public abstract class RunTimeParameters
         {
             throw new IllegalArgumentException("Parameter " + key.keyword()
                     + " belongs to " + key.group() + ", not " + type + ".");
+        }
+        if (paramType == type)
+        {
+            return get(key);
         }
         RunTimeParameters group = getParameters(type);
         return group.get(key);
