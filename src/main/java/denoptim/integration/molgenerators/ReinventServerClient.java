@@ -61,7 +61,6 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.fragmenter.FragmenterTools;
 import denoptim.fragmenter.ScaffoldingPolicy;
 import denoptim.fragspace.FragmentSpace;
-import denoptim.fragspace.FragmentSpaceParameters;
 import denoptim.graph.APClass;
 import denoptim.graph.APClassQuery;
 import denoptim.graph.APMapping;
@@ -1146,6 +1145,10 @@ public class ReinventServerClient
 
     /**
      * Produced a graph using the scaffoldGraph as a template.
+     * Settings other than the fragmentation template are taken from the
+     * {@link GAParameters} given when this client was created. The copy is
+     * independent, so installing {@code scaffoldGraph} does not alter that
+     * shared configuration.
      * @param iac the molecule to fragment
      * @param scaffoldGraph the graph template
      * @return the graph produced using the scaffoldGraph as a template.
@@ -1154,21 +1157,15 @@ public class ReinventServerClient
     private DGraph makeTemplatedGraph(IAtomContainer iac, DGraph scaffoldGraph) 
         throws DENOPTIMException
     {
-        // WARNING; here we are ignoring any other fragmentation settings that 
-        // might be present in the GA settings.
-        //TODO-gg consider cloning runtime settings
-        FragmenterParameters frgParams = new FragmenterParameters();
+        GAParameters settingsCopy = (GAParameters) gaSettings.copy();
+        FragmenterParameters frgParams = settingsCopy.getParameters(
+                ParametersType.FRG_PARAMS);
         frgParams.setFragmentationTmpls(Arrays.asList(scaffoldGraph));
-
-        FragmentSpaceParameters fsp = new FragmentSpaceParameters();
-        FragmentSpace fragSpace = fsp.getFragmentSpace();
 
         // NB: we want to retain the AP properties because they give up the
         // mapping between APs in the template graph and APs in the resulting graph.
-        DGraph graph = FragmenterTools.makeGraphFromFragmentationOfMol(iac, frgParams, 
-            fragSpace, false);
-
-        return graph;
+        return FragmenterTools.makeGraphFromFragmentationOfMol(iac, frgParams,
+                settingsCopy.getFragmentSpace(), false);
     }
 
 //------------------------------------------------------------------------------

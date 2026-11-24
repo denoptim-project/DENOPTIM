@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -1141,6 +1142,12 @@ public class FragmenterParameters extends RunTimeParameters
      * no template will be used.
      */
     private List<DGraph> fragmentationTmpls = new ArrayList<DGraph>();
+
+    /**
+     * Bundled cutting rules, read once from {@code data/cutting_rules}.
+     * Each {@link FragmenterParameters} receives its own list of these rules.
+     */
+    private static volatile List<CuttingRule> cachedBundledCuttingRules;
     
 //------------------------------------------------------------------------------
     
@@ -1151,7 +1158,6 @@ public class FragmenterParameters extends RunTimeParameters
     {
         super(ParametersType.FRG_PARAMS);
 
-        this.cuttingRules = new ArrayList<CuttingRule>();
         try {
             this.cuttingRules = getDefaultCuttingRules(
                 this.getClass().getClassLoader());
@@ -1160,6 +1166,31 @@ public class FragmenterParameters extends RunTimeParameters
             throw new IllegalStateException("Cannot load default cutting "
                     + "rules.", e);
         }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Copies loaded fragmentation data and scalars that are not stored as
+     * {@link ParameterKey}s. Lists are copied; the graphs, vertices, and
+     * cutting rules they hold are shared.
+     */
+    @Override
+    protected void copyOwnValues(RunTimeParameters source)
+    {
+        FragmenterParameters src = (FragmenterParameters) source;
+        if (src.formulae != null)
+        {
+            formulae = new LinkedHashMap<String, String>(src.formulae);
+        }
+        cuttingRules = new ArrayList<CuttingRule>(src.cuttingRules);
+        doAddDuOnLinearity = src.doAddDuOnLinearity;
+        linearAngleLimit = src.linearAngleLimit;
+        ignorableFragments = new ArrayList<Vertex>(src.ignorableFragments);
+        targetFragments = new ArrayList<Vertex>(src.targetFragments);
+        workingIn3D = src.workingIn3D;
+        isStandaloneFragmentClustering = src.isStandaloneFragmentClustering;
+        fragmentationTmpls = new ArrayList<DGraph>(src.fragmentationTmpls);
     }
 
 //------------------------------------------------------------------------------
@@ -1918,9 +1949,51 @@ public class FragmenterParameters extends RunTimeParameters
 //------------------------------------------------------------------------------
 
     /**
-     * Get default cutting rules from a given class loader
+     * Default cutting rules bundled in {@code data/cutting_rules}.
+     * The file is read once for this class's own class loader. A different
+     * loader still reads its own resource. The returned list is a new list
+     * of the shared rules, so callers can edit the list without affecting
+     * the cache or other parameter objects.
+     * @param classLoader used to find the bundled resource
+     * @return a mutable list of the default cutting rules
      */
-    public List<CuttingRule> getDefaultCuttingRules(ClassLoader classLoader) throws IOException, DENOPTIMException
+    public List<CuttingRule> getDefaultCuttingRules(ClassLoader classLoader)
+            throws IOException, DENOPTIMException
+    {
+        return new ArrayList<CuttingRule>(sharedBundledCuttingRules(classLoader));
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<CuttingRule> sharedBundledCuttingRules(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
+    {
+        ClassLoader owner = FragmenterParameters.class.getClassLoader();
+        if (classLoader != owner)
+        {
+            return readBundledCuttingRules(classLoader);
+        }
+        List<CuttingRule> loaded = cachedBundledCuttingRules;
+        if (loaded == null)
+        {
+            synchronized (FragmenterParameters.class)
+            {
+                loaded = cachedBundledCuttingRules;
+                if (loaded == null)
+                {
+                    loaded = Collections.unmodifiableList(
+                            readBundledCuttingRules(owner));
+                    cachedBundledCuttingRules = loaded;
+                }
+            }
+        }
+        return loaded;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<CuttingRule> readBundledCuttingRules(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
     {
         List<CuttingRule> defaultCuttingRules = new ArrayList<CuttingRule>();
         BufferedReader reader = null;
@@ -1928,7 +2001,7 @@ public class FragmenterParameters extends RunTimeParameters
             reader = new BufferedReader(
                     new InputStreamReader(classLoader.getResourceAsStream(
                                     "data/cutting_rules")));
-            DenoptimIO.readCuttingRules(reader, defaultCuttingRules, 
+            DenoptimIO.readCuttingRules(reader, defaultCuttingRules,
                     "bundled jar");
         } finally {
             if (reader!=null)

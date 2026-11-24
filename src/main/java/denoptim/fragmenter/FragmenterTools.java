@@ -378,12 +378,30 @@ public class FragmenterTools
             FragmenterParameters settings) 
             throws DENOPTIMException
     {
+        return fragmentation(mol, settings, null);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Performs fragmentation according to the given settings.
+     * @param mol the molecule to fragment
+     * @param settings the parameters controlling the fragmentation
+     * @param fragSpace fragment space used when a template vertex is itself
+     * a template and its content is fragmented. May be {@code null}.
+     * @return the list of fragments
+     * @throws DENOPTIMException
+     */
+    public static List<Vertex> fragmentation(IAtomContainer mol, 
+            FragmenterParameters settings, FragmentSpace fragSpace) 
+            throws DENOPTIMException
+    {
         List<Vertex> fragments = new ArrayList<Vertex>();
         if (settings.getFragmentationTmpls().size()>0)
         {
             // Fragmentation by template graphs
             fragments = fragmentation(mol, settings.getFragmentationTmpls(), 
-                settings);
+                settings, fragSpace);
         } else {
             // Fragmentation by cutting rules
             fragments = fragmentation(mol, settings.getCuttingRules(), 
@@ -507,16 +525,29 @@ public class FragmenterTools
     
 //------------------------------------------------------------------------------
     
+    public static List<Vertex> fragmentation(IAtomContainer mol, 
+            List<DGraph> templates, FragmenterParameters frgParams) 
+            throws DENOPTIMException
+    {
+        return fragmentation(mol, templates, frgParams, null);
+    }
+
+//------------------------------------------------------------------------------
+
     /**
      * Chops one chemical structure by applying the given fragmentation templates.
      * @param mol the molecule to fragment
      * @param templates the template graphs to use for fragmentation
      * @param frgParams the parameters controlling the fragmentation
+     * @param fragSpace fragment space used when fragmenting the content of a
+     * template vertex. May be {@code null}, in which case an empty space is
+     * used for that nested fragmentation.
      * @return the list of fragments
      * @throws DENOPTIMException 
      */
     public static List<Vertex> fragmentation(IAtomContainer mol, 
-            List<DGraph> templates, FragmenterParameters frgParams) 
+            List<DGraph> templates, FragmenterParameters frgParams,
+            FragmentSpace fragSpace) 
             throws DENOPTIMException
     { 
         // The best set of fragments is the one with as many fragments that are isomorfic 
@@ -787,14 +818,20 @@ public class FragmenterTools
                     }
                     IAtomContainer innerMol = fragToReplace.getIAtomContainer();
 
-                    FragmenterParameters innerFrgParams = new FragmenterParameters();
-                    innerFrgParams.setFragmentationTmpls(Arrays.asList(innerGraphTmpl));
-                    innerFrgParams.setMaxBufferShellSize(frgParams.getMaxBufferShellSize());
-                    innerFrgParams.setRandomizer(frgParams.getRandomizer());
-                    innerFrgParams.setNextCutIdGenerator(frgParams.getNextCutIdGenerator());
+                    FragmenterParameters innerFrgParams =
+                            (FragmenterParameters) frgParams.copy();
+                    innerFrgParams.setFragmentationTmpls(
+                            Arrays.asList(innerGraphTmpl));
+                    innerFrgParams.setNextCutIdGenerator(
+                            frgParams.getNextCutIdGenerator());
 
-                    FragmentSpaceParameters innerFsp = new FragmentSpaceParameters();
-                    FragmentSpace innerFragSpace = innerFsp.getFragmentSpace();
+                    FragmentSpace innerFragSpace = fragSpace;
+                    if (innerFragSpace == null)
+                    {
+                        FragmentSpaceParameters innerFsp =
+                                new FragmentSpaceParameters();
+                        innerFragSpace = innerFsp.getFragmentSpace();
+                    }
 
                     DGraph innerGraph = makeGraphFromFragmentationOfMol(innerMol, innerFrgParams, 
                         innerFragSpace, false);
@@ -2263,7 +2300,7 @@ public class FragmenterTools
         // Fragmentation also records properties in the APs and Atoms as to
         // allow reconstruction of the appropriate edges and assignation of
         // building block types.
-        List<Vertex> fragments = fragmentation(mol, frgParams);
+        List<Vertex> fragments = fragmentation(mol, frgParams, fragSpace);
 
         for (Vertex v : fragments)
         {

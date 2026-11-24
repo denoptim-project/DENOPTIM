@@ -24,17 +24,20 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayList;
 import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
 
 import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
+import denoptim.graph.DGraph;
 import denoptim.graph.Fragment;
 import denoptim.graph.Vertex.BBType;
 import denoptim.programs.RunTimeParameters.ParametersType;
 import denoptim.programs.combinatorial.CEBLParameters;
 import denoptim.programs.denovo.GAParameters;
+import denoptim.programs.fragmenter.FragmenterParameters;
 import denoptim.programs.genetweeker.GeneOpsRunnerParameters;
 import denoptim.utils.Randomizer;
 
@@ -166,6 +169,40 @@ public class RunTimeParametersTest
         assertSame(created, copied.getRandomizer());
         assertSame(copied, copied.getParameters(ParametersType.GO_PARAMS)
                 .getParameters(ParametersType.GA_PARAMS));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testFragmenterCopyKeepsSettingsAndIsolatesTemplates()
+    {
+        GAParameters settings = new GAParameters();
+        FragmenterParameters frgParams = settings.getParameters(
+                ParametersType.FRG_PARAMS);
+        frgParams.setLinearAngleLimit(155.0);
+        DGraph originalTemplate = new DGraph();
+        frgParams.setFragmentationTmpls(new ArrayList<DGraph>(
+                Collections.singletonList(originalTemplate)));
+        int ruleCount = frgParams.getCuttingRules().size();
+
+        GAParameters copiedSettings = (GAParameters) settings.copy();
+        FragmenterParameters copied = copiedSettings.getParameters(
+                ParametersType.FRG_PARAMS);
+
+        assertEquals(155.0, copied.getLinearAngleLimit(), 0.0);
+        assertEquals(ruleCount, copied.getCuttingRules().size());
+        assertFalse(copied.getCuttingRules() == frgParams.getCuttingRules());
+        assertEquals(1, copied.getFragmentationTmpls().size());
+        assertSame(originalTemplate, copied.getFragmentationTmpls().get(0));
+        assertFalse(copied.getFragmentationTmpls()
+                == frgParams.getFragmentationTmpls());
+
+        DGraph scaffold = new DGraph();
+        copied.setFragmentationTmpls(Collections.singletonList(scaffold));
+
+        assertSame(originalTemplate, frgParams.getFragmentationTmpls().get(0));
+        assertEquals(1, frgParams.getFragmentationTmpls().size());
+        assertSame(scaffold, copied.getFragmentationTmpls().get(0));
     }
 
 //------------------------------------------------------------------------------
