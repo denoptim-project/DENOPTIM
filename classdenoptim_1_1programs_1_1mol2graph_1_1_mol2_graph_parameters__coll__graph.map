@@ -1,0 +1,18 @@
+<map id="denoptim.programs.mol2graph.Mol2GraphParameters" name="denoptim.programs.mol2graph.Mol2GraphParameters">
+<area shape="rect" id="node1" title="Parameters controlling execution of GraphEditor." alt="" coords="1053,343,1252,385"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="623,161,809,202"/>
+<area shape="rect" id="node3" title=" " alt="" coords="297,5,360,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,56,415,83"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,56,128,83"/>
+<area shape="rect" id="node6" title=" " alt="" coords="195,107,463,163"/>
+<area shape="rect" id="node7" title=" " alt="" coords="215,186,442,227"/>
+<area shape="rect" id="node8" title=" " alt="" coords="213,251,444,293"/>
+<area shape="rect" id="node9" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,317,422,358"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="619,226,813,267"/>
+<area shape="rect" id="node11" title=" " alt="" coords="638,292,794,319"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="616,343,816,385"/>
+<area shape="rect" id="node13" href="$enumdenoptim_1_1files_1_1_file_format.html" title="File formats identified by DENOPTIM." alt="" coords="633,409,799,436"/>
+<area shape="rect" id="node14" title=" " alt="" coords="279,409,378,436"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,461,821,502"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="619,526,813,567"/>
+</map>

@@ -1,0 +1,12 @@
+<map id="denoptim.gui.GraphViewerPanel.loadGraphToViewer" name="denoptim.gui.GraphViewerPanel.loadGraphToViewer">
+<area shape="rect" id="node1" title="Load the given graph to the graph viewer." alt="" coords="5,208,179,249"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5d141993a4e2544320e3905fd2ef5df9" title=" " alt="" coords="539,161,713,203"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a0615e83b4d07ea89efdf6dfff40462da" title="Layout coordinate space derived from the panel size and current scaling." alt="" coords="539,288,713,329"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a183c7b0ef1cd998011e73519a8de10d8" title=" " alt="" coords="254,57,427,99"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a536f03438d4855d344c607eea97904b4" title="Notifies listeners about the current vertex pick set." alt="" coords="227,240,455,281"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a89b4caf00b00f85efe4840fdbf4ed033" title="Best&#45;effort size of this panel for plotting." alt="" coords="254,305,427,347"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5fdad8b87d9b00693f1c365079e577a1" title="Updates the JUNG layout and viewer to match the current panel size." alt="" coords="250,175,431,216"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#ad5c23dcbf1dcf069a53ab6da2e1d1049" title=" " alt="" coords="797,161,971,203"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_j_u_n_g_graph_snapshot.html#afd1a7cb96193d3e5c3e62dcdf6951d61" title=" " alt="" coords="503,5,749,47"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_j_u_n_g_graph_snapshot.html#aab809e169e06956be5eed45011685975" title=" " alt="" coords="503,71,749,112"/>
+</map>

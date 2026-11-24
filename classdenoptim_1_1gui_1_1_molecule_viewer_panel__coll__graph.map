@@ -1,0 +1,29 @@
+<map id="denoptim.gui.MoleculeViewerPanel" name="denoptim.gui.MoleculeViewerPanel">
+<area shape="rect" id="node1" title="A panel that allows to visualize 2D/3D molecular structures together with a list of selectable proper..." alt="" coords="1203,185,1393,226"/>
+<area shape="rect" id="node2" title=" " alt="" coords="89,47,151,73"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_jmol_panel.html" title=" " alt="" coords="435,124,593,151"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html" title="Panel dealing with the painting of 2D chemical representation." alt="" coords="415,666,613,707"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html" title="A panel with a 3D molecular viewer and data table." alt="" coords="824,169,1021,196"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html" title="Base panel with an unspecified molecular viewer (subclass&#45;specific) and a property data table." alt="" coords="413,299,615,341"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html" title="A panel with a 2D molecular viewer and data table." alt="" coords="824,224,1021,251"/>
+<area shape="rect" id="node5" title=" " alt="" coords="77,260,163,287"/>
+<area shape="rect" id="node6" title=" " alt="" coords="64,465,176,492"/>
+<area shape="rect" id="node7" title=" " alt="" coords="74,311,166,337"/>
+<area shape="rect" id="node8" title=" " alt="" coords="55,361,185,388"/>
+<area shape="rect" id="node9" title=" " alt="" coords="89,412,151,439"/>
+<area shape="rect" id="node10" title=" " alt="" coords="71,209,169,236"/>
+<area shape="rect" id="node12" title=" " alt="" coords="75,105,165,132"/>
+<area shape="rect" id="node13" title=" " alt="" coords="79,156,161,183"/>
+<area shape="rect" id="node16" title=" " alt="" coords="48,623,192,649"/>
+<area shape="rect" id="node17" title=" " alt="" coords="66,673,174,700"/>
+<area shape="rect" id="node18" title=" " alt="" coords="47,724,193,751"/>
+<area shape="rect" id="node19" title=" " alt="" coords="40,775,200,801"/>
+<area shape="rect" id="node20" title=" " alt="" coords="63,825,177,852"/>
+<area shape="rect" id="node21" title=" " alt="" coords="86,876,154,903"/>
+<area shape="rect" id="node22" title=" " alt="" coords="71,927,169,953"/>
+<area shape="rect" id="node23" title=" " alt="" coords="5,978,235,1019"/>
+<area shape="rect" id="node24" title=" " alt="" coords="94,521,146,548"/>
+<area shape="rect" id="node25" title=" " alt="" coords="94,572,146,599"/>
+<area shape="rect" id="node26" title=" " alt="" coords="889,275,956,301"/>
+<area shape="rect" id="node27" title=" " alt="" coords="853,325,992,352"/>
+</map>

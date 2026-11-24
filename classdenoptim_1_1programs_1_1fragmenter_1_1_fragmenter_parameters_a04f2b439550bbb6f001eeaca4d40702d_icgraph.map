@@ -1,0 +1,7 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.getLinearAngleLimit" name="denoptim.programs.fragmenter.FragmenterParameters.getLinearAngleLimit">
+<area shape="rect" id="node1" title="Returns the list of parameters in a string with newline characters as delimiters." alt="" coords="588,85,863,126"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_cutting_rules_selection_dialog.html#a64ab4ac8312bff57a077266658555757" title="Constructor." alt="" coords="283,5,526,61"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1mol2graph_1_1_mol2_graph_parameters.html#a219eff4d45e790b5e6223e2f217a6988" title=" " alt="" coords="269,85,540,126"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#acadecc92299a7ea46113c06382a1f333" title="Initialize the panel and add buttons." alt="" coords="273,151,536,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#abc5d3c33ad9b2b114ce43e9b2cd577bb" title="Constructor." alt="" coords="5,143,221,185"/>
+</map>

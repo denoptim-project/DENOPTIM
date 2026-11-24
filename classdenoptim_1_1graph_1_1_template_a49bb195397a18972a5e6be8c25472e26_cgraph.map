@@ -1,0 +1,7 @@
+<map id="denoptim.graph.Template.getPathIDs" name="denoptim.graph.Template.getPathIDs">
+<area shape="rect" id="node1" title="Produces a pair of strings that identify the &quot;path&quot; between two given attachment points." alt="" coords="5,71,193,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="250,5,421,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_vertex.html#a46dadb5fd30f1877db91e97ae55c2dd8" title=" " alt="" coords="250,71,421,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_template.html#a2af32129e14eec79f77933ef07e9e066" title="Returns the position of the given AP in the list of APs of this vertex.the index (0&#45;n) of ap or &#45;1 if..." alt="" coords="241,136,429,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_template.html#ac8b4af13afbd034a316590d615831879" title="Ensures cachedOuterAPs and cachedOuterAPIndexes match the current innerToOuterAPs mapping." alt="" coords="477,136,687,177"/>
+</map>

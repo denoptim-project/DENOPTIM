@@ -1,0 +1,8 @@
+<map id="denoptim.programs.denovo.GAParameters.gaFlag" name="denoptim.programs.denovo.GAParameters.gaFlag">
+<area shape="rect" id="node1" title=" " alt="" coords="5,71,185,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_parameter_key.html#ab0a4d05cb16a8dba9d82d9cae9d39aaa" title="A keyword with no value." alt="" coords="233,5,428,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_parameter_key.html#a31f768e03c1c379c0b715812a270ef2a" title="Remembers a field update so existing direct field reads stay aligned with the value stored under this..." alt="" coords="233,71,428,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#a649c8fb23e3f70ddbc53a108ce309cc9" title=" " alt="" coords="241,136,421,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="476,136,663,177"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="711,136,897,177"/>
+</map>

@@ -1,0 +1,52 @@
+<map id="denoptim.io.DenoptimIO.readSDFFile" name="denoptim.io.DenoptimIO.readSDFFile">
+<area shape="rect" id="node1" title="Reads a file containing multiple molecules." alt="" coords="1851,688,2039,729"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a9c42cf2eaeda70e10b570a290cce5518" title=" " alt="" coords="860,5,1107,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a81df728192225395c24224607bc63eee" title="Imports graphs from file." alt="" coords="863,71,1104,112"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#aded8f83abc7d4310a5d95312a29363af" title="Returns a single collection with all atom containers found in a file of any format." alt="" coords="1549,688,1737,729"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a31864f89c02fa33e08594724253baa4b" title="Reads SDF files that represent one or more tested or to be tested candidates." alt="" coords="1549,753,1737,795"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ad71ed967835f06a445f94f905f8772f1" title="Reads a list of &lt;DGraphs from a SDF file." alt="" coords="1541,371,1744,412"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a23ece62cb3c7c8e551f6c4c467ccd3f6" title="Reads a list of Vertexes from a SDF file." alt="" coords="1537,451,1748,492"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ab0e2d1314d9babeda94e65c471832df1" title="Extract selected properties from SDF files." alt="" coords="1549,544,1737,585"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_f_p_runner.html#a7c993ef280d2c2a458c0650284b9352b" title="Create and run the fitness task." alt="" coords="1528,819,1757,860"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_template_test.html#ae81b16e3af5927e6d5672d0639ac54f7" title=" " alt="" coords="1533,884,1752,925"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_template_test.html#a5a0585829290194f7e8dfc718346d212" title=" " alt="" coords="1533,949,1752,991"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a78f8d4ce0e70ae62d1e9deb5a8c8c4c0" title=" " alt="" coords="1483,1015,1803,1056"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#af5b000c105018cbd7c262b34f9750044" title="Initialize the panel and add buttons." alt="" coords="543,13,794,39"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#ab7d010d9a384f6b85edce47c95d6723b" title="Constructor." alt="" coords="279,5,484,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#aa30815ac9aa8f815fd24c115afaabd62" title="Initialize the panel and add buttons." alt="" coords="537,137,800,163"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ad63012fa4fa9bec2e54ce86425039186" title="Initialize the panel and add buttons." alt="" coords="541,78,797,105"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html#a1a2e06a2647032587d42155302b8c0a6" title="Process a file that has a recognized file format and loads a suitable GUI card to visualize the file ..." alt="" coords="557,542,780,569"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#aa4cc9386cd3e91865c486ba914af789d" title="Constructor." alt="" coords="273,136,489,177"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#aefffdc97385f7a524badf71808a3053b" title="Constructor." alt="" coords="276,71,487,112"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html#a0df9ca063352fbc50f9476f3b2820926" title="Initialize the contents of the tool bar." alt="" coords="5,513,225,539"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1gui_1_1_g_u_i.html#a460fa99497f04de06d2adf8671a92441" title="Launch the application." alt="" coords="310,601,453,627"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html#a94df24e485081c9b9d7441387f409e26" title="Updated the the list of recent files in the &quot;open Recent&quot; menu." alt="" coords="275,535,488,576"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a7e833ba52549966556cc1bd1852dcfa4" title=" " alt="" coords="1175,557,1427,599"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1io_1_1_iterating_atom_container_reader.html#a598762effca7b540297b4112bb58266f" title="Constructs an iterator over the containers that can be found in the given file." alt="" coords="1173,753,1428,809"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1fitness_1_1_fitness_expression_parser.html#ad0e05471c6a67fe007e5897018bf6b84" title="For now we only accept a filename from which we read in a molecule." alt="" coords="1181,897,1420,939"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1programs_1_1mol2graph_1_1_mol2_graph_parameters.html#a978e5b8072fc346a9c580e841a5bb201" title="Processes all parameters and initialize related objects." alt="" coords="1167,1028,1435,1069"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#a3eaeb4ba499d9f3c9a8a905127bf8ce7" title=" " alt="" coords="1175,623,1427,664"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a4eab97fdfc9d8117177459e50180ee67" title=" " alt="" coords="1177,832,1424,873"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1task_1_1_fitness_task.html#a3ce62241b837ed3807a424211d9270c8" title=" " alt="" coords="1201,963,1400,1004"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#ac52f3b49403bd5822e1ee1abeff2f628" title=" " alt="" coords="1195,688,1406,729"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#acadecc92299a7ea46113c06382a1f333" title="Initialize the panel and add buttons." alt="" coords="852,673,1115,699"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1fitness_1_1_fitness_expression_parser.html#a85b49c7a469755fbfdcdc9ed7b1c3c59" title="For now we only accept a filename from which we read in a molecule." alt="" coords="864,906,1103,962"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1fitness_1_1_fitness_expression_parser.html#a761cd46875eff5864f29dbb7f353bde7" title="Parses the given expressions." alt="" coords="587,880,750,921"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1programs_1_1mol2graph_1_1_mol2_graph.html#a55924e2fcd5c0081af56b98766d74ee1" title=" " alt="" coords="884,1051,1083,1092"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#ad4dab9aade0d84507879d53780a88199" title=" " alt="" coords="857,724,1109,765"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9be67aaf7774f89c1fdafd56472360fd" title=" " alt="" coords="860,789,1107,831"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1task_1_1_fitness_task.html#a39bac06427179a7d067d3eadee30ba79" title="This method runs the actual evaluation of the fitness, whether that is run internally (i...." alt="" coords="884,985,1083,1027"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a4268a51fe14f8fb41f11c5fd21cd680c" title="Reads a list of DGraphs from file." alt="" coords="889,136,1077,177"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a6b7d24952c5292b7122d5b4d5d59e8ee" title=" " alt="" coords="1185,129,1416,171"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a7b6f7e5044ab5c8d6777352b2423f322" title="Reads Vertexes from any file that can contain such items." alt="" coords="1207,411,1395,452"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1fragmenter_1_1_parallel_conformer_extraction_algorithm.html#accbc5c0326e13ccf00126143b0851369" title="Implementations of this method must call the submitTask(Task, String) method to actually send the tas..." alt="" coords="867,266,1100,322"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6698fa37bf04503e58c61f0543946834" title="Imports fragments from a file." alt="" coords="857,345,1109,387"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#a82c4a82da2a3283a870a8c8af94f0a4e" title="Management of fragments: includes application of fragment filters, rejection rules,..." alt="" coords="876,411,1091,452"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a09e9320a769de9b184bfc12195db88df" title="Read the information collected in the parameters stored in this class and create the fragment space a..." alt="" coords="862,476,1105,517"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#aeb24d66181afd49b30a224fb495cc558" title="Processes all parameters and initialize related objects." alt="" coords="848,541,1119,583"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a89735856fa91d61a10ed02c3c0ce08f9" title=" " alt="" coords="889,607,1077,648"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a746a93c4742c53dfb3cc767eae8aac92" title="Reads any content of a given pathname and tries to read DENOPTIM data from it." alt="" coords="889,201,1077,243"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#aab1bd788e028b3a5b77dca355e8d557b" title="Read only selected data from a GA produced items." alt="" coords="1207,492,1395,533"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_f_p_runner.html#a8581fe2c5a66bf2682795cfa8554e2b4" title="Constructor." alt="" coords="1186,1093,1415,1135"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_fitness_runner.html#a557845da14612ff98352debd815ef557" title=" " alt="" coords="1186,1159,1415,1200"/>
+</map>

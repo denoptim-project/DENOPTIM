@@ -1,0 +1,13 @@
+<map id="denoptim.gui.MolAndPropTableViewPanel.initialize" name="denoptim.gui.MolAndPropTableViewPanel.initialize">
+<area shape="rect" id="node1" title="Initializes the split pane layout and the shared property data table." alt="" coords="5,39,207,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#ac35f87ad85f6eeb9d47bf98889464d1a" title="Hook for subclasses to initialize their molecular viewer component." alt="" coords="255,5,456,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a5662caf3a9e774507ea338ac5e51dcd9" title=" " alt="" coords="255,71,456,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a246b87adcad44dc140a0adb356967890" title="Fills the data table with the properties of the container." alt="" coords="504,71,705,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="772,12,973,53"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_provenance.html#a72e50ab31eb6468b1bc415671cd68b23" title="Reads the single&#45;line JSON produced by toString()." alt="" coords="764,78,981,105"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_provenance.html#a446f7feb8de97d085ca6a58b03a5480c" title="Short label for a lightweight candidate." alt="" coords="753,133,992,159"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_provenance.html#a849c0093b2de803e3e448f098cadd98e" title=" " alt="" coords="1058,67,1243,108"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance.html#af65221cffdebc9fe12bf3ea98e5c8be6" title=" " alt="" coords="1040,132,1261,173"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="1309,110,1556,137"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent_link.html#a404e828a09a4c7dad9aa57ab95779d94" title=" " alt="" coords="1340,161,1525,203"/>
+</map>

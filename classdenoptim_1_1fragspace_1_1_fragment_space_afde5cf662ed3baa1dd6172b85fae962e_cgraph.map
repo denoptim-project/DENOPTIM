@@ -1,0 +1,5 @@
+<map id="denoptim.fragspace.FragmentSpace.makeVertexFromLLibrary" name="denoptim.fragspace.FragmentSpace.makeVertexFromLLibrary">
+<area shape="rect" id="node1" title="Make a vertex from the library of the given type and index." alt="" coords="5,5,213,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aad6245f297edf8a9f100b3949092f3c1" title="Unique counter for the number of graph vertices generated." alt="" coords="487,5,675,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_vertex.html#aeed71fb5a76a745190ea6f0e3e0b939d" title="Builds a new molecular fragment kind of vertex." alt="" coords="261,47,439,88"/>
+</map>

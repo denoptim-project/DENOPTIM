@@ -1,0 +1,4 @@
+<map id="denoptim.gui.TwoDimStructurePanel.installRenderer" name="denoptim.gui.TwoDimStructurePanel.installRenderer">
+<area shape="rect" id="node1" title="Builds the renderer once." alt="" coords="252,5,451,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ae327f34e85a9d2507e22f06f210ca24d" title="Constructor for a viewer that may collapse hydrogens and, when asked, selects the atom under a click." alt="" coords="5,5,204,47"/>
+</map>

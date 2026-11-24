@@ -1,0 +1,12 @@
+<map id="denoptim.gui.GUIInspectGARun.posteritySegments" name="denoptim.gui.GUIInspectGARun.posteritySegments">
+<area shape="rect" id="node1" title="Direct mutation and crossover offspring of selected." alt="" coords="5,188,264,229"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a95069843e337d5e85a5434aceb8e9c42" title=" " alt="" coords="351,5,522,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a3af9ebb9222d8454625d6a5d8548be70" title=" " alt="" coords="351,71,522,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="655,159,826,200"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a2d2a01085357ec8852d7cdd563a9f811" title=" " alt="" coords="655,240,826,281"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a015435de7c18b38757709c97bd46f10d" title=" " alt="" coords="351,253,522,295"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ae08428b85c6bdf6ef3a63636af87f605" title=" " alt="" coords="312,188,561,229"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_provenance.html#af3158275c9797543adfc7b04ae79312a" title="Reads a summary() string." alt="" coords="328,371,545,412"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="609,353,872,379"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="617,403,864,430"/>
+</map>

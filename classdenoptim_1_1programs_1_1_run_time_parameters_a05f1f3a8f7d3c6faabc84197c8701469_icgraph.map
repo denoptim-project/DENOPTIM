@@ -1,0 +1,10 @@
+<map id="denoptim.programs.RunTimeParameters.setRandomizer" name="denoptim.programs.RunTimeParameters.setRandomizer">
+<area shape="rect" id="node1" title="Sets the randomizer." alt="" coords="617,129,804,170"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#ab4523360e4c7152e14a199fd4941d446" title="Chops one chemical structure by applying the given fragmentation templates." alt="" coords="342,21,551,62"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a8d6f3933ad1fece2f30bb660bfeefb7f" title=" " alt="" coords="324,85,569,141"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a6dbd168077a4fb24f16e1e9ac14d0c4c" title=" " alt="" coords="350,165,543,206"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1ga_1_1_seelction_helper_test.html#aafd5d3124aa2d4a523894cd96bdd9240" title=" " alt="" coords="353,230,540,271"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#ab02199c2fecd206f2bdc7c96b7f41b67" title=" " alt="" coords="5,5,276,61"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a765923debc976e1f2fb84a793cb4f5e4" title=" " alt="" coords="5,85,276,141"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a3e4715e82c76cc7e6f4e74a32b550e7a" title=" " alt="" coords="5,165,276,221"/>
+</map>

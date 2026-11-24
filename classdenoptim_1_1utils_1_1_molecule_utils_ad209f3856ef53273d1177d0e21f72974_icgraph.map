@@ -1,0 +1,13 @@
+<map id="denoptim.utils.MoleculeUtils.findUniqueAtomMappings" name="denoptim.utils.MoleculeUtils.findUniqueAtomMappings">
+<area shape="rect" id="node1" title="Finds overall mappings of substructure onto mol." alt="" coords="1060,237,1267,278"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#ac664db7cbfe54cad79475b3440256799" title=" " alt="" coords="771,5,978,61"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#ab4523360e4c7152e14a199fd4941d446" title="Chops one chemical structure by applying the given fragmentation templates." alt="" coords="770,85,979,126"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#a6da9adc51a6398c68934fb16deeb9a97" title=" " alt="" coords="761,149,988,205"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#ad56a635e5ce68fcabf9cf45cc3a3c8c6" title=" " alt="" coords="761,229,988,285"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#aab8891c7ebcc20e97af4b63e4d528be3" title=" " alt="" coords="761,309,988,365"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#a162cf8f0a44ae42b1ac9d9581b704c04" title=" " alt="" coords="737,389,1012,445"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#a9f6cdceec5d30402e46b3a9339c5a0db" title=" " alt="" coords="743,469,1006,525"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a908f8e846c9d4f88452557d9df23f9b2" title="Adds bond&#45;shells of ceiling until the critical atoms match one distinct set of atoms in originalIAC." alt="" coords="493,5,689,61"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a6f3c923d504d0e15ae6a607fa49ce995" title=" " alt="" coords="268,13,445,54"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#ab1c7da10be82774bc3f207ff5dfed635" title="Constructor." alt="" coords="5,5,220,61"/>
+</map>

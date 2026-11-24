@@ -1,0 +1,11 @@
+<map id="denoptim.graph.APClassQueryTest.testMatchesExactRule" name="denoptim.graph.APClassQueryTest.testMatchesExactRule">
+<area shape="rect" id="node1" title=" " alt="" coords="5,107,204,148"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="278,67,477,94"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_a_p_class_query.html#a6a1494e4567a6fb23dd9b76f13dbf5e3" title="Tests whether the given attachment&#45;point class satisfies all non&#45;null criteria in this query." alt="" coords="252,139,503,166"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6981e4878a844276c416f5cd31a80b66" title="Evaluate is a candidate string can be used as APClass." alt="" coords="567,37,745,79"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6ce0fb88cd79a6e154d889496c88455b" title="Evaluates the given string as a candidate attachment point rule, i.e., as name of a fragmentation rul..." alt="" coords="809,5,987,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac13faa6d99c5b9c3f89a42f00f4744ea" title="Evaluate the given string as a candidate for attachment point subclass, i.e., the attachment point cl..." alt="" coords="809,71,987,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a7ecbfcc68b17ef630d0f46ccb6bb763b" title=" " alt="" coords="563,103,749,144"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a1ea31fa5b2bb97bec91eeb351c652474" title=" " alt="" coords="551,169,761,195"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_a_p_class.html#aeb0bce1db3a94a272137cc95c6877c7e" title=" " alt="" coords="563,220,749,261"/>
+</map>

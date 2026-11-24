@@ -1,0 +1,52 @@
+<map id="denoptim.graph.DGraphTest.testReplaceSingleSubGraph" name="denoptim.graph.DGraphTest.testReplaceSingleSubGraph">
+<area shape="rect" id="node1" title=" " alt="" coords="5,1180,213,1221"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph.html#a691da5435e53ae7835b8c58bc0bf3495" title="Looks for any symmetric labels, creates symmetric sets that collect the same information,..." alt="" coords="263,333,489,375"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_vertex.html#aee39019987712f9784138e97917ac97f" title="Get attachment point i on this vertex." alt="" coords="563,1231,753,1258"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1rings_1_1_path_sub_graph.html#ac7a87199e5084e72f85b854192fcdff5" title="Returns the list of edges involved, if any." alt="" coords="291,1407,461,1448"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_d_graph.html#a3b85d3e24edffe6e9cb5722718054f5b" title=" " alt="" coords="287,1472,465,1513"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_d_graph.html#a1aa43ea09d59d14420ae0b647578df52" title="Identifies and return the vertex from which the spanning tree originates." alt="" coords="287,105,465,147"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_d_graph.html#a58811a9ea75a26abffc1a9c7c2b22741" title="Returns the vertex that is in the given position of the list of vertices belonging to this graph." alt="" coords="569,137,747,179"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_d_graph.html#a16fdf30d1117873f1c441f15b354a9e2" title="Returns the number of symmetric sets of vertices." alt="" coords="287,1537,465,1579"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_d_graph.html#a305c9a12afe5bb190894fcd730ef299a" title="Checks if this graph is &quot;DENOPTIM&#45;isomorphic&quot; to the other one given." alt="" coords="291,529,461,571"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a32c600aa56729b962114649ff182394a" title="Creates a test graph that looks like this:" alt="" coords="267,1047,485,1088"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ad0b3d5e8fab4b301eccf4a6e2296ba9e" title="Creates a test graph that looks like this:" alt="" coords="267,1137,485,1179"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a13095fe0cc8ad6bb9a2720ef10316fae" title="Creates a test graph that looks like this:" alt="" coords="267,912,485,953"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a973ecea761d5353163750c8c82f41ac2" title=" " alt="" coords="261,2195,491,2222"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_d_graph.html#a8d922215e4f6f7ab2f70f0aa9c10394b" title="Marks the vertices of this graph with a string that is consistent for all vertices that belong to sym..." alt="" coords="271,2477,481,2519"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_d_graph.html#a5eada465c0a497b7c7b057ab28e518c1" title="Replaced the subgraph defined by a set of Attachment Points that belong to a graph (ie...." alt="" coords="275,1341,477,1383"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_symmetric_set.html#aa3db3c29bdb4ed481b63257a2ffa1b14" title="Adds an item to this list, if not already present." alt="" coords="571,203,745,244"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph.html#aadb666e7d30a631bf9b97d77a8aa0b1d" title="Adds a symmetric set of vertices to this graph." alt="" coords="567,823,749,864"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#aadd56400d6e58931401e88dd814de705" title="Returns the set of vertexes symmetric to the given one." alt="" coords="569,333,747,375"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph.html#ad6c07d79d0bf95370569f11ad4d4cadf" title=" " alt="" coords="567,268,749,309"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="851,1424,1021,1465"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_d_graph.html#ab5d3641bcfd0c8dd76d5de6159d6b8c8" title=" " alt="" coords="847,399,1025,440"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_d_graph.html#aaf3eb72074f66c853ea40c06ac9bea0e" title="Traverse the graph until it identifies the source of the directed path reachable from the given verte..." alt="" coords="569,72,747,113"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1simplified_1_1_undirected_edge.html#ac7a25cc7fa015aee01be6566b4ba19f5" title=" " alt="" coords="573,464,743,505"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="573,529,743,571"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_vertex.html#a6615f1c869173b8bd6d730c6683b9de4" title="Returns the graph this vertex belongs to or null." alt="" coords="851,1676,1021,1717"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1utils_1_1_graph_conversion_tool.html#a19272670304e3754d153585abd49b030" title="Converts a DGraph into a simplified JGraphT DefaultUndirectedGraph." alt="" coords="555,399,761,440"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_vertex.html#ab5ad2e99d1398d6b1ef5504774fc4921" title="Compares this and another vertex ignoring vertex IDs." alt="" coords="557,619,759,646"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_d_graph.html#aedfe0dc03ea1250a9944fcd30a888fa1" title="Adds the edge to the list of edges belonging to this graph." alt="" coords="831,1126,1041,1153"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph.html#ad16255987a45bace2ef62f2b49e0d873" title=" " alt="" coords="555,1079,761,1106"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_d_graph.html#a33a3299b77560786461345412d2fe193" title="Appends a vertex to this graph without creating any edge." alt="" coords="845,1177,1027,1219"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_vertex.html#aeed71fb5a76a745190ea6f0e3e0b939d" title="Builds a new molecular fragment kind of vertex." alt="" coords="569,912,747,953"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_d_graph.html#a78dd305de83fa47a17964f9916519337" title="Reassign vertex IDs to all vertices of this graph." alt="" coords="551,1283,765,1324"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#af9d9965c880b45d82e9b4cc10e60efa7" title="Adds an attachment point with no APClass or other attribute." alt="" coords="544,1890,772,1917"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#aea6543fd31f17e3eeb1d7cad9aba9c1b" title="Takes a vertex and add it to a given library." alt="" coords="561,1992,755,2033"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_vertex.html#ab8088bc1c894c7c916ca8d8a151fa905" title=" " alt="" coords="851,1963,1021,2004"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a8259496edd9ec84f3e1e510652546d24" title=" " alt="" coords="561,2057,755,2099"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a32e0233e722c6a2e37ffb25b3ab71ae4" title=" " alt="" coords="561,2123,755,2164"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="539,2188,777,2229"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a3e85c5923e4667f0dd522c552a839ee0" title=" " alt="" coords="561,2253,755,2295"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="559,2343,757,2370"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a4bbfced62cc83d37242245a13ef680f9" title="Set the fragment space to behave according to APClass&#45;based approach." alt="" coords="825,2460,1047,2501"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_vertex.html#a5dbac662f4102558f3cf874c55174c5e" title=" " alt="" coords="573,2577,743,2619"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7c3a6c8fe7e634170343b5e797114ac8" title=" " alt="" coords="561,2643,755,2684"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a22157854e802b73779ec1eb7c34ef0dd" title=" " alt="" coords="561,2460,755,2501"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a5d0471e0761aebff87d894c0bf39ecd7" title=" " alt="" coords="561,1824,755,1865"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a25ba4af529b933fc49a0a48c33ece9ed" title=" " alt="" coords="555,2395,761,2436"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_d_graph.html#a419f97ea0a361b122274c4eda97e3be6" title="Get an iterator for the sets of symmetrically related vertices." alt="" coords="569,2708,747,2749"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_template.html#a687f8680d7c74dacadeb80c85ced2be5" title="Adds the projection of an AP in the template&#39;s inner graph (i.e., innerAP) to the list of APs visible..." alt="" coords="563,1759,753,1800"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_d_graph.html#a641d9078c27d992053500e12cec0049d" title="Append a vertex to this graph: adds the new vertex to the list of vertices belonging to the graph,..." alt="" coords="557,1451,759,1492"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1graph_1_1_template.html#a82c53a76c42c31848f394c3f7aab21b9" title="Removes the molecular representation." alt="" coords="559,1516,757,1557"/>
+</map>

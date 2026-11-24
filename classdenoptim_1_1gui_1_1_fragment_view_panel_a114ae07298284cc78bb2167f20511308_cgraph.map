@@ -1,0 +1,8 @@
+<map id="denoptim.gui.FragmentViewPanel.getStructureFromJmolViewer" name="denoptim.gui.FragmentViewPanel.getStructureFromJmolViewer">
+<area shape="rect" id="node1" title=" " alt="" coords="5,78,232,119"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#a65e5473c03b2075c97fbfa9b587b8949" title="Clears the table of attachment points." alt="" coords="280,13,463,54"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#ad2fc717c7c33817e4178031130d46f6d" title="Clears the molecular viewer." alt="" coords="280,78,463,119"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#ae215d0cd0d6f3890132bcd422fd09d86" title=" " alt="" coords="280,143,463,185"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#ad1564e5c67234495668c68f02ab04ed4" title="Allows to activate and deactivate the listener." alt="" coords="511,13,713,54"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_fragment_view_panel_1_1_pausable_table_model_listener.html#ab8f315a71d317424e2647c160fc3fdfb" title=" " alt="" coords="761,5,1008,61"/>
+</map>

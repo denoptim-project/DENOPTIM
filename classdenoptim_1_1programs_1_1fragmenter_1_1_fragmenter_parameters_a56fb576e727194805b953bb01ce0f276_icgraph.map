@@ -1,0 +1,8 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.storeTextAndEnable" name="denoptim.programs.fragmenter.FragmenterParameters.storeTextAndEnable">
+<area shape="rect" id="node1" title=" " alt="" coords="319,157,553,213"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#acbac03ccc2ebabce4b8566163db6d7a2" title="Parser for the pathname to the file containing the cutting rules." alt="" coords="23,5,253,61"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a16aa1227dea172ca2dcbd9ee4e401f06" title="Parser for the graph file to extract fragments from." alt="" coords="23,85,253,141"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a2fe9cb04131053f9977de0bc5b20dbd8" title="Parser for the pathname to the file containing the formulae of the molecules to fragment." alt="" coords="5,165,271,206"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a8b0b83387a6994f123e1770969c5ab59" title="Parser for the pathname to file with fragments that can be ignored." alt="" coords="17,229,259,285"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#aa5340a496a54df9a8eabefd4bf9e62ba" title="Parser for the pathname to file with fragments that will be retained, i.e., any isomorphic fragment o..." alt="" coords="25,309,251,365"/>
+</map>

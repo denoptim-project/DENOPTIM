@@ -1,0 +1,6 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.parseMinFragSize" name="denoptim.programs.fragmenter.FragmenterParameters.parseMinFragSize">
+<area shape="rect" id="node1" title="Parser for the lower limit for number of non&#45;H atoms in fragments." alt="" coords="5,39,268,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a9946548d910ad0e30a24cb5cce2c0a12" title=" " alt="" coords="316,5,573,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="351,71,538,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="621,71,808,112"/>
+</map>

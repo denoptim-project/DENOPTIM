@@ -1,0 +1,5 @@
+<map id="denoptim.ga.EvolutionaryAlgorithm.waitForOneAvailableThread" name="denoptim.ga.EvolutionaryAlgorithm.waitForOneAvailableThread">
+<area shape="rect" id="node1" title="Pauses until one previously submitted asynchronous evaluation has finished, which frees a worker thre..." alt="" coords="5,5,205,61"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#aacb1a34f1674676f646cddd5ae45e0ce" title=" " alt="" coords="253,13,449,54"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a64a628fcbfe766969d180920b9380455" title="Removes only tasks that are marked as completed." alt="" coords="497,13,684,54"/>
+</map>

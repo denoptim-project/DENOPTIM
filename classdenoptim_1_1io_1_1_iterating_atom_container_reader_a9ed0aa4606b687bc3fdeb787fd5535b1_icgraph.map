@@ -1,0 +1,11 @@
+<map id="denoptim.io.IteratingAtomContainerReader.hasNext" name="denoptim.io.IteratingAtomContainerReader.hasNext">
+<area shape="rect" id="node1" title=" " alt="" coords="800,71,969,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#afe25e249e1296a0a0d911a41e18bb2c2" title="Performs fragmentation according to the given settings." alt="" coords="539,5,749,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#ad43588620dab3340e0d8b0042ec73618" title="Fills up the population with candidates build from scratch." alt="" coords="551,71,737,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragmenter_1_1_parallel_fragmentation_algorithm.html#ab9c7a6f840388b48f51387ff8ea9b64b" title="Splits the input data (from FragmenterParameters) into batches suitable for parallel batch processing..." alt="" coords="536,135,752,191"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a6bfc2fa59b199da6259b5b6bad3d6de7" title=" " alt="" coords="291,71,456,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0f2063b722b7291daf83d62acaa683d3" title=" " alt="" coords="5,39,211,80"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_runner.html#a7cafd6d78727b89dce3e2c8d06f0dd7c" title=" " alt="" coords="18,104,198,145"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1fragmenter_1_1_parallel_fragmentation_algorithm.html#a13ae260c713d9b901a9aa71152c615ad" title=" " alt="" coords="259,135,488,191"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1fragmenter_1_1_parallel_fragmentation_algorithm_test.html#a11b2178cd3d55ba7f1fe1e0e047dd684" title=" " alt="" coords="268,215,479,271"/>
+</map>

@@ -1,0 +1,52 @@
+<map id="denoptim.graph.Provenance.Provenance" name="denoptim.graph.Provenance.Provenance">
+<area shape="rect" id="node1" title=" " alt="" coords="2171,660,2356,701"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_provenance.html#a0019194cc4010e1c3885dbd7377825eb" title=" " alt="" coords="1867,458,2123,485"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_provenance.html#a6e23095d213aa2c6305c5f3262d45c7c" title=" " alt="" coords="1556,642,1799,669"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_provenance.html#af9f239ce3df83c5ba58ed4639f756b63" title=" " alt="" coords="1883,845,2106,871"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_provenance.html#abf220651a6405938e92eee8766dd8732" title=" " alt="" coords="1571,107,1784,134"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_provenance.html#a74ac13690815eee0dfc75f9edd5faba8" title=" " alt="" coords="1564,407,1791,434"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_provenance.html#a13118faa18788fcc95d74bc01e9e309d" title=" " alt="" coords="1560,843,1795,870"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_provenance.html#a72e50ab31eb6468b1bc415671cd68b23" title="Reads the single&#45;line JSON produced by toString()." alt="" coords="1886,794,2103,821"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_provenance.html#acb7328e874933bf97de4a531ff7791af" title="Records the mutation site on the nearest parent." alt="" coords="1573,923,1782,964"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#ad3d2daeb11e68a356e971ca1846596b5" title="Generates a candidate by generating the graph from scratch." alt="" coords="1269,239,1438,280"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a9eeb0a496fa6caead813ae2d998d64a6" title="Uses Reinvent microservice for generation of candidates." alt="" coords="1593,159,1762,200"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a87ea0ad600ad26e1a89a4947abcfef86" title="Graph construction starts with selecting a random core/scaffold." alt="" coords="1593,224,1762,265"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#a2832a6b7facd6c31092e1edb237e4a5f" title=" " alt="" coords="1536,341,1819,383"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_provenance_test.html#afbbe5c95fefa04f4c340fd4e171825c9" title=" " alt="" coords="1246,723,1461,779"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#a6f0c77c3032e5da7246481735bed111a" title=" " alt="" coords="1248,1065,1459,1107"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_provenance_test.html#aa47ea1aabd2446daa8b7fa2ebad88cec" title=" " alt="" coords="1262,435,1445,476"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_provenance_test.html#afb7e87cca2c4220883a56e9f0e62baf1" title=" " alt="" coords="1228,499,1479,555"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a5320df2bd27b9f4e63fa1b18f67b804c" title="Builds a list of candidates from scratch." alt="" coords="967,129,1137,171"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#ad43588620dab3340e0d8b0042ec73618" title="Fills up the population with candidates build from scratch." alt="" coords="699,101,885,143"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0e0d86ec03c45fe054c73f198a65d117" title="Generates one or more offspring according to the method chosen by the a weited generation method sele..." alt="" coords="709,211,875,252"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a6bfc2fa59b199da6259b5b6bad3d6de7" title=" " alt="" coords="259,101,424,143"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0f2063b722b7291daf83d62acaa683d3" title=" " alt="" coords="5,68,211,109"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_runner.html#a7cafd6d78727b89dce3e2c8d06f0dd7c" title=" " alt="" coords="18,133,198,175"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a596b2f5f0b097c5b67a6e5163bd6fe66" title="Generates a given number of new candidate items and adds them to the current population." alt="" coords="472,211,651,252"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#ab7a37d3340d35ab586332ce2122e7bb0" title=" " alt="" coords="1245,173,1462,215"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#adcd462866e3f9d6a2a6ef0385807807e" title="Generate graphs by exploring all combination of fragments at a given level of a growing graph." alt="" coords="1228,303,1479,359"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#af9327fa81f9e2a617cdff353848ad6e1" title="Run the combinatorial exploration." alt="" coords="933,252,1171,293"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a0b958439d79fae30f14530213ad22e3a" title="Generates up to a pair of new offspring by performing a crossover operation." alt="" coords="1269,579,1438,620"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_provenance_test.html#acd595d6aa1cd04691ed569ef8b807cbb" title=" " alt="" coords="1248,643,1459,699"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#aff775156f1e715e341370cc19e9df64d" title="Reconstruct the molecular population from the file." alt="" coords="1243,5,1464,47"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#aecbe9af608218e129a006ddae17ac66b" title="Reads unique identifiers and initial population file according to the GAParameters." alt="" coords="472,32,651,73"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a1688ab120fd681dabe18d8e60185371a" title=" " alt="" coords="709,364,875,405"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a8122818f58919fce84dce75e7506025a" title=" " alt="" coords="967,317,1137,359"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_provenance_test.html#a2cdfe2cfc4545dcee1291c7691a12a7f" title=" " alt="" coords="1248,803,1459,859"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_provenance_test.html#ad5a5c5e5df85e7690be838f8b4ebebba" title=" " alt="" coords="1219,935,1488,976"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_provenance_test.html#a05ed755cba8d8a5f99146999a32efeaa" title=" " alt="" coords="1586,765,1769,807"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a246b87adcad44dc140a0adb356967890" title="Fills the data table with the properties of the container." alt="" coords="1577,1261,1778,1303"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#aab1bd788e028b3a5b77dca355e8d557b" title="Read only selected data from a GA produced items." alt="" coords="1583,1109,1771,1151"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_candidate.html#a2629c8e997defebda1e82d4187a40cc9" title=" " alt="" coords="1578,1392,1777,1433"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a249a9a6b599ccc71d463491437289cfc" title="Loads a structure in the mol viewer." alt="" coords="1253,1327,1454,1368"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a5662caf3a9e774507ea338ac5e51dcd9" title=" " alt="" coords="1253,1261,1454,1303"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#afeca0dbcd8722ef84d4d17e28d18a923" title="Loads the given graph into the graph viewer." alt="" coords="957,1327,1147,1368"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a2a631bf29f4e849fdcf4a9ef7058efcf" title="Initializes the split pane layout and the shared property data table." alt="" coords="951,1261,1153,1303"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#ad4dab9aade0d84507879d53780a88199" title=" " alt="" coords="1227,1196,1479,1237"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a32e8ea84a91515a20ffaf45350972dda" title=" " alt="" coords="1236,1131,1471,1172"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1gui_1_1_home_panel.html#a316e6bb38c2eb0edcead31424e3ed3fe" title="Initialize the panel with figure and shortcuts and credit panels." alt="" coords="945,1206,1159,1233"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html#a1a2e06a2647032587d42155302b8c0a6" title="Process a file that has a recognized file format and loads a suitable GUI card to visualize the file ..." alt="" coords="941,1155,1163,1182"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_candidate.html#a4d09e13c71ce3242ae16c9b7a5eede7a" title="Builds a candidate from the SDF representation of an atom container." alt="" coords="1266,1392,1441,1433"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_candidate.html#aa1033981d50358ae3d89dc5def72e1e7" title="Wraps an atom container as a candidate even if a graph is not available." alt="" coords="1253,1457,1453,1499"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a0c851972015fbb4b2a317b053b8b81d9" title="Mutates the given vertex according to the given mutation type, if possible." alt="" coords="1233,1000,1473,1041"/>
+</map>

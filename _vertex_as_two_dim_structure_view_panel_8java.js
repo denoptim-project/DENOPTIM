@@ -1,0 +1,5 @@
+var _vertex_as_two_dim_structure_view_panel_8java =
+[
+    [ "denoptim.gui.VertexAsTwoDimStructureViewPanel", "classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel.html", "classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel" ],
+    [ "denoptim.gui.VertexAsTwoDimStructureViewPanel.PausableTableModelListener", "classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel_1_1_pausable_table_model_listener.html", "classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel_1_1_pausable_table_model_listener" ]
+];

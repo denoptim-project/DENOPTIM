@@ -1,0 +1,5 @@
+<map id="denoptim.programs.RunTimeParameters.checkOtherParameters" name="denoptim.programs.RunTimeParameters.checkOtherParameters">
+<area shape="rect" id="node1" title="Checks any of the parameter collections contained in this instance." alt="" coords="5,5,232,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ade8ef51c2d9c7c96e468c83d65118b15" title="Runs checkParameters() on each embedded group once." alt="" coords="280,5,488,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a182dca9048e23ab4918acad04fa74348" title=" " alt="" coords="536,5,723,47"/>
+</map>

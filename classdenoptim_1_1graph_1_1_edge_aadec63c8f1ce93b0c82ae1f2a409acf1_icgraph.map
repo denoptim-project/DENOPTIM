@@ -1,0 +1,52 @@
+<map id="denoptim.graph.Edge.getBondType" name="denoptim.graph.Edge.getBondType">
+<area shape="rect" id="node1" title=" " alt="" coords="908,1107,1129,1133"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_size_manager.html#a547c0ffdb4a260f249040aba0a941b6b" title=" " alt="" coords="629,118,849,159"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1rings_1_1_random_comb_of_rings_iterator.html#a19576eb954cf002962af02f60a24c57e" title=" " alt="" coords="337,63,529,105"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_edge.html#a32e31de78eb07c2ac9eb0424e1530efd" title="Compares this and another edge ignoring the directionality of both, i.e., as if both edges were undir..." alt="" coords="641,397,836,438"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_d_graph.html#a66609196f1a037de7fd0cb98c509b432" title="Edit this graph according to a given list of edit tasks." alt="" coords="342,1133,523,1174"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_edge_query.html#a348b003646180ab98f25eb1d2dcd1a01" title="Tests whether the given edge satisfies this query." alt="" coords="624,679,853,705"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph.html#af404e25092eabcdfbe69b5d7204e9483" title="Mutates the graph by removing the chain where a given vertex is located up to the first branching (i...." alt="" coords="637,1070,840,1111"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_d_graph.html#a5eada465c0a497b7c7b057ab28e518c1" title="Replaced the subgraph defined by a set of Attachment Points that belong to a graph (ie...." alt="" coords="637,1595,840,1637"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_edge.html#a1799d4f41f26b56897fbba446a9ccca8" title="Compares this and another edge ignoring edge and vertex IDs." alt="" coords="642,1815,835,1841"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_edge_1_1_d_e_n_o_p_t_i_m_edge_serializer.html#ac241e0a82349f1480db9a6ff1da5fd71" title=" " alt="" coords="617,1866,860,1907"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1rings_1_1_path_sub_graph.html#aab14e095e0e0343fc1b132c740950041" title="Sets the graph and chain IDs for the path sub graph." alt="" coords="633,2190,845,2231"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#add74b865c897144437bf30e3734edf01" title="Tries to use any free AP of the given vertex to close ring in the graph by adding a chord." alt="" coords="5,5,248,32"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1rings_1_1_cyclic_graph_handler.html#a08b02946eaac7c2cbbe6e71332d702e6" title="Identifies a random combination of ring closing paths and returns it as list of DENOPTIMRings ready t..." alt="" coords="5,56,248,112"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1rings_1_1_random_comb_of_ring_iterator_test.html#a4a178f479d08c120f5fea6ef60feac8b" title=" " alt="" coords="7,136,246,192"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_edge_test.html#aeb47a9169ac3c3583ac5c1c061431599" title=" " alt="" coords="336,129,529,170"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1programs_1_1grapheditor_1_1_graph_editor.html#a649a62e3d4635ef4c19424fa49e6dcd4" title=" " alt="" coords="25,1133,228,1174"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_d_graph.html#a8e50ddb746bca4b0d9c341327482f88b" title="Search this graph for edges that match the criteria defined in a query." alt="" coords="343,743,523,785"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a7e95907b905875bb7bcc9521a3b90a94" title=" " alt="" coords="19,743,234,785"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_attachment_point_query.html#ae479b571d3b26271e8caa535fb26fd97" title="Tests whether the given attachment point satisfies all non&#45;null criteria in this query." alt="" coords="343,885,523,926"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_attachment_point_query_test.html#ac1f03b3b5f2827eddb99ff3dcffee46f" title=" " alt="" coords="12,1020,241,1076"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_vertex_query.html#af23dd64a35938660e9be863c60b5b47d" title=" " alt="" coords="314,1002,551,1043"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#af64066b322b2594efbea933ced2bc2b5" title=" " alt="" coords="331,194,534,235"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a74cb8674a8fd016993c045b0a9041dda" title=" " alt="" coords="339,259,527,301"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a95f6b08356683724ca6005311d56a9c5" title=" " alt="" coords="323,324,543,380"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a565f15c53df8b3dc07e595dc2f0d09b2" title=" " alt="" coords="342,403,523,445"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#ae6ddfb3fbb3165eb20c1737fb796f58e" title=" " alt="" coords="321,469,544,510"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a61f96d90c4a7569b2321f6052afd27f8" title=" " alt="" coords="327,534,538,575"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a2c86b6c1aa442f890a295c21b97fcc15" title=" " alt="" coords="345,599,521,641"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_edge_query_test.html#a89a074a7cc202c4147d01581772cca15" title=" " alt="" coords="321,664,545,720"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_d_graph.html#abd78d550ed20f6423ad5b02d4b64e88e" title="Search the graph for AttachmentPoints that match the criteria defined in a query." alt="" coords="24,809,229,836"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_attachment_point_query_test.html#ab87c87b4f3d9d00c9e636c09a64b10c0" title=" " alt="" coords="9,860,245,916"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_attachment_point_query_test.html#a4155118d5840043feffc693e1e4201d7" title=" " alt="" coords="17,940,236,996"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1ga_1_1_graph_operations.html#afd659e74a056d1a6ae6f52513fee0be3" title="Deletes the given vertex and all other vertexes that are not connected to more than 2 non&#45;capping gro..." alt="" coords="317,1067,548,1109"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_d_graph.html#a4c5df73fc229429d541fb86f7e202a3c" title="Inserts the graph that contains the given attachment points in place of the given edge,..." alt="" coords="337,1631,529,1673"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_d_graph.html#a86e888ef245d2bd40b49d145c7ef3af0" title="Replaced the subgraph represented by a given collection of vertices that belong to this graph." alt="" coords="331,1697,534,1738"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_d_graph.html#adc362402e41af41656e820def73de5ad" title="Replaced a given vertex belonging to this graph with a new vertex generated specifically for this pur..." alt="" coords="331,1762,534,1803"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a8176166445b3b6c9d462fc3189cc2b48" title="Same graphs as testReplaceSingleSubGraph_inTemplate(), but the keys are the two ends of edges inside ..." alt="" coords="323,1827,543,1869"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ab82f82db301befae6c2bcd61364b48dc" title="WARNING: this tests a case that should NOT be allowed: Insertion into one edge whose endpoints stay j..." alt="" coords="296,1893,569,1934"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac90b916ef951b36fd809e33d94e3b69e" title=" " alt="" coords="315,1958,551,1999"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af45dc322fadf5ae17a7e2668f93c7434" title=" " alt="" coords="315,2023,550,2065"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aea227d615f6c2f3bac5839a8099a900d" title=" " alt="" coords="329,2089,537,2130"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a75784f0e5c219c9bae7d4c84054de8fd" title=" " alt="" coords="329,1198,537,1239"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a75fad604a87ef9485e9180f7360ddc69" title=" " alt="" coords="315,1263,550,1305"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ada43e0ba7491d385781d202208419112" title="A mapping cannot combine the two readings: both ends of an edge, which means insert that edge,..." alt="" coords="306,1328,559,1384"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a887c0d2f99c17c0c4659e84e4c52c61d" title=" " alt="" coords="303,1408,563,1464"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac8c1cd307797507a5de5a37becb167d5" title=" " alt="" coords="308,1487,557,1529"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af7f0715cf5fdabf96fa54678e6c18d74" title=" " alt="" coords="313,1552,552,1608"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_edge_test.html#a3069ad18e9587a0315ec276104e64f77" title=" " alt="" coords="336,2154,529,2195"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_edge_test.html#a56c2ae67fa720a5a4f9fe3fccaddb54a" title=" " alt="" coords="336,2219,529,2261"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1graph_1_1rings_1_1_path_sub_graph.html#a05724ec8582ec35d7bc9b059b68408bf" title="Constructs a new path sub graph specifying the first and last vertex of the path." alt="" coords="347,2285,518,2326"/>
+</map>

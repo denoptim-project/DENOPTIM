@@ -1,0 +1,9 @@
+<map id="denoptim.programs.RunTimeParameters.readYesNoTrueFalse" name="denoptim.programs.RunTimeParameters.readYesNoTrueFalse">
+<area shape="rect" id="node1" title="Reads a string searching for any common way to say either yes/true (including shorthand t/y) or no/fa..." alt="" coords="512,102,727,143"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#a46253881d1fb54e2e124df630272f3a1" title=" " alt="" coords="13,72,193,114"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_fitness_parameters_form.html#a7733fc4b4f35b5c59ea9212f328b9c40" title=" " alt="" coords="252,36,460,78"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_reinvent_parameters_form.html#a8f2b965594fc6b9e06320fe0675de226" title=" " alt="" coords="248,102,464,143"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fitness_1_1_fitness_parameters.html#acaebe284cd76aa244e0e8fc23e992e8a" title="Parser for the flag requesting to test for uniqueness of a candidate based on the unique identifier (..." alt="" coords="265,167,447,208"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1_parameter_key.html#ad7907055bdd00d1b8d30faa685e99353" title="Interprets yes/true/y/t and no/false/n/f." alt="" coords="259,232,453,274"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1programs_1_1_parameter_key.html#aa8c47ea94b1fe72ca313c70d3a49e40d" title=" " alt="" coords="5,232,200,274"/>
+</map>

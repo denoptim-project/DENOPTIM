@@ -1,0 +1,16 @@
+<map id="denoptim.io.DenoptimIO.readCandidates" name="denoptim.io.DenoptimIO.readCandidates">
+<area shape="rect" id="node1" title="Reads SDF files that represent one or more tested candidates." alt="" coords="1101,164,1289,205"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#aff775156f1e715e341370cc19e9df64d" title="Reconstruct the molecular population from the file." alt="" coords="805,41,1027,83"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a746a93c4742c53dfb3cc767eae8aac92" title="Reads any content of a given pathname and tries to read DENOPTIM data from it." alt="" coords="522,103,710,144"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a0e2c428b137f3e18aba6a26861d1062f" title="Reads a FileFormat#GENSUMMARY file and searches all the files defining each member of the population." alt="" coords="822,164,1010,205"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_f_p_runner.html#a7c993ef280d2c2a458c0650284b9352b" title="Create and run the fitness task." alt="" coords="801,232,1031,273"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1programs_1_1moldecularmodelbuilder_1_1_molecular_model_builder.html#ad2e44290de6a861274def677044e9754" title=" " alt="" coords="779,297,1053,339"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#aecbe9af608218e129a006ddae17ac66b" title="Reads unique identifiers and initial population file according to the GAParameters." alt="" coords="527,37,705,79"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a6bfc2fa59b199da6259b5b6bad3d6de7" title=" " alt="" coords="273,37,439,79"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0f2063b722b7291daf83d62acaa683d3" title=" " alt="" coords="5,5,211,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_runner.html#a7cafd6d78727b89dce3e2c8d06f0dd7c" title=" " alt="" coords="18,71,198,112"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1integration_1_1python_1_1_py4_j_getaway_server.html#a15873756d67e5fcc5b3219c5d26db990" title="Reads any DENOPTIM&#45;kind of data from the given pathname." alt="" coords="259,103,453,144"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#af5c2f9114881ebde82a83f922c0c23fe" title=" " alt="" coords="511,168,721,209"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_f_p_runner.html#a8581fe2c5a66bf2682795cfa8554e2b4" title="Constructor." alt="" coords="501,233,731,275"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1fitnessevaluator_1_1_fitness_runner.html#a557845da14612ff98352debd815ef557" title=" " alt="" coords="501,299,731,340"/>
+</map>

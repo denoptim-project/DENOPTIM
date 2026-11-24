@@ -1,0 +1,6 @@
+<map id="denoptim.fragmenter.FragmenterTools.allowOnlyOneRCVPErRing" name="denoptim.fragmenter.FragmenterTools.allowOnlyOneRCVPErRing">
+<area shape="rect" id="node1" title=" " alt="" coords="5,71,216,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_ring.html#a97b3268c5abcf3b28c8bb00251408de8" title=" " alt="" coords="264,5,455,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_d_graph.html#a6ad6599da4459ee352ce48554f0c0cda" title="Returns the list of rings that include the given vertex in their fundamental cycle." alt="" coords="270,71,449,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_ring.html#a1a0f7fdd78989d61817dbb85b621ce71" title=" " alt="" coords="269,136,450,177"/>
+</map>

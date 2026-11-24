@@ -1,0 +1,4 @@
+<map id="denoptim.graph.Template.clearAPProperty" name="denoptim.graph.Template.clearAPProperty">
+<area shape="rect" id="node1" title="Clears the attachment points of the vertex." alt="" coords="5,5,204,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph.html#acc9ff18589198d315410bb0c6d0de55f" title="Removes the given AP property of the graph." alt="" coords="252,5,440,47"/>
+</map>

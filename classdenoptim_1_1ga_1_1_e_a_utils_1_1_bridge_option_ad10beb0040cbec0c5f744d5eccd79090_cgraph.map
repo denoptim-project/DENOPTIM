@@ -1,0 +1,5 @@
+<map id="denoptim.ga.EAUtils.BridgeOption.makeConfiguredClone" name="denoptim.ga.EAUtils.BridgeOption.makeConfiguredClone">
+<area shape="rect" id="node1" title="Creates a clone of the library vertex with bridge metadata properties set, ready to be inserted into ..." alt="" coords="5,27,195,69"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="243,5,427,32"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_vertex.html#ad26ecf426a5e415605df94be904e58d3" title=" " alt="" coords="249,57,420,98"/>
+</map>

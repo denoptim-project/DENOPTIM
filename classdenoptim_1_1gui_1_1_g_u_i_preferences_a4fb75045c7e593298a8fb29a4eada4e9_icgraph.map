@@ -1,0 +1,11 @@
+<map id="denoptim.gui.GUIPreferences.gson" name="denoptim.gui.GUIPreferences.gson">
+<area shape="rect" id="node1" title=" " alt="" coords="1081,123,1304,149"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#afc64cd4881c0dbaddd50aab4b9151b39" title="Reads a preferences snapshot from a JSON file." alt="" coords="535,174,755,215"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1f7c2b68744274e2e1f8cb8b3e71f5ac" title="Writes the given preferences snapshot to a JSON file." alt="" coords="811,86,1033,127"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#ab7b70783859155cbf7a35d36b1739700" title="Ensures the defaults JSON file exists (writes factory defaults if missing), then loads DENOPTIMConsta..." alt="" coords="253,122,472,163"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1eb2565801ea30aaeeece50887def924" title="Restores preferences from DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE (or factory defaults if that f..." alt="" coords="245,57,480,98"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i.html#a863fa7f834c90baef3ac167dd00bde2a" title="Constructor that specifies parameters." alt="" coords="27,129,176,156"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a1218810b281701e6806afcf90fb4725a" title="Constructs a dialog for setting the preferences of the GUI." alt="" coords="5,27,197,69"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a31835b6266155f36e4d3e1cd5baffe9b" title="Writes factory defaults to DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE if that file does not exist y..." alt="" coords="528,57,763,98"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a8505b7ea1e80997f06854809b9cae90d" title="Saves the current in&#45;memory preferences to DENOPTIMConstants#GUIPREFERENCESFILE." alt="" coords="534,5,757,32"/>
+</map>

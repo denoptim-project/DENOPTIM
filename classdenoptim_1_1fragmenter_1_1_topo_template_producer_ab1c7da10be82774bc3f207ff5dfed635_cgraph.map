@@ -1,0 +1,36 @@
+<map id="denoptim.fragmenter.TopoTemplateProducer.TopoTemplateProducer" name="denoptim.fragmenter.TopoTemplateProducer.TopoTemplateProducer">
+<area shape="rect" id="node1" title="Constructor." alt="" coords="5,310,220,366"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a6f3c923d504d0e15ae6a607fa49ce995" title=" " alt="" coords="268,317,445,359"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a908f8e846c9d4f88452557d9df23f9b2" title="Adds bond&#45;shells of ceiling until the critical atoms match one distinct set of atoms in originalIAC." alt="" coords="499,205,695,261"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#aa3320c60538bf989e92e936413896c40" title="Finds the shortest path between two atoms in a molecule using BFS." alt="" coords="493,284,700,325"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a984946436216edeaa85f4fb31aff32db" title=" " alt="" coords="494,349,699,391"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#abb4b14e4dd40d11b794b072e4b89ad8d" title="Atoms kept by the hydrogen&#45;depleted template: every non&#45;hydrogen atom, plus hydrogens and dummy atoms..." alt="" coords="493,414,700,470"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a29f593af24e0694fb4061a7ad1d20bbb" title="Adds every ceiling atom bonded to the current critical set." alt="" coords="748,281,995,323"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#ac664db7cbfe54cad79475b3440256799" title=" " alt="" coords="768,202,975,258"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ad209f3856ef53273d1177d0e21f72974" title="Finds overall mappings of substructure onto mol." alt="" coords="1049,209,1255,251"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#af662073b8d7b1ea59f306cfaedd58662" title="Produced a new IAtomContainer containing all the atoms needed to define the topology of the original ..." alt="" coords="1051,310,1253,366"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="1043,141,1261,183"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ae701607c1b2849a896644a6d9143c837" title="Groups placements into overall mappings." alt="" coords="1315,332,1529,373"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ad84fab12c559e648e0d495adcb457483" title="Substructure placements reduced to one assignment per target&#45;atom set." alt="" coords="1309,204,1535,245"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ab6e037cda33649cacf9fd5484923fa33" title="Maximum independent sets of one conflict&#45;graph component." alt="" coords="1589,397,1831,439"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ab0539a5db265ded06ec3da48a2b09d85" title=" " alt="" coords="1601,463,1819,504"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ab7874d8b96d51f3f2b624975ef85473c" title=" " alt="" coords="1600,332,1820,373"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a899aee702bafa5b83eb729eb9a8f6611" title=" " alt="" coords="1885,415,2112,456"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a8a5d5daa15ae872f385196918d500e97" title=" " alt="" coords="1583,201,1837,243"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a02e67057e68e9dbbbbf568808544f005" title="Calculates bond angle agreement and returns raw data." alt="" coords="1591,267,1829,308"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a8cc5143fa76686dda4a0e1e348fef03c" title="Sets bond order = single to all otherwise unset bonds." alt="" coords="1597,5,1823,47"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a328ac35ce6ed2f5d61be7142fb8cf12c" title="Normalizes the raw bond angle agreement data to a single score." alt="" coords="1589,71,1831,112"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a364533d507e42ebb43dc537c0e3ad3a4" title="Sets zero implicit hydrogen count to all atoms." alt="" coords="1600,136,1820,177"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#adcad0f6a086be511bda2f07017fac2fb" title=" " alt="" coords="1899,208,2099,249"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ac74037442de1ef05310f5e6fa79f7fb0" title="Return the 3D coordinates, if present." alt="" coords="2165,237,2371,279"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1utils_1_1_math_utils.html#af2e2b857db3b0a9c8d0ada2901eafca1" title="Compute the cross product of two vectors." alt="" coords="1891,325,2106,367"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1utils_1_1_math_utils.html#aab91f5150ef82c7e3c04c350fa2bfe0f" title="Calculates angle (in degrees) between vectors BA and BC." alt="" coords="1907,143,2090,184"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1utils_1_1_math_utils.html#ac697c4b44f2cc17f369c23672ed6f68e" title="compute the angle between two vectors a &amp; b of same length" alt="" coords="2160,143,2376,184"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1utils_1_1_math_utils.html#a334843fcf3bc5056d3262754feac30cf" title="Calculate the angle between the 3 points." alt="" coords="2434,91,2629,118"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1utils_1_1_math_utils.html#a2d786a84f8631fb1080ee7bfbc15d697" title="Compute the dot product (a scalar) between two vectors." alt="" coords="2424,143,2639,184"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1utils_1_1_math_utils.html#a56ec1293dcc43a7c5cf5f41a551ecd72" title="Return the norm of a vector." alt="" coords="2432,209,2631,235"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ab217b40e0b54cad6f9857b2103d4fd69" title="Sets bond order = single to all otherwise unset bonds." alt="" coords="1885,5,2112,47"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#af975649c8225c4653efb1135d8360c2d" title="Check element symbol corresponds to real element of Periodic Table." alt="" coords="1323,421,1521,463"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a68a0db70d2e6d3252269574918177014" title="Method that constructs an atom that reflect the same atom given as parameter in terms of element symb..." alt="" coords="1313,139,1531,180"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a8bca186632882f9399b9511020a43211" title="Gets either the elemental symbol (for standard atoms) of the label (for pseudo&#45;atoms)." alt="" coords="769,421,974,463"/>
+</map>

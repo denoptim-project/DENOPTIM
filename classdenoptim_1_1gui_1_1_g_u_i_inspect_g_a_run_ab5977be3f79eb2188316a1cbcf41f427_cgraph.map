@@ -1,0 +1,8 @@
+<map id="denoptim.gui.GUIInspectGARun.exportCandidates" name="denoptim.gui.GUIInspectGARun.exportCandidates">
+<area shape="rect" id="node1" title="Asks for an SDF file and writes candidates into it, in generation order, by concatenating their candi..." alt="" coords="5,97,251,139"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9ecea097eec5dbdcb29a2f3e718b3adf" title=" " alt="" coords="299,54,561,81"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="609,5,780,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a2d2a01085357ec8852d7cdd563a9f811" title=" " alt="" coords="609,80,780,121"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1files_1_1_file_utils.html#a48cfeaa8882098f5b6a8d363f12ac7af" title="Copies the content of all the files specified in the list of sources and places it into the destinati..." alt="" coords="335,156,525,197"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_file_saver.html#ab18884a510fddfd84c1e220e9931787f" title="Asks for a file in which to save candidates." alt="" coords="328,221,532,263"/>
+</map>

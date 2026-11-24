@@ -1,0 +1,11 @@
+<map id="denoptim.gui.GUIVertexInspector.setSaveEditsPending" name="denoptim.gui.GUIVertexInspector.setSaveEditsPending">
+<area shape="rect" id="node1" title="Makes the btnSaveEdits label red and bold while edits are unsaved, and restores the look&#45;and&#45;feel fon..." alt="" coords="1205,218,1440,260"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a5bdbf46e18361151e987085195fcd9fd" title=" " alt="" coords="887,73,1157,114"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#acadecc92299a7ea46113c06382a1f333" title="Initialize the panel and add buttons." alt="" coords="269,170,532,196"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a7e833ba52549966556cc1bd1852dcfa4" title=" " alt="" coords="896,218,1148,260"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a530b2f509d3e15fd285526a34461cc9e" title="Imports the given SMILES into the viewer." alt="" coords="896,284,1148,325"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#ad2bfee82a2cc7c8e236bcbb18a3aeb84" title=" " alt="" coords="581,337,837,378"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6e5cc3cb1cd2f98bf03934b3b2defa22" title=" " alt="" coords="580,38,839,80"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a09363e21a5254efe8f128a99e82acbf0" title=" " alt="" coords="587,104,831,145"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#abc5d3c33ad9b2b114ce43e9b2cd577bb" title="Constructor." alt="" coords="5,162,221,204"/>
+</map>

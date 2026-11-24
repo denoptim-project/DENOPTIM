@@ -1,0 +1,11 @@
+<map id="denoptim.integration.rdkit.RdkitServerClientTest.testSmilesTo3DMoleculeWithRdkitServer" name="denoptim.integration.rdkit.RdkitServerClientTest.testSmilesTo3DMoleculeWithRdkitServer">
+<area shape="rect" id="node1" title=" " alt="" coords="5,97,220,153"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#adfe2aa53b5e0f97e591f45e5c4887aff" title=" " alt="" coords="273,5,509,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#aecd6cab9d4b6bba0fa19e2145519e052" title=" " alt="" coords="268,71,515,112"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#af3b7e86b2871cbf9d33d8132158919b8" title="Builds one 3D model for a SMILES string." alt="" coords="268,136,515,177"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a4a242dc0ec659a7ab2ab28db2012a059" title=" " alt="" coords="290,201,493,257"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a64b4766d9a31504c73a94b5bcd3276f8" title=" " alt="" coords="581,5,798,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a68626b2199edecc952d032d7f2e92ccc" title=" " alt="" coords="563,71,816,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a9fa5c0f6e85678badd6d0a48b6ea71e9" title=" " alt="" coords="588,136,791,177"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a36e710ef49d86637b11aa5d486c6ebe4" title="Sends one task to the server and returns its result object." alt="" coords="605,201,774,243"/>
+</map>

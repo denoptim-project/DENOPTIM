@@ -1,0 +1,6 @@
+<map id="denoptim.utils.FormulaUtils.parseFormula" name="denoptim.utils.FormulaUtils.parseFormula">
+<area shape="rect" id="node1" title="Reads a molecular formula written as &quot;H2 O&quot; or &quot;C6 H12 O6&quot;." alt="" coords="291,93,505,134"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a83ae475a84d65a83117e138245db9396" title="Parser for the lower limits of formula&#45;based criteria for fragment rejection." alt="" coords="5,5,243,61"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a03f90640dc524201d089e267d36d6bbe" title="Parser for the upper limits of formula&#45;based criteria for fragment rejection." alt="" coords="5,85,243,141"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_formula_utils_test.html#ad154d18bdb874cd65d412da03b4db246" title=" " alt="" coords="35,165,213,206"/>
+</map>

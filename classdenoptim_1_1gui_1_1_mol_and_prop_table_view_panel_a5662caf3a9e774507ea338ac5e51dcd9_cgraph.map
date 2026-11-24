@@ -1,0 +1,11 @@
+<map id="denoptim.gui.MolAndPropTableViewPanel.showPopup" name="denoptim.gui.MolAndPropTableViewPanel.showPopup">
+<area shape="rect" id="node1" title=" " alt="" coords="5,64,207,105"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a246b87adcad44dc140a0adb356967890" title="Fills the data table with the properties of the container." alt="" coords="255,64,456,105"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="523,5,724,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_provenance.html#a72e50ab31eb6468b1bc415671cd68b23" title="Reads the single&#45;line JSON produced by toString()." alt="" coords="515,71,732,98"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_provenance.html#a446f7feb8de97d085ca6a58b03a5480c" title="Short label for a lightweight candidate." alt="" coords="504,126,743,153"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_provenance.html#a849c0093b2de803e3e448f098cadd98e" title=" " alt="" coords="809,60,994,101"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_provenance.html#af65221cffdebc9fe12bf3ea98e5c8be6" title=" " alt="" coords="791,125,1012,167"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="1060,103,1307,130"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent_link.html#a404e828a09a4c7dad9aa57ab95779d94" title=" " alt="" coords="1091,155,1276,196"/>
+</map>

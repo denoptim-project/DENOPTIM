@@ -1,0 +1,4 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.getMWSlotFileNameAllFrags" name="denoptim.programs.fragmenter.FragmenterParameters.getMWSlotFileNameAllFrags">
+<area shape="rect" id="node1" title="Builds the pathname of the file meant to hold all isomorphic fragments from a given MW slot." alt="" coords="5,5,248,61"/>
+<area shape="rect" id="node2" href="$enumdenoptim_1_1files_1_1_file_format.html#a3add0e6a04faada7ca012a68d9658bf2" title=" " alt="" coords="296,13,483,54"/>
+</map>

@@ -1,0 +1,52 @@
+<map id="denoptim.graph.Vertex.newVertexFromLibrary" name="denoptim.graph.Vertex.newVertexFromLibrary">
+<area shape="rect" id="node1" title="Builds a new molecular fragment kind of vertex." alt="" coords="936,1220,1113,1261"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph.html#af154cd13fffcbeb21632dec9653fa4e8" title="Add capping groups on the given vertices, if needed." alt="" coords="648,5,829,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#abf275a63cf900cc0d72e9bdddda3b513" title=" " alt="" coords="623,71,855,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aadc900c1ac3e306b4559a62f2992ff49" title=" " alt="" coords="297,100,532,141"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1combinatorial_1_1_graph_building_task.html#a3eaee724fc921194fa158714aafe182d" title="Calls the task." alt="" coords="642,188,835,229"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_graph_conversion_tool.html#abf9ddf4333b1151356a00b686f93604d" title="Given a formatted string&#45;like representation of a DENOPTIM graph create the corresponding DENOPTIMGra..." alt="" coords="636,253,841,295"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_d_graph.html#ade5b573cc8eac0a26ec18969238fd84a" title="Inserts a given vertex in between two vertices connected by the given edge." alt="" coords="643,319,835,360"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a097599f5c1b074033330c8f1240d3701" title="Makes a graph with disordered list of vertexes, i.e., the first vertex is not the source." alt="" coords="629,449,848,491"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a95408f868832d8fac28eee1c1e793fab" title="Randomly select a scaffold and return a fully configured clone of it." alt="" coords="642,515,835,556"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a40943f435165950d263b76449ecc55fa" title="Build a graph meant to be used in unit tests." alt="" coords="629,776,848,817"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#afeb207629b8c7053399256bc2fa2f654" title="Build a graph meant to be used in unit tests." alt="" coords="629,580,848,621"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a825a8f3eaee5164a9886ac4076cb0978" title="Creates a test graph that intentionally violates APClass compatibility and looks like this:" alt="" coords="629,907,848,948"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a78e0a424c267fe667e094704751430cb" title="Creates a test graph that looks like this:" alt="" coords="629,645,848,687"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#afb5d16108851dc3359365d1a9b50f1af" title="Creates a test graph that looks like this:" alt="" coords="629,384,848,425"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a32c600aa56729b962114649ff182394a" title="Creates a test graph that looks like this:" alt="" coords="629,711,848,752"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aa82ecc7b3a88a0cf915a4fca52ce51eb" title="Creates a test graph that looks like this:" alt="" coords="629,841,848,883"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a2065189e10c38879dcf9034692ac0228" title="Creates a test graph that looks like this:" alt="" coords="629,1089,848,1131"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a32d1be6cbba5f29ec8abf94aa3508d3a" title="Creates a test graph that looks like this:" alt="" coords="629,1155,848,1196"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ad0b3d5e8fab4b301eccf4a6e2296ba9e" title="Creates a test graph that looks like this:" alt="" coords="629,1220,848,1261"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a13095fe0cc8ad6bb9a2720ef10316fae" title="Creates a test graph that looks like this:" alt="" coords="629,1285,848,1327"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a67822e904d4f08743edc67de4fd1c637" title="Creates a test graph that looks like this:" alt="" coords="629,1351,848,1392"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a5c27386c8f0a9a6df8c3ed87b7bbff2a" title="Creates a test graph that looks like this:" alt="" coords="305,1380,524,1421"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a955548efb39f246b73380af6dd7ebf5d" title="Creates a test graph that looks like this:" alt="" coords="629,1468,848,1509"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aa694aa3e4ec8b30a326a892d189ad023" title="Creates a test graph that looks like this:" alt="" coords="629,1533,848,1575"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a422cfdbd52e1df3f711220bdd552bd8f" title="Creates a test graph that looks like this:" alt="" coords="629,1599,848,1640"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af960edf92f1dbb10d6d6cb76a031cbdd" title="Creates a test graph that intentionally violates APClass compatibility and looks like this:" alt="" coords="629,972,848,1013"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac90b916ef951b36fd809e33d94e3b69e" title=" " alt="" coords="297,1041,533,1083"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ad4d23dad10f4abac5fbf169d635f46c1" title="Creates a test graph that intentionally violates APClass compatibility and looks like this:" alt="" coords="629,1664,848,1705"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#afde5cf662ed3baa1dd6172b85fae962e" title="Make a vertex from the library of the given type and index." alt="" coords="635,1729,843,1771"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a2d248a6e73decf7665c6d1b1d6971e84" title=" " alt="" coords="633,1795,844,1822"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1graph_1_1_d_graph.html#adc362402e41af41656e820def73de5ad" title="Replaced a given vertex belonging to this graph with a new vertex generated specifically for this pur..." alt="" coords="637,1847,840,1888"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a857bfe6291322daccf2af3fd9a28a356" title="Start the construction of a new graph from scratch." alt="" coords="589,1912,888,1953"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#a2832a6b7facd6c31092e1edb237e4a5f" title=" " alt="" coords="597,1977,880,2019"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1molecularmodeling_1_1_three_dim_tree_builder_test.html#a1aea42a3aa474b25c0edc4541509f8f7" title=" " alt="" coords="609,2042,869,2098"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ae884d9d970bc9d561dad00bf0c20b4b5" title=" " alt="" coords="615,2122,862,2178"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a2ba7718688486212e987638aef444bad" title=" " alt="" coords="615,2202,862,2258"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a7179e27179c0bbe5a8ae101a9aa8e3d8" title=" " alt="" coords="618,2281,859,2323"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ab82f82db301befae6c2bcd61364b48dc" title="WARNING: this tests a case that should NOT be allowed: Insertion into one edge whose endpoints stay j..." alt="" coords="602,2347,875,2388"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a42ea1a0adbc30b78070c3096171094a9" title=" " alt="" coords="635,2412,843,2453"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ab364422886eee4ba289a703f83b0ef1b" title=" " alt="" coords="642,2477,835,2519"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a104e82aba7242a457da09540ff0400da" title="function that will keep extending the graph." alt="" coords="5,100,240,141"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a1754bd06a527619508b19afb12a202e6" title="Replace an edge with two edges with a new vertex in between, thus inserting a vertex in between two d..." alt="" coords="297,319,532,360"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a7a211a2f8477d88f90d85d6ab26c25e3" title=" " alt="" coords="311,384,519,425"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a428fb92fa7fcf1312fc2eb81cf7fac4f" title=" " alt="" coords="311,449,519,491"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a87ea0ad600ad26e1a89a4947abcfef86" title="Graph construction starts with selecting a random core/scaffold." alt="" coords="330,515,499,556"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a02791a3f61db5dd584dec5c3995ec72c" title=" " alt="" coords="311,645,519,687"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aea227d615f6c2f3bac5839a8099a900d" title=" " alt="" coords="311,711,519,752"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af45dc322fadf5ae17a7e2668f93c7434" title=" " alt="" coords="297,832,532,873"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ada43e0ba7491d385781d202208419112" title="A mapping cannot combine the two readings: both ends of an edge, which means insert that edge,..." alt="" coords="288,897,541,953"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac8c1cd307797507a5de5a37becb167d5" title=" " alt="" coords="290,976,539,1017"/>
+</map>

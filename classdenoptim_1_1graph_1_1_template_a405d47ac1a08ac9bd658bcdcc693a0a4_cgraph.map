@@ -1,0 +1,21 @@
+<map id="denoptim.graph.Template.setInnerGraph" name="denoptim.graph.Template.setInnerGraph">
+<area shape="rect" id="node1" title=" " alt="" coords="5,435,193,476"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_template.html#a687f8680d7c74dacadeb80c85ced2be5" title="Adds the projection of an AP in the template&#39;s inner graph (i.e., innerAP) to the list of APs visible..." alt="" coords="245,285,436,327"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_template.html#a84fc0e1219b1e5911d9c7974772440e8" title="Drops cached outer&#45;AP list and AP&#45;index map so they are rebuilt on next access after the inner&#45;to&#45;out..." alt="" coords="488,371,713,412"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_template.html#a82c53a76c42c31848f394c3f7aab21b9" title="Removes the molecular representation." alt="" coords="241,405,440,447"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_d_graph.html#a23abf568f5ea748a9bcbd65c3d28bd78" title="Returns the list of available attachment points contained in this graph." alt="" coords="511,460,690,501"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_template.html#a1b1c82228b19609959356d3aa1f2a53b" title=" " alt="" coords="251,523,431,564"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_d_graph.html#a04463f5a015f34500e6c516d4ef0eabb" title="Sets the reference to a template that embeds this graph, i.e., this graph&#39;s &quot;jacket&quot; template." alt="" coords="251,588,430,629"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a8dc9e31a8d2fb5ef6a9705cbf2ec22c9" title="Returns a deep clone of this attachment point." alt="" coords="511,123,691,164"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_vertex.html#a6615f1c869173b8bd6d730c6683b9de4" title="Returns the graph this vertex belongs to or null." alt="" coords="515,188,686,229"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_a_p_tree_map.html#a9e1e1c1dd87ebfb469b6c705c00038b6" title=" " alt="" coords="499,254,702,281"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a76bfbe6cc3918c114c73974b2fe4e59d" title="Sets the reference to the vertex that owns this attachment point." alt="" coords="511,305,691,347"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a087f6102f1c542587ec2ec3c2240041f" title="Constructor for undefined DENOPTIMAttachmentPoint." alt="" coords="771,5,951,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a1781af804ce3ff7b7ed2d681fd1eeae3" title="WARNING: this method does NOT clone! It just returns the reference to this." alt="" coords="761,71,960,98"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_attachment_point.html#ac8551521d38644f5109800b665957ee9" title=" " alt="" coords="771,123,951,164"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_attachment_point.html#aef38e3d525bb269bd6e77a25ebfbd144" title=" " alt="" coords="771,188,951,229"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_attachment_point.html#af58c1eca18c36403992fc01d2e08fc03" title=" " alt="" coords="771,253,951,295"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_d_graph.html#a37d524889280d4b67ae4dca9653675ef" title="Returns the list of all attachment points contained in this graph." alt="" coords="771,460,950,501"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a31bed4cb29f6437bf8a888a1dda3fd95" title="Returns the Attachment Point class." alt="" coords="511,525,691,567"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_template.html#af47237c84381d97803d99a7ee16ddc63" title=" " alt="" coords="507,591,695,632"/>
+</map>

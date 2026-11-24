@@ -1,0 +1,7 @@
+<map id="denoptim.fragspace.FragmentSpace.getAPsCompatibleWithThese" name="denoptim.fragspace.FragmentSpace.getAPsCompatibleWithThese">
+<area shape="rect" id="node1" title="Searches for all attachment points that are compatible with the given list of attachment points." alt="" coords="5,71,237,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#ac3a4caceec7cc015d2ee7ab828e955f1" title="Returns the list of attachment points found in the fragment space and that are compatible with a give..." alt="" coords="285,71,515,112"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a24152db407a33a927a097bc0d70fd811" title="Returns a list of APClasses compatible with the given APClass." alt="" coords="563,5,773,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a5d529ee791990d15bde012d8dcd6b5c1" title="Get the name of the program specific logger." alt="" coords="575,71,761,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#afe5082630aec1da62bd225335084b3e9" title="Returns the list of vertexes with attachment points of the given class." alt="" coords="565,136,771,177"/>
+</map>

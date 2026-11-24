@@ -1,0 +1,5 @@
+<map id="denoptim.fragspace.FragmentSpace.copyClassMap" name="denoptim.fragspace.FragmentSpace.copyClassMap">
+<area shape="rect" id="node1" title=" " alt="" coords="517,5,711,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7666a6763079a0a255fcece9886f28a4" title="Fills this space from the current contents of src." alt="" coords="276,5,469,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a0a02c78e14dd7f88d6bcf7cf0851d4b1" title="Copies group&#45;specific state that is not a ParameterKey." alt="" coords="5,5,228,47"/>
+</map>

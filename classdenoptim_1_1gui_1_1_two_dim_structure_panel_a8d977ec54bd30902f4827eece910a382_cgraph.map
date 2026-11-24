@@ -1,0 +1,10 @@
+<map id="denoptim.gui.TwoDimStructurePanel.loadStructure" name="denoptim.gui.TwoDimStructurePanel.loadStructure">
+<area shape="rect" id="node1" title="Replaces the depicted structure." alt="" coords="5,71,204,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a897b0725eb18f745b2cbf7b6936ce5e0" title="Drops every selected atom." alt="" coords="252,5,451,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a686fb25dff2f3a7511da4c2ad4cd778c" title="Prepares a copy of the given container for depiction." alt="" coords="252,71,451,112"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#acb90da451b2d38ee635b353f4fdac7d4" title=" " alt="" coords="252,136,451,177"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a8b827ab2eb2de91e0243163ffebc69df" title=" " alt="" coords="509,5,708,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="499,71,718,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a364533d507e42ebb43dc537c0e3ad3a4" title="Sets zero implicit hydrogen count to all atoms." alt="" coords="499,136,719,177"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a68a0db70d2e6d3252269574918177014" title="Method that constructs an atom that reflect the same atom given as parameter in terms of element symb..." alt="" coords="767,71,985,112"/>
+</map>

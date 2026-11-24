@@ -1,0 +1,52 @@
+<map id="denoptim.ga.EAUtilsTest.testAvoidRedundantXOver" name="denoptim.ga.EAUtilsTest.testAvoidRedundantXOver">
+<area shape="rect" id="node1" title=" " alt="" coords="5,594,196,635"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_population.html#a4c6d546befc92708dbf8fff1aa840438" title=" " alt="" coords="259,5,439,32"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#af9d9965c880b45d82e9b4cc10e60efa7" title="Adds an attachment point with no APClass or other attribute." alt="" coords="508,239,736,265"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#a33a3299b77560786461345412d2fe193" title="Appends a vertex to this graph without creating any edge." alt="" coords="804,290,985,331"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_d_graph.html#a641d9078c27d992053500e12cec0049d" title="Append a vertex to this graph: adds the new vertex to the list of vertices belonging to the graph,..." alt="" coords="521,290,723,331"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a1e4ad0cc390e9a9b2242af71f6bf321d" title="Generates a new offspring by performing a crossover operation." alt="" coords="265,553,434,594"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_d_graph.html#a6f0b9a42074fe224ae52cee5f5875a7c" title="Returns almost &quot;deep&#45;copy&quot; of this graph." alt="" coords="254,643,445,669"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_vertex.html#aee39019987712f9784138e97917ac97f" title="Get attachment point i on this vertex." alt="" coords="527,2077,717,2104"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a2d248a6e73decf7665c6d1b1d6971e84" title=" " alt="" coords="244,1432,455,1459"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_vertex.html#ab8088bc1c894c7c916ca8d8a151fa905" title=" " alt="" coords="809,1975,980,2017"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a267f19b2ad078af972f18eba0e83556e" title=" " alt="" coords="256,2129,443,2170"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#ade206f06a9a16581bbc22b654d4a2446" title=" " alt="" coords="791,225,998,266"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph.html#a28d94625c4fae66625b3061f0361e959" title="Checks if a number is already used as VertexIDs within the graph." alt="" coords="1048,258,1257,299"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_d_graph.html#abc9d9eae901e1e868183f8bdaca13aea" title=" " alt="" coords="1063,323,1242,365"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_d_graph.html#aedfe0dc03ea1250a9944fcd30a888fa1" title="Adds the edge to the list of edges belonging to this graph." alt="" coords="789,356,1000,383"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_symmetric_set.html#aa3db3c29bdb4ed481b63257a2ffa1b14" title="Adds an item to this list, if not already present." alt="" coords="535,551,709,593"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_ring.html#a26caae2f4e91d37ffb2f7f3becd97a8e" title="Append a Vertex to the list." alt="" coords="522,617,722,644"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="530,668,714,695"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_d_graph.html#a8c53e13b64166fc85fc9a7787dadd46b" title=" " alt="" coords="520,719,724,745"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a774671253396558cf35ab75613762174" title="Returns the bond type preferred by this attachment point as defined by the APClass,..." alt="" coords="532,486,712,527"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_vertex.html#a367c9d31e4bb13c16e865389c154a767" title="Returns the position of the given AP in the list of APs of this vertex." alt="" coords="809,1181,980,1222"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="1067,995,1238,1037"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_d_graph.html#a16e970d1e94704f9e720ff16f58f5796" title="Searches for a vertex with the given identifier." alt="" coords="533,886,711,927"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_ring.html#a4d36b4964430194b787e708d47b00af5" title="Set the bond type (i.e., bond order) of the chord connecting the head and the tail vertices." alt="" coords="513,769,731,796"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph.html#a132425ba4f829221af9776cef3a17a46" title=" " alt="" coords="533,821,711,862"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_d_graph.html#a421ce3718c62761e49a4dd4d0f20682c" title=" " alt="" coords="533,107,711,149"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_d_graph.html#a9a2ff6de2213d79b8a5af8674d64c0b1" title=" " alt="" coords="533,173,711,214"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_d_graph.html#a05065db5f2198b91a81639da99fb197e" title=" " alt="" coords="533,355,711,397"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph.html#a5c72d2f8c10e05c4bf58de3ccce6522c" title=" " alt="" coords="533,421,711,462"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a7ecbfcc68b17ef630d0f46ccb6bb763b" title=" " alt="" coords="802,486,987,527"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="1067,1607,1238,1649"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_d_graph.html#a3560b051e55499bf45522a55f6219d29" title="Returns the position of the first vertex that has the given ID." alt="" coords="799,911,990,953"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_d_graph.html#ad16255987a45bace2ef62f2b49e0d873" title=" " alt="" coords="519,1432,725,1459"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#aea6543fd31f17e3eeb1d7cad9aba9c1b" title="Takes a vertex and add it to a given library." alt="" coords="525,1910,719,1951"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a32e0233e722c6a2e37ffb25b3ab71ae4" title=" " alt="" coords="525,1483,719,1525"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="503,1549,741,1590"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a3e85c5923e4667f0dd522c552a839ee0" title=" " alt="" coords="525,1690,719,1731"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_d_graph.html#a58811a9ea75a26abffc1a9c7c2b22741" title="Returns the vertex that is in the given position of the list of vertices belonging to this graph." alt="" coords="533,1845,711,1886"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="523,1639,721,1665"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_vertex.html#aeed71fb5a76a745190ea6f0e3e0b939d" title="Builds a new molecular fragment kind of vertex." alt="" coords="533,1779,711,1821"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1_vertex.html#a5dbac662f4102558f3cf874c55174c5e" title=" " alt="" coords="537,1366,707,1407"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7c3a6c8fe7e634170343b5e797114ac8" title=" " alt="" coords="525,1105,719,1146"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a22157854e802b73779ec1eb7c34ef0dd" title=" " alt="" coords="525,1170,719,1211"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a5d0471e0761aebff87d894c0bf39ecd7" title=" " alt="" coords="525,1235,719,1277"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a25ba4af529b933fc49a0a48c33ece9ed" title=" " alt="" coords="519,1301,725,1342"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a13df4c55db0679bb62fb833a91ef38b2" title="Classify a fragment in terms of the number of APs and possibly their type (AP&#45;Class)." alt="" coords="798,1845,991,1886"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_vertex.html#a867032399d8aad0a894cbf5b51406ac4" title=" " alt="" coords="809,1910,980,1951"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6981e4878a844276c416f5cd31a80b66" title="Evaluate is a candidate string can be used as APClass." alt="" coords="806,1631,983,1673"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aad6245f297edf8a9f100b3949092f3c1" title="Unique counter for the number of graph vertices generated." alt="" coords="801,1779,989,1821"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_vertex.html#a514b89b11dff8939e74e5b95e749b703" title=" " alt="" coords="809,1433,980,1474"/>
+</map>

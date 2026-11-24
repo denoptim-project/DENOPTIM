@@ -1,0 +1,6 @@
+<map id="denoptim.io.DenoptimIO.readBridgeHesFindingRules" name="denoptim.io.DenoptimIO.readBridgeHesFindingRules">
+<area shape="rect" id="node1" title="Reads a list of rules for identifying potential bridge&#45;head sites." alt="" coords="620,39,808,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_closure_parameters.html#ae6c7249bf2a6402e3866e90acd8e9982" title="Parser for the rules that identify the atoms that can become bridge heads to form fused rings." alt="" coords="301,5,570,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_closure_parameters.html#a3f3878a2b5c808af37069343a44f02a5" title="Constructor." alt="" coords="299,71,572,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_closure_parameters.html#a4c75b013e25721645053788a48025568" title="Parser for the relative weight of ring sizes to bias the selection of a ring combination among the va..." alt="" coords="5,71,251,112"/>
+</map>

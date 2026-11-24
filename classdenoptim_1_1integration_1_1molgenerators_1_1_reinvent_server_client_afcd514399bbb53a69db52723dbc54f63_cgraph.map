@@ -1,0 +1,3 @@
+<map id="denoptim.integration.molgenerators.ReinventServerClient.getCanonicalSMILES" name="denoptim.integration.molgenerators.ReinventServerClient.getCanonicalSMILES">
+<area shape="rect" id="node1" title="Gets the canonical SMILES string for a given SMILES string." alt="" coords="5,29,276,71"/>
+</map>

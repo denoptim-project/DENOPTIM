@@ -1,0 +1,7 @@
+<map id="denoptim.gui.TwoDimStructurePanel.layoutStructure" name="denoptim.gui.TwoDimStructurePanel.layoutStructure">
+<area shape="rect" id="node1" title="Prepares a copy of the given container for depiction." alt="" coords="5,71,204,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a8b827ab2eb2de91e0243163ffebc69df" title=" " alt="" coords="263,5,461,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="253,71,471,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a364533d507e42ebb43dc537c0e3ad3a4" title="Sets zero implicit hydrogen count to all atoms." alt="" coords="252,136,472,177"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a68a0db70d2e6d3252269574918177014" title="Method that constructs an atom that reflect the same atom given as parameter in terms of element symb..." alt="" coords="520,71,739,112"/>
+</map>

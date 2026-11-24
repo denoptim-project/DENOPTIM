@@ -1,0 +1,4 @@
+<map id="denoptim.utils.MoleculeUtils.isTerminalHydrogenOnCarbon" name="denoptim.utils.MoleculeUtils.isTerminalHydrogenOnCarbon">
+<area shape="rect" id="node1" title="Check if the given atom is a hydrogen atom that can be omitted from the 2D representation of the mole..." alt="" coords="300,5,497,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1utils_1_1_molecule_utils_test.html#a7a125e93ee66a4b39d002dd7941c4a32" title=" " alt="" coords="5,5,252,47"/>
+</map>

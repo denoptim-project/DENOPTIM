@@ -1,0 +1,11 @@
+<map id="denoptim.gui.GUIPreferences.loadAtStartup" name="denoptim.gui.GUIPreferences.loadAtStartup">
+<area shape="rect" id="node1" title="Ensures the defaults JSON file exists (writes factory defaults if missing), then loads DENOPTIMConsta..." alt="" coords="5,105,224,146"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a6cbd6003dc0f06766636ad0330e852a5" title="Applies a preferences snapshot to the in&#45;memory static fields." alt="" coords="555,17,807,44"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#af20ee8920edc155e9fa6ed057a405a07" title="Resets all tunable preferences to the factory defaults (in memory only)." alt="" coords="277,39,502,81"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a31835b6266155f36e4d3e1cd5baffe9b" title="Writes factory defaults to DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE if that file does not exist y..." alt="" coords="272,105,507,146"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1f7c2b68744274e2e1f8cb8b3e71f5ac" title="Writes the given preferences snapshot to a JSON file." alt="" coords="569,138,792,179"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#afc64cd4881c0dbaddd50aab4b9151b39" title="Reads a preferences snapshot from a JSON file." alt="" coords="279,222,499,263"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a4fb75045c7e593298a8fb29a4eada4e9" title=" " alt="" coords="855,200,1077,227"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#adc7de175de66792f4f37f1661c10e7f8" title="Write text&#45;like data file." alt="" coords="857,145,1075,172"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#abb6475cf2be569dd6c87969f80b27d59" title="Read text from file." alt="" coords="574,255,787,281"/>
+</map>

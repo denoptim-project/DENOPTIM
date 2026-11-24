@@ -1,0 +1,12 @@
+<map id="denoptim.gui.GraphVertexMolViewerPanel.renderMolViewerToNeedUpdate" name="denoptim.gui.GraphVertexMolViewerPanel.renderMolViewerToNeedUpdate">
+<area shape="rect" id="node1" title=" " alt="" coords="5,121,221,177"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a113ea22d4a990db19b3d78974cf8f5a2" title="Triggers the generation of the molecular representation of the loaded graph." alt="" coords="269,128,460,169"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html#ace0b6c25c175ebf78b5a35efe0b49f02" title="Removes the currently visualized molecule and property table content." alt="" coords="508,85,751,111"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#abc6908d6153838b1ccda0e352062a7a1" title="Removes the currently visualized molecule and AP table." alt="" coords="508,135,751,162"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a6b56dd3ecd44338797dc349931c37d55" title=" " alt="" coords="534,187,725,228"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="812,103,1013,144"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ac2a54e22e037f5ad69b6b2db73ad6ceb" title="Removes the depicted structure and restores the default view." alt="" coords="813,37,1012,79"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a897b0725eb18f745b2cbf7b6936ce5e0" title="Drops every selected atom." alt="" coords="1075,5,1273,47"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#acb90da451b2d38ee635b353f4fdac7d4" title=" " alt="" coords="1075,71,1273,112"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a4715fec8c6a60df62f8b2ff7e0699694" title="Clears the molecular viewer." alt="" coords="799,168,1027,209"/>
+</map>

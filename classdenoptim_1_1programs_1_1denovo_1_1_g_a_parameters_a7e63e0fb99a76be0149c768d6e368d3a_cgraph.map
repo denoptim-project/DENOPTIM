@@ -1,0 +1,6 @@
+<map id="denoptim.programs.denovo.GAParameters.checkParameters" name="denoptim.programs.denovo.GAParameters.checkParameters">
+<area shape="rect" id="node1" title="Evaluate consistency of input parameters." alt="" coords="5,5,219,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#aaeaf94275f1b63439850a68a244a74c2" title="Checks any of the parameter collections contained in this instance." alt="" coords="267,5,493,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ade8ef51c2d9c7c96e468c83d65118b15" title="Runs checkParameters() on each embedded group once." alt="" coords="541,5,749,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a182dca9048e23ab4918acad04fa74348" title=" " alt="" coords="797,5,984,47"/>
+</map>

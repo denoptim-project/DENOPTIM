@@ -1,0 +1,12 @@
+<map id="denoptim.ga.EAUtils.graphToCandidate" name="denoptim.ga.EAUtils.graphToCandidate">
+<area shape="rect" id="node1" title="Builds a Candidate from a DGraph." alt="" coords="1417,39,1592,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a8357317053a9158e81f78ffe6bd65688" title="Generates a candidate by fragmenting a molecule and generating the graph that reconnects all fragment..." alt="" coords="933,5,1152,47"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a9eeb0a496fa6caead813ae2d998d64a6" title="Uses Reinvent microservice for generation of candidates." alt="" coords="1200,68,1369,109"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#ad43588620dab3340e0d8b0042ec73618" title="Fills up the population with candidates build from scratch." alt="" coords="699,5,885,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a6bfc2fa59b199da6259b5b6bad3d6de7" title=" " alt="" coords="259,39,424,80"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0f2063b722b7291daf83d62acaa683d3" title=" " alt="" coords="5,5,211,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_runner.html#a7cafd6d78727b89dce3e2c8d06f0dd7c" title=" " alt="" coords="18,71,198,112"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a5320df2bd27b9f4e63fa1b18f67b804c" title="Builds a list of candidates from scratch." alt="" coords="958,71,1127,112"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a0e0d86ec03c45fe054c73f198a65d117" title="Generates one or more offspring according to the method chosen by the a weited generation method sele..." alt="" coords="709,71,875,112"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_evolutionary_algorithm.html#a596b2f5f0b097c5b67a6e5163bd6fe66" title="Generates a given number of new candidate items and adds them to the current population." alt="" coords="472,68,651,109"/>
+</map>

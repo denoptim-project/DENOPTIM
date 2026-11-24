@@ -1,0 +1,8 @@
+<map id="denoptim.gui.TwoDimStructurePanel.getIACFromVertex" name="denoptim.gui.TwoDimStructurePanel.getIACFromVertex">
+<area shape="rect" id="node1" title="Get the IAtomContainer from the vertex, so that all AttachmentPoints are represented as pseudoatoms." alt="" coords="5,104,204,145"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="276,5,447,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_vertex.html#acc83e15edc2c04f8b3ae66a8628a6134" title=" " alt="" coords="276,71,447,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="252,136,471,177"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a0623c41f46d78b6b3318c398f75bbc2d" title="Records, on each atom of copy, the corresponding atom in the 3D viewer." alt="" coords="262,201,461,243"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a68a0db70d2e6d3252269574918177014" title="Method that constructs an atom that reflect the same atom given as parameter in terms of element symb..." alt="" coords="519,136,737,177"/>
+</map>

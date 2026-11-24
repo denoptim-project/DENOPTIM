@@ -1,0 +1,5 @@
+<map id="denoptim.gui.Mol3DViewPanel.clearAll" name="denoptim.gui.Mol3DViewPanel.clearAll">
+<area shape="rect" id="node1" title="Removes the currently visualized molecule and AP table." alt="" coords="5,46,248,73"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="309,5,511,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a4715fec8c6a60df62f8b2ff7e0699694" title="Clears the molecular viewer." alt="" coords="296,71,524,112"/>
+</map>

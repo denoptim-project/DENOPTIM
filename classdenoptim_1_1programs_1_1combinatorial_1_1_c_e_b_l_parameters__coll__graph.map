@@ -1,0 +1,20 @@
+<map id="denoptim.programs.combinatorial.CEBLParameters" name="denoptim.programs.combinatorial.CEBLParameters">
+<area shape="rect" id="node1" title="Parameters controlling execution of the combinatorial algorithm for exploration of a fragment space b..." alt="" coords="1103,389,1317,430"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="640,151,827,193"/>
+<area shape="rect" id="node3" title=" " alt="" coords="297,36,360,63"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,91,415,117"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,91,128,117"/>
+<area shape="rect" id="node6" title=" " alt="" coords="195,141,463,197"/>
+<area shape="rect" id="node7" title=" " alt="" coords="215,221,442,262"/>
+<area shape="rect" id="node8" title=" " alt="" coords="213,286,444,327"/>
+<area shape="rect" id="node9" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,351,422,393"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="636,230,831,271"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="636,295,831,337"/>
+<area shape="rect" id="node12" title=" " alt="" coords="633,361,834,388"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,413,856,454"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1combinatorial_1_1_check_point.html" title="Object collecting information needed to restart a FragSpaceExplorer job." alt="" coords="636,478,831,519"/>
+<area shape="rect" id="node15" title=" " alt="" coords="275,485,382,512"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="619,543,847,599"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="636,622,831,663"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="636,687,831,729"/>
+</map>

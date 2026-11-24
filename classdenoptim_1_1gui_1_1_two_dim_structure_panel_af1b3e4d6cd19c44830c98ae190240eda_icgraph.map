@@ -1,0 +1,13 @@
+<map id="denoptim.gui.TwoDimStructurePanel.zoomOutToFit" name="denoptim.gui.TwoDimStructurePanel.zoomOutToFit">
+<area shape="rect" id="node1" title="Sets zoom so the depiction, drawn at the normal bond length, fits inside this panel." alt="" coords="849,270,1048,311"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a21f39871c56ca940b61a8d0e2bba372d" title="Paint the panel." alt="" coords="603,270,801,311"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#ac0f67de8161967e0b56b2c825454aa6c" title=" " alt="" coords="335,118,534,159"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a5f6f6be4da178bd4598298e7dca737fa" title=" " alt="" coords="319,183,550,239"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#ae5d7c89644318e871d5dcdd505cd6816" title=" " alt="" coords="328,263,541,319"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#abcc5639d06bec099e524a3bbfe474823" title=" " alt="" coords="315,343,555,399"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#aa38e9cfbda5ade133b00f8e57e5c36b7" title=" " alt="" coords="323,423,546,479"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#afd8a85f62bd0b25f7fa72f87265581b7" title=" " alt="" coords="19,5,253,61"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#add31d464737c7fd32d12a239caa6a5d6" title=" " alt="" coords="29,85,243,126"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a6527fa0e2f431408aea988b9df8b4ec9" title=" " alt="" coords="5,150,267,191"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a158ea2fff11778158fa1b68128c08642" title=" " alt="" coords="24,215,248,271"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="denoptim.programs.mol2graph.Mol2GraphParameters.processParameters" name="denoptim.programs.mol2graph.Mol2GraphParameters.processParameters">
+<area shape="rect" id="node1" title="Processes all parameters and initialize related objects." alt="" coords="5,51,273,92"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#abcdf563c6c95b9a293cb0e71738355ff" title="Processes any of the parameter collections contained in this instance." alt="" coords="321,5,559,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#aded8f83abc7d4310a5d95312a29363af" title="Returns a single collection with all atom containers found in a file of any format." alt="" coords="346,95,534,136"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a182dca9048e23ab4918acad04fa74348" title=" " alt="" coords="607,5,794,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1files_1_1_file_utils.html#ae2209fbdfdcf1fdf0499e32989b057b5" title="Looks for a writable location where to put temporary files and returns an absolute pathname to the fo..." alt="" coords="614,83,787,124"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a8dd68266693b8d54437401731163c27b" title="Reads a file containing multiple molecules." alt="" coords="607,148,795,189"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1files_1_1_file_utils.html#abb578573334c0bc633d537d987223e63" title="Check whether we can write and read to a given pathname." alt="" coords="843,83,1019,124"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a1c35493048ab5bcfced14fab5a3b91af" title="Read list of data as text." alt="" coords="1071,65,1281,91"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#adc7de175de66792f4f37f1661c10e7f8" title="Write text&#45;like data file." alt="" coords="1067,115,1285,142"/>
+</map>

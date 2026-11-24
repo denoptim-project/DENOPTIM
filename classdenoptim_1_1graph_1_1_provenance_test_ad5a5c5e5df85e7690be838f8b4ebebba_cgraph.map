@@ -1,0 +1,15 @@
+<map id="denoptim.graph.ProvenanceTest.testParseSummaryReadsParentLinks" name="denoptim.graph.ProvenanceTest.testParseSummaryReadsParentLinks">
+<area shape="rect" id="node1" title=" " alt="" coords="5,195,275,236"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_provenance_1_1_summary.html#a2388b22c10371a8b00748a53ef4e1f51" title=" " alt="" coords="349,5,535,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_provenance_1_1_summary.html#a34b43774bee42986ffd66061e91c792b" title=" " alt="" coords="349,71,535,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_provenance_1_1_summary.html#a66ba8a66f849f976a1e16030451253b4" title=" " alt="" coords="349,136,535,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_provenance.html#a13118faa18788fcc95d74bc01e9e309d" title=" " alt="" coords="325,202,559,229"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_provenance.html#af3158275c9797543adfc7b04ae79312a" title="Reads a summary() string." alt="" coords="333,319,551,360"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#a446f7feb8de97d085ca6a58b03a5480c" title="Short label for a lightweight candidate." alt="" coords="323,385,561,411"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_provenance.html#acb7328e874933bf97de4a531ff7791af" title="Records the mutation site on the nearest parent." alt="" coords="337,253,547,295"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_provenance.html#a849c0093b2de803e3e448f098cadd98e" title=" " alt="" coords="648,199,833,240"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="609,269,872,295"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="920,326,1167,353"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_provenance.html#af65221cffdebc9fe12bf3ea98e5c8be6" title=" " alt="" coords="630,377,851,419"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent_link.html#a404e828a09a4c7dad9aa57ab95779d94" title=" " alt="" coords="951,377,1136,419"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="denoptim.gui.VertexViewPanel.switchToMolViewer" name="denoptim.gui.VertexViewPanel.switchToMolViewer">
+<area shape="rect" id="node1" title="Switches to the viewer based on the current preference for molecular dimension display." alt="" coords="5,39,244,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#ae055bc653d4fe7edc6f08156db24279c" title=" " alt="" coords="292,5,531,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#ae4559c85efb2b209fc6f249bb8cd121d" title=" " alt="" coords="292,71,531,112"/>
+</map>

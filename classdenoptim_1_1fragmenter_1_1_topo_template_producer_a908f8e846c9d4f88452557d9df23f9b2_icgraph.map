@@ -1,0 +1,5 @@
+<map id="denoptim.fragmenter.TopoTemplateProducer.extendUntilUniqueSelfMatch" name="denoptim.fragmenter.TopoTemplateProducer.extendUntilUniqueSelfMatch">
+<area shape="rect" id="node1" title="Adds bond&#45;shells of ceiling until the critical atoms match one distinct set of atoms in originalIAC." alt="" coords="493,5,689,61"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#a6f3c923d504d0e15ae6a607fa49ce995" title=" " alt="" coords="268,13,445,54"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#ab1c7da10be82774bc3f207ff5dfed635" title="Constructor." alt="" coords="5,5,220,61"/>
+</map>

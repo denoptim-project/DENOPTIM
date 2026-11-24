@@ -1,0 +1,4 @@
+<map id="denoptim.molecularmodeling.SmilesTo3DConverter.smilesTo3DByCactus" name="denoptim.molecularmodeling.SmilesTo3DConverter.smilesTo3DByCactus">
+<area shape="rect" id="node1" title="Asks https://cactus.nci.nih.gov for one 3D SDF." alt="" coords="327,5,563,61"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a98691e8a98efba5ecbd1aaa13f931d93" title="Builds a 3D model of the molecule described by smiles." alt="" coords="5,13,279,54"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="denoptim.programs.grapheditor.GraphEdParameters.checkParameters" name="denoptim.programs.grapheditor.GraphEdParameters.checkParameters">
+<area shape="rect" id="node1" title="Returns the list of parameters in a string with newline characters as delimiters." alt="" coords="5,39,249,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1files_1_1_file_utils.html#a16bc762b79f5033f2323fb8728593334" title=" " alt="" coords="315,5,506,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#aaeaf94275f1b63439850a68a244a74c2" title="Checks any of the parameter collections contained in this instance." alt="" coords="297,71,524,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ade8ef51c2d9c7c96e468c83d65118b15" title="Runs checkParameters() on each embedded group once." alt="" coords="572,71,780,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a182dca9048e23ab4918acad04fa74348" title=" " alt="" coords="828,71,1015,112"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="denoptim.graph.rings.ChainLink.getApIdToLeft" name="denoptim.graph.rings.ChainLink.getApIdToLeft">
+<area shape="rect" id="node1" title=" " alt="" coords="1113,39,1291,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7fd402d66169f2c19cdbf261fb8919a9" title="Method to select fragments that increase the likeliness of generating closable chains." alt="" coords="851,5,1065,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1rings_1_1_closable_chain.html#a9e4574e03e6a0c6763497833f15f0c04" title="Check whether a combination of vertex and attachment points ID is involved in this chain." alt="" coords="861,71,1055,112"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#abf275a63cf900cc0d72e9bdddda3b513" title=" " alt="" coords="571,5,803,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aadc900c1ac3e306b4559a62f2992ff49" title=" " alt="" coords="288,5,523,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a104e82aba7242a457da09540ff0400da" title="function that will keep extending the graph." alt="" coords="5,5,240,47"/>
+</map>

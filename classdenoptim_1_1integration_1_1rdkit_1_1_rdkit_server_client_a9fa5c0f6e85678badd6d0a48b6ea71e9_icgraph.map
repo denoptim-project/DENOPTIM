@@ -1,0 +1,8 @@
+<map id="denoptim.integration.rdkit.RdkitServerClient.readMolblock" name="denoptim.integration.rdkit.RdkitServerClient.readMolblock">
+<area shape="rect" id="node1" title=" " alt="" coords="908,85,1111,126"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#af3b7e86b2871cbf9d33d8132158919b8" title="Builds one 3D model for a SMILES string." alt="" coords="613,85,860,126"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a7487429db6a8fa3c83d0ddac46f0790f" title=" " alt="" coords="328,5,564,61"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a1362d14da6fe246eb4718ae564f9cf92" title=" " alt="" coords="327,85,565,126"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a53649a286b6c04deab5306c474f59f48" title=" " alt="" coords="339,149,553,205"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a98691e8a98efba5ecbd1aaa13f931d93" title="Builds a 3D model of the molecule described by smiles." alt="" coords="5,13,279,54"/>
+</map>

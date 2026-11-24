@@ -1,0 +1,7 @@
+<map id="denoptim.gui.MoleculeViewerPanel.update" name="denoptim.gui.MoleculeViewerPanel.update">
+<area shape="rect" id="node1" title="Updates the molecular representation of the loaded structure." alt="" coords="1105,5,1296,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#aaa3ce228e91c3299e6f97da19d9a62ca" title=" " alt="" coords="839,5,1057,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#ad54901fb2a09953591c971ffc48f3de1" title=" " alt="" coords="557,5,791,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#af5b000c105018cbd7c262b34f9750044" title="Initialize the panel and add buttons." alt="" coords="259,13,509,39"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#ab7d010d9a384f6b85edce47c95d6723b" title="Constructor." alt="" coords="5,5,211,47"/>
+</map>

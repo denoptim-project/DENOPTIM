@@ -1,0 +1,6 @@
+<map id="denoptim.gui.GUIInspectGARun.addEvoSeriesCheckBox" name="denoptim.gui.GUIInspectGARun.addEvoSeriesCheckBox">
+<area shape="rect" id="node1" title="Adds a Show/Hide entry whose label color is the color of series." alt="" coords="5,5,236,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a798e42f1e580accb4bcd79e9c2548359" title="Shows or hides the plot slot registered under series." alt="" coords="284,5,512,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ae4d7c32a5d7572bfa9d02ccc9910fe00" title=" " alt="" coords="560,5,809,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a524da30776fe8c853278aad19bd49353" title=" " alt="" coords="857,5,1077,47"/>
+</map>

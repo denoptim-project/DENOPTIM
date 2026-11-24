@@ -1,0 +1,5 @@
+<map id="denoptim.gui.GUIPreferences.applyFactoryDefaults" name="denoptim.gui.GUIPreferences.applyFactoryDefaults">
+<area shape="rect" id="node1" title="Resets all tunable preferences to the factory defaults (in memory only)." alt="" coords="469,5,695,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#ab7b70783859155cbf7a35d36b1739700" title="Ensures the defaults JSON file exists (writes factory defaults if missing), then loads DENOPTIMConsta..." alt="" coords="203,5,421,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i.html#a863fa7f834c90baef3ac167dd00bde2a" title="Constructor that specifies parameters." alt="" coords="5,13,155,39"/>
+</map>

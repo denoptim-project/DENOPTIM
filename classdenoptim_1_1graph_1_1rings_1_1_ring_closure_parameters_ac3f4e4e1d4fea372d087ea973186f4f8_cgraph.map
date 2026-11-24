@@ -1,0 +1,9 @@
+<map id="denoptim.graph.rings.RingClosureParameters.parseOrphanApClass" name="denoptim.graph.rings.RingClosureParameters.parseOrphanApClass">
+<area shape="rect" id="node1" title="Parser for the list of metal&#45;coordinating APClasses." alt="" coords="5,71,264,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="312,47,511,74"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="318,100,505,141"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6981e4878a844276c416f5cd31a80b66" title="Evaluate is a candidate string can be used as APClass." alt="" coords="563,37,741,79"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6ce0fb88cd79a6e154d889496c88455b" title="Evaluates the given string as a candidate attachment point rule, i.e., as name of a fragmentation rul..." alt="" coords="793,5,971,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac13faa6d99c5b9c3f89a42f00f4744ea" title="Evaluate the given string as a candidate for attachment point subclass, i.e., the attachment point cl..." alt="" coords="793,71,971,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="559,103,745,144"/>
+</map>

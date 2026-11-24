@@ -1,0 +1,13 @@
+<map id="denoptim.gui.GUIInspectGARun.collectLineage" name="denoptim.gui.GUIInspectGARun.collectLineage">
+<area shape="rect" id="node1" title=" " alt="" coords="5,192,253,234"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9ecea097eec5dbdcb29a2f3e718b3adf" title=" " alt="" coords="301,57,564,84"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="658,8,829,50"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a2d2a01085357ec8852d7cdd563a9f811" title=" " alt="" coords="658,91,829,132"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a0f938098be3bd8f512615d9e066f3ad2" title=" " alt="" coords="317,159,548,200"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a95069843e337d5e85a5434aceb8e9c42" title=" " alt="" coords="347,224,518,266"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a3af9ebb9222d8454625d6a5d8548be70" title=" " alt="" coords="347,290,518,331"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a015435de7c18b38757709c97bd46f10d" title=" " alt="" coords="347,355,518,396"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance.html#af3158275c9797543adfc7b04ae79312a" title="Reads a summary() string." alt="" coords="324,420,541,462"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="612,402,875,429"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="620,453,867,480"/>
+</map>

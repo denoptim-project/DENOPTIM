@@ -1,0 +1,52 @@
+<map id="denoptim.fragspace.FragmentSpaceTest.testGetFragAPsCompatibleWithTheseAPs" name="denoptim.fragspace.FragmentSpaceTest.testGetFragAPsCompatibleWithTheseAPs">
+<area shape="rect" id="node1" title=" " alt="" coords="5,370,252,426"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a46f0e3f63631fe05ea009940309d4835" title=" " alt="" coords="338,792,545,833"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_vertex.html#aee39019987712f9784138e97917ac97f" title="Get attachment point i on this vertex." alt="" coords="1513,509,1703,535"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a31bed4cb29f6437bf8a888a1dda3fd95" title="Returns the Attachment Point class." alt="" coords="351,857,531,899"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1fragspace_1_1_id_fragment_and_a_p.html#adf2b5d0397410451714ec39348336089" title=" " alt="" coords="971,5,1175,47"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a3fab8b0d5d55ae2a8395ebb11960c34d" title="Searches for all APs that are compatible with the given list of APs." alt="" coords="300,312,583,353"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1fragspace_1_1_id_fragment_and_a_p.html#ad63dd7a75f57e164d33d6d84479f261e" title=" " alt="" coords="971,71,1175,112"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1fragspace_1_1_id_fragment_and_a_p.html#a39900b3436a1150e228c236bb4aa6864" title=" " alt="" coords="971,253,1175,295"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a12ddb416c705a90f1e9bccb1b0de2749" title="Check compatibility as defined in the compatibility matrix considering this AP as source and the othe..." alt="" coords="679,377,857,419"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1graph_1_1_vertex.html#aeed71fb5a76a745190ea6f0e3e0b939d" title="Builds a new molecular fragment kind of vertex." alt="" coords="679,467,857,508"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ae0b50fe16bea83606ffb3bf8fcf5350c" title=" " alt="" coords="631,1004,905,1045"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="953,1443,1192,1484"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_fragment.html#a25e45b22a20adcc72ee6f599a7694b0f" title="Add an attachment point to the specifies atom." alt="" coords="977,604,1169,645"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_fragment.html#a65c4f181651f2cd9606b581988af9247" title=" " alt="" coords="961,1266,1184,1293"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_fragment.html#a2bb3bfa838f2661ee993e1a57e018873" title=" " alt="" coords="961,1317,1184,1343"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="973,1391,1172,1418"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_fragment.html#a9e7e05e43d235a3b0bfc01e3ac43c26d" title="Finds the DENOPTIMAttachmentPoint objects defined as properties of the atoms in this container,..." alt="" coords="967,677,1178,719"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#af368ba99717a6edba011f5f1bd2f88a9" title=" " alt="" coords="976,873,1169,915"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7c3a6c8fe7e634170343b5e797114ac8" title=" " alt="" coords="976,1004,1169,1045"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a22157854e802b73779ec1eb7c34ef0dd" title=" " alt="" coords="976,1069,1169,1111"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a5d0471e0761aebff87d894c0bf39ecd7" title=" " alt="" coords="976,1135,1169,1176"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a9c04d1e3049d9546f0f2309475c22579" title=" " alt="" coords="976,743,1169,784"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#ac84ecd0a1004e35bd2368796aef692d8" title=" " alt="" coords="976,808,1169,849"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a90742c537ebba20f4c9835b8d13c342d" title="The class compatibility matrix." alt="" coords="977,1200,1168,1241"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#afa901a9ac5603e9063cdc4d2737199b8" title="Write a list of vertexes to file." alt="" coords="977,939,1168,980"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_fragment.html#a1f1eee26acede7b656a922201399f2b4" title="Adds an attachment point with a dummy APClass." alt="" coords="1247,607,1458,634"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_vertex.html#a514b89b11dff8939e74e5b95e749b703" title=" " alt="" coords="1523,560,1693,601"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="1523,625,1693,667"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="1751,501,1921,543"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6981e4878a844276c416f5cd31a80b66" title="Evaluate is a candidate string can be used as APClass." alt="" coords="1264,1384,1441,1425"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6ce0fb88cd79a6e154d889496c88455b" title="Evaluates the given string as a candidate attachment point rule, i.e., as name of a fragmentation rul..." alt="" coords="1519,1384,1697,1425"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_attachment_point.html#abf5b2cd3742215db41d879865d9d6609" title="Prepares the two strings that can be used to define AttachmentPoints in SDF files." alt="" coords="1255,659,1451,700"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_fragment.html#af60ff49536d53ff22e1a066646858870" title=" " alt="" coords="1258,724,1447,765"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_vertex.html#ad26ecf426a5e415605df94be904e58d3" title=" " alt="" coords="1267,789,1438,831"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#aaed522fafb8f5343299d10f888b82c51" title="Takes a list of vertices and add them to a given library." alt="" coords="1249,855,1456,896"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a500eaadf61dbb4a0d9c1105f907212c7" title="Performs grouping and classification operations on the library of building blocks of BBType#FRAGMENT." alt="" coords="1240,1099,1465,1140"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a4bbfced62cc83d37242245a13ef680f9" title="Set the fragment space to behave according to APClass&#45;based approach." alt="" coords="1242,1033,1463,1075"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#adc7de175de66792f4f37f1661c10e7f8" title="Write text&#45;like data file." alt="" coords="1243,1207,1462,1234"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a33af2ecd8e9f62a54855b2a7866262b3" title="Writes IAtomContainer to SDF file." alt="" coords="1257,944,1448,985"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a464680d8b4e470182a7d2f0acb8c4ef0" title="Search for a specific AP on a specific fragment and finds out its class." alt="" coords="665,177,871,219"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7fc09010843b5d9c39934c255e62f761" title="Returns the list of attachment points found in the fragment space and that are compatible with a give..." alt="" coords="641,312,895,353"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a492683049dc687fcdc41b43051d30554" title="Returns a clone of the requested building block." alt="" coords="976,188,1169,229"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="1261,350,1445,377"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="1267,401,1438,443"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a5d529ee791990d15bde012d8dcd6b5c1" title="Get the name of the program specific logger." alt="" coords="1259,153,1446,195"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aad6245f297edf8a9f100b3949092f3c1" title="Unique counter for the number of graph vertices generated." alt="" coords="1259,467,1447,508"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_vertex.html#a867032399d8aad0a894cbf5b51406ac4" title=" " alt="" coords="1267,219,1438,260"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_vertex.html#a29e20c43a6110fbaac6cc86c216fe143" title=" " alt="" coords="1267,284,1438,325"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a24152db407a33a927a097bc0d70fd811" title="Returns a list of APClasses compatible with the given APClass." alt="" coords="967,384,1178,425"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a9374de145612a5c91b0266a13cb866bb" title="Returns the list of attachment points with the given class." alt="" coords="976,319,1169,360"/>
+</map>

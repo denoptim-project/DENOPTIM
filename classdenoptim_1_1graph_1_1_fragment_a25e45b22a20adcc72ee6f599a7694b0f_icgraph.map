@@ -1,0 +1,52 @@
+<map id="denoptim.graph.Fragment.addAPOnAtom" name="denoptim.graph.Fragment.addAPOnAtom">
+<area shape="rect" id="node1" title="Add an attachment point to the specifies atom." alt="" coords="987,1204,1179,1245"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_fragment.html#ad4e8fdd45d167a3802ea50582b478960" title="Add an attachment point to the specifies atom." alt="" coords="696,353,907,379"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ae0b50fe16bea83606ffb3bf8fcf5350c" title=" " alt="" coords="664,404,939,445"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ac8fad7d4a576d2af0fe5c2fbd4164e99" title=" " alt="" coords="5,715,289,756"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a692723b803a64dd25e775b2f8726fe27" title="Works with this graph:" alt="" coords="353,469,600,525"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6b60be1b437b1d21334d39d003c14249" title="Removes an atom and replaces it with an attachment point." alt="" coords="672,616,931,657"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ae0fc307ce14bc73de8cb51459e122392" title="Selects only the atoms that originate from a subgraph of a whole graph that originated the whole mole..." alt="" coords="688,713,915,755"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client.html#a5d668307d349f7e13e6b3f2f908509bc" title="Gets a placeholder vertex for attachment points." alt="" coords="674,795,929,836"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#acaf49708d7e0f729b1d9f2e3fd5fee6e" title=" " alt="" coords="694,935,909,976"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a198cffde4134eecf80f3eba650efc5ba" title=" " alt="" coords="687,1037,916,1079"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a8bff8b7d1c409ddc9a55707f4e67f427" title=" " alt="" coords="687,1175,916,1216"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_symmetric_a_ps_test.html#a9425bd6d6e87f4d8ff966498564a3633" title=" " alt="" coords="379,1135,574,1176"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_symmetric_a_ps_test.html#a90b0920db91160f9d8f797d5167e39de" title=" " alt="" coords="389,1396,564,1437"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_fragment_test.html#ae2ae980f38f76b7681a4e967d4cbdb4f" title="Differs from the fragment produced by makeFragmentA() only by the identity of one atom." alt="" coords="687,1292,916,1333"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a63f6f06d84a8b731e131034a8e24c238" title="Differs from the fragment produced by makeFragmentA() only by the one APCLass." alt="" coords="687,1357,916,1399"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_fragment_isomorphism_inspector_test.html#acb9a03612c6166cb98bb92587213b4a4" title=" " alt="" coords="670,1423,933,1464"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#a7710e822a7212af405b83c4693ace410" title=" " alt="" coords="696,1488,907,1529"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_vertex_test.html#ab36c441c57e9852e2be6d810d80fbc87" title=" " alt="" coords="701,1553,902,1595"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a12552fabbb6c8af399da78f10279fce2" title=" " alt="" coords="692,1619,911,1660"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a6494b234f01c4cf298d123dc59e047d6" title=" " alt="" coords="692,1684,911,1725"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_attachment_point_test.html#af88d30ce68477984fe6179325d1540b2" title=" " alt="" coords="681,1749,921,1791"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_attachment_point_test.html#a4889032266eb87d0f91af8b4e9869360" title=" " alt="" coords="695,1815,907,1856"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#a92ea09ddfe9f40627e43ce087f160e12" title=" " alt="" coords="696,1880,907,1921"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a46f0e3f63631fe05ea009940309d4835" title=" " alt="" coords="373,404,580,445"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a6f2ce8f6a8319b39440b0dc43ede061f" title="Check that the following graph&#39;s fused ring gets added to the fragment library." alt="" coords="337,179,616,235"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a56ef448997df677c5ce4a73737f127e2" title="Checks that a graph with a fused ring containing a scaffold vertex is added to the scaffold library." alt="" coords="341,259,612,315"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a7555fcdf60b6fabae0c95844f351fc6f" title=" " alt="" coords="343,339,610,380"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ae884d9d970bc9d561dad00bf0c20b4b5" title=" " alt="" coords="24,201,271,257"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a2ba7718688486212e987638aef444bad" title=" " alt="" coords="24,281,271,337"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ab95d03f36f68718eb1cc11fac188401f" title=" " alt="" coords="18,361,277,417"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a7179e27179c0bbe5a8ae101a9aa8e3d8" title=" " alt="" coords="27,440,268,481"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ab9575d2419ec5b1e4ec532a1214ed718" title=" " alt="" coords="27,505,268,561"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a342092d5d542a9e50e81c73aa931b223" title=" " alt="" coords="30,584,265,625"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ac722cc2d3eff673746ba6c3eba3cace3" title=" " alt="" coords="26,649,269,691"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a2bc47267db60222f3843961ce8c54933" title=" " alt="" coords="19,5,275,47"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a0a8e70b34898de659ead818d0202f242" title=" " alt="" coords="12,71,283,112"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ab364422886eee4ba289a703f83b0ef1b" title=" " alt="" coords="51,136,244,177"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#acadecc92299a7ea46113c06382a1f333" title="Initialize the panel and add buttons." alt="" coords="345,599,608,626"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a32b0be109306e9c81fc830867296bc66" title="Extracts a system of one or more fused rings and adds them to the fragment space if not already prese..." alt="" coords="346,651,607,692"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client.html#a2e808efff548394c16f7e2c150a163ad" title=" " alt="" coords="339,795,614,836"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a46f276fb52b39dff1fbfaee38e636b34" title=" " alt="" coords="342,715,611,771"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a1fe76eb2f56bff3d1396a242ab1e685c" title=" " alt="" coords="348,859,605,915"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_fragment_test.html#a0a98792d99861bb6673e66a76ff49d31" title=" " alt="" coords="367,939,586,980"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1io_1_1_denoptim_i_o_test.html#afa1376c9ab452a7e75cdf00489be1e07" title=" " alt="" coords="371,1004,582,1045"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1json_1_1_d_e_n_o_p_t_i_mgson_test.html#ac2186d67581bef7c19379247af6672d6" title=" " alt="" coords="349,1069,604,1111"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_symmetric_set_with_mode_test.html#ad5f88e052ee33d3d501eb3bf7bdfc2b5" title=" " alt="" coords="381,1200,572,1241"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_symmetric_set_with_mode_test.html#a93fbe30c458212dbc8f0006c4ddda437" title=" " alt="" coords="371,1265,583,1307"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_fragment_test.html#aa17f42b21847b022c3d7a87876e17717" title=" " alt="" coords="367,1331,586,1372"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_fragment_test.html#af49cc0e35c38f683bfc3d332210d1124" title=" " alt="" coords="367,1461,586,1503"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_fragment_isomorphism_inspector_test.html#a06e7f03c86471b6a5b06ffcb5358d0cf" title=" " alt="" coords="355,1527,598,1568"/>
+</map>

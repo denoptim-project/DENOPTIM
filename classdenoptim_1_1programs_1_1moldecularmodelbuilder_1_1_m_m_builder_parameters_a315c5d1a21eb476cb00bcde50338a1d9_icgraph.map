@@ -1,0 +1,7 @@
+<map id="denoptim.programs.moldecularmodelbuilder.MMBuilderParameters.getPSSROTTool" name="denoptim.programs.moldecularmodelbuilder.MMBuilderParameters.getPSSROTTool">
+<area shape="rect" id="node1" title=" " alt="" coords="1173,33,1448,75"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1molecularmodeling_1_1_ring_closure_tool.html#ab0cfd698a2f162f0b9fdcbd30d4a8803" title="Performs one or more attempts to close rings by conformational adaptation." alt="" coords="587,33,843,75"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1molecularmodeling_1_1_multi_molecular_model_builder.html#a91c63389131389e95253ac4e31965d01" title="Given the graph representation of the molecular constitution, along with the 3D coordinates of the fr..." alt="" coords="328,59,539,115"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1molecularmodeling_1_1_ring_closure_tool.html#aadf300ed5d54402aa08a181cce4c9dc5" title="Attempts to close rings by finding the conformation that allows to join heads and tails of specific a..." alt="" coords="891,26,1125,82"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1moldecularmodelbuilder_1_1_molecular_model_builder.html#ad2e44290de6a861274def677044e9754" title=" " alt="" coords="5,67,280,108"/>
+</map>

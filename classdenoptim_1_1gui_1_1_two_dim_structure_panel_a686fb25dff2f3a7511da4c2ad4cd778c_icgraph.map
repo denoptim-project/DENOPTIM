@@ -1,0 +1,6 @@
+<map id="denoptim.gui.TwoDimStructurePanel.layoutStructure" name="denoptim.gui.TwoDimStructurePanel.layoutStructure">
+<area shape="rect" id="node1" title="Prepares a copy of the given container for depiction." alt="" coords="540,39,739,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a8d977ec54bd30902f4827eece910a382" title="Replaces the depicted structure." alt="" coords="293,39,492,80"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html#a93466f9fe904bc3297348f5136e16d16" title="Displays the already&#45;loaded candidate in the subclass&#45;specific molecular viewer." alt="" coords="5,5,245,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ae327f34e85a9d2507e22f06f210ca24d" title="Constructor for a viewer that may collapse hydrogens and, when asked, selects the atom under a click." alt="" coords="26,71,225,112"/>
+</map>

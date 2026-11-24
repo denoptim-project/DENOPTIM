@@ -1,0 +1,4 @@
+<map id="denoptim.programs.ParameterKey.yesNoOrKeep" name="denoptim.programs.ParameterKey.yesNoOrKeep">
+<area shape="rect" id="node1" title="Interprets yes/true/y/t and no/false/n/f." alt="" coords="5,5,200,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a3cc82da1fcb9f1e354522b55eda3ff27" title="Reads a string searching for any common way to say either yes/true (including shorthand t/y) or no/fa..." alt="" coords="248,5,463,47"/>
+</map>

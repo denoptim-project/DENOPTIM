@@ -1,0 +1,14 @@
+<map id="denoptim.gui.GUIInspectGARun.lineageSegments" name="denoptim.gui.GUIInspectGARun.lineageSegments">
+<area shape="rect" id="node1" title="Parent&#45;child segments of the phylogenetic tree rooted at selected." alt="" coords="5,192,256,234"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a248d8b06c59bd58561a8820270094414" title=" " alt="" coords="304,192,552,234"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9ecea097eec5dbdcb29a2f3e718b3adf" title=" " alt="" coords="600,57,863,84"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="957,8,1127,50"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a2d2a01085357ec8852d7cdd563a9f811" title=" " alt="" coords="957,91,1127,132"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a0f938098be3bd8f512615d9e066f3ad2" title=" " alt="" coords="616,159,847,200"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a95069843e337d5e85a5434aceb8e9c42" title=" " alt="" coords="646,224,817,266"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a3af9ebb9222d8454625d6a5d8548be70" title=" " alt="" coords="646,290,817,331"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a015435de7c18b38757709c97bd46f10d" title=" " alt="" coords="646,355,817,396"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#af3158275c9797543adfc7b04ae79312a" title="Reads a summary() string." alt="" coords="623,420,840,462"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="911,402,1173,429"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="919,453,1165,480"/>
+</map>

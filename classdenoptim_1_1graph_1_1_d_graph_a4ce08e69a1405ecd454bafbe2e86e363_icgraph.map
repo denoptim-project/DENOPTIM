@@ -1,0 +1,19 @@
+<map id="denoptim.graph.DGraph.indexOf" name="denoptim.graph.DGraph.indexOf">
+<area shape="rect" id="node1" title="Returns the index of a vertex in the list of vertices of this graph." alt="" coords="1476,175,1680,202"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_graph_operations.html#add74b865c897144437bf30e3734edf01" title="Tries to use any free AP of the given vertex to close ring in the graph by adding a chord." alt="" coords="1177,78,1420,105"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#a8f0c90ae26caa9a35c2f142e8e7cb736" title="Attachment point on clone that corresponds to ap on original, matched by vertex position and attachme..." alt="" coords="1169,146,1428,173"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_d_graph.html#a5978aa281e26639d50c93c6875e6c7ab" title="Searches for a graphs (X) embedded at any level in a graph (Y) by knowing." alt="" coords="1209,200,1388,241"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a31415e2dbad52f4e03cdd7b5f42950a6" title="Mutates the given vertex according to the given mutation type, if possible." alt="" coords="1179,265,1419,307"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a0c851972015fbb4b2a317b053b8b81d9" title="Mutates the given vertex according to the given mutation type, if possible." alt="" coords="881,5,1121,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#af86b79061d15a4d2e3d7ccdf0d758f44" title=" " alt="" coords="905,71,1098,112"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph.html#a4c5df73fc229429d541fb86f7e202a3c" title="Inserts the graph that contains the given attachment points in place of the given edge,..." alt="" coords="905,136,1097,177"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aab0fe4afc931833a2656a91b08fb4c0b" title="Replace an edge with two edges with a new subgraph in between." alt="" coords="312,8,547,49"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_d_graph.html#ade5b573cc8eac0a26ec18969238fd84a" title="Inserts a given vertex in between two vertices connected by the given edge." alt="" coords="618,71,810,112"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aacf8dedafa2d541b7e0c5468de307ce6" title="Insertion is a replace whose mapped attachment points are the two ends of an edge: both vertices stay..." alt="" coords="595,136,833,177"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7855ceb6d6dbbd008b80534fff908ef4" title="Replace an edge with two edges with a new vertex in between, thus inserting a subgraph between two di..." alt="" coords="5,49,264,75"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a1754bd06a527619508b19afb12a202e6" title="Replace an edge with two edges with a new vertex in between, thus inserting a vertex in between two d..." alt="" coords="312,73,547,115"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1ga_1_1_xover_site.html#a1d75cc7f886374a295deec540178cb61" title="Creates a new instance of this class that contains the list of vertexes that correspond to those cont..." alt="" coords="904,201,1099,243"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#abbd9f77ca8e1f7b733ca74bce6ccad28" title=" " alt="" coords="897,267,1105,308"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a0b958439d79fae30f14530213ad22e3a" title="Generates up to a pair of new offspring by performing a crossover operation." alt="" coords="629,201,799,243"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1ga_1_1_xover_site_test.html#a3936ca2cfc1bb9ace410f7f47ad2c1f2" title=" " alt="" coords="613,267,815,308"/>
+</map>

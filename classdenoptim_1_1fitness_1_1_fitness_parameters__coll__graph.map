@@ -1,0 +1,17 @@
+<map id="denoptim.fitness.FitnessParameters" name="denoptim.fitness.FitnessParameters">
+<area shape="rect" id="node1" title="Settings defining the calculation of fitness." alt="" coords="1080,382,1243,423"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="639,150,826,191"/>
+<area shape="rect" id="node3" title=" " alt="" coords="297,5,360,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,56,415,83"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,56,128,83"/>
+<area shape="rect" id="node6" title=" " alt="" coords="195,107,463,163"/>
+<area shape="rect" id="node7" title=" " alt="" coords="215,186,442,227"/>
+<area shape="rect" id="node8" title=" " alt="" coords="213,251,444,293"/>
+<area shape="rect" id="node9" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,317,422,358"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="635,258,830,299"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="635,323,830,365"/>
+<area shape="rect" id="node12" title=" " alt="" coords="683,389,783,416"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="635,441,830,482"/>
+<area shape="rect" id="node14" title=" " alt="" coords="627,506,838,547"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,571,855,627"/>
+</map>

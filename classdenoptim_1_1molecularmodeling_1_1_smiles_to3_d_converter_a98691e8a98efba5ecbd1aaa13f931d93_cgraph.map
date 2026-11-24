@@ -1,0 +1,12 @@
+<map id="denoptim.molecularmodeling.SmilesTo3DConverter.smilesTo3DMolecule" name="denoptim.molecularmodeling.SmilesTo3DConverter.smilesTo3DMolecule">
+<area shape="rect" id="node1" title="Builds a 3D model of the molecule described by smiles." alt="" coords="5,147,279,188"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#ae4065a6a7cc6256764ab60ba7fe10d03" title="Asks https://cactus.nci.nih.gov for one 3D SDF." alt="" coords="327,59,563,115"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a1146a37b8d776b6fd3cd502d3041bb18" title=" " alt="" coords="327,139,563,195"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a7487429db6a8fa3c83d0ddac46f0790f" title=" " alt="" coords="327,219,563,275"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#a82c0fb3635f858f99c0a1c3a674dc068" title="Encodes the characters Jmol&#39;s PT.escapeUrl encodes." alt="" coords="611,5,865,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a984946436216edeaa85f4fb31aff32db" title=" " alt="" coords="635,143,841,184"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html#acbd9be859f96f883bbf4f19546a91061" title=" " alt="" coords="623,71,853,112"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#af3b7e86b2871cbf9d33d8132158919b8" title="Builds one 3D model for a SMILES string." alt="" coords="615,227,861,268"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a9fa5c0f6e85678badd6d0a48b6ea71e9" title=" " alt="" coords="913,193,1116,235"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a36e710ef49d86637b11aa5d486c6ebe4" title="Sends one task to the server and returns its result object." alt="" coords="930,259,1099,300"/>
+</map>

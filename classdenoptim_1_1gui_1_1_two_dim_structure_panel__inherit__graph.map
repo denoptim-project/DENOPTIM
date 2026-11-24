@@ -1,0 +1,7 @@
+<map id="denoptim.gui.TwoDimStructurePanel" name="denoptim.gui.TwoDimStructurePanel">
+<area shape="rect" id="node1" title="Panel dealing with the painting of 2D chemical representation." alt="" coords="140,80,339,121"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,5,68,32"/>
+<area shape="rect" id="node3" title=" " alt="" coords="93,5,237,32"/>
+<area shape="rect" id="node4" title=" " alt="" coords="261,5,369,32"/>
+<area shape="rect" id="node5" title=" " alt="" coords="394,5,541,32"/>
+</map>

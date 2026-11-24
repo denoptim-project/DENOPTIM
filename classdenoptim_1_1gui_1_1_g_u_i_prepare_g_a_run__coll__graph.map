@@ -1,0 +1,21 @@
+<map id="denoptim.gui.GUIPrepareGARun" name="denoptim.gui.GUIPrepareGARun">
+<area shape="rect" id="node1" title="Master form containing all sub&#45;forms that need to be filled to define the input parameters for GA run..." alt="" coords="1171,89,1380,116"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare.html" title="Class representing the general structure of a form including a specific set of parameter collections." alt="" coords="861,56,1027,83"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_card_panel.html" title="Class of GUI panels meant to occupy one card in the deck&#45;of&#45;cards layout of the main panel." alt="" coords="501,5,683,32"/>
+<area shape="rect" id="node4" title=" " alt="" coords="35,207,98,233"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_g_u_i_main_panel.html" title="The main panel is a deck of cards that occupies all the GUI frame." alt="" coords="195,207,377,233"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_g_u_i.html" title="Graphical User Interface of the DENOPTIM package." alt="" coords="531,517,653,544"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html" title="Main tool bar of the DENOPTIM graphical user interface." alt="" coords="859,355,1029,381"/>
+<area shape="rect" id="node7" title=" " alt="" coords="551,299,633,325"/>
+<area shape="rect" id="node8" title=" " alt="" coords="561,349,623,376"/>
+<area shape="rect" id="node9" title=" " alt="" coords="541,400,643,427"/>
+<area shape="rect" id="node10" title=" " alt="" coords="499,451,685,493"/>
+<area shape="rect" id="node12" title=" " alt="" coords="248,441,324,468"/>
+<area shape="rect" id="node13" title=" " alt="" coords="253,492,319,519"/>
+<area shape="rect" id="node14" title=" " alt="" coords="233,543,339,569"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="199,593,373,620"/>
+<area shape="rect" id="node16" title=" " alt="" coords="5,593,128,620"/>
+<area shape="rect" id="node17" title=" " alt="" coords="541,56,643,83"/>
+<area shape="rect" id="node18" title=" " alt="" coords="491,107,693,149"/>
+<area shape="rect" id="node19" title=" " alt="" coords="893,107,995,133"/>
+</map>

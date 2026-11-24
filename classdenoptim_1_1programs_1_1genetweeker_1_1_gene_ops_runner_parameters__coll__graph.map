@@ -1,0 +1,22 @@
+<map id="denoptim.programs.genetweeker.GeneOpsRunnerParameters" name="denoptim.programs.genetweeker.GeneOpsRunnerParameters">
+<area shape="rect" id="node1" title="Parameters controlling a stand&#45;alone genetic&#45;operator run." alt="" coords="1109,667,1321,709"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="642,150,829,191"/>
+<area shape="rect" id="node3" title=" " alt="" coords="297,5,360,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,56,415,83"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,56,128,83"/>
+<area shape="rect" id="node6" title=" " alt="" coords="195,107,463,163"/>
+<area shape="rect" id="node7" title=" " alt="" coords="215,186,442,227"/>
+<area shape="rect" id="node8" title=" " alt="" coords="213,251,444,293"/>
+<area shape="rect" id="node9" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,317,422,358"/>
+<area shape="rect" id="node10" href="$enumdenoptim_1_1programs_1_1genetweeker_1_1_gene_ops_runner_parameters_1_1_operator.html" title="Testable Operators." alt="" coords="616,215,855,257"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,280,860,336"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="638,451,833,493"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="638,526,833,567"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="638,619,833,661"/>
+<area shape="rect" id="node15" href="$enumdenoptim_1_1utils_1_1_mutation_type.html" title="Types of mutation defined in relation to what happens to the target vertex (i.e., the actual mutation..." alt="" coords="644,685,827,712"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="622,737,849,778"/>
+<area shape="rect" id="node17" title=" " alt="" coords="693,803,778,829"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="638,854,833,895"/>
+<area shape="rect" id="node19" href="$enumdenoptim_1_1utils_1_1_crossover_type.html" title="Types of crossover defined." alt="" coords="639,920,831,947"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="617,971,853,1013"/>
+</map>

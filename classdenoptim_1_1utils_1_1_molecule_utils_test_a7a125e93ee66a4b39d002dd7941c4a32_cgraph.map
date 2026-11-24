@@ -1,0 +1,6 @@
+<map id="denoptim.utils.MoleculeUtilsTest.testIsTerminalHydrogenOnCarbon" name="denoptim.utils.MoleculeUtilsTest.testIsTerminalHydrogenOnCarbon">
+<area shape="rect" id="node1" title=" " alt="" coords="5,29,252,71"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a5258bde5e87c751e6643ec5ec1570b0d" title="Check if the given atom is a hydrogen atom that can be omitted from the 2D representation of the mole..." alt="" coords="300,29,497,71"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a8bca186632882f9399b9511020a43211" title="Gets either the elemental symbol (for standard atoms) of the label (for pseudo&#45;atoms)." alt="" coords="545,29,751,71"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#af975649c8225c4653efb1135d8360c2d" title="Check element symbol corresponds to real element of Periodic Table." alt="" coords="799,29,996,71"/>
+</map>

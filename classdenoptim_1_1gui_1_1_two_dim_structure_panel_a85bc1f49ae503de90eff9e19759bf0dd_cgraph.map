@@ -1,0 +1,7 @@
+<map id="denoptim.gui.TwoDimStructurePanel.mouseReleased" name="denoptim.gui.TwoDimStructurePanel.mouseReleased">
+<area shape="rect" id="node1" title=" " alt="" coords="5,5,204,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#afde8e9074b9f92bd9900768deef2ef10" title="Toggles the depicted atom under point." alt="" coords="252,5,451,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ad799ab9d3594dfe5c22ab42adc3ff52b" title=" " alt="" coords="499,5,697,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a808006b5451654b785cadf0f40ce691f" title=" " alt="" coords="745,5,944,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a9ef05ead9c381524fba7a954eac09500" title="Zoom and pan in this panel&#39;s pixel coordinates." alt="" coords="992,5,1191,47"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="denoptim.graph.Template.updateInnerToOuter" name="denoptim.graph.Template.updateInnerToOuter">
+<area shape="rect" id="node1" title=" " alt="" coords="5,136,215,177"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_template.html#a82c53a76c42c31848f394c3f7aab21b9" title="Removes the molecular representation." alt="" coords="276,5,475,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_d_graph.html#a3fc88e09bf84838d98d7583b457f637f" title="Returns the attachment point with the given identifier, or null if no AP is found with the given iden..." alt="" coords="286,71,465,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_template.html#a84fc0e1219b1e5911d9c7974772440e8" title="Drops cached outer&#45;AP list and AP&#45;index map so they are rebuilt on next access after the inner&#45;to&#45;out..." alt="" coords="263,136,488,177"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_a_p_tree_map.html#a9e1e1c1dd87ebfb469b6c705c00038b6" title=" " alt="" coords="274,202,477,229"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a76bfbe6cc3918c114c73974b2fe4e59d" title="Sets the reference to the vertex that owns this attachment point." alt="" coords="285,253,465,295"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph.html#a37d524889280d4b67ae4dca9653675ef" title="Returns the list of all attachment points contained in this graph." alt="" coords="536,71,715,112"/>
+</map>

@@ -1,0 +1,26 @@
+<map id="denoptim.fragspace.FragmentSpace" name="denoptim.fragspace.FragmentSpace">
+<area shape="rect" id="node1" title="Class defining a space of building blocks." alt="" coords="1457,413,1651,454"/>
+<area shape="rect" id="node2" title=" " alt="" coords="231,56,426,83"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html" title="Class defining a space of building blocks." alt="" coords="693,345,886,386"/>
+<area shape="rect" id="node3" title=" " alt="" coords="217,118,440,159"/>
+<area shape="rect" id="node4" title=" " alt="" coords="227,207,431,249"/>
+<area shape="rect" id="node5" title=" " alt="" coords="225,300,432,327"/>
+<area shape="rect" id="node6" title=" " alt="" coords="265,369,392,410"/>
+<area shape="rect" id="node7" title=" " alt="" coords="230,446,427,487"/>
+<area shape="rect" id="node8" title=" " alt="" coords="227,521,431,562"/>
+<area shape="rect" id="node9" title=" " alt="" coords="227,593,431,634"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html" title="Parameters defining the fragment space." alt="" coords="1167,803,1360,845"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="696,738,883,779"/>
+<area shape="rect" id="node12" title=" " alt="" coords="297,659,360,685"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,709,415,736"/>
+<area shape="rect" id="node14" title=" " alt="" coords="5,709,128,736"/>
+<area shape="rect" id="node15" title=" " alt="" coords="195,760,463,816"/>
+<area shape="rect" id="node16" title=" " alt="" coords="215,839,442,881"/>
+<area shape="rect" id="node17" title=" " alt="" coords="213,905,444,946"/>
+<area shape="rect" id="node18" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,970,422,1011"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="692,803,887,845"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="692,869,887,910"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="692,934,887,975"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="692,999,887,1041"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="671,1064,908,1120"/>
+</map>

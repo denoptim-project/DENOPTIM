@@ -1,0 +1,9 @@
+<map id="denoptim.ga.EAUtils.graphToCandidate" name="denoptim.ga.EAUtils.graphToCandidate">
+<area shape="rect" id="node1" title="Builds a Candidate from a DGraph." alt="" coords="5,165,180,207"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1utils_1_1_general_utils.html#ab0c97460520e98fa670681d851754703" title="returns the padded string with zeroes placed to the left of &#39;number&#39; up to reach the desired number o..." alt="" coords="242,5,441,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1utils_1_1_graph_utils.html#ad951e78a24210e710cba8296b67bf732" title="Unique counter for the number of molecules generated." alt="" coords="247,71,435,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate.html#acff1b65216b9f5403c40906e2378bc2a" title="Just place the argument in the IAtomContainer field of this object." alt="" coords="245,136,437,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_candidate.html#ac0412da09a4ce62479ffee060b453d70" title=" " alt="" coords="228,202,455,229"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_candidate.html#a5957f2063e01acea98dd00da6dfdfc5c" title=" " alt="" coords="245,253,437,295"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_candidate.html#a92203ad4eb0c99e8e3bc75b0fba6d746" title=" " alt="" coords="234,319,449,346"/>
+</map>

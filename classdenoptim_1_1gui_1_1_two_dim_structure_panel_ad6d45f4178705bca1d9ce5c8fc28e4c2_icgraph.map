@@ -1,0 +1,4 @@
+<map id="denoptim.gui.TwoDimStructurePanel.setSelectionFromAtomsIn3DView" name="denoptim.gui.TwoDimStructurePanel.setSelectionFromAtomsIn3DView">
+<area shape="rect" id="node1" title="Shows the depicted atoms whose ATOM_IN_3D_VIEW is in atomsIn3DView." alt="" coords="296,13,551,54"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a8a8ff9d756bc652c598558dd523855ba" title=" " alt="" coords="5,5,248,61"/>
+</map>

@@ -1,0 +1,52 @@
+<map id="denoptim.fragmenter.FragmenterTools.fragmentation" name="denoptim.fragmenter.FragmenterTools.fragmentation">
+<area shape="rect" id="node1" title="Chops one chemical structure by applying the given fragmentation templates." alt="" coords="5,1827,215,1868"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_fragment.html#a4babe43e60f32e990179be8dfe96e38e" title=" " alt="" coords="611,2215,818,2242"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_fragment.html#a3b476687a392e637d2bf2f3b6ccb09a4" title="Returns a deep copy of this fragments." alt="" coords="309,685,511,711"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_vertex.html#a46dadb5fd30f1877db91e97ae55c2dd8" title=" " alt="" coords="629,5,800,47"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_vertex.html#ab8088bc1c894c7c916ca8d8a151fa905" title=" " alt="" coords="629,1285,800,1327"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1molecularmodeling_1_1_three_dim_tree_builder.html#aa1352172290adaaf3a478ed7a90cf3fc" title="Created a three&#45;dimensional molecular representation from a given DGraph." alt="" coords="297,1141,523,1197"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#a56e8a422b78c3242bf0090e4c61b15fc" title="Explores the connectivity annotating which atoms have been visited." alt="" coords="305,1220,515,1261"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#a8b0a85f097983612f86af5c111f80a14" title="Recursive function to process edges to remove the corresponding bonds and create the corresponding at..." alt="" coords="301,1000,519,1041"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a31bed4cb29f6437bf8a888a1dda3fd95" title="Returns the Attachment Point class." alt="" coords="625,1595,805,1636"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ad209f3856ef53273d1177d0e21f72974" title="Finds overall mappings of substructure onto mol." alt="" coords="307,1416,513,1457"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_fragment.html#abc17b26de8be2c51acd434f914c76b83" title=" " alt="" coords="315,1481,505,1523"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_fragment.html#a366dfaf65191c724b8e393b9d9dc899f" title=" " alt="" coords="315,1547,505,1588"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_template.html#a4c3a7d1c0eabb19db850a039dba8876d" title="Return the list of attachment points visible from outside the template, i.e., the so&#45;called outer APs..." alt="" coords="316,1612,504,1653"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_template.html#a021d75b3c1a57a4fd106530cde5c083b" title="Returns the contract level of this template, i.e., to what extent the content of this template can be..." alt="" coords="316,1677,504,1719"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="291,1743,529,1784"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_fragment.html#a7e8b973a33c7ec906e65d1512d9faecb" title=" " alt="" coords="315,1351,505,1392"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_vertex.html#a9ad275adf822019ad803cb3c95e9a6d2" title=" " alt="" coords="629,1756,800,1797"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_template.html#ae72040ff2cc2c9592a942b7db96b4b04" title=" " alt="" coords="316,1911,504,1952"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_template.html#a7869ba705f5898855fe68dd443721f8e" title=" " alt="" coords="316,1976,504,2017"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_attachment_point.html#ac8551521d38644f5109800b665957ee9" title=" " alt="" coords="320,2041,500,2083"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1fragmenter_1_1_topo_template_producer.html#af662073b8d7b1ea59f306cfaedd58662" title="Produced a new IAtomContainer containing all the atoms needed to define the topology of the original ..." alt="" coords="309,2106,511,2162"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#ad7182cbc34fd6d0d071d253c00cfd8c9" title="Converts a molecule into a DGraph by fragmentation and re&#45;assembling of the fragments." alt="" coords="274,1285,546,1327"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_fragment.html#afe608a1ee2180aa73c91b8cc0a5bb744" title="Removes a list of atoms and updates the list of attachment points." alt="" coords="303,2237,517,2279"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a13c466d60a1ed85384812ca2ff63fdb2" title="Set the Attachment Point class." alt="" coords="320,2303,500,2344"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1_template.html#ab6a7859f36c5e25a8ad218b665a3a20c" title="Imposes the given contract to this template." alt="" coords="316,2368,504,2409"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a1f6f0babd900f6814e89d02a6210c0c5" title="Sets the list of graph templates for fragmentation." alt="" coords="263,2433,557,2475"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_template.html#a405d47ac1a08ac9bd658bcdcc693a0a4" title=" " alt="" coords="316,2499,504,2540"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a04dbbecce977e5d09f7ac561857bfb9d" title=" " alt="" coords="293,2563,527,2619"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a07f9893145c288773b0162c267c3fff7" title=" " alt="" coords="293,2643,527,2699"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a05f1f3a8f7d3c6faabc84197c8701469" title="Sets the randomizer." alt="" coords="317,2723,503,2764"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac33a29894453a78896488fa441fcbd85" title="Do not use this to make SDF representations." alt="" coords="321,2788,499,2829"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_symmetric_set.html#aa3db3c29bdb4ed481b63257a2ffa1b14" title="Adds an item to this list, if not already present." alt="" coords="627,397,802,439"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_vertex.html#a6e237f0bbd68ebc3c6cd4278713ea7b2" title="Copies all the string&#45;based properties and properties defined in the Vertex#uniquefyingPropertyKeys s..." alt="" coords="625,463,805,504"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_fragment.html#ad9843701125210a688964d85a77bfac4" title="Constructor of an empty fragment." alt="" coords="629,528,800,569"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_vertex.html#aee39019987712f9784138e97917ac97f" title="Get attachment point i on this vertex." alt="" coords="620,594,809,621"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="629,645,800,687"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_fragment.html#ab6e4a71b8f20faab8bec095322604f73" title=" " alt="" coords="620,711,809,752"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_vertex.html#a5671e1d926fba782f48c494d61980d29" title="Returns the mutation types that are constitutionally configures for this vertex irrespectively on the..." alt="" coords="629,776,800,817"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="872,1089,1043,1131"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="605,841,824,883"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_fragment.html#a8d33526e74e10db5d8db591544d6836a" title="Takes the list of APs from the field of this class and projects the APs into properties of the IAtoms..." alt="" coords="609,959,820,1000"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_vertex.html#a5dbac662f4102558f3cf874c55174c5e" title=" " alt="" coords="629,1089,800,1131"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_vertex.html#a867032399d8aad0a894cbf5b51406ac4" title=" " alt="" coords="629,1024,800,1065"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_attachment_point.html#aef38e3d525bb269bd6e77a25ebfbd144" title=" " alt="" coords="625,1155,805,1196"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a929c8f781b4c999a5228f322a3bd901e" title="Sets the unique integer that is used to sort list of attachment points." alt="" coords="625,71,805,112"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_vertex.html#a0e1114b16856fd16a2de9cface2ea806" title=" " alt="" coords="629,136,800,177"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a2508151f091ea19259a1b9c9f7b11960" title=" " alt="" coords="625,201,805,243"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_vertex.html#a1b3682ddb7fc71fdd981526b43d773dc" title=" " alt="" coords="629,267,800,308"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_attachment_point.html#af58c1eca18c36403992fc01d2e08fc03" title=" " alt="" coords="625,1220,805,1261"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_fragment.html#a13fe376fd06c5aca7e4dfeba36e37b0e" title=" " alt="" coords="620,332,809,373"/>
+</map>

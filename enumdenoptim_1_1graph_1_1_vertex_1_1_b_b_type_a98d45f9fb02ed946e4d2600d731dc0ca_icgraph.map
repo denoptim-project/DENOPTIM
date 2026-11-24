@@ -1,0 +1,9 @@
+<map id="denoptim.graph.Vertex.BBType.parseInt" name="denoptim.graph.Vertex.BBType.parseInt">
+<area shape="rect" id="node1" title="Translates the integer into the enum." alt="" coords="1113,70,1363,96"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_graph_operations.html#abf275a63cf900cc0d72e9bdddda3b513" title=" " alt="" coords="571,33,803,74"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1rings_1_1_closable_chain.html#aed775359798aa8181f006436d643872f" title="Constructs a ClosableChain from the string representation." alt="" coords="861,29,1055,70"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7fd402d66169f2c19cdbf261fb8919a9" title="Method to select fragments that increase the likeliness of generating closable chains." alt="" coords="851,94,1065,136"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_graph_conversion_tool.html#abf9ddf4333b1151356a00b686f93604d" title="Given a formatted string&#45;like representation of a DENOPTIM graph create the corresponding DENOPTIMGra..." alt="" coords="855,160,1061,201"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aadc900c1ac3e306b4559a62f2992ff49" title=" " alt="" coords="288,33,523,74"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a104e82aba7242a457da09540ff0400da" title="function that will keep extending the graph." alt="" coords="5,33,240,74"/>
+</map>

@@ -1,0 +1,31 @@
+<map id="denoptim.graph.rings.RingClosuresArchive" name="denoptim.graph.rings.RingClosuresArchive">
+<area shape="rect" id="node1" title="Data structure to store and handle information about sub&#45;structures (i.e., chains of fragments) and r..." alt="" coords="1380,81,1551,123"/>
+<area shape="rect" id="node2" title=" " alt="" coords="253,5,405,47"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_closures_archive.html" title="Data structure to store and handle information about sub&#45;structures (i.e., chains of fragments) and r..." alt="" coords="651,453,821,495"/>
+<area shape="rect" id="node3" title=" " alt="" coords="226,153,431,209"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_closure_parameters.html" title="Parameters and setting related to handling ring closures." alt="" coords="1112,619,1283,660"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="643,597,829,639"/>
+<area shape="rect" id="node6" title=" " alt="" coords="297,453,360,479"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,503,415,530"/>
+<area shape="rect" id="node8" title=" " alt="" coords="5,503,128,530"/>
+<area shape="rect" id="node9" title=" " alt="" coords="195,554,463,610"/>
+<area shape="rect" id="node10" title=" " alt="" coords="215,633,442,675"/>
+<area shape="rect" id="node11" title=" " alt="" coords="213,699,444,740"/>
+<area shape="rect" id="node12" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,764,422,805"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,673,833,715"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,811,833,852"/>
+<area shape="rect" id="node15" title=" " alt="" coords="633,877,839,903"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,928,861,969"/>
+<area shape="rect" id="node17" title=" " alt="" coords="661,994,811,1021"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1047,833,1088"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1167,833,1208"/>
+<area shape="rect" id="node20" title=" " alt="" coords="683,1233,789,1259"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1284,833,1325"/>
+<area shape="rect" id="node22" title=" " alt="" coords="664,1350,808,1377"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,140,833,181"/>
+<area shape="rect" id="node24" title=" " alt="" coords="687,206,785,233"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,257,833,299"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,323,833,364"/>
+<area shape="rect" id="node27" title=" " alt="" coords="648,388,824,429"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="631,518,841,574"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="denoptim.gui.GUIPreferencesDialog.GUIPreferencesDialog" name="denoptim.gui.GUIPreferencesDialog.GUIPreferencesDialog">
+<area shape="rect" id="node1" title="Constructs a dialog for setting the preferences of the GUI." alt="" coords="5,218,197,259"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#ab9703d44532c40f4f03c47fcc5e07c23" title=" " alt="" coords="267,71,459,113"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_g_u_i_modal_dialog.html#aef5c48b1c797dddd898f2564c330318c" title="Closes the dialog window." alt="" coords="249,255,476,281"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a9c6f0646e51c670ae54e713c284a7cd0" title="Updates all dialog widgets from the current in&#45;memory preferences." alt="" coords="255,306,470,347"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1eb2565801ea30aaeeece50887def924" title="Restores preferences from DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE (or factory defaults if that f..." alt="" coords="245,189,480,230"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a8505b7ea1e80997f06854809b9cae90d" title="Saves the current in&#45;memory preferences to DENOPTIMConstants#GUIPREFERENCESFILE." alt="" coords="543,137,765,164"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a581d54679fd92205ca56d7684bd877b2" title=" " alt="" coords="267,371,459,413"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a71c2f89ac257a211751e7b9f41c69026" title=" " alt="" coords="558,6,750,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a7ac3b0e8cd1aa31e2c48c2aed77bf620" title=" " alt="" coords="538,71,770,113"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1files_1_1_file_utils.html#abb578573334c0bc633d537d987223e63" title="Check whether we can write and read to a given pathname." alt="" coords="857,22,1033,63"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1files_1_1_file_utils.html#ae1f2f7638bfd256f21d5fab326776509" title="Delete the file." alt="" coords="839,88,1050,115"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a1c35493048ab5bcfced14fab5a3b91af" title="Read list of data as text." alt="" coords="1115,29,1326,56"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#adc7de175de66792f4f37f1661c10e7f8" title="Write text&#45;like data file." alt="" coords="1111,172,1330,199"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a6cbd6003dc0f06766636ad0330e852a5" title="Applies a preferences snapshot to the in&#45;memory static fields." alt="" coords="528,188,780,215"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a31835b6266155f36e4d3e1cd5baffe9b" title="Writes factory defaults to DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE if that file does not exist y..." alt="" coords="537,239,771,281"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#afc64cd4881c0dbaddd50aab4b9151b39" title="Reads a preferences snapshot from a JSON file." alt="" coords="544,305,764,346"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1f7c2b68744274e2e1f8cb8b3e71f5ac" title="Writes the given preferences snapshot to a JSON file." alt="" coords="833,191,1056,233"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a4fb75045c7e593298a8fb29a4eada4e9" title=" " alt="" coords="1109,227,1332,253"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#abb6475cf2be569dd6c87969f80b27d59" title="Read text from file." alt="" coords="838,312,1051,339"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a2d863d56b7c11defc71b9faf7a2a2520" title="Builds a snapshot of the current in&#45;memory preferences." alt="" coords="828,139,1061,165"/>
+</map>

@@ -1,0 +1,8 @@
+<map id="denoptim.programs.RunTimeParameters.adoptChildRuntime" name="denoptim.programs.RunTimeParameters.adoptChildRuntime">
+<area shape="rect" id="node1" title="Gives a newly attached child the logger of this group and, when this group already has one,..." alt="" coords="5,63,207,104"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#afc1d981dca5866f81262a482906acdb9" title="Points this parameter collection, and any nested collections, at the given logger." alt="" coords="255,29,441,71"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a5d529ee791990d15bde012d8dcd6b5c1" title="Get the name of the program specific logger." alt="" coords="255,95,441,136"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a1372df9a7cf81bb5d086f396b11e62f6" title="Set the name of the program specific logger." alt="" coords="489,29,676,71"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ae49e2dc390634aa1399f5e380fb71545" title="Applies action to this group and each embedded group once." alt="" coords="724,29,911,71"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a182dca9048e23ab4918acad04fa74348" title=" " alt="" coords="959,29,1145,71"/>
+</map>

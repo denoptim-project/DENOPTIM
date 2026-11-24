@@ -1,0 +1,8 @@
+<map id="denoptim.gui.GraphViewerPanel.centerGraphLayout" name="denoptim.gui.GraphViewerPanel.centerGraphLayout">
+<area shape="rect" id="node1" title=" " alt="" coords="757,64,931,105"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel_1_1_graph_opts_popup.html#ad5380bf971a6c413523b5b4d4093645b" title=" " alt="" coords="448,5,709,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a70a996f829ed30d6c728b0d55e5fbef3" title="Load the given graph to the graph viewer." alt="" coords="227,64,400,105"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5fdad8b87d9b00693f1c365079e577a1" title="Updates the JUNG layout and viewer to match the current panel size." alt="" coords="488,123,669,164"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a4a742d52be6122cca396df909e6ba425" title="Builds the initialized component." alt="" coords="227,129,400,171"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5a43d87a0dc9467e958a54ce5d2a6348" title="Constructor." alt="" coords="5,129,179,171"/>
+</map>

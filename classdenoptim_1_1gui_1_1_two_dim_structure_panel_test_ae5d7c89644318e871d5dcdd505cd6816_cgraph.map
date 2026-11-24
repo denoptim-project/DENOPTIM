@@ -1,0 +1,9 @@
+<map id="denoptim.gui.TwoDimStructurePanelTest.testFitFollowsTheSizeThePanelIsDrawnAt" name="denoptim.gui.TwoDimStructurePanelTest.testFitFollowsTheSizeThePanelIsDrawnAt">
+<area shape="rect" id="node1" title=" " alt="" coords="5,61,219,117"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a7858afe9c929d0ef7bd1778064beeaa3" title=" " alt="" coords="513,5,712,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a808006b5451654b785cadf0f40ce691f" title=" " alt="" coords="267,100,465,141"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel_test.html#a4324734a5e41fff200ea012c7746505a" title=" " alt="" coords="267,35,465,76"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a21f39871c56ca940b61a8d0e2bba372d" title="Paint the panel." alt="" coords="267,165,465,207"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a9ef05ead9c381524fba7a954eac09500" title="Zoom and pan in this panel&#39;s pixel coordinates." alt="" coords="513,100,712,141"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#af1b3e4d6cd19c44830c98ae190240eda" title="Sets zoom so the depiction, drawn at the normal bond length, fits inside this panel." alt="" coords="513,165,712,207"/>
+</map>

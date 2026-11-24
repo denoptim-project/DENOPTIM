@@ -1,0 +1,52 @@
+<map id="denoptim.gui.MainToolBar.openFile" name="denoptim.gui.MainToolBar.openFile">
+<area shape="rect" id="node1" title="Process a file that has a recognized file format and loads a suitable GUI card to visualize the file ..." alt="" coords="5,909,228,936"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_main_panel.html#a358fd697624ec6b8b23849c1956cc975" title="Add a component and a reference to such component in the main tool bar." alt="" coords="299,91,505,117"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_text_reader.html#af93992c7d6f33c7cf9832462c3059120" title="Print the content of the given file in this tab&#39;s pane." alt="" coords="287,171,517,213"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_compatibility_matrix_tab.html#a12aed375c445d523520977cead0632b5" title=" " alt="" coords="296,386,508,427"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#ad4dab9aade0d84507879d53780a88199" title=" " alt="" coords="276,570,528,611"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9be67aaf7774f89c1fdafd56472360fd" title=" " alt="" coords="279,1201,525,1242"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a81df728192225395c24224607bc63eee" title="Imports graphs from file." alt="" coords="581,1697,823,1738"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare.html#a39e236ecfd9276f889f123a70cd9ee42" title=" " alt="" coords="282,1715,522,1757"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6698fa37bf04503e58c61f0543946834" title="Imports fragments from a file." alt="" coords="276,1650,528,1691"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_main_tool_bar.html#acdff6d9c1e266c2d5f13e7e9dba0af87" title="Add the reference to an active panel/tab in the menu listing active panel/tabs." alt="" coords="605,54,799,95"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#abb6475cf2be569dd6c87969f80b27d59" title="Read text from file." alt="" coords="595,120,809,147"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_u_i_text_reader.html#a630acef76d0ef789df6536d4a4853c9c" title=" " alt="" coords="597,171,807,213"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#a1094ffe0650c36b088356f51d1020d6f" title=" " alt="" coords="592,237,812,278"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#aa3b2b3c5c4cbe08ab9f10a741493dc25" title="Reads all the APClasses found in the currently loaded compatibility matrix." alt="" coords="901,5,1137,61"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#a0a22931b5a84b91973ea019500bb24e5" title="Reads all the APClasses of capping groups as found in the currently loaded capping rules." alt="" coords="904,85,1135,141"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ad66ecfc5a6c8e1c11f1b37094e1f82b7" title="Read the APclass compatibility matrix data from file." alt="" coords="925,165,1113,206"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#aa2164c46be451878033d11e206e92c05" title=" " alt="" coords="876,230,1163,271"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#a51b1ebdab321894bbea4ec5cff24efcd" title=" " alt="" coords="899,295,1140,337"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html#a8e30b784ac73038dfda109e5c597e821" title=" " alt="" coords="896,361,1143,402"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#adc9aaa1dcca5325d211a6a197a72af53" title=" " alt="" coords="577,302,827,343"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a95069843e337d5e85a5434aceb8e9c42" title=" " alt="" coords="934,726,1105,767"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a32bfab2ec1e037a1a28e9d0c9bb2075d" title="Returns the level that generated this graph in a fragment space exploration experiment." alt="" coords="934,426,1105,467"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a015435de7c18b38757709c97bd46f10d" title=" " alt="" coords="934,1029,1105,1070"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#aab1bd788e028b3a5b77dca355e8d557b" title="Read only selected data from a GA produced items." alt="" coords="925,898,1113,939"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#a93064e3487745a0588ef1eb77d3d5e15" title=" " alt="" coords="576,537,828,578"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#a3eaeb4ba499d9f3c9a8a905127bf8ce7" title=" " alt="" coords="576,419,828,461"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#ae64c850463d7d16d61d9612ea1613eb3" title=" " alt="" coords="579,602,825,643"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html#afaf02b7c3af6f525e2536b23bd0bbdd1" title=" " alt="" coords="579,667,825,709"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_provenance.html#a72e50ab31eb6468b1bc415671cd68b23" title="Reads the single&#45;line JSON produced by toString()." alt="" coords="1211,905,1428,932"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ab0e2d1314d9babeda94e65c471832df1" title="Extract selected properties from SDF files." alt="" coords="1225,1081,1413,1122"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a8dd68266693b8d54437401731163c27b" title="Reads a file containing multiple molecules." alt="" coords="1476,1214,1664,1255"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ad211d9e1b4c22d90c99043ea47e4b1bd" title="Adds a Show/Hide entry whose label color is the color of series." alt="" coords="587,1383,817,1425"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a798e42f1e580accb4bcd79e9c2548359" title="Shows or hides the plot slot registered under series." alt="" coords="905,1390,1133,1431"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9a3b54e47b597039d111d978fa63a351" title="Assigns the next evolution&#45;plot slot to series and attaches both the dataset and its renderer at that..." alt="" coords="585,1266,819,1307"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a3f8fe730afa2012143c6365e7a9d79cc" title="Modal dialog to display visual examples of line colors and strokes." alt="" coords="583,1501,821,1542"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#afe7e7a12c08dba4f2ecb97274064d35b" title=" " alt="" coords="579,1566,825,1607"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="934,963,1105,1005"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a9a5cf8d6ae31378ae37fcfb3031c567e" title=" " alt="" coords="588,901,816,942"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1utils_1_1_general_utils.html#ab0c97460520e98fa670681d851754703" title="returns the padded string with zeroes placed to the left of &#39;number&#39; up to reach the desired number o..." alt="" coords="603,1631,801,1673"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a975603d7b2fef9c26072874e5a30be19" title="Indexes loaded candidates by the generation and name stored in a Provenance.ParentLink." alt="" coords="582,1201,822,1242"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a32e8ea84a91515a20ffaf45350972dda" title=" " alt="" coords="585,966,819,1007"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a2b7d3fce2af7d87f440dc68c574da8b1" title=" " alt="" coords="579,1083,825,1125"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#a4eab97fdfc9d8117177459e50180ee67" title=" " alt="" coords="579,835,825,877"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1molecularmodeling_1_1_three_dim_tree_builder.html#aa1352172290adaaf3a478ed7a90cf3fc" title="Created a three&#45;dimensional molecular representation from a given DGraph." alt="" coords="907,1552,1132,1608"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1files_1_1_file_utils.html#adf038babeb9f64d8c853a0290efe04fb" title="Inspects a file/folder and tries to detect if there is one of the data sources that is recognized by ..." alt="" coords="924,1827,1115,1869"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#ad71f3e0107bfa15b942563cfcf6f260a" title="Loads the graph corresponding to the field currGrphIdx." alt="" coords="905,1631,1134,1673"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#a6b7d24952c5292b7122d5b4d5d59e8ee" title=" " alt="" coords="904,1697,1135,1738"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html#ae236e3fe871b414dfcc7a2b219a516a6" title=" " alt="" coords="897,1762,1141,1803"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a69d3deb57097286f9a01cdf256ec8d65" title="Imports vertices." alt="" coords="576,1762,828,1803"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a7b6f7e5044ab5c8d6777352b2423f322" title="Reads Vertexes from any file that can contain such items." alt="" coords="608,1827,796,1869"/>
+</map>

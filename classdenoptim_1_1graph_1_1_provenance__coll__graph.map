@@ -1,0 +1,7 @@
+<map id="denoptim.graph.Provenance" name="denoptim.graph.Provenance">
+<area shape="rect" id="node1" title="Records how a graph or candidate was produced." alt="" coords="367,85,549,112"/>
+<area shape="rect" id="node2" title=" " alt="" coords="83,5,147,32"/>
+<area shape="rect" id="node3" title=" " alt="" coords="88,56,141,83"/>
+<area shape="rect" id="node4" href="$enumdenoptim_1_1graph_1_1_provenance_1_1_source.html" title="Allowed origins for graphs." alt="" coords="22,107,207,149"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,173,224,214"/>
+</map>

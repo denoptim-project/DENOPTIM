@@ -1,0 +1,7 @@
+<map id="denoptim.gui.Mol2DViewPanel.clearAll" name="denoptim.gui.Mol2DViewPanel.clearAll">
+<area shape="rect" id="node1" title="Removes the currently visualized molecule and property table content." alt="" coords="5,46,248,73"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="296,5,497,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ac2a54e22e037f5ad69b6b2db73ad6ceb" title="Removes the depicted structure and restores the default view." alt="" coords="297,71,496,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a897b0725eb18f745b2cbf7b6936ce5e0" title="Drops every selected atom." alt="" coords="545,37,744,79"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#acb90da451b2d38ee635b353f4fdac7d4" title=" " alt="" coords="545,103,744,144"/>
+</map>

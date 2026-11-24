@@ -1,0 +1,51 @@
+<map id="denoptim.graph.VertexTest.testClone" name="denoptim.graph.VertexTest.testClone">
+<area shape="rect" id="node1" title=" " alt="" coords="5,1372,207,1413"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#af9d9965c880b45d82e9b4cc10e60efa7" title="Adds an attachment point with no APClass or other attribute." alt="" coords="255,17,483,43"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_fragment.html#a25e45b22a20adcc72ee6f599a7694b0f" title="Add an attachment point to the specifies atom." alt="" coords="273,131,465,172"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_vertex.html#a514b89b11dff8939e74e5b95e749b703" title=" " alt="" coords="821,193,992,235"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="821,313,992,355"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_fragment.html#a65c4f181651f2cd9606b581988af9247" title=" " alt="" coords="257,1405,480,1431"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_fragment.html#a2bb3bfa838f2661ee993e1a57e018873" title=" " alt="" coords="257,1455,480,1482"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#a537720023ac6debd9f4663d61026a423" title="Returns a deep&#45;copy of this vertex." alt="" coords="259,751,479,778"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_fragment.html#a3b476687a392e637d2bf2f3b6ccb09a4" title="Returns a deep copy of this fragments." alt="" coords="267,1143,470,1170"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_fragment.html#ab6e4a71b8f20faab8bec095322604f73" title=" " alt="" coords="545,1776,735,1817"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_vertex.html#ab1ce0a0236f49a54437f61d3a8a312f2" title="Returns the list of all APClasses present on this vertex." alt="" coords="821,1789,992,1831"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#a9549527faf22413872c64fc3100f2c03" title=" " alt="" coords="265,1507,472,1548"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_vertex.html#a9ad275adf822019ad803cb3c95e9a6d2" title=" " alt="" coords="283,1572,454,1613"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#ac3e4a51d4d10710a3da99b3e717d6401" title=" " alt="" coords="265,1637,472,1679"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1_vertex.html#a9542f18a17ab836ed3ade18348b22f3c" title=" " alt="" coords="283,1703,454,1744"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac957566ebf8db3b83713ed0c12a56a3f" title="Creates an APClass if it does not exist already, or returns the reference to the existing instance." alt="" coords="269,1793,468,1819"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_vertex.html#ad26ecf426a5e415605df94be904e58d3" title=" " alt="" coords="283,1844,454,1885"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#ade206f06a9a16581bbc22b654d4a2446" title=" " alt="" coords="537,5,743,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_fragment.html#a1f1eee26acede7b656a922201399f2b4" title="Adds an attachment point with a dummy APClass." alt="" coords="535,146,745,173"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="1064,489,1235,531"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_symmetric_set.html#aa3db3c29bdb4ed481b63257a2ffa1b14" title="Adds an item to this list, if not already present." alt="" coords="553,744,727,785"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_vertex.html#a6e237f0bbd68ebc3c6cd4278713ea7b2" title="Copies all the string&#45;based properties and properties defined in the Vertex#uniquefyingPropertyKeys s..." alt="" coords="550,809,730,851"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#a808137ce0933f43bce1d605b1cba0a3d" title="Constructor for an empty vertex." alt="" coords="545,431,735,472"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_vertex.html#aee39019987712f9784138e97917ac97f" title="Get attachment point i on this vertex." alt="" coords="545,497,735,523"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="555,875,725,916"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_vertex.html#a46dadb5fd30f1877db91e97ae55c2dd8" title=" " alt="" coords="555,940,725,981"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_vertex.html#a5671e1d926fba782f48c494d61980d29" title="Returns the mutation types that are constitutionally configures for this vertex irrespectively on the..." alt="" coords="555,1005,725,1047"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_vertex.html#a5dbac662f4102558f3cf874c55174c5e" title=" " alt="" coords="555,313,725,355"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_vertex.html#a867032399d8aad0a894cbf5b51406ac4" title=" " alt="" coords="555,1071,725,1112"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_vertex.html#ab8088bc1c894c7c916ca8d8a151fa905" title=" " alt="" coords="555,1136,725,1177"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_attachment_point.html#aef38e3d525bb269bd6e77a25ebfbd144" title=" " alt="" coords="550,1201,730,1243"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a929c8f781b4c999a5228f322a3bd901e" title="Sets the unique integer that is used to sort list of attachment points." alt="" coords="550,548,730,589"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_vertex.html#a0e1114b16856fd16a2de9cface2ea806" title=" " alt="" coords="555,613,725,655"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_vertex.html#a1b3682ddb7fc71fdd981526b43d773dc" title=" " alt="" coords="555,679,725,720"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_empty_vertex.html#aae72acf124dacf9e900c754417f08a36" title=" " alt="" coords="537,248,743,289"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aad6245f297edf8a9f100b3949092f3c1" title="Unique counter for the number of graph vertices generated." alt="" coords="813,431,1001,472"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_fragment.html#ad9843701125210a688964d85a77bfac4" title="Constructor of an empty fragment." alt="" coords="555,1645,725,1687"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a377eae6a6254a6d1bd0f218fc2552af3" title="Constructs a copy of an atom container, i.e., a molecule that reflects the one given in the input arg..." alt="" coords="531,1711,749,1752"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_fragment.html#a8d33526e74e10db5d8db591544d6836a" title="Takes the list of APs from the field of this class and projects the APs into properties of the IAtoms..." alt="" coords="535,1580,745,1621"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a2508151f091ea19259a1b9c9f7b11960" title=" " alt="" coords="550,1449,730,1491"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_attachment_point.html#af58c1eca18c36403992fc01d2e08fc03" title=" " alt="" coords="550,1515,730,1556"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_fragment.html#a13fe376fd06c5aca7e4dfeba36e37b0e" title=" " alt="" coords="545,1319,735,1360"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_vertex.html#a29e20c43a6110fbaac6cc86c216fe143" title=" " alt="" coords="555,1384,725,1425"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a68a0db70d2e6d3252269574918177014" title="Method that constructs an atom that reflect the same atom given as parameter in terms of element symb..." alt="" coords="797,1711,1016,1752"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_fragment.html#af60ff49536d53ff22e1a066646858870" title=" " alt="" coords="812,1601,1001,1643"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a7e45846280a63bd2bf36b85e502ffa49" title="The index of the source atom in the atom list of the fragment." alt="" coords="808,1536,1005,1577"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6981e4878a844276c416f5cd31a80b66" title="Evaluate is a candidate string can be used as APClass." alt="" coords="551,1893,729,1935"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a6ce0fb88cd79a6e154d889496c88455b" title="Evaluates the given string as a candidate attachment point rule, i.e., as name of a fragmentation rul..." alt="" coords="818,1880,995,1921"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_a_p_class.html#ac13faa6d99c5b9c3f89a42f00f4744ea" title="Evaluate the given string as a candidate for attachment point subclass, i.e., the attachment point cl..." alt="" coords="818,1945,995,1987"/>
+</map>

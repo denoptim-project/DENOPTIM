@@ -1,0 +1,6 @@
+var _reinvent_server_client_8java =
+[
+    [ "denoptim.integration.molgenerators.ReinventServerClient", "classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client.html", "classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client" ],
+    [ "denoptim.integration.molgenerators.ReinventServerClient.ServiceType", "enumdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_1_1_service_type.html", "enumdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_1_1_service_type" ],
+    [ "denoptim.integration.molgenerators.ReinventServerClient.ClientException", "classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_1_1_client_exception.html", "classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_1_1_client_exception" ]
+];

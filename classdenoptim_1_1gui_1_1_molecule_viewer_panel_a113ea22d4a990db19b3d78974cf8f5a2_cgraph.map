@@ -1,0 +1,11 @@
+<map id="denoptim.gui.MoleculeViewerPanel.renderToNeedUpdate" name="denoptim.gui.MoleculeViewerPanel.renderToNeedUpdate">
+<area shape="rect" id="node1" title="Triggers the generation of the molecular representation of the loaded graph." alt="" coords="5,128,196,169"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html#ace0b6c25c175ebf78b5a35efe0b49f02" title="Removes the currently visualized molecule and property table content." alt="" coords="244,85,487,111"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#abc6908d6153838b1ccda0e352062a7a1" title="Removes the currently visualized molecule and AP table." alt="" coords="244,135,487,162"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a6b56dd3ecd44338797dc349931c37d55" title=" " alt="" coords="270,187,461,228"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="548,103,749,144"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#ac2a54e22e037f5ad69b6b2db73ad6ceb" title="Removes the depicted structure and restores the default view." alt="" coords="549,37,748,79"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a897b0725eb18f745b2cbf7b6936ce5e0" title="Drops every selected atom." alt="" coords="811,5,1009,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#acb90da451b2d38ee635b353f4fdac7d4" title=" " alt="" coords="811,71,1009,112"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a4715fec8c6a60df62f8b2ff7e0699694" title="Clears the molecular viewer." alt="" coords="535,168,763,209"/>
+</map>

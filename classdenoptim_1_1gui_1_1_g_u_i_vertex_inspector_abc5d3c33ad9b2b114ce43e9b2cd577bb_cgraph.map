@@ -1,0 +1,52 @@
+<map id="denoptim.gui.GUIVertexInspector.GUIVertexInspector" name="denoptim.gui.GUIVertexInspector.GUIVertexInspector">
+<area shape="rect" id="node1" title="Constructor." alt="" coords="5,1552,221,1593"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#acadecc92299a7ea46113c06382a1f333" title="Initialize the panel and add buttons." alt="" coords="269,1559,532,1586"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_buttons_bar.html#a18fff5d1fdf9c9632154001fac4381ca" title=" " alt="" coords="634,321,821,347"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_dummy_atom_handler.html#a100cd8246e61d933a6420fac5c22160a" title="Append dummy atoms on otherwise linear arrangements of atoms." alt="" coords="616,437,839,479"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1files_1_1_file_utils.html#af572123d13600224e1de3cb7b79cb028" title="Appends an entry to the list of recent files." alt="" coords="639,752,815,793"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#aa842f4661d59827a275b7231750b4736" title="Runs a dialog aimed at selecting an existing APClass or defining a new one." alt="" coords="602,841,853,883"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6b60be1b437b1d21334d39d003c14249" title="Removes an atom and replaces it with an attachment point." alt="" coords="598,663,857,704"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a5bdbf46e18361151e987085195fcd9fd" title=" " alt="" coords="923,1085,1193,1127"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#af67aeae0fbde517aac45aed81e77e29b" title="Makes the btnSaveEdits label red and bold while edits are unsaved, and restores the look&#45;and&#45;feel fon..." alt="" coords="1241,1009,1476,1051"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#ae6eecb27bf631e3cf159af0834ff6ee2" title="Starts a dialog to define the on&#45;the&#45;fly fragmentation settings." alt="" coords="602,1411,853,1452"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a08082e27d7533670cd4e73f1d0608d83" title=" " alt="" coords="933,1433,1183,1489"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools.html#a9b1cf1cfeabaeea07d799ea9d53e162e" title="Performs fragmentation according to the given settings." alt="" coords="623,1552,832,1593"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a984946436216edeaa85f4fb31aff32db" title=" " alt="" coords="625,1617,830,1659"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#adf4d3e3a649e0272055a7e47431b40da" title="Identifies the atoms that are selected in the Jmol viewer." alt="" coords="618,1683,837,1724"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a9dcce7e1ee36996395b1b8d3aa2116dc" title=" " alt="" coords="602,1748,853,1789"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a3e788a5458e3235a8511c6e29eaeec10" title=" " alt="" coords="580,1813,875,1855"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_vertex.html#acc83e15edc2c04f8b3ae66a8628a6134" title=" " alt="" coords="642,1879,813,1920"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a04f2b439550bbb6f001eeaca4d40702d" title="Returns the list of parameters in a string with newline characters as delimiters." alt="" coords="590,1944,865,1985"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a756c2375d70d66c5bbba03e8772bb24a" title="Returns the currently loaded vertex." alt="" coords="949,1287,1167,1328"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a5d529ee791990d15bde012d8dcd6b5c1" title="Get the name of the program specific logger." alt="" coords="634,2009,821,2051"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a7e833ba52549966556cc1bd1852dcfa4" title=" " alt="" coords="601,1345,853,1387"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a530b2f509d3e15fd285526a34461cc9e" title="Imports the given SMILES into the viewer." alt="" coords="932,885,1184,927"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a69d3deb57097286f9a01cdf256ec8d65" title="Imports vertices." alt="" coords="601,2075,853,2116"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_selector.html#a15c6a5de34e54f74d33c7c82f2a3125d" title="Load the list of vertexes to choose from." alt="" coords="610,2141,845,2167"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a697ecc5ef3352a5860a6a6a355d87d1b" title="Loads the given vertex to this viewer." alt="" coords="615,2192,839,2233"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1gui_1_1_g_u_i_file_opener.html#ad35e400e91aa5777334a672546a124cc" title=" " alt="" coords="611,2258,844,2285"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1gui_1_1_g_u_i_file_saver.html#ab2181dc4353ca1d2acc117de618234ed" title=" " alt="" coords="625,2309,829,2351"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#ad2bfee82a2cc7c8e236bcbb18a3aeb84" title=" " alt="" coords="930,951,1186,992"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ac235c94d0dacade3578a758ec6c8b889" title="Reads a list of DGraphs from file." alt="" coords="633,2399,821,2440"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a7b6f7e5044ab5c8d6777352b2423f322" title="Reads Vertexes from any file that can contain such items." alt="" coords="633,2464,821,2505"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6fdb227af6995263af5ca93bfd2c299c" title=" " alt="" coords="598,372,857,413"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a6e5cc3cb1cd2f98bf03934b3b2defa22" title=" " alt="" coords="598,1060,857,1101"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html#a09363e21a5254efe8f128a99e82acbf0" title=" " alt="" coords="605,1228,849,1269"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1gui_1_1_g_u_i_modal_dialog.html#aaa04536e178fdfa5bad92cdc1fcc4583" title="Shows the dialog and restrains the modality to it, until the dialog gets closed." alt="" coords="945,1195,1171,1236"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a1f6f0babd900f6814e89d02a6210c0c5" title="Sets the list of graph templates for fragmentation." alt="" coords="580,2529,875,2571"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_selector.html#a4789d2ef7ddc44561c4d662d0fb10148" title="Allows to control whether confirming the selection of a vertex without having selected an attachment ..." alt="" coords="613,2595,841,2636"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a04cf8bea6e235a0adf12e95708d7f627" title="Writes vertexes to file." alt="" coords="632,2684,823,2725"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_fragment.html#a65c4f181651f2cd9606b581988af9247" title=" " alt="" coords="947,535,1169,562"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_fragment.html#a2bb3bfa838f2661ee993e1a57e018873" title=" " alt="" coords="947,586,1169,613"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1utils_1_1_math_utils.html#a334843fcf3bc5056d3262754feac30cf" title="Calculate the angle between the 3 points." alt="" coords="961,95,1155,122"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_fragment.html#a4babe43e60f32e990179be8dfe96e38e" title=" " alt="" coords="955,146,1161,173"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_fragment.html#a18eeaacf99e3c1cbaeef4f7ad651cc48" title="Returns the number of APs currently defined on a specific atom source." alt="" coords="963,221,1153,263"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_fragment.html#af60ff49536d53ff22e1a066646858870" title=" " alt="" coords="963,5,1153,47"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_fragment.html#aeee294fa281e31afd7f87ede342b486e" title=" " alt="" coords="963,703,1153,744"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_fragment.html#a1293bf717422dce4ecb43d1f39d734df" title=" " alt="" coords="963,637,1153,679"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1utils_1_1_dummy_atom_handler.html#a610946112e9e5c6a35fb025ecbcc1022" title="Generates a dummy atom 0.1 nm from atom A in a place that is safe for a dummy atom." alt="" coords="947,287,1169,328"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#ac74037442de1ef05310f5e6fa79f7fb0" title="Return the 3D coordinates, if present." alt="" coords="1256,345,1461,387"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_fragment.html#a7e8b973a33c7ec906e65d1512d9faecb" title=" " alt="" coords="963,404,1153,445"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1utils_1_1_molecule_utils.html#a8dda7a0b732f74ded4ccfdd1c1eab57a" title="Checks if the given atom is a dummy atom based on the elemental symbol and the string used for dummy ..." alt="" coords="959,469,1157,511"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_fragment.html#a25e45b22a20adcc72ee6f599a7694b0f" title="Add an attachment point to the specifies atom." alt="" coords="962,820,1154,861"/>
+</map>

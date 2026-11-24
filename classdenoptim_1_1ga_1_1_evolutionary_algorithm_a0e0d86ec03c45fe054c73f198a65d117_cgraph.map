@@ -1,0 +1,52 @@
+<map id="denoptim.ga.EvolutionaryAlgorithm.makeOffspring" name="denoptim.ga.EvolutionaryAlgorithm.makeOffspring">
+<area shape="rect" id="node1" title="Generates one or more offspring according to the method chosen by the a weited generation method sele..." alt="" coords="5,1055,171,1096"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a8122818f58919fce84dce75e7506025a" title=" " alt="" coords="487,1026,657,1067"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_d_graph.html#a9a2ff6de2213d79b8a5af8674d64c0b1" title=" " alt="" coords="1059,400,1238,442"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_candidate.html#a50cd0725a1b1c8766897427f2375e79d" title=" " alt="" coords="765,1978,957,2019"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a2014fe16fbd88124afa846c8d2227104" title="Generates a pair of new offspring by performing a crossover operation." alt="" coords="226,1167,395,1208"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a5320df2bd27b9f4e63fa1b18f67b804c" title="Builds a list of candidates from scratch." alt="" coords="226,459,395,500"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#ab7080f7bc26b72ac5cf98a17411d6b52" title="Choose one of the methods to make new Candidates." alt="" coords="219,1252,403,1294"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_d_graph.html#ab0ede6172563425e523bab9d949f30d4" title="Add a capping groups on free unused attachment points." alt="" coords="771,1340,952,1382"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph.html#a54af78e8bef32c0ef673243e5f17a98b" title="Peeks into this graph to derive a preliminary chemical representation with SMILES and InChIKey." alt="" coords="764,643,959,684"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#abcfe2ce7f7bb4d5bea2dbbd816d12d2b" title="Wipes the data in this graph." alt="" coords="759,709,964,736"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph.html#a6f0b9a42074fe224ae52cee5f5875a7c" title="Returns almost &quot;deep&#45;copy&quot; of this graph." alt="" coords="766,1200,957,1226"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_d_graph.html#a421ce3718c62761e49a4dd4d0f20682c" title=" " alt="" coords="1059,1498,1238,1539"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#ad111a7cb9378cb4d0e02573feff6d63d" title=" " alt="" coords="765,306,958,347"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a5933a7161684c3526a63b176407f059e" title=" " alt="" coords="765,371,958,412"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="1029,900,1268,942"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_d_graph.html#aa632f8df26149da47d89ede2513d824f" title="Search for unused ring closing vertices: vertices that contain only a RingClosingAttractor and are no..." alt="" coords="772,488,951,530"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_candidate.html#ab0fe6ba8e6a45ea539366ac6cef13d79" title="The generation this candidate belong to is that in which it was generated." alt="" coords="765,1458,957,1499"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph.html#abc9d9eae901e1e868183f8bdaca13aea" title=" " alt="" coords="772,1523,951,1564"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_candidate.html#ae97ca468f9830ef96fb75199460e3568" title=" " alt="" coords="748,1589,975,1616"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1utils_1_1_general_utils.html#ab0c97460520e98fa670681d851754703" title="returns the padded string with zeroes placed to the left of &#39;number&#39; up to reach the desired number o..." alt="" coords="762,554,961,595"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a3836202c4b73d882f67033838e0a12dd" title="Returns the embedded group of the given type, creating it from its registered implementation when thi..." alt="" coords="1055,835,1242,876"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph.html#a9c44646fc7601552fd2eb04c95278d9e" title=" " alt="" coords="772,1640,951,1682"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aec200d5d7fdb3bdd7139736499a679ae" title="Unique counter for the number of graphs generated." alt="" coords="767,1706,955,1747"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1utils_1_1_graph_utils.html#ad951e78a24210e710cba8296b67bf732" title="Unique counter for the number of molecules generated." alt="" coords="767,760,955,802"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_provenance.html#a13118faa18788fcc95d74bc01e9e309d" title=" " alt="" coords="744,1772,979,1798"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1ga_1_1_graph_operations.html#ad6ad588ae59fe0454cae046259b3f49d" title="Tries to do mutate the given graph." alt="" coords="741,1847,981,1888"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_d_graph.html#a78dd305de83fa47a17964f9916519337" title="Reassign vertex IDs to all vertices of this graph." alt="" coords="754,1912,969,1954"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a17505cbf52d9203a1af793f07bcf27f9" title="Selects a number of members from the given population." alt="" coords="773,1059,950,1100"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_candidate.html#acff1b65216b9f5403c40906e2378bc2a" title="Just place the argument in the IAtomContainer field of this object." alt="" coords="765,826,957,867"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_candidate.html#ac0412da09a4ce62479ffee060b453d70" title=" " alt="" coords="748,189,975,216"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_candidate.html#a5957f2063e01acea98dd00da6dfdfc5c" title=" " alt="" coords="765,240,957,282"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_candidate.html#a92203ad4eb0c99e8e3bc75b0fba6d746" title=" " alt="" coords="754,437,969,464"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a1ddb932d4618434d435e4f85ce5e5eb5" title="Evaluates the possibility of closing rings in a given graph and if any ring can be closed,..." alt="" coords="774,994,949,1035"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a651bbd4b7b5581af4e4abb520cd7e114" title="Writes the graph to SDF file." alt="" coords="766,1251,957,1292"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_symmetric_set.html#aa3db3c29bdb4ed481b63257a2ffa1b14" title="Adds an item to this list, if not already present." alt="" coords="1061,1083,1236,1124"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_ring.html#a26caae2f4e91d37ffb2f7f3becd97a8e" title="Append a Vertex to the list." alt="" coords="1049,1149,1249,1176"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="1057,1200,1241,1226"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_d_graph.html#a8c53e13b64166fc85fc9a7787dadd46b" title=" " alt="" coords="1047,1250,1251,1277"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a774671253396558cf35ab75613762174" title="Returns the bond type preferred by this attachment point as defined by the APClass,..." alt="" coords="1059,1302,1239,1343"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_vertex.html#a367c9d31e4bb13c16e865389c154a767" title="Returns the position of the given AP in the list of APs of this vertex." alt="" coords="1063,1367,1234,1408"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="1063,1432,1234,1474"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_d_graph.html#a16e970d1e94704f9e720ff16f58f5796" title="Searches for a vertex with the given identifier." alt="" coords="1059,966,1238,1007"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_ring.html#a4d36b4964430194b787e708d47b00af5" title="Set the bond type (i.e., bond order) of the chord connecting the head and the tail vertices." alt="" coords="1039,1032,1258,1058"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#ad3d2daeb11e68a356e971ca1846596b5" title="Generates a candidate by generating the graph from scratch." alt="" coords="487,459,657,500"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a9eeb0a496fa6caead813ae2d998d64a6" title="Uses Reinvent microservice for generation of candidates." alt="" coords="487,394,657,435"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#a0281bd3b3cef141abde0026934d6c2a8" title=" " alt="" coords="451,1143,693,1184"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#afdae0c2be1ea60331db7288ca9d4f0af" title=" " alt="" coords="458,1208,686,1250"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#a0494fffda539d98fc9a64976ab193798" title=" " alt="" coords="463,1274,681,1315"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ad9db6420b91ff13e0a8b2d02402c0242" title="Returns the current program&#45;specific randomizer." alt="" coords="479,1339,665,1380"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#af4688a67d45785b56ea8e86352dfc227" title="Takes a decision on which Provenance.Source method to use for generating a new Candidate." alt="" coords="471,1404,673,1446"/>
+</map>

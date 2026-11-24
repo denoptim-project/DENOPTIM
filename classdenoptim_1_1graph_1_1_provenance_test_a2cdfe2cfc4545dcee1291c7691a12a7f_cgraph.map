@@ -1,0 +1,18 @@
+<map id="denoptim.graph.ProvenanceTest.testMutationRecordsSiteOnNearestParentOnly" name="denoptim.graph.ProvenanceTest.testMutationRecordsSiteOnNearestParentOnly">
+<area shape="rect" id="node1" title=" " alt="" coords="5,325,216,381"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_provenance_test.html#a05ed755cba8d8a5f99146999a32efeaa" title=" " alt="" coords="277,5,460,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#ac41610c9723e52809d900fd97359fb9b" title=" " alt="" coords="276,71,461,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#afe1afb2dd7aba1b3acdce3f4fd963875" title=" " alt="" coords="276,136,461,177"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#ab25b881a655aa2bf143f5c135bc672d7" title=" " alt="" coords="276,201,461,243"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#a0f527ee1079649e7eb8f3b1f1fbe7a2b" title=" " alt="" coords="276,267,461,308"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_provenance.html#a471e433d73a35264aedda7a5abe1d116" title=" " alt="" coords="267,332,470,373"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_provenance.html#a8316f9bbf4d9275b928e2d05d62ad9b1" title=" " alt="" coords="267,397,470,439"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#ad97bf91a4c4f6b852bdf1c1e3a67dd2c" title=" " alt="" coords="276,463,461,504"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_provenance_1_1_parent.html#ac5908b1d8e0029b69a22e29b416c110a" title=" " alt="" coords="276,528,461,569"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_provenance.html#a13118faa18788fcc95d74bc01e9e309d" title=" " alt="" coords="535,573,770,599"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_provenance.html#acb7328e874933bf97de4a531ff7791af" title="Records the mutation site on the nearest parent." alt="" coords="264,645,473,687"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_provenance.html#a72e50ab31eb6468b1bc415671cd68b23" title="Reads the single&#45;line JSON produced by toString()." alt="" coords="544,13,761,39"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_provenance.html#a359bf62e8ee0ad8166e562ca088c6973" title=" " alt="" coords="555,64,751,105"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_provenance.html#a849c0093b2de803e3e448f098cadd98e" title=" " alt="" coords="832,565,1017,607"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="521,674,784,701"/>
+</map>

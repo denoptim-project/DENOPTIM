@@ -1,0 +1,4 @@
+<map id="denoptim.gui.GUIPreferences.applyFactoryDefaults" name="denoptim.gui.GUIPreferences.applyFactoryDefaults">
+<area shape="rect" id="node1" title="Resets all tunable preferences to the factory defaults (in memory only)." alt="" coords="5,5,231,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a6cbd6003dc0f06766636ad0330e852a5" title="Applies a preferences snapshot to the in&#45;memory static fields." alt="" coords="279,13,531,39"/>
+</map>

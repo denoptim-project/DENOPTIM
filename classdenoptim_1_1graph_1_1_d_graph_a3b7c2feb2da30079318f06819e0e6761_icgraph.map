@@ -1,0 +1,52 @@
+<map id="denoptim.graph.DGraph.getVertexCount" name="denoptim.graph.DGraph.getVertexCount">
+<area shape="rect" id="node1" title=" " alt="" coords="968,1493,1147,1535"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#a87ea0ad600ad26e1a89a4947abcfef86" title="Graph construction starts with selecting a random core/scaffold." alt="" coords="675,68,845,109"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#a87050235951e35a6b8f7d8d7b0b2ceb5" title="Change all vertex IDs to the corresponding negative value." alt="" coords="659,133,861,175"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_graph_operations.html#afd659e74a056d1a6ae6f52513fee0be3" title="Deletes the given vertex and all other vertexes that are not connected to more than 2 non&#45;capping gro..." alt="" coords="307,137,538,179"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aaea9294efa9a4ca6ad8840c2acf0c1b0" title="Deletion mutation removes the vertex and also the symmetric partners on its parent." alt="" coords="645,251,875,292"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a01787a2722b1ad47c39a9b393c6bfea1" title=" " alt="" coords="643,316,877,357"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aab0fe4afc931833a2656a91b08fb4c0b" title="Replace an edge with two edges with a new subgraph in between." alt="" coords="643,381,877,423"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1graph_1_1_vertex.html#a5c6af6108f5caedf3641ef2ed383f954" title="Returns the list of mutation types." alt="" coords="675,447,845,488"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#abab3007ca39f050b3b9916c4bcc994ca" title="Loads the given graph into the graph viewer." alt="" coords="655,511,865,567"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a37d45313983d5b74b8716b7a524f1a13" title="Identify crossover sites, i.e., subgraphs that can be swapped between two graphs (i...." alt="" coords="645,616,875,657"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_d_graph.html#ad36b954088b2e04ea927801775e56d77" title="Reassign vertex IDs to a graph." alt="" coords="653,681,867,723"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_d_graph.html#a956d0e807af7dbbad5267138e35cdb3d" title="Compare this and another graph ignoring the vertex IDs." alt="" coords="656,747,864,774"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a52682a0cc73283eafd36d345b6929ea8" title=" " alt="" coords="665,799,855,840"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ad372c95de212882f1c7b64adb4b760ea" title=" " alt="" coords="656,864,864,905"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_template_test.html#a72d37b4c24ad896838401b319b1d667e" title=" " alt="" coords="651,929,869,971"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aa9ebd151440fb02ddfa82c194ba5cf27" title=" " alt="" coords="656,995,864,1036"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a2b8d6293663bce9a9da1d35efe31911b" title=" " alt="" coords="663,1060,857,1101"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#acda4dc700b49fc812f557be82d59ac75" title="Graph used here:" alt="" coords="656,1125,864,1167"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a81e15cea05ce67c5b0c2af89d301d072" title="Two rings that share an edge are one pattern." alt="" coords="663,1190,857,1246"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a161540d22b2ad17c44fc3e1a911a1367" title=" " alt="" coords="663,1270,857,1326"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a487a63ee35e943451ab84845de3982b1" title=" " alt="" coords="656,1349,864,1391"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a3ed14e137eee7c560b83f4ddc88b75c2" title=" " alt="" coords="631,1414,889,1470"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a7a211a2f8477d88f90d85d6ab26c25e3" title=" " alt="" coords="656,1493,864,1535"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a8176166445b3b6c9d462fc3189cc2b48" title="Same graphs as testReplaceSingleSubGraph_inTemplate(), but the keys are the two ends of edges inside ..." alt="" coords="650,1559,870,1600"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ab82f82db301befae6c2bcd61364b48dc" title="WARNING: this tests a case that should NOT be allowed: Insertion into one edge whose endpoints stay j..." alt="" coords="623,1624,897,1665"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac90b916ef951b36fd809e33d94e3b69e" title=" " alt="" coords="642,1689,878,1731"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af45dc322fadf5ae17a7e2668f93c7434" title=" " alt="" coords="643,1755,877,1796"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aacf8dedafa2d541b7e0c5468de307ce6" title="Insertion is a replace whose mapped attachment points are the two ends of an edge: both vertices stay..." alt="" coords="641,1820,879,1861"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a78f8d4ce0e70ae62d1e9deb5a8c8c4c0" title=" " alt="" coords="600,1885,920,1927"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#ac67880fd00c51c857587b58eb18d20fd" title=" " alt="" coords="617,1950,903,2006"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a7afb84e5f5ac249ff3da320b123da515" title=" " alt="" coords="617,2030,903,2086"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a90fbf7f44eb4a48cde5d312ae472cfac" title=" " alt="" coords="617,2110,903,2166"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#ae2870d1e536da2ef441f7e7a6bf0c4ab" title=" " alt="" coords="617,2190,903,2246"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a53d681de16bf7619bf365aa59bc5b34c" title=" " alt="" coords="625,2270,895,2326"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1integration_1_1molgenerators_1_1_reinvent_server_client_test.html#a46f276fb52b39dff1fbfaee38e636b34" title=" " alt="" coords="625,2350,895,2406"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#adc3ee631a1671aa9ffd5ea3cef73b279" title=" " alt="" coords="656,2429,864,2471"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a42ea1a0adbc30b78070c3096171094a9" title=" " alt="" coords="656,2495,864,2536"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a337ce2733050aa5d37cec418eb7d9081" title=" " alt="" coords="656,2560,864,2601"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a75fad604a87ef9485e9180f7360ddc69" title=" " alt="" coords="643,2625,877,2667"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ada43e0ba7491d385781d202208419112" title="A mapping cannot combine the two readings: both ends of an edge, which means insert that edge,..." alt="" coords="633,2690,887,2746"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a887c0d2f99c17c0c4659e84e4c52c61d" title=" " alt="" coords="630,2770,890,2826"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac8c1cd307797507a5de5a37becb167d5" title=" " alt="" coords="635,2849,885,2891"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af7f0715cf5fdabf96fa54678e6c18d74" title=" " alt="" coords="641,2914,879,2970"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1ga_1_1_population_test.html#a278212ebff2501b7071d342f9a027599" title=" " alt="" coords="657,2993,863,3035"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_e_a_utils.html#ad3d2daeb11e68a356e971ca1846596b5" title="Generates a candidate by generating the graph from scratch." alt="" coords="338,5,507,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#ab7a37d3340d35ab586332ce2122e7bb0" title=" " alt="" coords="314,71,531,112"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a0c851972015fbb4b2a317b053b8b81d9" title="Mutates the given vertex according to the given mutation type, if possible." alt="" coords="5,196,245,237"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1ga_1_1_graph_operations.html#ab02b96b3c6d11bdce0fd3402abc92580" title="Substitutes a vertex and any child branch." alt="" coords="305,255,540,296"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a104e82aba7242a457da09540ff0400da" title="function that will keep extending the graph." alt="" coords="305,320,540,361"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7855ceb6d6dbbd008b80534fff908ef4" title="Replace an edge with two edges with a new vertex in between, thus inserting a subgraph between two di..." alt="" coords="293,389,552,415"/>
+</map>

@@ -1,0 +1,38 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="node1" href="$interfacedenoptim_1_1gui_1_1_i_parameters_form.html" title="Interface for parameter forms." alt="" coords="5,157,204,184"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_parameters_form.html" title="General structure of a form for collecting input parameters of various nature." alt="" coords="295,157,489,184"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_f_s_e_parameters_form.html" title="Form collecting input parameters for a combinatorial/virtual screening experiment performed by FragSp..." alt="" coords="593,5,813,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_f_s_parameters_form.html" title="Form collecting input parameters for defining the fragment space." alt="" coords="597,56,809,83"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_fitness_parameters_form.html" title="Form collecting input parameters for a setting&#45;up the fitness provider." alt="" coords="584,107,823,133"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_g_a_parameters_form.html" title="Form collecting input parameters for a genetic algorithm experiment." alt="" coords="596,157,811,184"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare_fitness_runner_1_1_input_form.html" title=" " alt="" coords="598,209,809,250"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_reinvent_parameters_form.html" title="Form collecting the Reinvent settings of a genetic algorithm run." alt="" coords="580,275,827,301"/>
+<area shape="rect" id="node9" title=" " alt="" coords="73,699,136,725"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_buttons_bar.html" title="Standardised horizontal bar with padded components, which are meant to be JButtons." alt="" coords="311,896,473,923"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form.html" title=" " alt="" coords="306,947,478,989"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form_1_1_compat_rules_header.html" title=" " alt="" coords="287,362,497,403"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form_1_1_compatibility_rule_line.html" title="Single line in the list of APClass compatibility rules." alt="" coords="285,1013,499,1054"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_compatibility_matrix_form_1_1_target_a_p_class_token.html" title=" " alt="" coords="285,427,499,469"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_g_u_i_card_panel.html" title="Class of GUI panels meant to occupy one card in the deck&#45;of&#45;cards layout of the main panel." alt="" coords="301,493,483,520"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler_1_1_config_template_dialog_1_1_template_configuration.html" title="Utility class for a form to configure a template via the GUI." alt="" coords="252,545,532,586"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1gui_1_1_g_u_i_main_panel.html" title="The main panel is a deck of cards that occupies all the GUI frame." alt="" coords="301,611,483,637"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html" title="A Panel that holds the JUNG representation of a graph." alt="" coords="305,662,479,703"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1gui_1_1_jmol_panel.html" title=" " alt="" coords="313,728,471,755"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html" title="A panel that allows to visualize 2D/3D molecular structures together with a list of selectable proper..." alt="" coords="297,779,487,821"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html" title="Panel dealing with the painting of 2D chemical representation." alt="" coords="293,1078,491,1119"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html" title="A panel for visualizing vertices." alt="" coords="293,845,491,872"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1gui_1_1_g_u_i_compatibility_matrix_tab.html" title="A panel for handling of compatibility matrix." alt="" coords="605,427,801,469"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1gui_1_1_g_u_i_graph_handler.html" title="A panel that understands DENOPTIM graphs and allows to create and edit them." alt="" coords="602,493,805,520"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_f_s_e_run.html" title="A panel that allows to inspect the output of an combinatorial experiment exploring a fragment space." alt="" coords="597,544,810,571"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html" title="A panel that allows to inspect the output of an artificial evolution experiment." alt="" coords="600,595,807,621"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare.html" title="Class representing the general structure of a form including a specific set of parameter collections." alt="" coords="620,645,787,672"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1gui_1_1_g_u_i_text_reader.html" title="A panel that allows to print the content of a text file into a GUI tab." alt="" coords="609,696,797,723"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1gui_1_1_g_u_i_vertex_inspector.html" title="A panel with a viewer capable of visualising DENOPTIM fragments and allows to create and edit fragmen..." alt="" coords="597,325,810,352"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1gui_1_1_home_panel.html" title="The home panel contains shortcuts buttons to perform the most common tasks." alt="" coords="620,376,787,403"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare_f_s_e_run.html" title="Master form containing all sub&#45;forms that need to be filled to define the input parameters for FragSp..." alt="" coords="875,587,1089,613"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare_fitness_runner.html" title="Form that allows to test the configuration of a fitness provider." alt="" coords="877,638,1087,679"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare_g_a_run.html" title="Master form containing all sub&#45;forms that need to be filled to define the input parameters for GA run..." alt="" coords="877,704,1087,731"/>
+<area shape="rect" id="node34" title=" " alt="" coords="51,1024,159,1051"/>
+<area shape="rect" id="node35" title=" " alt="" coords="31,1132,178,1159"/>
+<area shape="rect" id="node36" title=" " alt="" coords="33,1081,177,1108"/>
+</map>

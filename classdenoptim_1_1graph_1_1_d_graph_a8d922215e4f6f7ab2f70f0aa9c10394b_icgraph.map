@@ -1,0 +1,14 @@
+<map id="denoptim.graph.DGraph.reassignSymmetricLabels" name="denoptim.graph.DGraph.reassignSymmetricLabels">
+<area shape="rect" id="node1" title="Marks the vertices of this graph with a string that is consistent for all vertices that belong to sym..." alt="" coords="1189,236,1399,277"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph.html#a4c5df73fc229429d541fb86f7e202a3c" title="Inserts the graph that contains the given attachment points in place of the given edge,..." alt="" coords="915,69,1107,111"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_d_graph.html#adc362402e41af41656e820def73de5ad" title="Replaced a given vertex belonging to this graph with a new vertex generated specifically for this pur..." alt="" coords="910,135,1113,176"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a75784f0e5c219c9bae7d4c84054de8fd" title=" " alt="" coords="907,200,1115,241"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a887c0d2f99c17c0c4659e84e4c52c61d" title=" " alt="" coords="881,265,1141,321"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af7f0715cf5fdabf96fa54678e6c18d74" title=" " alt="" coords="892,345,1131,401"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a0250850e0ef186b2cf9617a5de3ff34d" title=" " alt="" coords="907,424,1115,465"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aab0fe4afc931833a2656a91b08fb4c0b" title="Replace an edge with two edges with a new subgraph in between." alt="" coords="312,5,547,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#ade5b573cc8eac0a26ec18969238fd84a" title="Inserts a given vertex in between two vertices connected by the given edge." alt="" coords="618,69,810,111"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aacf8dedafa2d541b7e0c5468de307ce6" title="Insertion is a replace whose mapped attachment points are the two ends of an edge: both vertices stay..." alt="" coords="595,135,833,176"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7855ceb6d6dbbd008b80534fff908ef4" title="Replace an edge with two edges with a new vertex in between, thus inserting a subgraph between two di..." alt="" coords="5,46,264,73"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a1754bd06a527619508b19afb12a202e6" title="Replace an edge with two edges with a new vertex in between, thus inserting a vertex in between two d..." alt="" coords="312,71,547,112"/>
+</map>

@@ -1,0 +1,10 @@
+<map id="denoptim.fragmenter.FragmenterTools.getAtomIdxforAP" name="denoptim.fragmenter.FragmenterTools.getAtomIdxforAP">
+<area shape="rect" id="node1" title=" " alt="" coords="5,201,215,243"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_attachment_point.html#a78a3c8a03e65e986d45081c68da80071" title="The index of the source atom in the atom list of the entire molecule." alt="" coords="263,5,492,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="292,71,463,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_ring.html#a97b3268c5abcf3b28c8bb00251408de8" title=" " alt="" coords="282,136,473,177"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_attachment_point.html#ac8551521d38644f5109800b665957ee9" title=" " alt="" coords="287,201,467,243"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph.html#a6ad6599da4459ee352ce48554f0c0cda" title="Returns the list of rings that include the given vertex in their fundamental cycle." alt="" coords="288,267,467,308"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_ring.html#a1a0f7fdd78989d61817dbb85b621ce71" title=" " alt="" coords="287,332,468,373"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="292,397,463,439"/>
+</map>

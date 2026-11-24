@@ -1,0 +1,6 @@
+<map id="denoptim.graph.DGraphTest.makeTestGraph_treeWithOutScaffold" name="denoptim.graph.DGraphTest.makeTestGraph_treeWithOutScaffold">
+<area shape="rect" id="node1" title="Creates a test graph that intentionally violates APClass compatibility and looks like this:" alt="" coords="307,77,525,119"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af45dc322fadf5ae17a7e2668f93c7434" title=" " alt="" coords="15,5,249,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ada43e0ba7491d385781d202208419112" title="A mapping cannot combine the two readings: both ends of an edge, which means insert that edge,..." alt="" coords="5,70,259,126"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac8c1cd307797507a5de5a37becb167d5" title=" " alt="" coords="7,149,257,191"/>
+</map>

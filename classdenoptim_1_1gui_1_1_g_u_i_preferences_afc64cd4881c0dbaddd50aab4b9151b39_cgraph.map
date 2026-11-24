@@ -1,0 +1,5 @@
+<map id="denoptim.gui.GUIPreferences.readFromFile" name="denoptim.gui.GUIPreferences.readFromFile">
+<area shape="rect" id="node1" title="Reads a preferences snapshot from a JSON file." alt="" coords="5,23,225,65"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a4fb75045c7e593298a8fb29a4eada4e9" title=" " alt="" coords="273,5,496,32"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#abb6475cf2be569dd6c87969f80b27d59" title="Read text from file." alt="" coords="278,56,491,83"/>
+</map>

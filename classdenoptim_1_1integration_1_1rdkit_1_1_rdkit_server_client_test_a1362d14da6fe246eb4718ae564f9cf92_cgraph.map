@@ -1,0 +1,7 @@
+<map id="denoptim.integration.rdkit.RdkitServerClientTest.testServerError" name="denoptim.integration.rdkit.RdkitServerClientTest.testServerError">
+<area shape="rect" id="node1" title=" " alt="" coords="5,71,244,112"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#af3b7e86b2871cbf9d33d8132158919b8" title="Builds one 3D model for a SMILES string." alt="" coords="292,37,539,79"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client_test.html#a27d5cecf3f67f198436e9dbfc4a7dca9" title=" " alt="" coords="295,103,535,144"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a9fa5c0f6e85678badd6d0a48b6ea71e9" title=" " alt="" coords="587,5,789,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1integration_1_1rdkit_1_1_rdkit_server_client.html#a36e710ef49d86637b11aa5d486c6ebe4" title="Sends one task to the server and returns its result object." alt="" coords="603,71,773,112"/>
+</map>

@@ -1,0 +1,4 @@
+<map id="denoptim.graph.Template.getIndexOfAP" name="denoptim.graph.Template.getIndexOfAP">
+<area shape="rect" id="node1" title="Returns the position of the given AP in the list of APs of this vertex.the index (0&#45;n) of ap or &#45;1 if..." alt="" coords="241,5,429,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_template.html#a49bb195397a18972a5e6be8c25472e26" title="Produces a pair of strings that identify the &quot;path&quot; between two given attachment points." alt="" coords="5,5,193,47"/>
+</map>

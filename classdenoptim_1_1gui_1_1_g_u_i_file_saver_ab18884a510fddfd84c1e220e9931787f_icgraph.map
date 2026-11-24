@@ -1,0 +1,6 @@
+<map id="denoptim.gui.GUIFileSaver.pickFileForSavingCandidates" name="denoptim.gui.GUIFileSaver.pickFileForSavingCandidates">
+<area shape="rect" id="node1" title="Asks for a file in which to save candidates." alt="" coords="861,5,1065,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ab5977be3f79eb2188316a1cbcf41f427" title="Asks for an SDF file and writes candidates into it, in generation order, by concatenating their candi..." alt="" coords="568,5,813,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ad63012fa4fa9bec2e54ce86425039186" title="Initialize the panel and add buttons." alt="" coords="264,13,520,39"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#aefffdc97385f7a524badf71808a3053b" title="Constructor." alt="" coords="5,5,216,47"/>
+</map>

@@ -1,0 +1,22 @@
+<map id="denoptim.programs.denovo.GAParameters" name="denoptim.programs.denovo.GAParameters">
+<area shape="rect" id="node1" title="Parameters for genetic algorithm." alt="" coords="1115,1066,1295,1107"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="629,186,815,227"/>
+<area shape="rect" id="node3" title=" " alt="" coords="297,71,360,97"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,125,415,152"/>
+<area shape="rect" id="node5" title=" " alt="" coords="5,125,128,152"/>
+<area shape="rect" id="node6" title=" " alt="" coords="195,176,463,232"/>
+<area shape="rect" id="node7" title=" " alt="" coords="215,255,442,297"/>
+<area shape="rect" id="node8" title=" " alt="" coords="213,321,444,362"/>
+<area shape="rect" id="node9" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,386,422,427"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,423,819,465"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,689,819,730"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,914,819,955"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,979,819,1021"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,1129,819,1170"/>
+<area shape="rect" id="node15" title=" " alt="" coords="628,1194,816,1235"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,1259,833,1315"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="625,1338,819,1379"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html" title="Converts a SMILES string into one three&#45;dimensional molecular model." alt="" coords="627,1442,817,1483"/>
+<area shape="rect" id="node19" title=" " alt="" coords="259,1449,398,1476"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,1507,833,1563"/>
+</map>

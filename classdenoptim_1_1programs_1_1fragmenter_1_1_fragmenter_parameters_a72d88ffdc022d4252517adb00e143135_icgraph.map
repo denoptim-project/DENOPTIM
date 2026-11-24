@@ -1,0 +1,9 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.setLinearAngleLimit" name="denoptim.programs.fragmenter.FragmenterParameters.setLinearAngleLimit">
+<area shape="rect" id="node1" title="Sets the upper limit for an angle before it is treated as &quot;flat&quot; angle, i.e., close enough to 180 DEG..." alt="" coords="629,159,904,200"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_cutting_rules_selection_dialog.html#a64ab4ac8312bff57a077266658555757" title="Constructor." alt="" coords="5,10,248,66"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_cutting_rules_selection_dialog.html#a0c04a0dd8ab32399789f630741562a50" title=" " alt="" coords="345,47,532,88"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a3ed14e137eee7c560b83f4ddc88b75c2" title=" " alt="" coords="310,112,567,168"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#ac67880fd00c51c857587b58eb18d20fd" title=" " alt="" coords="296,192,581,248"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a7afb84e5f5ac249ff3da320b123da515" title=" " alt="" coords="296,272,581,328"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#ac8148259a45e4d96665cccf8161f0cb4" title="Test the detection of &quot;some&quot; symmetry." alt="" coords="296,352,581,408"/>
+</map>

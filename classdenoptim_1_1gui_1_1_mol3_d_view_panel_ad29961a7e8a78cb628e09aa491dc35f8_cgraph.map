@@ -1,0 +1,10 @@
+<map id="denoptim.gui.Mol3DViewPanel.displayLoadedStructure" name="denoptim.gui.Mol3DViewPanel.displayLoadedStructure">
+<area shape="rect" id="node1" title="Displays the already&#45;loaded candidate in the subclass&#45;specific molecular viewer." alt="" coords="5,168,245,209"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#abc6908d6153838b1ccda0e352062a7a1" title="Removes the currently visualized molecule and AP table." alt="" coords="293,78,536,105"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a3bca7d371d571c28e2d8fd71dfcfcd17" title="Loads an IAtomContainer into Jmol via in&#45;memory SDF and openStringInline." alt="" coords="303,200,527,241"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a4d5731c9ddb2bd06856cbd705b711324" title=" " alt="" coords="589,136,807,177"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a2ce5a34cd391b463558244f5b8ac19ca" title=" " alt="" coords="586,267,810,308"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a55fc8471257364729ddb82f15f9837a4" title="Clears the property data table." alt="" coords="597,71,799,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a4715fec8c6a60df62f8b2ff7e0699694" title="Clears the molecular viewer." alt="" coords="584,5,812,47"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#afb635f80e11859611ffd795ebb929a3e" title="Serializes an IAtomContainer to an SDF string (no disk I/O)." alt="" coords="607,201,789,243"/>
+</map>

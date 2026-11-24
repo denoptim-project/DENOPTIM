@@ -1,0 +1,4 @@
+<map id="denoptim.graph.rings.RingClosureParameters.parseBridgeHeadRules" name="denoptim.graph.rings.RingClosureParameters.parseBridgeHeadRules">
+<area shape="rect" id="node1" title="Parser for the rules that identify the atoms that can become bridge heads to form fused rings." alt="" coords="5,29,275,71"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#ad447fd8ddb979d309b6be2f2f37655e6" title="Reads a list of rules for identifying potential bridge&#45;head sites." alt="" coords="323,29,511,71"/>
+</map>

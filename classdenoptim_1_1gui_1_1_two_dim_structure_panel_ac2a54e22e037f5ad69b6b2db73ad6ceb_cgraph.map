@@ -1,0 +1,5 @@
+<map id="denoptim.gui.TwoDimStructurePanel.clearStructure" name="denoptim.gui.TwoDimStructurePanel.clearStructure">
+<area shape="rect" id="node1" title="Removes the depicted structure and restores the default view." alt="" coords="5,39,204,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a897b0725eb18f745b2cbf7b6936ce5e0" title="Drops every selected atom." alt="" coords="252,5,451,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#acb90da451b2d38ee635b353f4fdac7d4" title=" " alt="" coords="252,71,451,112"/>
+</map>

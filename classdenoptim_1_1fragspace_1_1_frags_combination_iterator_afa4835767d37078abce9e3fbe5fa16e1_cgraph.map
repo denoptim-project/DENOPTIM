@@ -1,0 +1,26 @@
+<map id="denoptim.fragspace.FragsCombinationIterator.FragsCombinationIterator" name="denoptim.fragspace.FragsCombinationIterator.FragsCombinationIterator">
+<area shape="rect" id="node1" title="Constructs a new factory for generating all the combination of fragments that can be attached on a gi..." alt="" coords="5,428,248,484"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a46cfb628aacb52a190beea222389cf1a" title=" " alt="" coords="599,13,829,54"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a6ea754cecdf39a852284d1dd2045099c" title=" " alt="" coords="309,141,538,182"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_vertex.html#a85aa901ec3fff8e566c0cc32d9c9f84e" title=" " alt="" coords="338,206,509,247"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#af64c3e334bb5c5d772986fe855b6322d" title=" " alt="" coords="300,271,547,313"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a5933a7161684c3526a63b176407f059e" title=" " alt="" coords="327,337,520,378"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7fc09010843b5d9c39934c255e62f761" title="Returns the list of attachment points found in the fragment space and that are compatible with a give..." alt="" coords="296,402,551,443"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a93693af51412000689dc7517151b9a05" title="This is the only way to get the FragmentSpace instance." alt="" coords="304,467,543,509"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a5d529ee791990d15bde012d8dcd6b5c1" title="Get the name of the program specific logger." alt="" coords="621,511,807,553"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_d_graph.html#a419f97ea0a361b122274c4eda97e3be6" title="Get an iterator for the sets of symmetrically related vertices." alt="" coords="334,701,513,742"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1utils_1_1_graph_utils.html#aad6245f297edf8a9f100b3949092f3c1" title="Unique counter for the number of graph vertices generated." alt="" coords="620,577,808,618"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a492683049dc687fcdc41b43051d30554" title="Returns a clone of the requested building block." alt="" coords="327,635,520,677"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_d_graph.html#a650a0f54382fb930bf57429dd616258a" title="Returns the list of vertexes without entering Templates." alt="" coords="334,766,513,807"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a95c29949d65364ea844e8b3e7150311d" title="Checks if the symmetry settings impose use of symmetry on attachment points of the given AP class." alt="" coords="298,75,549,117"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a9d989189de473e2e1bfdf7ac603135f8" title=" " alt="" coords="298,831,549,873"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_a_p_class.html#a45fa1cc43d2915d4674fd544890b7019" title=" " alt="" coords="611,279,817,305"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a24152db407a33a927a097bc0d70fd811" title="Returns a list of APClasses compatible with the given APClass." alt="" coords="609,358,819,399"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a9374de145612a5c91b0266a13cb866bb" title="Returns the list of attachment points with the given class." alt="" coords="617,423,811,465"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="622,643,806,669"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_vertex.html#a200f775296c4c9804e3a2b59e065be8a" title="Returns the index of the building block that should correspond to the position of the building block ..." alt="" coords="629,694,799,735"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1graph_1_1_vertex.html#a867032399d8aad0a894cbf5b51406ac4" title=" " alt="" coords="629,759,799,801"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1graph_1_1_vertex.html#a29e20c43a6110fbaac6cc86c216fe143" title=" " alt="" coords="629,825,799,866"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a1e550048eaf844b84ca694d149458a01" title="Return the constitutional symmetry constrain for the given APclass, or null." alt="" coords="617,78,811,119"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a0f617041b436cd3c990f946511026cd7" title="Checks if there is a constraint on the constitutional symmetry probability for the given AP class." alt="" coords="616,143,812,185"/>
+</map>

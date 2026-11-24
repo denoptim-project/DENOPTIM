@@ -1,0 +1,8 @@
+<map id="denoptim.graph.ProvenanceTest.testMutationSiteIsNotAddedToOtherSources" name="denoptim.graph.ProvenanceTest.testMutationSiteIsNotAddedToOtherSources">
+<area shape="rect" id="node1" title=" " alt="" coords="5,41,220,97"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_provenance.html#a0019194cc4010e1c3885dbd7377825eb" title=" " alt="" coords="268,5,524,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_provenance.html#a6e23095d213aa2c6305c5f3262d45c7c" title=" " alt="" coords="275,56,517,83"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_provenance.html#acb7328e874933bf97de4a531ff7791af" title="Records the mutation site on the nearest parent." alt="" coords="291,107,501,149"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_provenance.html#a849c0093b2de803e3e448f098cadd98e" title=" " alt="" coords="611,49,796,90"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="572,115,835,141"/>
+</map>

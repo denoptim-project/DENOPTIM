@@ -1,0 +1,6 @@
+<map id="denoptim.gui.GraphViewerPanel.syncPlotSizeToPanel" name="denoptim.gui.GraphViewerPanel.syncPlotSizeToPanel">
+<area shape="rect" id="node1" title="Updates the JUNG layout and viewer to match the current panel size." alt="" coords="448,39,629,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a4a742d52be6122cca396df909e6ba425" title="Builds the initialized component." alt="" coords="227,5,400,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a70a996f829ed30d6c728b0d55e5fbef3" title="Load the given graph to the graph viewer." alt="" coords="227,71,400,112"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5a43d87a0dc9467e958a54ce5d2a6348" title="Constructor." alt="" coords="5,5,179,47"/>
+</map>

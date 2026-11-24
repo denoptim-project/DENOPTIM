@@ -1,0 +1,4 @@
+<map id="denoptim.graph.Template.cleanup" name="denoptim.graph.Template.cleanup">
+<area shape="rect" id="node1" title="Clears the outer&#45;AP mapping and its caches." alt="" coords="5,13,220,39"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_template.html#a84fc0e1219b1e5911d9c7974772440e8" title="Drops cached outer&#45;AP list and AP&#45;index map so they are rebuilt on next access after the inner&#45;to&#45;out..." alt="" coords="268,5,493,47"/>
+</map>

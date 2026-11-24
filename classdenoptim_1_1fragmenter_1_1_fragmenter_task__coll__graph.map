@@ -1,0 +1,41 @@
+<map id="denoptim.fragmenter.FragmenterTask" name="denoptim.fragmenter.FragmenterTask">
+<area shape="rect" id="node1" title="Task that performs the various steps in the process that prepares chemical structured to be chopped,..." alt="" coords="1464,176,1703,203"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1task_1_1_task.html" title="A task that can throw exceptions." alt="" coords="1199,68,1334,95"/>
+<area shape="rect" id="node3" title=" " alt="" coords="673,5,801,32"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1task_1_1_process_handler.html" title=" " alt="" coords="637,56,836,83"/>
+<area shape="rect" id="node5" title=" " alt="" coords="715,125,758,152"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html" title="Parameters controlling execution of the fragmenter." alt="" coords="1167,1286,1367,1327"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html" title="Collection of parameters controlling the behavior of the software." alt="" coords="643,377,830,418"/>
+<area shape="rect" id="node8" title=" " alt="" coords="297,259,360,285"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1utils_1_1_randomizer.html" title="Tool to generate random numbers and random decisions." alt="" coords="242,313,415,340"/>
+<area shape="rect" id="node10" title=" " alt="" coords="5,313,128,340"/>
+<area shape="rect" id="node11" title=" " alt="" coords="195,364,463,420"/>
+<area shape="rect" id="node12" title=" " alt="" coords="215,443,442,485"/>
+<area shape="rect" id="node13" title=" " alt="" coords="213,509,444,550"/>
+<area shape="rect" id="node14" href="$enumdenoptim_1_1programs_1_1_run_time_parameters_1_1_parameters_type.html" title="Identifier of the type of parameters." alt="" coords="235,574,422,615"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,466,834,507"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,658,834,699"/>
+<area shape="rect" id="node17" title=" " alt="" coords="687,740,786,767"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,807,834,849"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,907,834,949"/>
+<area shape="rect" id="node20" title=" " alt="" coords="661,973,812,1000"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1025,834,1066"/>
+<area shape="rect" id="node22" title=" " alt="" coords="641,1091,833,1117"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="619,1142,855,1183"/>
+<area shape="rect" id="node24" title=" " alt="" coords="685,1208,788,1235"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1259,834,1301"/>
+<area shape="rect" id="node26" title=" " alt="" coords="665,1325,809,1352"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1377,834,1418"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="639,1442,834,1483"/>
+<area shape="rect" id="node29" href="$enumdenoptim_1_1fragmenter_1_1_scaffolding_policy.html" title="Defines how to define the scaffold vertex of a graph." alt="" coords="633,1507,840,1549"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="617,1572,857,1628"/>
+<area shape="rect" id="node31" href="$enumdenoptim_1_1graph_1_1_template_1_1_contract_level.html" title="Enum specifying to what extent the template&#39;s inner graph can be changed." alt="" coords="651,1651,822,1693"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1programs_1_1_parameter_key.html" title=" " alt="" coords="611,1716,863,1772"/>
+<area shape="rect" id="node33" title=" " alt="" coords="653,1795,820,1837"/>
+<area shape="rect" id="node34" title=" " alt="" coords="620,1861,853,1902"/>
+<area shape="rect" id="node35" title=" " alt="" coords="685,1927,788,1953"/>
+<area shape="rect" id="node36" title=" " alt="" coords="639,1977,834,2004"/>
+<area shape="rect" id="node37" title=" " alt="" coords="671,2028,802,2055"/>
+<area shape="rect" id="node38" title=" " alt="" coords="661,2079,812,2105"/>
+<area shape="rect" id="node39" title=" " alt="" coords="636,2129,837,2156"/>
+</map>

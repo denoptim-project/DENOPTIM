@@ -1,0 +1,9 @@
+<map id="denoptim.graph.DGraphTest.makeTestGraphO_A" name="denoptim.graph.DGraphTest.makeTestGraphO_A">
+<area shape="rect" id="node1" title="Creates a test graph that intentionally violates APClass compatibility and looks like this:" alt="" coords="313,183,532,224"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac90b916ef951b36fd809e33d94e3b69e" title=" " alt="" coords="17,5,253,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af45dc322fadf5ae17a7e2668f93c7434" title=" " alt="" coords="18,71,253,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ada43e0ba7491d385781d202208419112" title="A mapping cannot combine the two readings: both ends of an edge, which means insert that edge,..." alt="" coords="9,135,262,191"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a887c0d2f99c17c0c4659e84e4c52c61d" title=" " alt="" coords="5,215,265,271"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac8c1cd307797507a5de5a37becb167d5" title=" " alt="" coords="11,295,260,336"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#af7f0715cf5fdabf96fa54678e6c18d74" title=" " alt="" coords="16,359,255,415"/>
+</map>

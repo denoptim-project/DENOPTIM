@@ -1,0 +1,4 @@
+<map id="denoptim.programs.ParameterKey.verbosity" name="denoptim.programs.ParameterKey.verbosity">
+<area shape="rect" id="node1" title="Verbosity is stored both as a key and on the shared verbosity field." alt="" coords="5,5,200,47"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_parameter_key.html#a43c2e6162d22cbc32841d7ac6b584486" title="A setting that replaces its previous value when the keyword is seen." alt="" coords="248,5,443,47"/>
+</map>

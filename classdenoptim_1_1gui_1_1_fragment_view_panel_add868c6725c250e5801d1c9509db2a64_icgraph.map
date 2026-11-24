@@ -1,0 +1,4 @@
+<map id="denoptim.gui.FragmentViewPanel.setAtomSelection" name="denoptim.gui.FragmentViewPanel.setAtomSelection">
+<area shape="rect" id="node1" title="Replaces the Jmol atom selection." alt="" coords="256,13,439,54"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel.html#afc085687dc84fcae84deff0c8f876f9f" title="Copies the depicted selection onto the linked 3D viewer." alt="" coords="5,5,208,61"/>
+</map>

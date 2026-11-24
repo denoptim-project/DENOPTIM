@@ -1,0 +1,19 @@
+<map id="denoptim.gui.GUIInspectGARunTest.testPosterityKeepsDirectMutationAndCrossoverOffspring" name="denoptim.gui.GUIInspectGARunTest.testPosterityKeepsDirectMutationAndCrossoverOffspring">
+<area shape="rect" id="node1" title=" " alt="" coords="5,110,251,166"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run_test.html#a1c526e1bfb46b8dc4997321616d93a1e" title=" " alt="" coords="325,17,531,59"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run_test.html#a06fc73bb10e030c0b4a7ed8eccef1575" title=" " alt="" coords="627,76,833,117"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run_test.html#a920a79bc464e767e7cd5c31c7b46f053" title=" " alt="" coords="325,159,531,200"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#adcd289e8ada4d7364ffa9b61382f7e8c" title="Direct mutation and crossover offspring of selected." alt="" coords="299,403,557,444"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a382d6d04e131453c7c4736de583ea996" title=" " alt="" coords="949,5,1119,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#aa375e204e094848126768561901a32e4" title=" " alt="" coords="949,71,1119,112"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#abeb30140b862fc08d90bdd6d2290b9b6" title=" " alt="" coords="949,136,1119,177"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#ae0d754f27cb1396b28fadfa6e1cfcd92" title=" " alt="" coords="949,305,1119,347"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a2d2a01085357ec8852d7cdd563a9f811" title=" " alt="" coords="949,201,1119,243"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a95069843e337d5e85a5434aceb8e9c42" title=" " alt="" coords="645,371,815,412"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a3af9ebb9222d8454625d6a5d8548be70" title=" " alt="" coords="645,436,815,477"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1graph_1_1_candidate_l_w.html#a015435de7c18b38757709c97bd46f10d" title=" " alt="" coords="645,501,815,543"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_g_u_i_inspect_g_a_run.html#ae08428b85c6bdf6ef3a63636af87f605" title=" " alt="" coords="605,305,855,347"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1graph_1_1_provenance.html#af3158275c9797543adfc7b04ae79312a" title="Reads a summary() string." alt="" coords="621,619,839,660"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1graph_1_1_provenance.html#aed36e37883350c7e645314325b24103c" title=" " alt="" coords="903,651,1165,678"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1graph_1_1_provenance.html#ac26549dbe0dca4fc37ceeb51476277c0" title=" " alt="" coords="911,601,1157,627"/>
+</map>

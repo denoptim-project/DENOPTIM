@@ -1,0 +1,52 @@
+<map id="denoptim.fragspace.FragmentSpace.setAPclassBasedApproach" name="denoptim.fragspace.FragmentSpace.setAPclassBasedApproach">
+<area shape="rect" id="node1" title="Set the fragment space to behave according to APClass&#45;based approach." alt="" coords="1284,1480,1505,1521"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a94ccd9f6acf490a36d131122c553da95" title=" " alt="" coords="674,387,855,428"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a9effbff8fc6e63bb0493e177f765bb9a" title="Sets the compatibility matrix (src &#45;&gt; trg);." alt="" coords="668,713,861,755"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1ga_1_1_population_test.html#a2ef43616462d84e8adced384182ca92c" title=" " alt="" coords="651,779,879,806"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a973ecea761d5353163750c8c82f41ac2" title=" " alt="" coords="650,1334,879,1361"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a22157854e802b73779ec1eb7c34ef0dd" title=" " alt="" coords="997,1385,1190,1427"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#af86b79061d15a4d2e3d7ccdf0d758f44" title=" " alt="" coords="668,1385,861,1427"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1molecularmodeling_1_1_three_dim_tree_builder_test.html#a1aea42a3aa474b25c0edc4541509f8f7" title=" " alt="" coords="635,1450,895,1506"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1graph_1_1rings_1_1_random_comb_of_ring_iterator_test.html#a4a178f479d08c120f5fea6ef60feac8b" title=" " alt="" coords="645,1530,884,1586"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_size_manager_test.html#a55d1482a18edbaabf15b090392a282f3" title=" " alt="" coords="641,1609,889,1651"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a4908ea837bed3714cd5d17ba4e3954fa" title=" " alt="" coords="627,1675,903,1716"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a42ea1a0adbc30b78070c3096171094a9" title=" " alt="" coords="661,1740,869,1781"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a25ba4af529b933fc49a0a48c33ece9ed" title=" " alt="" coords="990,1451,1197,1492"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#a3ed14e137eee7c560b83f4ddc88b75c2" title=" " alt="" coords="965,1770,1222,1826"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1fragmenter_1_1_fragmenter_tools_test.html#ac67880fd00c51c857587b58eb18d20fd" title=" " alt="" coords="951,1850,1236,1906"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a12a0f64465045efc142984cf7f919c98" title=" " alt="" coords="348,5,536,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a5507a18a82f80ac543c62b505136b591" title=" " alt="" coords="348,70,536,126"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a79d419bb621f8b149ee77dbca8308e58" title=" " alt="" coords="348,150,536,206"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a0dd5e8c7f80f7e7c7fa2d46e01355a2d" title="Generates a pair of graphs that include templates with free content." alt="" coords="345,281,539,323"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a9fcf8fffef10a59df722c92e94da2815" title=" " alt="" coords="5,252,257,293"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#ae0baa3684be9b8a4af611083649a9e6d" title=" " alt="" coords="311,673,573,715"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#ad4662f1a3a989020f953f7034d7c1beb" title="NB: the graphs from methods getPairOfTestGraphsB() and getPairOfTestGraphsBxo() and &#160;&#160;getPairOfTestGr..." alt="" coords="340,739,544,780"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#af8cfc323dd7d12090ddf4b836a3349cf" title="NB: the graphs from methods getPairOfTestGraphsB() and getPairOfTestGraphsBxo() and &#160;&#160;getPairOfTestGr..." alt="" coords="307,804,577,845"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a52682a0cc73283eafd36d345b6929ea8" title=" " alt="" coords="347,869,537,911"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1ga_1_1_population_test.html#a5db0672054a9fc1dbc923310732fdb3a" title=" " alt="" coords="339,935,545,976"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1utils_1_1_graph_conversion_tool_test.html#a9cf6fcaba3bac28b528db1eb73c21c62" title=" " alt="" coords="311,347,573,388"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1ga_1_1_population_test.html#aa40d0bedbf2ca22b34267aa8491d7ec3" title=" " alt="" coords="339,412,545,453"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1ga_1_1_population_test.html#a6725ae8dc980dd79466800b489fc9620" title=" " alt="" coords="339,477,545,519"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1ga_1_1_population_test.html#a94541e70343daaeaf733289dab8f2dee" title=" " alt="" coords="339,543,545,584"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1ga_1_1_population_test.html#a278212ebff2501b7071d342f9a027599" title=" " alt="" coords="339,608,545,649"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a88c2fd8a1b401d9aa25bf85869bc28c7" title=" " alt="" coords="306,1327,578,1368"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a05b87ffb43b9710fcea83b0777654e27" title=" " alt="" coords="338,1392,546,1433"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aa9ebd151440fb02ddfa82c194ba5cf27" title=" " alt="" coords="338,1457,546,1499"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a1096d97bec742c5855b75231ea7a9e7c" title=" " alt="" coords="338,1523,546,1564"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a6b4a7a889a0e36c8b2dc97bcd8055c9e" title=" " alt="" coords="338,1588,546,1629"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a487a63ee35e943451ab84845de3982b1" title=" " alt="" coords="338,1653,546,1695"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a58da23a0d5e884652fecf95eac4995ad" title=" " alt="" coords="338,1719,546,1760"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#abfaf918deddf6407a4b1916c06a8c412" title=" " alt="" coords="326,1784,558,1825"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a3c2936a80e6e37238b4ce5c5e66f3351" title=" " alt="" coords="338,1849,546,1891"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#abbd9f77ca8e1f7b733ca74bce6ccad28" title=" " alt="" coords="338,1915,546,1956"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a14c5ab7724f5d78b6c721b6e24e3a588" title=" " alt="" coords="338,1980,546,2021"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a67cac5083662b518183810d74bb901d6" title=" " alt="" coords="338,2045,546,2087"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a7a211a2f8477d88f90d85d6ab26c25e3" title=" " alt="" coords="338,2111,546,2152"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a428fb92fa7fcf1312fc2eb81cf7fac4f" title=" " alt="" coords="338,2176,546,2217"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#afa69d04d566adebf5cf8873815074713" title=" " alt="" coords="338,2241,546,2283"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ac09e961280beb2c61cc88ce1b4bccd3f" title=" " alt="" coords="338,1000,546,1041"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a4a6137bf8f53f09401af94a6bd93f4dc" title=" " alt="" coords="338,1065,546,1107"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a02791a3f61db5dd584dec5c3995ec72c" title=" " alt="" coords="338,1131,546,1172"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a8176166445b3b6c9d462fc3189cc2b48" title="Same graphs as testReplaceSingleSubGraph_inTemplate(), but the keys are the two ends of edges inside ..." alt="" coords="332,1196,552,1237"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#ab82f82db301befae6c2bcd61364b48dc" title="WARNING: this tests a case that should NOT be allowed: Insertion into one edge whose endpoints stay j..." alt="" coords="305,1261,579,1303"/>
+</map>

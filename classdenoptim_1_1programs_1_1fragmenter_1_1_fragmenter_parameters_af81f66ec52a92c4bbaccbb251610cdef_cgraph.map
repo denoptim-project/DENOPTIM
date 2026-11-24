@@ -1,0 +1,6 @@
+<map id="denoptim.programs.fragmenter.FragmenterParameters.parseIsomorphicSampleSize" name="denoptim.programs.fragmenter.FragmenterParameters.parseIsomorphicSampleSize">
+<area shape="rect" id="node1" title="Parser for the size of the sample of isomorphic fragments to collect." alt="" coords="5,31,260,87"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a9946548d910ad0e30a24cb5cce2c0a12" title=" " alt="" coords="308,5,565,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="343,71,530,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="613,71,800,112"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="denoptim.gui.GraphVertexMolViewerPanel.dispose" name="denoptim.gui.GraphVertexMolViewerPanel.dispose">
+<area shape="rect" id="node1" title=" " alt="" coords="5,83,176,124"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a99d4a461e15c4fb9f9132a41181825bd" title=" " alt="" coords="260,12,433,53"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#ae26a78b9b3b7ec9ce7fc7bb6625cee17" title=" " alt="" coords="251,83,442,124"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#aecbe526ff9ac96b60e096683c4c31497" title=" " alt="" coords="224,159,469,186"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a581e856de9d7b202a219773b3d9bef2a" title="Removes the currently loaded graph viewer." alt="" coords="553,5,727,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html#afdd28c383804579d99c2f2aedb9aeea5" title="Releases resources held by this panel." alt="" coords="517,71,763,98"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a2d093111bc6e4256cf0d3c5efcdaba43" title="Releases resources held by this panel." alt="" coords="517,122,763,149"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_jmol_panel.html#a83ab608f9724a6305640ad8722ad6c3e" title=" " alt="" coords="811,151,1017,178"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#a9ca37c0606b3e1f5dee183b405b07d2d" title=" " alt="" coords="549,173,731,215"/>
+</map>

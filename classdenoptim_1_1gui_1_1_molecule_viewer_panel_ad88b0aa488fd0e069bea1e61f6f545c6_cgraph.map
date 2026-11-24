@@ -1,0 +1,8 @@
+<map id="denoptim.gui.MoleculeViewerPanel.MoleculeViewerPanel" name="denoptim.gui.MoleculeViewerPanel.MoleculeViewerPanel">
+<area shape="rect" id="node1" title="Constructor." alt="" coords="5,104,196,145"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a15c6c10785030d0c34efa04efcf8b695" title="Initialize the panel and add buttons." alt="" coords="244,104,435,145"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#af13335d919cc3734c78c48ca0ae8d691" title="Sets the behavior in case of request to visualize partial data." alt="" coords="483,5,684,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a891d579b86e623df4bd172d25ff23261" title=" " alt="" coords="488,71,679,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#af91e0d5fb64a880b125a9c68126febea" title=" " alt="" coords="488,136,679,177"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a1159e4bb985d97452d0c9889d7950bf6" title=" " alt="" coords="488,201,679,243"/>
+</map>

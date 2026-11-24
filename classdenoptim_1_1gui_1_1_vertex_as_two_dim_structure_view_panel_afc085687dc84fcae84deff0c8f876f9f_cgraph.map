@@ -1,0 +1,6 @@
+<map id="denoptim.gui.VertexAsTwoDimStructureViewPanel.projectSelectionTo3D" name="denoptim.gui.VertexAsTwoDimStructureViewPanel.projectSelectionTo3D">
+<area shape="rect" id="node1" title="Copies the depicted selection onto the linked 3D viewer." alt="" coords="5,31,208,87"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_two_dim_structure_panel.html#a58eada8db5e3d64a5bfe33b5828d5a71" title=" " alt="" coords="256,5,455,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#add868c6725c250e5801d1c9509db2a64" title="Replaces the Jmol atom selection." alt="" coords="264,71,447,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_fragment.html#af7331efe9eccdc6ef2df711fbeec1068" title=" " alt="" coords="503,78,717,105"/>
+</map>

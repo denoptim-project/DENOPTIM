@@ -1,0 +1,6 @@
+<map id="denoptim.graph.rings.RingClosureParameters.parseRccFolder" name="denoptim.graph.rings.RingClosureParameters.parseRccFolder">
+<area shape="rect" id="node1" title="Parser for the pathname of the root folder containing the archive of serialized RingClosingConformati..." alt="" coords="5,39,232,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="284,5,471,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_parameter_key.html#aeabac87705cab0ea1cca88476df30fbb" title="Stores the text even when it is empty." alt="" coords="280,71,475,112"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="523,5,709,47"/>
+</map>

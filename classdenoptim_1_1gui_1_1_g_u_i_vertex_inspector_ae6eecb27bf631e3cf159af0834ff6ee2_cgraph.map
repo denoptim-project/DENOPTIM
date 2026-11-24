@@ -1,0 +1,8 @@
+<map id="denoptim.gui.GUIVertexInspector.dialogToDefineCuttingRules" name="denoptim.gui.GUIVertexInspector.dialogToDefineCuttingRules">
+<area shape="rect" id="node1" title="Starts a dialog to define the on&#45;the&#45;fly fragmentation settings." alt="" coords="5,114,256,155"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a08082e27d7533670cd4e73f1d0608d83" title=" " alt="" coords="324,5,575,61"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1fragmenter_1_1_fragmenter_parameters.html#a8bcf18260fa1a6e55f6260237af09de5" title="Get default cutting rules from a given class loader." alt="" coords="304,85,595,126"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#a582437708ec38a71972a4da0ef0a4526" title="Read cutting rules from a stream." alt="" coords="653,111,841,153"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ab2ef881db354b6eada312a132af8e4c5" title="Starts a program&#45;specific logger that prints to System.err stream." alt="" coords="347,202,552,243"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#ab50cf53bb905ea6cd32f361243d899da" title=" " alt="" coords="643,202,851,243"/>
+</map>

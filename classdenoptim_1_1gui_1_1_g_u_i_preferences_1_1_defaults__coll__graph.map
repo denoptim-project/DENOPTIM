@@ -1,0 +1,7 @@
+<map id="denoptim.gui.GUIPreferences.Defaults" name="denoptim.gui.GUIPreferences.Defaults">
+<area shape="rect" id="node1" title="Factory&#45;default values for all tunable preferences." alt="" coords="629,109,824,151"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1molecularmodeling_1_1_smiles_to3_d_converter.html" title="Converts a SMILES string into one three&#45;dimensional molecular model." alt="" coords="236,44,425,85"/>
+<area shape="rect" id="node3" title=" " alt="" coords="5,51,144,78"/>
+<area shape="rect" id="node4" href="$enumdenoptim_1_1gui_1_1_g_u_i_preferences_1_1_mol_dim_display.html" title="Available representations for molecular structures." alt="" coords="233,109,428,151"/>
+<area shape="rect" id="node5" title=" " alt="" coords="269,175,393,202"/>
+</map>

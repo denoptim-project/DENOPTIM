@@ -1,0 +1,52 @@
+<map id="denoptim.fragspace.FragmentSpace.clearFragmentClassification" name="denoptim.fragspace.FragmentSpace.clearFragmentClassification">
+<area shape="rect" id="node1" title="Clears the fragment classification." alt="" coords="1475,1153,1697,1195"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a500eaadf61dbb4a0d9c1105f907212c7" title="Performs grouping and classification operations on the library of building blocks of BBType#FRAGMENT." alt="" coords="1201,1153,1427,1195"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a3f572f6dc3b1803d2cb3b4a9616bfe35" title="Change the content of the fragment space according to the given parameters." alt="" coords="664,1783,857,1824"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a5703166de7261111b98b40fce0c9fad6" title=" " alt="" coords="674,328,847,369"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a22157854e802b73779ec1eb7c34ef0dd" title=" " alt="" coords="953,989,1147,1031"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a25ba4af529b933fc49a0a48c33ece9ed" title=" " alt="" coords="947,1349,1153,1391"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a7666a6763079a0a255fcece9886f28a4" title="Fills this space from the current contents of src." alt="" coords="339,1848,532,1889"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#ae8ef096e53839cd2982d17cb144d8f14" title="Constructor of a fragment space." alt="" coords="339,1783,532,1824"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a09e9320a769de9b184bfc12195db88df" title="Read the information collected in the parameters stored in this class and create the fragment space a..." alt="" coords="314,1913,557,1955"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1fragspace_1_1_fragment_space_parameters.html#a0a02c78e14dd7f88d6bcf7cf0851d4b1" title="Copies group&#45;specific state that is not a ParameterKey." alt="" coords="15,1848,238,1889"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_f_s_params_dialog.html#ae39602275c1287e6916f7693a0824b08" title="Reads all the parameters, calls the interpreters, and eventually creates the static FragmentSpace obj..." alt="" coords="11,1913,242,1955"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a586ff58307127b487068fe2aa5e43359" title="Creates a test graph that looks like this: v0(A)&#45;(A)v1(B)&#45;(B)v2." alt="" coords="328,357,543,399"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a10f29a0409c104973230371493a734ed" title=" " alt="" coords="17,407,236,448"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a11b5fce33ae34132f5b16a11b57aaae7" title=" " alt="" coords="13,315,240,356"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a788a4b1620fa0610d9f306e2e8b3a75a" title="Creates a test graph that looks like this: v0(E)&#45;(E)v1." alt="" coords="329,240,542,281"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a0ec3c77508e8ec583b570a6803056e9a" title=" " alt="" coords="17,217,236,273"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a978d58856f04a9a844344ad2cacc812b" title="Creates a test graph that looks like this: v0(F)&#45;(F)v1." alt="" coords="329,123,542,164"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1fragspace_1_1_graph_link_finder_test.html#a027bbe60b63ad7c458011fe4c4814ff7" title=" " alt="" coords="17,86,236,142"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ae0b50fe16bea83606ffb3bf8fcf5350c" title=" " alt="" coords="623,597,898,639"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a342092d5d542a9e50e81c73aa931b223" title=" " alt="" coords="9,604,244,645"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#ac722cc2d3eff673746ba6c3eba3cace3" title=" " alt="" coords="5,887,248,928"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a4b3388cb046852895a9a4e57aba492e8" title="Load info from a compatibility matrix file." alt="" coords="657,109,864,165"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a94ccd9f6acf490a36d131122c553da95" title=" " alt="" coords="670,1107,851,1148"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a2d248a6e73decf7665c6d1b1d6971e84" title=" " alt="" coords="655,1055,866,1082"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a9effbff8fc6e63bb0493e177f765bb9a" title="Sets the compatibility matrix (src &#45;&gt; trg);." alt="" coords="664,1381,857,1423"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1ga_1_1_population_test.html#a2ef43616462d84e8adced384182ca92c" title=" " alt="" coords="647,1447,875,1474"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a973ecea761d5353163750c8c82f41ac2" title=" " alt="" coords="646,1498,875,1525"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#af86b79061d15a4d2e3d7ccdf0d758f44" title=" " alt="" coords="664,845,857,887"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1molecularmodeling_1_1_three_dim_tree_builder_test.html#a1aea42a3aa474b25c0edc4541509f8f7" title=" " alt="" coords="631,910,891,966"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1graph_1_1rings_1_1_random_comb_of_ring_iterator_test.html#a4a178f479d08c120f5fea6ef60feac8b" title=" " alt="" coords="641,1171,880,1227"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1graph_1_1rings_1_1_ring_size_manager_test.html#a55d1482a18edbaabf15b090392a282f3" title=" " alt="" coords="637,1251,885,1292"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a2b8d6293663bce9a9da1d35efe31911b" title=" " alt="" coords="664,663,857,704"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a4908ea837bed3714cd5d17ba4e3954fa" title=" " alt="" coords="623,1316,899,1357"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#acee332a0df7ac41aff5ee9a746ebd60a" title=" " alt="" coords="665,728,856,769"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a36140a769c1d5020df04c49218dc316f" title=" " alt="" coords="665,532,856,573"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#a42ea1a0adbc30b78070c3096171094a9" title=" " alt="" coords="657,989,865,1031"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a46f0e3f63631fe05ea009940309d4835" title=" " alt="" coords="332,604,539,645"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a6f2ce8f6a8319b39440b0dc43ede061f" title="Check that the following graph&#39;s fused ring gets added to the fragment library." alt="" coords="296,814,575,870"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a56ef448997df677c5ce4a73737f127e2" title="Checks that a graph with a fused ring containing a scaffold vertex is added to the scaffold library." alt="" coords="300,525,571,581"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a7555fcdf60b6fabae0c95844f351fc6f" title=" " alt="" coords="302,669,569,711"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1fragspace_1_1_fragment_space_test.html#a692723b803a64dd25e775b2f8726fe27" title="Works with this graph:" alt="" coords="312,734,559,790"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1gui_1_1_f_s_parameters_form.html#a5e0ab7ceb7ad81ee8e14b5e217ab97ba" title=" " alt="" coords="344,5,527,47"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a12a0f64465045efc142984cf7f919c98" title=" " alt="" coords="341,1071,529,1112"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a5507a18a82f80ac543c62b505136b591" title=" " alt="" coords="341,1135,529,1191"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1fragspace_1_1_a_p_map_finder_test.html#a79d419bb621f8b149ee77dbca8308e58" title=" " alt="" coords="341,1215,529,1271"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a9aa17c44bb5d48c83e350c36cd68af68" title=" " alt="" coords="340,1005,531,1047"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a3e4ff5737a1f452b388e1eee888346ca" title="Load info for ring closures compatibilities from a compatibility matrix file." alt="" coords="648,1913,873,1969"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1ga_1_1_graph_operations_test.html#a6dbd168077a4fb24f16e1e9ac14d0c4c" title=" " alt="" coords="664,1600,857,1641"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a59d7af49096313a9707af30d78d7a7e1" title=" " alt="" coords="637,1665,884,1707"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1ga_1_1_e_a_utils_test.html#a3f7e3dd977875217a40f51b5d3bffff5" title=" " alt="" coords="633,1848,888,1889"/>
+</map>

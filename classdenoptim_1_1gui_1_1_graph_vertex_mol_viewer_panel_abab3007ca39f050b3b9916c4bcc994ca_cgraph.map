@@ -1,0 +1,52 @@
+<map id="denoptim.gui.GraphVertexMolViewerPanel.loadDnGraphToViewer" name="denoptim.gui.GraphVertexMolViewerPanel.loadDnGraphToViewer">
+<area shape="rect" id="node1" title="Loads the given graph into the graph viewer." alt="" coords="5,544,215,600"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a581e856de9d7b202a219773b3d9bef2a" title="Removes the currently loaded graph viewer." alt="" coords="1428,14,1601,55"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a1afa86408d591d029c89f11852b899bd" title="Returns a copy of the graph loaded into the viewer." alt="" coords="268,551,472,593"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph.html#a58811a9ea75a26abffc1a9c7c2b22741" title="Returns the vertex that is in the given position of the list of vertices belonging to this graph." alt="" coords="281,617,459,658"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1graph_1_1_d_graph.html#a3b7c2feb2da30079318f06819e0e6761" title=" " alt="" coords="281,682,459,723"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a0311f258391ff189afefcc333ade4cee" title="Load the given DGraph to this graph viewer." alt="" coords="283,817,457,858"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#abeb355ac694f9f3278a3b5aeb9342de4" title="Changes the appearance of the vertex visualisation panel to an empty card that is consistent with the..." alt="" coords="263,341,477,397"/>
+<area shape="rect" id="node25" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#a5edf6f6270bf3d180455295bffb57df0" title="Makes a clone of the given vertex and loads that clone into the nested visualization frame." alt="" coords="267,472,473,528"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#abed87e5b88f44a20955b9e1bb2491156" title="Created a JUNG graph object that represents a DGraph, and allows to load a graphical representation i..." alt="" coords="534,1122,755,1163"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#a161579a33a00d54d8cc3610cacd3d98e" title="Allows to show the given card in the vertex viewer panel." alt="" coords="539,225,750,281"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a04374b744146d399fb0403bf9d95b132" title="Removes the currently visualized molecule and AP table." alt="" coords="531,385,759,426"/>
+<area shape="rect" id="node18" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#a3cf222c297371678ddd971e9857188b0" title=" " alt="" coords="525,305,764,361"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#a65e5473c03b2075c97fbfa9b587b8949" title="Clears the table of attachment points." alt="" coords="1423,219,1606,261"/>
+<area shape="rect" id="node14" href="$classdenoptim_1_1gui_1_1_vertex_as_graph_view_panel.html#af9187da422f4f24b56b63c8e225b9c13" title="Clears the table of attachment points." alt="" coords="1709,506,1896,547"/>
+<area shape="rect" id="node17" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a9bcc749971b5bff83b5c94c419509567" title=" " alt="" coords="812,385,1051,426"/>
+<area shape="rect" id="node12" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#ad1564e5c67234495668c68f02ab04ed4" title="Allows to activate and deactivate the listener." alt="" coords="1701,219,1904,261"/>
+<area shape="rect" id="node13" href="$classdenoptim_1_1gui_1_1_fragment_view_panel_1_1_pausable_table_model_listener.html#ab8f315a71d317424e2647c160fc3fdfb" title=" " alt="" coords="1968,212,2215,268"/>
+<area shape="rect" id="node15" href="$classdenoptim_1_1gui_1_1_vertex_as_graph_view_panel.html#a87f08fd10d2e9ce079c42619f52317e3" title="Allows to activate and deactivate the listener." alt="" coords="1976,506,2207,547"/>
+<area shape="rect" id="node16" href="$classdenoptim_1_1gui_1_1_vertex_as_graph_view_panel_1_1_pausable_table_model_listener.html#a37b99134be224897be59444fca4734bf" title=" " alt="" coords="2263,499,2539,555"/>
+<area shape="rect" id="node19" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#af9c75e107b2b7c1b90956962737313ad" title=" " alt="" coords="846,131,1017,173"/>
+<area shape="rect" id="node20" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a99d4a461e15c4fb9f9132a41181825bd" title=" " alt="" coords="1135,43,1308,85"/>
+<area shape="rect" id="node21" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#ae26a78b9b3b7ec9ce7fc7bb6625cee17" title=" " alt="" coords="1126,161,1317,202"/>
+<area shape="rect" id="node24" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#aecbe526ff9ac96b60e096683c4c31497" title=" " alt="" coords="1099,109,1344,136"/>
+<area shape="rect" id="node22" href="$classdenoptim_1_1gui_1_1_mol2_d_view_panel.html#afdd28c383804579d99c2f2aedb9aeea5" title="Releases resources held by this panel." alt="" coords="1392,168,1637,195"/>
+<area shape="rect" id="node23" href="$classdenoptim_1_1gui_1_1_mol3_d_view_panel.html#a2d093111bc6e4256cf0d3c5efcdaba43" title="Releases resources held by this panel." alt="" coords="1392,117,1637,144"/>
+<area shape="rect" id="node26" href="$classdenoptim_1_1graph_1_1_vertex.html#a05e1f8f3d4595534fb18c8d6b7e4a82d" title="Returns a deep&#45;copy of this vertex." alt="" coords="553,516,737,543"/>
+<area shape="rect" id="node27" href="$classdenoptim_1_1graph_1_1_template.html#abfadff8365e8de0abdf0d9cc513e0e5b" title="The molecular representation, if any, is generated by this method and stored until further changes in..." alt="" coords="1127,950,1315,991"/>
+<area shape="rect" id="node28" href="$classdenoptim_1_1graph_1_1_template.html#a7869ba705f5898855fe68dd443721f8e" title=" " alt="" coords="551,567,739,609"/>
+<area shape="rect" id="node29" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#ac484312f6e8dc288700127243028a44a" title="Constructor." alt="" coords="539,683,751,739"/>
+<area shape="rect" id="node31" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#ac58ac806c3220d9a069f7259c843dbaa" title="Loads the given graph into the graph viewer." alt="" coords="540,1017,749,1073"/>
+<area shape="rect" id="node37" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a697ecc5ef3352a5860a6a6a355d87d1b" title="Loads the given vertex to this viewer." alt="" coords="533,450,757,491"/>
+<area shape="rect" id="node30" href="$classdenoptim_1_1gui_1_1_graph_vertex_mol_viewer_panel.html#a75353b8746f24c9932f0d8383384901d" title="Initialize the panel and add buttons." alt="" coords="846,715,1017,757"/>
+<area shape="rect" id="node32" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#afeca0dbcd8722ef84d4d17e28d18a923" title="Loads the given graph into the graph viewer." alt="" coords="836,1081,1027,1122"/>
+<area shape="rect" id="node36" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a1159e4bb985d97452d0c9889d7950bf6" title=" " alt="" coords="1126,1211,1317,1253"/>
+<area shape="rect" id="node33" href="$classdenoptim_1_1gui_1_1_mol_and_prop_table_view_panel.html#a249a9a6b599ccc71d463491437289cfc" title="Loads a structure in the mol viewer." alt="" coords="1121,1015,1322,1057"/>
+<area shape="rect" id="node34" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#a891d579b86e623df4bd172d25ff23261" title=" " alt="" coords="1126,1081,1317,1122"/>
+<area shape="rect" id="node35" href="$classdenoptim_1_1gui_1_1_molecule_viewer_panel.html#af91e0d5fb64a880b125a9c68126febea" title=" " alt="" coords="1126,1146,1317,1187"/>
+<area shape="rect" id="node38" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#af961ff72b42d1852cd21fc95a238a294" title="Loads the given empty vertex to this viewer." alt="" coords="819,450,1043,491"/>
+<area shape="rect" id="node42" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a5de255e134fc5c4eea74c6b653ddb913" title="Loads the given fragments to this viewer." alt="" coords="1109,861,1333,902"/>
+<area shape="rect" id="node46" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a23695fc49f5ff660a828bddbf74a5006" title="Loads the given template to this viewer." alt="" coords="819,598,1043,639"/>
+<area shape="rect" id="node39" href="$classdenoptim_1_1gui_1_1_vertex_as_graph_view_panel.html#a47990a9c843a7177b65f7076fb0bb817" title=" " alt="" coords="1413,569,1616,610"/>
+<area shape="rect" id="node41" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#acef361888bea673ec1fab6e1155cfdab" title=" " alt="" coords="1102,379,1341,421"/>
+<area shape="rect" id="node40" href="$classdenoptim_1_1gui_1_1_vertex_as_graph_view_panel.html#a39b3b57d45d29b99494a09e06fd67a69" title=" " alt="" coords="1685,625,1920,681"/>
+<area shape="rect" id="node43" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#ace0d1e97a4f3899a40c6bc9430be7aef" title="Loads the given fragments to this viewer." alt="" coords="1419,954,1611,995"/>
+<area shape="rect" id="node44" href="$classdenoptim_1_1gui_1_1_vertex_as_two_dim_structure_view_panel.html#ab86329c1976609bf004a1b4345213bf5" title=" " alt="" coords="1403,809,1627,865"/>
+<area shape="rect" id="node45" href="$classdenoptim_1_1gui_1_1_vertex_view_panel.html#a0882b96720816ae2282f738df1d64367" title="Switches to the viewer based on the current preference for molecular dimension display." alt="" coords="1395,889,1634,930"/>
+<area shape="rect" id="node47" href="$classdenoptim_1_1gui_1_1_fragment_view_panel.html#a5b02a7e511de2c6dd4aa18420d5f76f8" title="Removes the currently visualized molecule and AP table." alt="" coords="1130,445,1313,486"/>
+<area shape="rect" id="node48" href="$classdenoptim_1_1graph_1_1_template.html#a3ce90b32843fd429b54ef474154fe4da" title=" " alt="" coords="1112,627,1331,669"/>
+<area shape="rect" id="node49" href="$classdenoptim_1_1graph_1_1_vertex.html#a46dadb5fd30f1877db91e97ae55c2dd8" title=" " alt="" coords="1136,693,1307,734"/>
+<area shape="rect" id="node50" href="$classdenoptim_1_1graph_1_1_vertex.html#a9493346ca1480edfcfa00cb78a52adf5" title=" " alt="" coords="1136,510,1307,551"/>
+</map>

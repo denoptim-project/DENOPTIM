@@ -1,0 +1,11 @@
+<map id="denoptim.gui.ParametersForm" name="denoptim.gui.ParametersForm">
+<area shape="rect" id="node1" title="General structure of a form for collecting input parameters of various nature." alt="" coords="252,132,447,159"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_f_s_e_parameters_form.html" title="Form collecting input parameters for a combinatorial/virtual screening experiment performed by FragSp..." alt="" coords="508,5,728,32"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_f_s_parameters_form.html" title="Form collecting input parameters for defining the fragment space." alt="" coords="512,56,724,83"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1gui_1_1_fitness_parameters_form.html" title="Form collecting input parameters for a setting&#45;up the fitness provider." alt="" coords="499,107,737,133"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1gui_1_1_g_a_parameters_form.html" title="Form collecting input parameters for a genetic algorithm experiment." alt="" coords="511,157,725,184"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1gui_1_1_g_u_i_prepare_fitness_runner_1_1_input_form.html" title=" " alt="" coords="513,209,723,250"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1gui_1_1_reinvent_parameters_form.html" title="Form collecting the Reinvent settings of a genetic algorithm run." alt="" coords="495,275,741,301"/>
+<area shape="rect" id="node2" title=" " alt="" coords="73,107,136,133"/>
+<area shape="rect" id="node3" href="$interfacedenoptim_1_1gui_1_1_i_parameters_form.html" title="Interface for parameter forms." alt="" coords="5,157,204,184"/>
+</map>

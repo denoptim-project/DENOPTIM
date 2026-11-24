@@ -1,0 +1,5 @@
+<map id="denoptim.graph.Provenance.Parent" name="denoptim.graph.Provenance.Parent">
+<area shape="rect" id="node1" title="One nearest parent, together with the vertices and, for a mutation, the mutation type used to derive ..." alt="" coords="41,95,227,136"/>
+<area shape="rect" id="node2" title=" " alt="" coords="5,5,100,32"/>
+<area shape="rect" id="node3" href="$enumdenoptim_1_1utils_1_1_mutation_type.html" title="Types of mutation defined in relation to what happens to the target vertex (i.e., the actual mutation..." alt="" coords="124,5,307,32"/>
+</map>

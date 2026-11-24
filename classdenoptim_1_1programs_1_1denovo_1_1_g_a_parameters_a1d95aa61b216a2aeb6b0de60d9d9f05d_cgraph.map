@@ -1,0 +1,7 @@
+<map id="denoptim.programs.denovo.GAParameters.keyed" name="denoptim.programs.denovo.GAParameters.keyed">
+<area shape="rect" id="node1" title=" " alt="" coords="5,39,185,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_parameter_key.html#a43c2e6162d22cbc32841d7ac6b584486" title="A setting that replaces its previous value when the keyword is seen." alt="" coords="233,5,428,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1denovo_1_1_g_a_parameters.html#a649c8fb23e3f70ddbc53a108ce309cc9" title=" " alt="" coords="241,71,421,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a2a4f834951b53fa3f69373eedcb03451" title="Stores one setting of this group and updates any field mirrored by the key." alt="" coords="476,71,663,112"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a6c97458c73cdf15cfc70f8cc1d18b5a7" title=" " alt="" coords="711,71,897,112"/>
+</map>

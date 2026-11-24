@@ -1,0 +1,7 @@
+<map id="denoptim.gui.GraphViewerPanel.initialize" name="denoptim.gui.GraphViewerPanel.initialize">
+<area shape="rect" id="node1" title="Builds the initialized component." alt="" coords="5,39,179,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5fdad8b87d9b00693f1c365079e577a1" title="Updates the JUNG layout and viewer to match the current panel size." alt="" coords="227,39,408,80"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a5d141993a4e2544320e3905fd2ef5df9" title=" " alt="" coords="456,5,629,47"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#a0615e83b4d07ea89efdf6dfff40462da" title="Layout coordinate space derived from the panel size and current scaling." alt="" coords="456,71,629,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_graph_viewer_panel.html#ad5c23dcbf1dcf069a53ab6da2e1d1049" title=" " alt="" coords="677,5,851,47"/>
+</map>

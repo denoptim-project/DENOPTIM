@@ -1,0 +1,13 @@
+<map id="denoptim.fragspace.FragmentSpaceParameters.enforceSymmetry" name="denoptim.fragspace.FragmentSpaceParameters.enforceSymmetry">
+<area shape="rect" id="node1" title=" " alt="" coords="1469,99,1700,141"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1fragspace_1_1_frags_combination_iterator.html#afa4835767d37078abce9e3fbe5fa16e1" title="Constructs a new factory for generating all the combination of fragments that can be attached on a gi..." alt="" coords="880,5,1123,61"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1fragspace_1_1_fragment_space.html#a95c29949d65364ea844e8b3e7150311d" title="Checks if the symmetry settings impose use of symmetry on attachment points of the given AP class." alt="" coords="1171,99,1421,141"/>
+<area shape="rect" id="node7" href="$classdenoptim_1_1fragspace_1_1_frags_combination_iterator.html#a1669a88512d2bd3b14cdd00235dff50a" title="Generate the next combination of fragments." alt="" coords="916,202,1087,243"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1ga_1_1_graph_operations.html#abf275a63cf900cc0d72e9bdddda3b513" title=" " alt="" coords="885,85,1117,126"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aadc900c1ac3e306b4559a62f2992ff49" title=" " alt="" coords="589,107,824,149"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a104e82aba7242a457da09540ff0400da" title="function that will keep extending the graph." alt="" coords="297,107,532,149"/>
+<area shape="rect" id="node8" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#adcd462866e3f9d6a2a6ef0385807807e" title="Generate graphs by exploring all combination of fragments at a given level of a growing graph." alt="" coords="581,195,832,251"/>
+<area shape="rect" id="node9" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#af9327fa81f9e2a617cdff353848ad6e1" title="Run the combinatorial exploration." alt="" coords="296,202,533,243"/>
+<area shape="rect" id="node10" href="$classdenoptim_1_1combinatorial_1_1_combinatorial_explorer_by_layer.html#a8f359a45038dc604a5e437d63a35e1a2" title="Constructor." alt="" coords="5,159,248,215"/>
+<area shape="rect" id="node11" href="$classdenoptim_1_1programs_1_1combinatorial_1_1_frag_space_explorer.html#a1c6a2aae9ab686d5c7c0fc6246f7aa61" title=" " alt="" coords="19,238,234,279"/>
+</map>

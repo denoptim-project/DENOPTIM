@@ -1,0 +1,6 @@
+<map id="denoptim.programs.ParameterKey.yesNo" name="denoptim.programs.ParameterKey.yesNo">
+<area shape="rect" id="node1" title=" " alt="" coords="5,39,200,80"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1programs_1_1_parameter_key.html#a43c2e6162d22cbc32841d7ac6b584486" title="A setting that replaces its previous value when the keyword is seen." alt="" coords="248,5,443,47"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1programs_1_1_parameter_key.html#ad7907055bdd00d1b8d30faa685e99353" title="Interprets yes/true/y/t and no/false/n/f." alt="" coords="248,71,443,112"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1programs_1_1_run_time_parameters.html#a3cc82da1fcb9f1e354522b55eda3ff27" title="Reads a string searching for any common way to say either yes/true (including shorthand t/y) or no/fa..." alt="" coords="491,71,705,112"/>
+</map>

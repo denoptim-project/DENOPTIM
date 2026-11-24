@@ -1,0 +1,7 @@
+<map id="denoptim.gui.GUIPreferences.save" name="denoptim.gui.GUIPreferences.save">
+<area shape="rect" id="node1" title="Saves the current in&#45;memory preferences to DENOPTIMConstants#GUIPREFERENCESFILE." alt="" coords="5,35,228,61"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a2d863d56b7c11defc71b9faf7a2a2520" title="Builds a snapshot of the current in&#45;memory preferences." alt="" coords="276,5,509,32"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1f7c2b68744274e2e1f8cb8b3e71f5ac" title="Writes the given preferences snapshot to a JSON file." alt="" coords="281,57,504,98"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a4fb75045c7e593298a8fb29a4eada4e9" title=" " alt="" coords="557,39,780,65"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1io_1_1_denoptim_i_o.html#adc7de175de66792f4f37f1661c10e7f8" title="Write text&#45;like data file." alt="" coords="559,89,778,116"/>
+</map>

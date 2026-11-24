@@ -1,0 +1,6 @@
+<map id="denoptim.gui.GUIPreferences.toData" name="denoptim.gui.GUIPreferences.toData">
+<area shape="rect" id="node1" title="Builds a snapshot of the current in&#45;memory preferences." alt="" coords="799,13,1032,39"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a8505b7ea1e80997f06854809b9cae90d" title="Saves the current in&#45;memory preferences to DENOPTIMConstants#GUIPREFERENCESFILE." alt="" coords="528,13,751,39"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences_dialog.html#a1218810b281701e6806afcf90fb4725a" title="Constructs a dialog for setting the preferences of the GUI." alt="" coords="5,5,197,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1gui_1_1_g_u_i_preferences.html#a1eb2565801ea30aaeeece50887def924" title="Restores preferences from DENOPTIMConstants#GUIPREFERENCESDEFAULTSFILE (or factory defaults if that f..." alt="" coords="245,35,480,76"/>
+</map>

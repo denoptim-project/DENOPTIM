@@ -1,0 +1,8 @@
+<map id="denoptim.graph.DGraph.insertSubgraph" name="denoptim.graph.DGraph.insertSubgraph">
+<area shape="rect" id="node1" title="Inserts the graph that contains the given attachment points in place of the given edge,..." alt="" coords="881,69,1073,111"/>
+<area shape="rect" id="node2" href="$classdenoptim_1_1ga_1_1_graph_operations.html#aab0fe4afc931833a2656a91b08fb4c0b" title="Replace an edge with two edges with a new subgraph in between." alt="" coords="312,5,547,47"/>
+<area shape="rect" id="node4" href="$classdenoptim_1_1graph_1_1_d_graph.html#ade5b573cc8eac0a26ec18969238fd84a" title="Inserts a given vertex in between two vertices connected by the given edge." alt="" coords="618,69,810,111"/>
+<area shape="rect" id="node6" href="$classdenoptim_1_1graph_1_1_d_graph_test.html#aacf8dedafa2d541b7e0c5468de307ce6" title="Insertion is a replace whose mapped attachment points are the two ends of an edge: both vertices stay..." alt="" coords="595,135,833,176"/>
+<area shape="rect" id="node3" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a7855ceb6d6dbbd008b80534fff908ef4" title="Replace an edge with two edges with a new vertex in between, thus inserting a subgraph between two di..." alt="" coords="5,46,264,73"/>
+<area shape="rect" id="node5" href="$classdenoptim_1_1ga_1_1_graph_operations.html#a1754bd06a527619508b19afb12a202e6" title="Replace an edge with two edges with a new vertex in between, thus inserting a vertex in between two d..." alt="" coords="312,71,547,112"/>
+</map>
