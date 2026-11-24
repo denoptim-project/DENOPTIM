@@ -54,7 +54,7 @@ done
 paramFiles=($(ls t*.params))
 for paramFile in "${paramFiles[@]}"
     do
-    servers=$(grep -iE '^[[:space:]]*GA-REINVENT(DENOVO|GROWTH|LINKERS)SERVER=' "$paramFile" | awk -F'=' '{print $2}' | tr -d '[:space:]')
+    servers=$(grep -iE '^[[:space:]]*GA-REINVENT(DENOVO|GROWTH|LINKERS)SERVER=' "$paramFile" | awk -F'=' '{gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); print $2}')
     if [[ -z "$servers" ]]
     then
         echo " "

@@ -551,5 +551,10 @@ runTest "t33"
 #
 runTest "t34"
 
+#
+# t35: genetic operations with Reinvent
+#
+runTest "t35"
+
 echo "All done!"
 exit 0
