@@ -55,6 +55,11 @@ public class FRParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * File with input for fitness provider
+     */
+    private File inpFile = null;
+
+    /**
      * File with input for the fitness provider.
      */
     public static final ParameterKey<File> INPUT_FILE =
@@ -62,6 +67,11 @@ public class FRParameters extends RunTimeParameters
                     null, (owner, current, value) -> new File(value))
             .mirroredBy((owner, value) ->
                     ((FRParameters) owner).inpFile = value);
+
+    /**
+     * File where the results of the fitness evaluation will be printed
+     */
+    private File outFile = new File("output.sdf");
 
     /**
      * File where the results of the fitness evaluation are printed.
@@ -74,6 +84,12 @@ public class FRParameters extends RunTimeParameters
                     ((FRParameters) owner).outFile = value);
 
     /**
+     * The maximum number of seconds we wait for the fitness provider to return
+     * a result.
+     */
+    private int walltime = 5;
+
+    /**
      * Maximum number of seconds to wait for the fitness provider.
      */
     public static final ParameterKey<Integer> WALL_TIME =
@@ -82,6 +98,11 @@ public class FRParameters extends RunTimeParameters
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
                     ((FRParameters) owner).walltime = value.intValue());
+
+    /**
+     * Flag controlling attempt to add templates to building block libraries
+     */
+    protected boolean addTemplatesToLibraries = false;
 
     /**
      * Attempt to add templates to the building-block libraries.
@@ -98,26 +119,6 @@ public class FRParameters extends RunTimeParameters
     public static final ParameterKey<Integer> VERBOSITY =
             ParameterKey.verbosity(ParametersType.FR_PARAMS);
 
-    /**
-     * File with input for fitness provider
-     */
-    private File inpFile = null;
-    
-    /**
-     * File where the results of the fitness evaluation will be printed
-     */
-    private File outFile = new File("output.sdf");
-    
-    /**
-     * Flag controlling attempt to add templates to building block libraries
-     */
-    protected boolean addTemplatesToLibraries = false;
-    
-    /**
-     * The maximum number of seconds we wait for the fitness provider to return
-     * a result.
-     */
-    private int walltime = 5;
     
 //-----------------------------------------------------------------------------
     
@@ -235,5 +236,4 @@ public class FRParameters extends RunTimeParameters
     }
 
 //----------------------------------------------------------------------------
-
 }

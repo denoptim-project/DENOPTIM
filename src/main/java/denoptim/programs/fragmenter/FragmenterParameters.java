@@ -75,6 +75,12 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).workDir = value);
 
     /**
+     * Pathname to the file containing the structures of the molecules 
+     * to fragment or the fragments to process.
+     */
+    private String structuresFile;
+
+    /**
      * Structures to fragment, or fragments to process.
      */
     public static final ParameterKey<String> STRUCTURES_FILE =
@@ -84,6 +90,13 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).structuresFile = value);
 
     /**
+     * Flag requesting the execution of elemental analysis and comparison 
+     * of the content of the structure file against a given molecular formula.
+     * This task is meant to identify structures with missing atoms.
+     */
+    private boolean doCheckFormula = false;
+
+    /**
      * Compare each structure against a molecular formula. Set as a side
      * effect of {@link #FORMULAE_FILE}.
      */
@@ -91,6 +104,12 @@ public class FragmenterParameters extends RunTimeParameters
             ParameterKey.flag(ParametersType.FRG_PARAMS, "INTERNAL_DOCHECKFORMULA")
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).doCheckFormula = value);
+
+    /**
+     * Pathname to the file containing the formulae of the molecules 
+     * to fragment
+     */
+    private String formulaeFile;
 
     /**
      * File of molecular formulae. Also requests elemental analysis.
@@ -103,6 +122,21 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).formulaeFile = value);
 
     /**
+     * Parser for the pathname to the file containing the formulae of the
+     * molecules to fragment.
+     */
+    private static String parseFormulaeFile(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_CHECK_FORMULA, value);
+    }
+
+    /**
+     * Flag requesting the pre-fragmentation filtering of the structures.
+     */
+    private boolean doPreFilter = false;
+
+    /**
      * Reject structures that match a pre-filter SMARTS. Set as a side
      * effect of {@link #PRE_FILTER_SMARTS}.
      */
@@ -110,6 +144,13 @@ public class FragmenterParameters extends RunTimeParameters
             ParameterKey.flag(ParametersType.FRG_PARAMS, "INTERNAL_DOPREFILTER")
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).doPreFilter = value);
+
+    /**
+     * SMARTS identifying substructures that lead to rejection of a structure
+     * before fragmentation. I.e., structures matching any of these queries will
+     *  not be fragmented.
+     */
+    private Set<String> preFilterSMARTS = new HashSet<String>();
 
     /**
      * SMARTS that reject a structure before fragmentation. Repeated.
@@ -122,6 +163,24 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).preFilterSMARTS = value);
 
     /**
+     * Parser for the SMARTS identifying substructures that lead to
+     * rejection of a structure before fragmentation.
+     */
+    private static Set<String> parsePreFilterSmarts(RunTimeParameters owner,
+            Set<String> current, String value)
+    {
+        owner.set(DO_PRE_FILTER, Boolean.TRUE);
+        Set<String> next = new HashSet<String>(current);
+        next.add(value);
+        return next;
+    }
+
+    /**
+     * Flag requesting the fragmentation of the structures.
+     */
+    private boolean doFragmentation = false;
+
+    /**
      * Run fragmentation. Set when cutting rules or a template are given,
      * and when no other task was requested.
      */
@@ -129,6 +188,11 @@ public class FragmenterParameters extends RunTimeParameters
             ParameterKey.flag(ParametersType.FRG_PARAMS, "INTERNAL_DOFRAGMENTATION")
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).doFragmentation = value);
+
+    /**
+     * Pathname to the file containing the cutting rules.
+     */
+    private String cutRulesFile;
 
     /**
      * File of cutting rules. Also requests fragmentation.
@@ -139,6 +203,20 @@ public class FragmenterParameters extends RunTimeParameters
                     FragmenterParameters::parseCuttingRulesFile)
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).cutRulesFile = value);
+
+    /**
+     * Parser for the pathname to the file containing the cutting rules.
+     */
+    private static String parseCuttingRulesFile(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_FRAGMENTATION, value);
+    }
+
+    /**
+     * Flag requesting to extract fragments from graphs.
+     */
+    private boolean doFragExtractionFromGraphs = false;
 
     /**
      * Extract fragments from graphs. Set as a side effect of
@@ -163,12 +241,34 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).structuresFile = value);
 
     /**
+     * Parser for the graph file to extract fragments from.
+     */
+    private static String parseExtractFromGraphs(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_FRAG_EXTRACTION, value);
+    }
+
+    /**
+     * Flag requesting to add explicit H atoms.
+     */
+    private boolean addExplicitH = false;
+
+    /**
      * Add explicit hydrogen atoms.
      */
     public static final ParameterKey<Boolean> ADD_EXPLICIT_H =
             ParameterKey.flag(ParametersType.FRG_PARAMS, "ADDEXPLICITHYDROGEN")
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).addExplicitH = value);
+
+    /**
+     * Flag requesting to force-accepting the approximation that converts all
+     * unset bond orders to single bond orders. This to signify 'a bond exist'
+     * between atoms for which there is no proper bond order. Still, 
+     * considerations based on evaluating the bond order will be misguided.
+     */
+    private boolean acceptUnsetToSingeBOApprox = false;
 
     /**
      * Accept the conversion of unset bond orders to single bonds.
@@ -180,6 +280,15 @@ public class FragmenterParameters extends RunTimeParameters
                             value);
 
     /**
+     * Flag requesting to do post-fragmentation processing of fragments, i.e.,
+     * application of all filtration and rejection rules that can be applied 
+     * after fragmentation, though starting from an input that is already a
+     * collection of fragments. Essentially, skip fragmentation and filter the 
+     * given fragments
+     */
+    private boolean doFiltering = false;
+
+    /**
      * Filter fragments. Set as a side effect of the rejection and retention
      * keywords.
      */
@@ -187,6 +296,11 @@ public class FragmenterParameters extends RunTimeParameters
             ParameterKey.flag(ParametersType.FRG_PARAMS, "INTERNAL_DOFILTERING")
             .mirroredBy((owner, value) ->
                     ((FragmenterParameters) owner).doFiltering = value);
+
+    /**
+     * Pathname to file with fragments that can be ignored.
+     */
+    private String ignorableFragmentsFile = "";
 
     /**
      * File of fragments that may be rejected. Also requests filtering.
@@ -198,6 +312,21 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).ignorableFragmentsFile = value);
 
     /**
+     * Parser for the pathname to file with fragments that can be ignored.
+     */
+    private static String parseIgnorableFragmentsFile(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_FILTERING, value);
+    }
+
+    /**
+     * Pathname to file with fragments that will be retained, i.e., any 
+     * isomorphic fragment of any of these will be kept, all the rest rejected.
+     */
+    private String targetFragmentsFile = "";
+
+    /**
      * File of fragments that are retained. Also requests filtering.
      */
     public static final ParameterKey<String> TARGET_FRAGMENTS_FILE =
@@ -207,457 +336,16 @@ public class FragmenterParameters extends RunTimeParameters
                     ((FragmenterParameters) owner).targetFragmentsFile = value);
 
     /**
-     * Keep isomorphic families and drop duplicate fragments.
+     * Parser for the pathname to file with fragments that will be
+     * retained, i.e., any isomorphic fragment of any of these will be
+     * kept, all the rest rejected.
      */
-    public static final ParameterKey<Boolean> REMOVE_DUPLICATES =
-            ParameterKey.flag(ParametersType.FRG_PARAMS, "REMOVEDUPLICATES")
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).doManageIsomorphicFamilies =
-                            value);
+    private static String parseTargetFragmentsFile(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_FILTERING, value);
+    }
 
-    /**
-     * How many isomorphic forms of each fragment to keep. A positive value
-     * also requests management of isomorphic families.
-     */
-    public static final ParameterKey<Integer> ISOMORPHIC_SAMPLE_SIZE =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "ISOMORPHICSAMPLESIZE=", Integer.valueOf(1),
-                    FragmenterParameters::parseIsomorphicSampleSize)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).isomorphicSampleSize = value);
-
-    /**
-     * Width of a molecular-weight collection slot.
-     */
-    public static final ParameterKey<Integer> MW_SLOT_SIZE =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "MWSLOTSIZE=",
-                    Integer.valueOf(10), FragmenterParameters::parseMwSlotSize)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).mwSlotSize = value);
-
-    /**
-     * Reject fragments that contain minor isotopes. Also requests filtering.
-     * The field starts enabled.
-     */
-    public static final ParameterKey<Boolean> REJECT_MINOR_ISOTOPES =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "REJECTMINORISOTOPES",
-                    Boolean.TRUE, FragmenterParameters::parseRejectMinorIsotopes)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).doRejectWeirdIsotopes = value);
-
-    /**
-     * Element symbols that reject a fragment. Repeated. Also requests filtering.
-     */
-    public static final ParameterKey<Set<String>> REJECTED_ELEMENTS =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTELEMENT=",
-                    new HashSet<String>(),
-                    FragmenterParameters::parseRejectedElement)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).rejectedElements = value);
-
-    /**
-     * One lower-bound formula criterion. A second occurrence is rejected.
-     */
-    public static final ParameterKey<Map<String,Double>> FORMULA_LESS_THAN =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "REJFORMULALESSTHAN=",
-                    new HashMap<String,Double>(),
-                    FragmenterParameters::parseFormulaLessThan)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).formulaCriteriaLessThan = value);
-
-    /**
-     * Upper-bound formula criteria. Repeated.
-     */
-    public static final ParameterKey<Set<Map<String,Double>>> FORMULA_MORE_THAN =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS,
-                    "REJFORMULAMORETHAN=", new HashSet<Map<String,Double>>(),
-                    FragmenterParameters::parseFormulaMoreThan)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).formulaCriteriaMoreThan = value);
-
-    /**
-     * APClass prefixes that reject a fragment. Repeated.
-     */
-    public static final ParameterKey<Set<String>> REJECTED_AP_CLASSES =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTAPCLASS=",
-                    new HashSet<String>(),
-                    FragmenterParameters::parseRejectedApClass)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).rejectedAPClasses = value);
-
-    /**
-     * Combinations of APClass prefixes that reject a fragment. Repeated.
-     */
-    public static final ParameterKey<Set<String[]>> REJECTED_AP_CLASS_COMBINATIONS =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS,
-                    "REJECTAPCLASSCOMBINATION=", new HashSet<String[]>(),
-                    FragmenterParameters::parseRejectedApClassCombination)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).rejectedAPClassCombinations =
-                            value);
-
-    /**
-     * Maximum heavy-atom count. Also requests filtering.
-     */
-    public static final ParameterKey<Integer> MAX_FRAG_HEAVY_ATOM_COUNT =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "MAXFRAGSIZE=",
-                    Integer.valueOf(-1), FragmenterParameters::parseMaxFragSize)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).maxFragHeavyAtomCount = value);
-
-    /**
-     * Minimum heavy-atom count. Also requests filtering.
-     */
-    public static final ParameterKey<Integer> MIN_FRAG_HEAVY_ATOM_COUNT =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "MINFRAGSIZE=",
-                    Integer.valueOf(-1), FragmenterParameters::parseMinFragSize)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).minFragHeavyAtomCount = value);
-
-    /**
-     * SMARTS that reject a fragment. Repeated.
-     */
-    public static final ParameterKey<Map<String,String>> FRAG_REJECTION_SMARTS =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTSMARTS=",
-                    new HashMap<String,String>(),
-                    FragmenterParameters::parseFilteringSmarts)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).fragRejectionSMARTS = value);
-
-    /**
-     * SMARTS that retain a fragment. Repeated.
-     */
-    public static final ParameterKey<Map<String,String>> FRAG_RETENTION_SMARTS =
-            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "RETAINSMARTS=",
-                    new HashMap<String,String>(),
-                    FragmenterParameters::parseFilteringSmarts)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).fragRetentionSMARTS = value);
-
-    /**
-     * Pick a representative conformer for each isomorphic family.
-     */
-    public static final ParameterKey<Boolean> DO_EXTRACT_REPRESENTATIVE =
-            ParameterKey.flag(ParametersType.FRG_PARAMS,
-                    "INTERNAL_DOEXTRACTREPRESENTATIVECONFORMER")
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).doExtactRepresentativeConformer =
-                            value);
-
-    /**
-     * Cluster isomorphic conformers and keep centroids or the most central
-     * fragment. Also manages isomorphic families and extracts a representative.
-     */
-    public static final ParameterKey<Boolean> CLUSTERIZE_AND_COLLECT =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "CLUSTERIZEANDCOLLECT=", Boolean.TRUE,
-                    FragmenterParameters::parseClusterizeAndCollect)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner)
-                            .useCentroidsAsRepresentativeConformer = value);
-
-    /**
-     * Write conformer clusters to file. Also extracts a representative.
-     */
-    public static final ParameterKey<Boolean> SAVE_CLUSTERS =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "SAVECLUSTERS",
-                    Boolean.FALSE, FragmenterParameters::parseSaveClusters)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).saveClustersOfConformerToFile =
-                            value);
-
-    /**
-     * Size of the unimodal noise population used while clustering.
-     */
-    public static final ParameterKey<Integer> SIZE_UNIMODAL_POP =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "SIZEUNIMODALPOPULATION=", Integer.valueOf(20),
-                    (owner, current, value) -> Integer.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).sizeUnimodalPop = value);
-
-    /**
-     * Maximum noise of the unimodal population used while clustering.
-     */
-    public static final ParameterKey<Double> MAX_NOISE_UNIMODAL_POP =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "MAXNOISEUNIMODALPOPULATION=", Double.valueOf(0.2),
-                    (owner, current, value) -> Double.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).maxNoiseUnimodalPop = value);
-
-    /**
-     * Weight of the standard deviation when clustering conformers.
-     */
-    public static final ParameterKey<Double> FACTOR_FOR_SD_UNIMODAL_POP =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "SDWEIGHTUNIMODALPOPULATION=", Double.valueOf(1.0),
-                    (owner, current, value) -> Double.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).factorForSDOnStatsOfUnimodalPop =
-                            value);
-
-    /**
-     * How to choose the scaffold vertex when the graph has none.
-     */
-    public static final ParameterKey<ScaffoldingPolicy> SCAFFOLDING_POLICY =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "SCAFFOLDINGPOLICY=",
-                    ScaffoldingPolicy.LARGEST_FRAGMENT,
-                    FragmenterParameters::parseScaffoldingPolicy)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).scaffoldingPolicy = value);
-
-    /**
-     * Embed rings in templates when converting molecules to graphs.
-     */
-    public static final ParameterKey<Boolean> EMBED_RINGS_IN_TEMPLATE =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "EMBEDRINGSINTEMPLATES=", Boolean.FALSE,
-                    (owner, current, value) -> Boolean.valueOf(
-                            readYesNoTrueFalse(value)))
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).embedRingsInTemplate = value);
-
-    /**
-     * Contract applied to rings embedded in a template. Empty text keeps
-     * the current value.
-     */
-    public static final ParameterKey<ContractLevel> EMBEDDED_RINGS_CONTRACT =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "RINGEMBEDDINGCONTRACT=", ContractLevel.FREE,
-                    (owner, current, value) -> {
-                        if (value.length() > 0)
-                        {
-                            return ContractLevel.valueOf(value);
-                        }
-                        return current;
-                    })
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).embeddedRingsContract = value);
-
-    /**
-     * File of graphs used as fragmentation templates. Also requests
-     * fragmentation.
-     */
-    public static final ParameterKey<String> FRAGMENTATION_TMPL_FILE =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "FRAGMENTATIONTEMPLATE=", "",
-                    FragmenterParameters::parseFragmentationTemplate)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).fragmentationTmplFile = value);
-
-    /**
-     * Bonds around a topology-critical atom considered while matching a
-     * template.
-     */
-    public static final ParameterKey<Integer> MAX_BUFFER_SHELL_SIZE =
-            ParameterKey.replace(ParametersType.FRG_PARAMS,
-                    "BONDSAROUNDTOPOCRITICATOM=", Integer.valueOf(3),
-                    (owner, current, value) -> Integer.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).maxBufferShellSize = value);
-
-    /**
-     * Number of parallel fragmenter tasks.
-     */
-    public static final ParameterKey<Integer> NUM_PARALLEL_TASKS =
-            ParameterKey.replace(ParametersType.FRG_PARAMS, "PARALLELTASKS=",
-                    Integer.valueOf(1), FragmenterParameters::parseParallelTasks)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).numParallelTasks = value);
-
-    /**
-     * Log verbosity. Also forwarded to {@link RunTimeParameters#setVerbosity(int)}.
-     */
-    public static final ParameterKey<Integer> VERBOSITY =
-            ParameterKey.verbosity(ParametersType.FRG_PARAMS)
-            .mirroredBy((owner, value) ->
-                    ((FragmenterParameters) owner).verbosity = value);
-
-    /**
-     * Pathname to the file containing the structures of the molecules 
-     * to fragment or the fragments to process.
-     */
-    private String structuresFile;
-    
-    /**
-     * Pathname to the file containing the formulae of the molecules 
-     * to fragment
-     */
-    private String formulaeFile;
-    
-    /**
-     * Molecular formula read-in from CSD file. Data
-     * collected by CSD refcode.
-     */
-    private LinkedHashMap<String, String> formulae;
-    
-    /**
-     * Pathname to the file containing the cutting rules.
-     */
-    private String cutRulesFile;
-    
-    /**
-     * List of cutting rules sorted by priority. Contains either the default
-     * cutting rules or the cutting rules specified by the user.
-     */
-    private List<CuttingRule> cuttingRules;
-
-    /**
-     * Unique identifier of cut operation.
-     */
-    private AtomicInteger nextCutId = null;
-
-    /**
-     * Number of parallel tasks to run.
-     */
-    private int numParallelTasks = 1;
-    
-    /**
-     * Flag requesting the execution of elemental analysis and comparison 
-     * of the content of the structure file against a given molecular formula.
-     * This task is meant to identify structures with missing atoms.
-     */
-    private boolean doCheckFormula = false;
-    
-    /**
-     * Flag requesting to force-accepting the approximation that converts all
-     * unset bond orders to single bond orders. This to signify 'a bond exist'
-     * between atoms for which there is no proper bond order. Still, 
-     * considerations based on evaluating the bond order will be misguided.
-     */
-    private boolean acceptUnsetToSingeBOApprox = false;
-    
-    /**
-     * Flag requesting to add explicit H atoms.
-     */
-    private boolean addExplicitH = false;
-    
-    /**
-     * Flag requesting the pre-fragmentation filtering of the structures.
-     */
-    private boolean doPreFilter = false;
-    
-    /**
-     * SMARTS identifying substructures that lead to rejection of a structure
-     * before fragmentation. I.e., structures matching any of these queries will
-     *  not be fragmented.
-     */
-    private Set<String> preFilterSMARTS = new HashSet<String>();
-    
-    /**
-     * Flag requesting the fragmentation of the structures.
-     */
-    private boolean doFragmentation = false;
-    
-    /**
-     * Flag requesting to do post-fragmentation processing of fragments, i.e.,
-     * application of all filtration and rejection rules that can be applied 
-     * after fragmentation, though starting from an input that is already a
-     * collection of fragments. Essentially, skip fragmentation and filter the 
-     * given fragments
-     */
-    private boolean doFiltering = false;
-
-    /**
-     * Flag requesting to extract fragments from graphs.
-     */
-    private boolean doFragExtractionFromGraphs = false;
-    
-    /**
-     * Flag requesting to reject fragments with minor isotopes.
-     */
-    private boolean doRejectWeirdIsotopes = true;
-    
-    /**
-     * Symbols of elements that lead to rejection of a fragment.
-     */
-    private Set<String> rejectedElements = new HashSet<String>();
-    
-    /**
-     * Lower limits of formula-based criteria for fragment rejection. I.e., if 
-     * a fragment has a formula that counts less then what defined here, it is
-     * rejected.
-     */
-    private Map<String,Double> formulaCriteriaLessThan = 
-            new HashMap<String,Double>();
-    
-    /**
-     * Upper limits of formula-based criteria for fragment rejection. I.e., if 
-     * a fragment has a formula that counts more then what defined here, it is
-     * rejected.
-     */
-    private Set<Map<String,Double>> formulaCriteriaMoreThan = 
-            new HashSet<Map<String,Double>>();
-    
-    /**
-     * The initial part of APClasses that lead to rejection of a fragment.
-     */
-    private Set<String> rejectedAPClasses = new HashSet<String>();
-    
-    /**
-     * Combination of strings matching the beginning of APClass names that 
-     * lead to rejection of a fragment.
-     */
-    private Set<String[]> rejectedAPClassCombinations = new HashSet<String[]>();
-    
-    /**
-     * Upper limit for number of non-H atoms in fragments. Negative number is
-     * used to disable checking of the number of atoms.
-     */
-    private int maxFragHeavyAtomCount = -1;
-    
-    /**
-     * Lower limit for number of non-H atoms in fragments. Negative number is
-     * used to disable checking of the number of atoms.
-     */
-    private int minFragHeavyAtomCount = -1;
-    
-    /**
-     * SMARTS leading to rejection of a fragment.
-     */
-    private Map<String, String> fragRejectionSMARTS = new HashMap<String, String>();
-    
-    /**
-     * SMARTS leading to retention of a fragment. All fragments not matching one
-     * of these are rejected.
-     */
-    private Map<String, String> fragRetentionSMARTS = new HashMap<String, String>();
-
-    /**
-     * Flag requesting to add dummy atoms on linearities. This to enable 
-     * 3D-modeling of the system with internal coordinates.
-     */
-    private boolean doAddDuOnLinearity = true;
-
-    /**
-     * Upper limit for an angle before it is treated as "flat" ("linear")
-     * angle, i.e., close enough to 180 DEG.
-     */
-    private double linearAngleLimit = 170.0;
-
-    /**
-     * Pathname to file with fragments that can be ignored.
-     */
-    private String ignorableFragmentsFile = "";
-    
-    /**
-     * List of fragment that can be rejected.
-     */
-    private List<Vertex> ignorableFragments = new ArrayList<Vertex>();
-    
-    /**
-     * Pathname to file with fragments that will be retained, i.e., any 
-     * isomorphic fragment of any of these will be kept, all the rest rejected.
-     */
-    private String targetFragmentsFile = "";
-    
-    /**
-     * List of fragment that will be retained, i.e., any 
-     * isomorphic fragment of any of these will be kept, all the rest rejected.
-     */
-    private List<Vertex> targetFragments = new ArrayList<Vertex>();
-    
     /**
      * <p>Flag signaling the need to manage isomorphic families, i.e., manage
      * duplicate fragments. This is needed if 
@@ -684,9 +372,17 @@ public class FragmenterParameters extends RunTimeParameters
      * </li>
      * </ol>
      */
-    // NB: javadoc reproduced also in the getter method. See below
     private boolean doManageIsomorphicFamilies = false;
-    
+
+    /**
+     * Keep isomorphic families and drop duplicate fragments.
+     */
+    public static final ParameterKey<Boolean> REMOVE_DUPLICATES =
+            ParameterKey.flag(ParametersType.FRG_PARAMS, "REMOVEDUPLICATES")
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).doManageIsomorphicFamilies =
+                            value);
+
     /**
      * Size of the sample of isomorphic fragments to collect. When this number
      * N is larger then one, we will collect the first N isomorphic forms of
@@ -694,16 +390,707 @@ public class FragmenterParameters extends RunTimeParameters
      * duplicates".
      */
     private int isomorphicSampleSize = 1;
+
+    /**
+     * How many isomorphic forms of each fragment to keep. A positive value
+     * also requests management of isomorphic families.
+     */
+    public static final ParameterKey<Integer> ISOMORPHIC_SAMPLE_SIZE =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "ISOMORPHICSAMPLESIZE=", Integer.valueOf(1),
+                    FragmenterParameters::parseIsomorphicSampleSize)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).isomorphicSampleSize = value);
+
+    /**
+     * Parser for the size of the sample of isomorphic fragments to
+     * collect.
+     */
+    private static Integer parseIsomorphicSampleSize(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        Integer parsed = parseReportedInt("ISOMORPHICSAMPLESIZE=", value);
+        if (parsed.intValue() > 0)
+        {
+            owner.set(REMOVE_DUPLICATES, Boolean.TRUE);
+        }
+        return parsed;
+    }
+
+    /**
+     * Molecular weight slot width for collecting fragments.
+     */
+    private int mwSlotSize = 10;
+
+    /**
+     * Width of a molecular-weight collection slot.
+     */
+    public static final ParameterKey<Integer> MW_SLOT_SIZE =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "MWSLOTSIZE=",
+                    Integer.valueOf(10), FragmenterParameters::parseMwSlotSize)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).mwSlotSize = value);
+
+    /**
+     * Parser for the molecular weight slot width for collecting fragments.
+     */
+    private static Integer parseMwSlotSize(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        return parseReportedInt("MWSLOTSIZE=", value);
+    }
+
+    /**
+     * Flag requesting to reject fragments with minor isotopes.
+     */
+    private boolean doRejectWeirdIsotopes = true;
+
+    /**
+     * Reject fragments that contain minor isotopes. Also requests filtering.
+     * The field starts enabled.
+     */
+    public static final ParameterKey<Boolean> REJECT_MINOR_ISOTOPES =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "REJECTMINORISOTOPES",
+                    Boolean.TRUE, FragmenterParameters::parseRejectMinorIsotopes)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).doRejectWeirdIsotopes = value);
+
+    /**
+     * Parser for the flag requesting to reject fragments with minor
+     * isotopes.
+     */
+    private static Boolean parseRejectMinorIsotopes(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        return Boolean.TRUE;
+    }
+
+    /**
+     * Symbols of elements that lead to rejection of a fragment.
+     */
+    private Set<String> rejectedElements = new HashSet<String>();
+
+    /**
+     * Element symbols that reject a fragment. Repeated. Also requests filtering.
+     */
+    public static final ParameterKey<Set<String>> REJECTED_ELEMENTS =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTELEMENT=",
+                    new HashSet<String>(),
+                    FragmenterParameters::parseRejectedElement)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).rejectedElements = value);
+
+    /**
+     * Parser for the symbols of elements that lead to rejection of a
+     * fragment.
+     */
+    private static Set<String> parseRejectedElement(RunTimeParameters owner,
+            Set<String> current, String value)
+    {
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        Set<String> next = new HashSet<String>(current);
+        next.add(value);
+        return next;
+    }
+
+    /**
+     * Lower limits of formula-based criteria for fragment rejection. I.e., if 
+     * a fragment has a formula that counts less then what defined here, it is
+     * rejected.
+     */
+    private Map<String,Double> formulaCriteriaLessThan = 
+            new HashMap<String,Double>();
+
+    /**
+     * One lower-bound formula criterion. A second occurrence is rejected.
+     */
+    public static final ParameterKey<Map<String,Double>> FORMULA_LESS_THAN =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "REJFORMULALESSTHAN=",
+                    new HashMap<String,Double>(),
+                    FragmenterParameters::parseFormulaLessThan)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).formulaCriteriaLessThan = value);
+
+    /**
+     * Parser for the lower limits of formula-based criteria for fragment
+     * rejection.
+     */
+    private static Map<String,Double> parseFormulaLessThan(
+            RunTimeParameters owner, Map<String,Double> current, String value)
+            throws DENOPTIMException
+    {
+        if (current.size() > 0)
+        {
+            throw new DENOPTIMException("Attempt to specify more than one "
+                    + "criterion for rejecting fragments based on a "
+                    + "lower-limit molecular formula. ");
+        }
+        Map<String,Double> parsed;
+        try
+        {
+            parsed = FormulaUtils.parseFormula(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to parse value of "
+                    + "REJFORMULALESSTHAN=: '" + value + "'");
+        }
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        return parsed;
+    }
+
+    /**
+     * Upper limits of formula-based criteria for fragment rejection. I.e., if 
+     * a fragment has a formula that counts more then what defined here, it is
+     * rejected.
+     */
+    private Set<Map<String,Double>> formulaCriteriaMoreThan = 
+            new HashSet<Map<String,Double>>();
+
+    /**
+     * Upper-bound formula criteria. Repeated.
+     */
+    public static final ParameterKey<Set<Map<String,Double>>> FORMULA_MORE_THAN =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS,
+                    "REJFORMULAMORETHAN=", new HashSet<Map<String,Double>>(),
+                    FragmenterParameters::parseFormulaMoreThan)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).formulaCriteriaMoreThan = value);
+
+    /**
+     * Parser for the upper limits of formula-based criteria for fragment
+     * rejection.
+     */
+    private static Set<Map<String,Double>> parseFormulaMoreThan(
+            RunTimeParameters owner, Set<Map<String,Double>> current,
+            String value) throws DENOPTIMException
+    {
+        Map<String,Double> parsed;
+        try
+        {
+            parsed = FormulaUtils.parseFormula(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to parse value of "
+                    + "REJFORMULAMORETHAN=: '" + value + "'");
+        }
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        Set<Map<String,Double>> next = new HashSet<Map<String,Double>>(current);
+        next.add(parsed);
+        return next;
+    }
+
+    /**
+     * The initial part of APClasses that lead to rejection of a fragment.
+     */
+    private Set<String> rejectedAPClasses = new HashSet<String>();
+
+    /**
+     * APClass prefixes that reject a fragment. Repeated.
+     */
+    public static final ParameterKey<Set<String>> REJECTED_AP_CLASSES =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTAPCLASS=",
+                    new HashSet<String>(),
+                    FragmenterParameters::parseRejectedApClass)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).rejectedAPClasses = value);
+
+    /**
+     * Parser for the initial part of APClasses that lead to rejection of a
+     * fragment.
+     */
+    private static Set<String> parseRejectedApClass(RunTimeParameters owner,
+            Set<String> current, String value)
+    {
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        Set<String> next = new HashSet<String>(current);
+        next.add(value);
+        return next;
+    }
+
+    /**
+     * Combination of strings matching the beginning of APClass names that 
+     * lead to rejection of a fragment.
+     */
+    private Set<String[]> rejectedAPClassCombinations = new HashSet<String[]>();
+
+    /**
+     * Combinations of APClass prefixes that reject a fragment. Repeated.
+     */
+    public static final ParameterKey<Set<String[]>> REJECTED_AP_CLASS_COMBINATIONS =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS,
+                    "REJECTAPCLASSCOMBINATION=", new HashSet<String[]>(),
+                    FragmenterParameters::parseRejectedApClassCombination)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).rejectedAPClassCombinations =
+                            value);
+
+    /**
+     * Parser for the combination of strings matching the beginning of
+     * APClass names that lead to rejection of a fragment.
+     */
+    private static Set<String[]> parseRejectedApClassCombination(
+            RunTimeParameters owner, Set<String[]> current, String value)
+    {
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        Set<String[]> next = new HashSet<String[]>(current);
+        next.add(value.split("\\s+"));
+        return next;
+    }
+
+    /**
+     * Upper limit for number of non-H atoms in fragments. Negative number is
+     * used to disable checking of the number of atoms.
+     */
+    private int maxFragHeavyAtomCount = -1;
+
+    /**
+     * Maximum heavy-atom count. Also requests filtering.
+     */
+    public static final ParameterKey<Integer> MAX_FRAG_HEAVY_ATOM_COUNT =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "MAXFRAGSIZE=",
+                    Integer.valueOf(-1), FragmenterParameters::parseMaxFragSize)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).maxFragHeavyAtomCount = value);
+
+    /**
+     * Parser for the upper limit for number of non-H atoms in fragments.
+     */
+    private static Integer parseMaxFragSize(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        Integer parsed = parseReportedInt("MAXFRAGSIZE=", value);
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        return parsed;
+    }
+
+    /**
+     * Lower limit for number of non-H atoms in fragments. Negative number is
+     * used to disable checking of the number of atoms.
+     */
+    private int minFragHeavyAtomCount = -1;
+
+    /**
+     * Minimum heavy-atom count. Also requests filtering.
+     */
+    public static final ParameterKey<Integer> MIN_FRAG_HEAVY_ATOM_COUNT =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "MINFRAGSIZE=",
+                    Integer.valueOf(-1), FragmenterParameters::parseMinFragSize)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).minFragHeavyAtomCount = value);
+
+    /**
+     * Parser for the lower limit for number of non-H atoms in fragments.
+     */
+    private static Integer parseMinFragSize(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        Integer parsed = parseReportedInt("MINFRAGSIZE=", value);
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        return parsed;
+    }
+
+    /**
+     * SMARTS leading to rejection of a fragment.
+     */
+    private Map<String, String> fragRejectionSMARTS = new HashMap<String, String>();
+
+    /**
+     * SMARTS that reject a fragment. Repeated.
+     */
+    public static final ParameterKey<Map<String,String>> FRAG_REJECTION_SMARTS =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "REJECTSMARTS=",
+                    new HashMap<String,String>(),
+                    FragmenterParameters::parseFilteringSmarts)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).fragRejectionSMARTS = value);
+
+    /**
+     * Parser for {@link #FRAG_REJECTION_SMARTS} and {@link
+     * #FRAG_RETENTION_SMARTS}.
+     */
+    private static Map<String,String> parseFilteringSmarts(
+            RunTimeParameters owner, Map<String,String> current, String value)
+    {
+        owner.set(DO_FILTERING, Boolean.TRUE);
+        Map<String,String> next = new HashMap<String,String>(current);
+        next.put(value, value);
+        return next;
+    }
+
+    /**
+     * SMARTS leading to retention of a fragment. All fragments not matching one
+     * of these are rejected.
+     */
+    private Map<String, String> fragRetentionSMARTS = new HashMap<String, String>();
+
+    /**
+     * SMARTS that retain a fragment. Repeated.
+     */
+    public static final ParameterKey<Map<String,String>> FRAG_RETENTION_SMARTS =
+            ParameterKey.accumulate(ParametersType.FRG_PARAMS, "RETAINSMARTS=",
+                    new HashMap<String,String>(),
+                    FragmenterParameters::parseFilteringSmarts)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).fragRetentionSMARTS = value);
+
+    /**
+     * Flag signaling the request to analyze each isomorphic family to extract
+     * the most representative fragment and make it be the champion of that
+     * family.
+     */
+    private boolean doExtactRepresentativeConformer = false;
+
+    /**
+     * Pick a representative conformer for each isomorphic family.
+     */
+    public static final ParameterKey<Boolean> DO_EXTRACT_REPRESENTATIVE =
+            ParameterKey.flag(ParametersType.FRG_PARAMS,
+                    "INTERNAL_DOEXTRACTREPRESENTATIVECONFORMER")
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).doExtactRepresentativeConformer =
+                            value);
+
+    /**
+     * Flag requesting to same cluster centroids rather than the actual fragments
+     * that are closest to the centroids.
+     */
+    private boolean useCentroidsAsRepresentativeConformer = true;
+
+    /**
+     * Cluster isomorphic conformers and keep centroids or the most central
+     * fragment. Also manages isomorphic families and extracts a representative.
+     */
+    public static final ParameterKey<Boolean> CLUSTERIZE_AND_COLLECT =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "CLUSTERIZEANDCOLLECT=", Boolean.TRUE,
+                    FragmenterParameters::parseClusterizeAndCollect)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner)
+                            .useCentroidsAsRepresentativeConformer = value);
+
+    /**
+     * Parser for the flag requesting to same cluster centroids rather than
+     * the actual fragments that are closest to the centroids.
+     */
+    private static Boolean parseClusterizeAndCollect(RunTimeParameters owner,
+            Boolean current, String value) throws DENOPTIMException
+    {
+        owner.set(REMOVE_DUPLICATES, Boolean.TRUE);
+        owner.set(DO_EXTRACT_REPRESENTATIVE, Boolean.TRUE);
+        switch (value.trim().toUpperCase())
+        {
+            case "CENTROIDS":
+                return Boolean.TRUE;
+            case "MOSTCENTRAL":
+                return Boolean.FALSE;
+            default:
+                throw new DENOPTIMException("Unable to parse value of "
+                        + "CLUSTERIZEANDCOLLECT=: '" + value + "'");
+        }
+    }
+
+    /**
+     * Flag requesting to print clusters of fragments to file
+     */
+    private boolean saveClustersOfConformerToFile = false;
+
+    /**
+     * Write conformer clusters to file. Also extracts a representative.
+     */
+    public static final ParameterKey<Boolean> SAVE_CLUSTERS =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "SAVECLUSTERS",
+                    Boolean.FALSE, FragmenterParameters::parseSaveClusters)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).saveClustersOfConformerToFile =
+                            value);
+
+    /**
+     * Parser for the flag requesting to print clusters of fragments to
+     * file.
+     */
+    private static Boolean parseSaveClusters(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        owner.set(DO_EXTRACT_REPRESENTATIVE, Boolean.TRUE);
+        return Boolean.TRUE;
+    }
+
+    /**
+     * Size of on-the-fly generated, normally distributed noise-distorted 
+     * population of geometries used to determine properties of unimodal 
+     * population of distorted points around an N-dimensional point. Used
+     * by {@link FragmentClusterer}.
+     */
+    private int sizeUnimodalPop = 20;
+
+    /**
+     * Size of the unimodal noise population used while clustering.
+     */
+    public static final ParameterKey<Integer> SIZE_UNIMODAL_POP =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "SIZEUNIMODALPOPULATION=", Integer.valueOf(20),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).sizeUnimodalPop = value);
+
+    /**
+     * Maximum amount of absolute noise used to generate normally distributed 
+     * noise-distorted population of points around an N-dimensional point.
+     * Used by {@link FragmentClusterer}.
+     */
+    private double maxNoiseUnimodalPop = 0.2;
+
+    /**
+     * Maximum noise of the unimodal population used while clustering.
+     */
+    public static final ParameterKey<Double> MAX_NOISE_UNIMODAL_POP =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "MAXNOISEUNIMODALPOPULATION=", Double.valueOf(0.2),
+                    (owner, current, value) -> Double.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).maxNoiseUnimodalPop = value);
+
+    /**
+     * Factor used to multiply the standard deviation when adding it to the mean
+     * of the RMSD for a unimodal
+     * population of distorted of points around an N-dimensional point, thus 
+     * defining a threshold for deciding whether a query point belong to that
+     * population or not.
+     * Used by {@link FragmentClusterer}.
+     */
+    private double factorForSDOnStatsOfUnimodalPop = 1.0;
+
+    /**
+     * Weight of the standard deviation when clustering conformers.
+     */
+    public static final ParameterKey<Double> FACTOR_FOR_SD_UNIMODAL_POP =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "SDWEIGHTUNIMODALPOPULATION=", Double.valueOf(1.0),
+                    (owner, current, value) -> Double.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).factorForSDOnStatsOfUnimodalPop =
+                            value);
+
+    /**
+     * The policy for defining the scaffold vertex in a graph that does 
+     * not have such a {@link BBType}.
+     */
+    private ScaffoldingPolicy scaffoldingPolicy = 
+            ScaffoldingPolicy.LARGEST_FRAGMENT;
+
+    /**
+     * How to choose the scaffold vertex when the graph has none.
+     */
+    public static final ParameterKey<ScaffoldingPolicy> SCAFFOLDING_POLICY =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "SCAFFOLDINGPOLICY=",
+                    ScaffoldingPolicy.LARGEST_FRAGMENT,
+                    FragmenterParameters::parseScaffoldingPolicy)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).scaffoldingPolicy = value);
+
+    /**
+     * Parser for the policy for defining the scaffold vertex in a graph
+     * that does not have such a {@link BBType}.
+     */
+    private static ScaffoldingPolicy parseScaffoldingPolicy(
+            RunTimeParameters owner, ScaffoldingPolicy current, String value)
+            throws DENOPTIMException
+    {
+        String[] words = value.split("\\s+");
+        try
+        {
+            ScaffoldingPolicy policy = ScaffoldingPolicy.valueOf(
+                    words[0].toUpperCase());
+            if (ScaffoldingPolicy.ELEMENT.equals(policy))
+            {
+                if (words.length < 2)
+                {
+                    throw new DENOPTIMException("Expected elemental "
+                            + "symbol after '"
+                            + ScaffoldingPolicy.ELEMENT + "', but none "
+                            + "found");
+                }
+                policy.label = words[1];
+            }
+            return policy;
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to parse value of "
+                    + "SCAFFOLDINGPOLICY=: '" + value + "'", t);
+        }
+    }
+
+    /**
+     * Flag that enables the embedding of rings in templates upon conversion of
+     * molecules into {@link DGraph}.
+     */
+    protected boolean embedRingsInTemplate = false;
+
+    /**
+     * Embed rings in templates when converting molecules to graphs.
+     */
+    public static final ParameterKey<Boolean> EMBED_RINGS_IN_TEMPLATE =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "EMBEDRINGSINTEMPLATES=", Boolean.FALSE,
+                    (owner, current, value) -> Boolean.valueOf(
+                            readYesNoTrueFalse(value)))
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).embedRingsInTemplate = value);
+
+    /**
+     * Type of constrain defined for any template generated upon conversion of 
+     * molecules into {@link DGraph}.
+     */
+    protected ContractLevel embeddedRingsContract = ContractLevel.FREE;
+
+    /**
+     * Contract applied to rings embedded in a template. Empty text keeps
+     * the current value.
+     */
+    public static final ParameterKey<ContractLevel> EMBEDDED_RINGS_CONTRACT =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "RINGEMBEDDINGCONTRACT=", ContractLevel.FREE,
+                    (owner, current, value) -> {
+                        if (value.length() > 0)
+                        {
+                            return ContractLevel.valueOf(value);
+                        }
+                        return current;
+                    })
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).embeddedRingsContract = value);
+
+    /**
+     * Pathname to file containing a graph to be used as template for fragmentation.
+     * If not set, no template will be used.
+     */
+    private String fragmentationTmplFile = "";
+
+    /**
+     * File of graphs used as fragmentation templates. Also requests
+     * fragmentation.
+     */
+    public static final ParameterKey<String> FRAGMENTATION_TMPL_FILE =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "FRAGMENTATIONTEMPLATE=", "",
+                    FragmenterParameters::parseFragmentationTemplate)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).fragmentationTmplFile = value);
+
+    /**
+     * Parser for the pathname to file containing a graph to be used as
+     * template for fragmentation.
+     */
+    private static String parseFragmentationTemplate(RunTimeParameters owner,
+            String current, String value)
+    {
+        return storeTextAndEnable(owner, DO_FRAGMENTATION, value);
+    }
+
+    /**
+     * Maximum number of buffer shells to consider for fragmentation.
+     */
+    private int maxBufferShellSize = 3;
+
+    /**
+     * Bonds around a topology-critical atom considered while matching a
+     * template.
+     */
+    public static final ParameterKey<Integer> MAX_BUFFER_SHELL_SIZE =
+            ParameterKey.replace(ParametersType.FRG_PARAMS,
+                    "BONDSAROUNDTOPOCRITICATOM=", Integer.valueOf(3),
+                    (owner, current, value) -> Integer.valueOf(value))
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).maxBufferShellSize = value);
+
+    /**
+     * Number of parallel tasks to run.
+     */
+    private int numParallelTasks = 1;
+
+    /**
+     * Number of parallel fragmenter tasks.
+     */
+    public static final ParameterKey<Integer> NUM_PARALLEL_TASKS =
+            ParameterKey.replace(ParametersType.FRG_PARAMS, "PARALLELTASKS=",
+                    Integer.valueOf(1), FragmenterParameters::parseParallelTasks)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).numParallelTasks = value);
+
+    /**
+     * Parser for the number of parallel tasks to run.
+     */
+    private static Integer parseParallelTasks(RunTimeParameters owner,
+            Integer current, String value) throws DENOPTIMException
+    {
+        try
+        {
+            return Integer.valueOf(value);
+        }
+        catch (Throwable t)
+        {
+            throw new DENOPTIMException("Unable to understand value "
+                    + "PARALLELTASKS='" + value + "'");
+        }
+    }
+
+    /**
+     * Log verbosity. Also forwarded to {@link RunTimeParameters#setVerbosity(int)}.
+     */
+    public static final ParameterKey<Integer> VERBOSITY =
+            ParameterKey.verbosity(ParametersType.FRG_PARAMS)
+            .mirroredBy((owner, value) ->
+                    ((FragmenterParameters) owner).verbosity = value);
+
+    
+    /**
+     * Molecular formula read-in from CSD file. Data
+     * collected by CSD refcode.
+     */
+    private LinkedHashMap<String, String> formulae;
+    
+    /**
+     * List of cutting rules sorted by priority. Contains either the default
+     * cutting rules or the cutting rules specified by the user.
+     */
+    private List<CuttingRule> cuttingRules;
+
+    /**
+     * Unique identifier of cut operation.
+     */
+    private AtomicInteger nextCutId = null;
+
+    /**
+     * Flag requesting to add dummy atoms on linearities. This to enable 
+     * 3D-modeling of the system with internal coordinates.
+     */
+    private boolean doAddDuOnLinearity = true;
+
+    /**
+     * Upper limit for an angle before it is treated as "flat" ("linear")
+     * angle, i.e., close enough to 180 DEG.
+     */
+    private double linearAngleLimit = 170.0;
+    
+    /**
+     * List of fragment that can be rejected.
+     */
+    private List<Vertex> ignorableFragments = new ArrayList<Vertex>();
+    
+    /**
+     * List of fragment that will be retained, i.e., any 
+     * isomorphic fragment of any of these will be kept, all the rest rejected.
+     */
+    private List<Vertex> targetFragments = new ArrayList<Vertex>();
     
     /**
      * Maximum isomorphic sample size
      */
     public static final int MAXISOMORPHICSAMPLESIZE = 50;
-    
-    /**
-     * Molecular weight slot width for collecting fragments.
-     */
-    private int mwSlotSize = 10;
     
     /**
      * Mapping of the molecular weight slot identifier to the file collecting
@@ -740,49 +1127,6 @@ public class FragmenterParameters extends RunTimeParameters
     public final Object MANAGEMWSLOTSSLOCK = new Object();
     
     /**
-     * Flag signaling the request to analyze each isomorphic family to extract
-     * the most representative fragment and make it be the champion of that
-     * family.
-     */
-    private boolean doExtactRepresentativeConformer = false;
-    
-    /**
-     * Size of on-the-fly generated, normally distributed noise-distorted 
-     * population of geometries used to determine properties of unimodal 
-     * population of distorted points around an N-dimensional point. Used
-     * by {@link FragmentClusterer}.
-     */
-    private int sizeUnimodalPop = 20;
-    
-    /**
-     * Maximum amount of absolute noise used to generate normally distributed 
-     * noise-distorted population of points around an N-dimensional point.
-     * Used by {@link FragmentClusterer}.
-     */
-    private double maxNoiseUnimodalPop = 0.2;
-    
-    /**
-     * Factor used to multiply the standard deviation when adding it to the mean
-     * of the RMSD for a unimodal
-     * population of distorted of points around an N-dimensional point, thus 
-     * defining a threshold for deciding whether a query point belong to that
-     * population or not.
-     * Used by {@link FragmentClusterer}.
-     */
-    private double factorForSDOnStatsOfUnimodalPop = 1.0;
-    
-    /**
-     * Flag requesting to same cluster centroids rather than the actual fragments
-     * that are closest to the centroids.
-     */
-    private boolean useCentroidsAsRepresentativeConformer = true;
-    
-    /**
-     * Flag requesting to print clusters of fragments to file
-     */
-    private boolean saveClustersOfConformerToFile = false;
-    
-    /**
      * Flag requesting to run fragment clusterer in stand-alone fashion
      */
     private boolean isStandaloneFragmentClustering = false;
@@ -793,40 +1137,10 @@ public class FragmenterParameters extends RunTimeParameters
     private boolean workingIn3D = true;
 
     /**
-     * The policy for defining the scaffold vertex in a graph that does 
-     * not have such a {@link BBType}.
-     */
-    private ScaffoldingPolicy scaffoldingPolicy = 
-            ScaffoldingPolicy.LARGEST_FRAGMENT;
-
-    /**
-     * Flag that enables the embedding of rings in templates upon conversion of
-     * molecules into {@link DGraph}.
-     */
-    protected boolean embedRingsInTemplate = false;
-    
-    /**
-     * Type of constrain defined for any template generated upon conversion of 
-     * molecules into {@link DGraph}.
-     */
-    protected ContractLevel embeddedRingsContract = ContractLevel.FREE;
-
-    /**
-     * Pathname to file containing a graph to be used as template for fragmentation.
-     * If not set, no template will be used.
-     */
-    private String fragmentationTmplFile = "";
-
-    /**
      * List of graphs to be used as templates for fragmentation. If not set,
      * no template will be used.
      */
     private List<DGraph> fragmentationTmpls = new ArrayList<DGraph>();
-
-    /**
-     * Maximum number of buffer shells to consider for fragmentation.
-     */
-    private int maxBufferShellSize = 3;
     
 //------------------------------------------------------------------------------
     
@@ -1568,106 +1882,6 @@ public class FragmenterParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
-    private static String parseFormulaeFile(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_CHECK_FORMULA, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseCuttingRulesFile(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_FRAGMENTATION, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseExtractFromGraphs(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_FRAG_EXTRACTION, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseIgnorableFragmentsFile(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_FILTERING, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseTargetFragmentsFile(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_FILTERING, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseFragmentationTemplate(RunTimeParameters owner,
-            String current, String value)
-    {
-        return storeTextAndEnable(owner, DO_FRAGMENTATION, value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Set<String> parsePreFilterSmarts(RunTimeParameters owner,
-            Set<String> current, String value)
-    {
-        owner.set(DO_PRE_FILTER, Boolean.TRUE);
-        Set<String> next = new HashSet<String>(current);
-        next.add(value);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Integer parseIsomorphicSampleSize(RunTimeParameters owner,
-            Integer current, String value) throws DENOPTIMException
-    {
-        Integer parsed = parseReportedInt("ISOMORPHICSAMPLESIZE=", value);
-        if (parsed.intValue() > 0)
-        {
-            owner.set(REMOVE_DUPLICATES, Boolean.TRUE);
-        }
-        return parsed;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Integer parseMwSlotSize(RunTimeParameters owner,
-            Integer current, String value) throws DENOPTIMException
-    {
-        return parseReportedInt("MWSLOTSIZE=", value);
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Integer parseMaxFragSize(RunTimeParameters owner,
-            Integer current, String value) throws DENOPTIMException
-    {
-        Integer parsed = parseReportedInt("MAXFRAGSIZE=", value);
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        return parsed;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Integer parseMinFragSize(RunTimeParameters owner,
-            Integer current, String value) throws DENOPTIMException
-    {
-        Integer parsed = parseReportedInt("MINFRAGSIZE=", value);
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        return parsed;
-    }
-
-//------------------------------------------------------------------------------
-
     private static Integer parseReportedInt(String keyword, String value)
             throws DENOPTIMException
     {
@@ -1679,182 +1893,6 @@ public class FragmenterParameters extends RunTimeParameters
         {
             throw new DENOPTIMException("Unable to parse value of " + keyword
                     + ": '" + value + "'");
-        }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Integer parseParallelTasks(RunTimeParameters owner,
-            Integer current, String value) throws DENOPTIMException
-    {
-        try
-        {
-            return Integer.valueOf(value);
-        }
-        catch (Throwable t)
-        {
-            throw new DENOPTIMException("Unable to understand value "
-                    + "PARALLELTASKS='" + value + "'");
-        }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Boolean parseRejectMinorIsotopes(RunTimeParameters owner,
-            Boolean current, String value)
-    {
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        return Boolean.TRUE;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Set<String> parseRejectedElement(RunTimeParameters owner,
-            Set<String> current, String value)
-    {
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        Set<String> next = new HashSet<String>(current);
-        next.add(value);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Map<String,Double> parseFormulaLessThan(
-            RunTimeParameters owner, Map<String,Double> current, String value)
-            throws DENOPTIMException
-    {
-        if (current.size() > 0)
-        {
-            throw new DENOPTIMException("Attempt to specify more than one "
-                    + "criterion for rejecting fragments based on a "
-                    + "lower-limit molecular formula. ");
-        }
-        Map<String,Double> parsed;
-        try
-        {
-            parsed = FormulaUtils.parseFormula(value);
-        }
-        catch (Throwable t)
-        {
-            throw new DENOPTIMException("Unable to parse value of "
-                    + "REJFORMULALESSTHAN=: '" + value + "'");
-        }
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        return parsed;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Set<Map<String,Double>> parseFormulaMoreThan(
-            RunTimeParameters owner, Set<Map<String,Double>> current,
-            String value) throws DENOPTIMException
-    {
-        Map<String,Double> parsed;
-        try
-        {
-            parsed = FormulaUtils.parseFormula(value);
-        }
-        catch (Throwable t)
-        {
-            throw new DENOPTIMException("Unable to parse value of "
-                    + "REJFORMULAMORETHAN=: '" + value + "'");
-        }
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        Set<Map<String,Double>> next = new HashSet<Map<String,Double>>(current);
-        next.add(parsed);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Set<String> parseRejectedApClass(RunTimeParameters owner,
-            Set<String> current, String value)
-    {
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        Set<String> next = new HashSet<String>(current);
-        next.add(value);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Set<String[]> parseRejectedApClassCombination(
-            RunTimeParameters owner, Set<String[]> current, String value)
-    {
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        Set<String[]> next = new HashSet<String[]>(current);
-        next.add(value.split("\\s+"));
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Map<String,String> parseFilteringSmarts(
-            RunTimeParameters owner, Map<String,String> current, String value)
-    {
-        owner.set(DO_FILTERING, Boolean.TRUE);
-        Map<String,String> next = new HashMap<String,String>(current);
-        next.put(value, value);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Boolean parseClusterizeAndCollect(RunTimeParameters owner,
-            Boolean current, String value) throws DENOPTIMException
-    {
-        owner.set(REMOVE_DUPLICATES, Boolean.TRUE);
-        owner.set(DO_EXTRACT_REPRESENTATIVE, Boolean.TRUE);
-        switch (value.trim().toUpperCase())
-        {
-            case "CENTROIDS":
-                return Boolean.TRUE;
-            case "MOSTCENTRAL":
-                return Boolean.FALSE;
-            default:
-                throw new DENOPTIMException("Unable to parse value of "
-                        + "CLUSTERIZEANDCOLLECT=: '" + value + "'");
-        }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Boolean parseSaveClusters(RunTimeParameters owner,
-            Boolean current, String value)
-    {
-        owner.set(DO_EXTRACT_REPRESENTATIVE, Boolean.TRUE);
-        return Boolean.TRUE;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static ScaffoldingPolicy parseScaffoldingPolicy(
-            RunTimeParameters owner, ScaffoldingPolicy current, String value)
-            throws DENOPTIMException
-    {
-        String[] words = value.split("\\s+");
-        try
-        {
-            ScaffoldingPolicy policy = ScaffoldingPolicy.valueOf(
-                    words[0].toUpperCase());
-            if (ScaffoldingPolicy.ELEMENT.equals(policy))
-            {
-                if (words.length < 2)
-                {
-                    throw new DENOPTIMException("Expected elemental "
-                            + "symbol after '"
-                            + ScaffoldingPolicy.ELEMENT + "', but none "
-                            + "found");
-                }
-                policy.label = words[1];
-            }
-            return policy;
-        }
-        catch (Throwable t)
-        {
-            throw new DENOPTIMException("Unable to parse value of "
-                    + "SCAFFOLDINGPOLICY=: '" + value + "'", t);
         }
     }
 
@@ -2245,5 +2283,4 @@ public class FragmenterParameters extends RunTimeParameters
     }
     
 //------------------------------------------------------------------------------    
-
 }

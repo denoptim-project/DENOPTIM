@@ -142,6 +142,61 @@ public class FragmentSpaceParameters extends RunTimeParameters
                     FragmentSpaceParameters::parseSymmetryConstraint);
 
     /**
+     * Parser for the AP-class probabilities that constrain constitutional
+     * symmetry.
+     */
+    private static Map<APClass, Double> parseSymmetryConstraint(
+            RunTimeParameters owner, Map<APClass, Double> current, String value)
+            throws DENOPTIMException
+    {
+        owner.set(USE_SYMMETRY_CONSTRAINTS, Boolean.TRUE);
+        String msg = "";
+        try
+        {
+            if (value != null && value.length() > 0)
+            {
+                String[] words = value.trim().split("\\s+");
+                if (words.length != 2)
+                {
+                    msg = "Keyword CONSTRAINSYMMETRY= requires two arguments: "
+                          + "[APClass (String)] [probability (Double)].";
+                    throw new DENOPTIMException(msg);
+                }
+                APClass apClass = APClass.make(words[0]);
+                double prob = 0.0;
+                try
+                {
+                    prob = Double.parseDouble(words[1]);
+                }
+                catch (Throwable t2)
+                {
+                    msg = "Unable to convert '" + words[1] + "' into a "
+                          + "double.";
+                    throw new DENOPTIMException(msg);
+                }
+                Map<APClass, Double> updated = new HashMap<APClass, Double>();
+                if (current != null)
+                {
+                    updated.putAll(current);
+                }
+                updated.put(apClass, Double.valueOf(prob));
+                return updated;
+            }
+            msg = "Keyword 'CONSTRAINSYMMETRY=' requires two arguments: "
+                    + "[APClass (String)] [probability (Double)].";
+            throw new DENOPTIMException(msg);
+        }
+        catch (Throwable t)
+        {
+            if (msg.equals(""))
+            {
+                msg = "Unable to understand value '" + value + "'";
+            }
+            throw new DENOPTIMException(msg);
+        }
+    }
+
+    /**
      * Verbosity of logs produced while handling this fragment space.
      */
     public static final ParameterKey<Integer> VERBOSITY =
@@ -491,59 +546,6 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
-    private static Map<APClass, Double> parseSymmetryConstraint(
-            RunTimeParameters owner, Map<APClass, Double> current, String value)
-            throws DENOPTIMException
-    {
-        owner.set(USE_SYMMETRY_CONSTRAINTS, Boolean.TRUE);
-        String msg = "";
-        try
-        {
-            if (value != null && value.length() > 0)
-            {
-                String[] words = value.trim().split("\\s+");
-                if (words.length != 2)
-                {
-                    msg = "Keyword CONSTRAINSYMMETRY= requires two arguments: "
-                          + "[APClass (String)] [probability (Double)].";
-                    throw new DENOPTIMException(msg);
-                }
-                APClass apClass = APClass.make(words[0]);
-                double prob = 0.0;
-                try
-                {
-                    prob = Double.parseDouble(words[1]);
-                }
-                catch (Throwable t2)
-                {
-                    msg = "Unable to convert '" + words[1] + "' into a "
-                          + "double.";
-                    throw new DENOPTIMException(msg);
-                }
-                Map<APClass, Double> updated = new HashMap<APClass, Double>();
-                if (current != null)
-                {
-                    updated.putAll(current);
-                }
-                updated.put(apClass, Double.valueOf(prob));
-                return updated;
-            }
-            msg = "Keyword 'CONSTRAINSYMMETRY=' requires two arguments: "
-                    + "[APClass (String)] [probability (Double)].";
-            throw new DENOPTIMException(msg);
-        }
-        catch (Throwable t)
-        {
-            if (msg.equals(""))
-            {
-                msg = "Unable to understand value '" + value + "'";
-            }
-            throw new DENOPTIMException(msg);
-        }
-    }
-
-//------------------------------------------------------------------------------
-
     @Override
     protected void copyOwnValues(RunTimeParameters source)
     {
@@ -552,5 +554,4 @@ public class FragmentSpaceParameters extends RunTimeParameters
     }
 
 //------------------------------------------------------------------------------
-
 }

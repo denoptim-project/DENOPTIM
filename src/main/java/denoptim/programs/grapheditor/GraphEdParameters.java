@@ -57,6 +57,11 @@ public class GraphEdParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * File with input graphs
+     */
+    private String inGraphsFile = null;
+
+    /**
      * File with input graphs.
      */
     public static final ParameterKey<String> INPUT_GRAPHS_FILE =
@@ -64,6 +69,11 @@ public class GraphEdParameters extends RunTimeParameters
                     "INPUTGRAPHS=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphEdParameters) owner).inGraphsFile = value);
+
+    /**
+     * Input graphs
+     */
+    private List<DGraph> inGraphs = new ArrayList<DGraph>();
 
     /**
      * Graphs loaded from {@link #INPUT_GRAPHS_FILE}.
@@ -76,6 +86,11 @@ public class GraphEdParameters extends RunTimeParameters
                     ((GraphEdParameters) owner).inGraphs = value);
 
     /**
+     * Flag controlling strategy with respect to symmetry
+     */
+    private boolean symmetry = false;
+
+    /**
      * Keep constitutional symmetry when the value is YES or Y.
      */
     public static final ParameterKey<Boolean> ENFORCE_SYMMETRY =
@@ -85,6 +100,25 @@ public class GraphEdParameters extends RunTimeParameters
                     ((GraphEdParameters) owner).symmetry = value.booleanValue());
 
     /**
+     * Parser for the flag controlling strategy with respect to symmetry.
+     */
+    private static Boolean parseEnforceSymmetry(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        if (value.toUpperCase().equals("YES")
+                || value.toUpperCase().equals("Y"))
+        {
+            return Boolean.TRUE;
+        }
+        return current;
+    }
+
+    /**
+     * File with list of edit tasks
+     */
+    private String graphEditsFile = null;
+
+    /**
      * File with the list of edit tasks.
      */
     public static final ParameterKey<String> GRAPH_EDITS_FILE =
@@ -92,6 +126,11 @@ public class GraphEdParameters extends RunTimeParameters
                     "GRAPHSEDITSFILE=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphEdParameters) owner).graphEditsFile = value);
+
+    /**
+     * Graph's editing tasks
+     */
+    private List<GraphEdit> graphEdits;
 
     /**
      * Editing tasks loaded from {@link #GRAPH_EDITS_FILE}.
@@ -104,6 +143,11 @@ public class GraphEdParameters extends RunTimeParameters
                     ((GraphEdParameters) owner).graphEdits = value);
 
     /**
+     * File with output graphs
+     */
+    private String outGraphsFile = null;
+
+    /**
      * File with output graphs.
      */
     public static final ParameterKey<String> OUTPUT_GRAPHS =
@@ -111,6 +155,8 @@ public class GraphEdParameters extends RunTimeParameters
                     "OUTPUTGRAPHS=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphEdParameters) owner).outGraphsFile = value);
+
+    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF;
 
     /**
      * Format of {@link #OUTPUT_GRAPHS}.
@@ -121,6 +167,23 @@ public class GraphEdParameters extends RunTimeParameters
                     GraphEdParameters::parseOutputFormat)
             .mirroredBy((owner, value) ->
                     ((GraphEdParameters) owner).outGraphsFormat = value);
+
+    /**
+     * Parser for the format of {@link #OUTPUT_GRAPHS}.
+     */
+    private static FileFormat parseOutputFormat(RunTimeParameters owner,
+            FileFormat current, String value)
+    {
+        switch (value.toUpperCase())
+        {
+            case "SDF":
+                return FileFormat.GRAPHSDF;
+            case "JSON":
+                return FileFormat.GRAPHJSON;
+            default:
+                return FileFormat.valueOf(value.toUpperCase());
+        }
+    }
 
     /**
      * Log file.
@@ -140,40 +203,9 @@ public class GraphEdParameters extends RunTimeParameters
             ParameterKey.verbosity(ParametersType.GE_PARAMS);
 
     /**
-     * File with input graphs
-     */
-    private String inGraphsFile = null;
-
-    /**
-     * Input graphs
-     */
-    private List<DGraph> inGraphs = new ArrayList<DGraph>();
-
-    /**
      * Input molecular objects
      */
     private List<IAtomContainer> inMols;
-
-    /**
-     * File with list of edit tasks
-     */
-    private String graphEditsFile = null;
-
-    /**
-     * Graph's editing tasks
-     */
-    private List<GraphEdit> graphEdits;
-
-    /**
-     * File with output graphs
-     */
-    private String outGraphsFile = null;
-    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF;
-
-    /**
-     * Flag controlling strategy with respect to symmetry
-     */
-    private boolean symmetry = false;
 
 //-----------------------------------------------------------------------------
     
@@ -244,35 +276,6 @@ public class GraphEdParameters extends RunTimeParameters
             throw new DENOPTIMException("Keyword " + key
                     + " is not a known GraphEditor-"
                     + "related keyword. Check input files.");
-        }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Boolean parseEnforceSymmetry(RunTimeParameters owner,
-            Boolean current, String value)
-    {
-        if (value.toUpperCase().equals("YES")
-                || value.toUpperCase().equals("Y"))
-        {
-            return Boolean.TRUE;
-        }
-        return current;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static FileFormat parseOutputFormat(RunTimeParameters owner,
-            FileFormat current, String value)
-    {
-        switch (value.toUpperCase())
-        {
-            case "SDF":
-                return FileFormat.GRAPHSDF;
-            case "JSON":
-                return FileFormat.GRAPHJSON;
-            default:
-                return FileFormat.valueOf(value.toUpperCase());
         }
     }
 
@@ -383,5 +386,4 @@ public class GraphEdParameters extends RunTimeParameters
     }
     
 //-----------------------------------------------------------------------------
-
 }

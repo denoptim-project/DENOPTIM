@@ -19,7 +19,6 @@
 
 package denoptim.programs.denovo;
 
-import java.lang.reflect.Field;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -32,6 +31,7 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.graph.rings.RingClosureParameters;
 import denoptim.logging.Monitor;
+import denoptim.molecularmodeling.SmilesTo3DConverter;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.MutationType;
@@ -112,205 +112,33 @@ public class GAParameters extends RunTimeParameters
     public static final ParameterKey<Integer> VERBOSITY =
             ParameterKey.verbosity(ParametersType.GA_PARAMS);
 
+    /**
+     * Maximum number of parallel tasks
+     */
+    protected int numParallelTasks = 0;
+
+    /**
+     * Parameter key for the maximum number of parallel tasks.
+     */
     public static final ParameterKey<Integer> NUM_PARALLEL_TASKS =
             gaInt("numParallelTasks", "NUMPARALLELTASKS=", 0);
+
+    /**
+     * Parallelization scheme: synchronous or asynchronous 
+     */
+    protected int parallelizationScheme = 1;
+
+    /**
+     * Parameter key for the parallelization scheme: synchronous or
+     * asynchronous.
+     */
     public static final ParameterKey<Integer> PARALLELIZATION_SCHEME =
             keyed("parallelizationScheme", "PARALLELIZATION=", Integer.valueOf(1),
                     GAParameters::parseParallelization);
-    public static final ParameterKey<Integer> PRECISION_LEVEL =
-            gaInt("precisionLevel", "PRECISIONLEVEL=", 3);
-    public static final ParameterKey<String> UID_FILE_IN =
-            gaString("uidFileIn", "UIDFILEIN=", "");
-    public static final ParameterKey<String> UID_FILE_OUT =
-            gaString("uidFileOut", "UIDFILEOUT=", "");
-    public static final ParameterKey<String> MONITOR_FILE =
-            gaString("monitorFile", "MONITORFILE=", "");
-    public static final ParameterKey<Boolean> RECORD_MATE_SELECTION =
-            gaYesNo("recordMateSelection", "RECORDMATESELECTION=", false, true);
-    public static final ParameterKey<Boolean> DUMP_MONITOR =
-            gaFlag("dumpMonitor", "INTERNAL_DUMP_MONITOR");
-    public static final ParameterKey<Integer> MONITOR_DUMP_STEP =
-            keyed("monitorDumpStep", "MONITORDUMPSTEP=", Integer.valueOf(50),
-                    GAParameters::parseMonitorDumpStep);
-    public static final ParameterKey<Long> SEED =
-            keyed("seed", "RANDOMSEED=", Long.valueOf(0L),
-                    ParameterKey.longOrKeep());
-    public static final ParameterKey<Integer> MAX_TRIES_PER_POP =
-            gaInt("maxTriesPerPop", "MAXTRIESPERPOPULATION=", 25);
-    public static final ParameterKey<Integer> MAX_GENETIC_OP_ATTEMPTS =
-            gaInt("maxGeneticOpAttempts", "MAXGENETICOPSATTEMPTS=", 100);
-    public static final ParameterKey<String> INIT_POPLN_FILE =
-            gaString("initPoplnFile", "INITPOPLNFILE=", "");
-    public static final ParameterKey<String> INIT_MOLS_TO_FRAGMENT_FILE =
-            gaString("initMolsToFragmentFile", "INITMOLSTOFRAGMENTFILE=", null);
-    public static final ParameterKey<Boolean> SORT_ORDER_DECREASING =
-            keyed("sortOrderDecreasing", "SORTBYINCREASINGFITNESS",
-                    Boolean.TRUE,
-                    (owner, current, value) -> Boolean.FALSE);
-    public static final ParameterKey<Boolean> NAN_FITNESS_KILLS_EXPERIMENT =
-            gaFlag("nanFitnessKillsExperiment", "NANFITNESSKILLSEXPERIMENT");
-    public static final ParameterKey<Boolean> USE_LEVEL_BASED_PROB =
-            gaFlag("useLevelBasedProb", "INTERNAL_USE_LEVEL_BASED_PROB");
-    public static final ParameterKey<Double> LVL_GROWTH_MULTIPLIER =
-            keyed("lvlGrowthMultiplier", "LEVELGROWTHMULTIPLIER=",
-                    Double.valueOf(0.5), GAParameters::parseLevelGrowthDouble);
-    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_STEEPNESS =
-            keyed("lvlGrowthSigmaSteepness", "LEVELGROWTHSIGMASTEEPNESS=",
-                    Double.valueOf(1.0), GAParameters::parseLevelGrowthDouble);
-    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_MIDDLE =
-            keyed("lvlGrowthSigmaMiddle", "LEVELGROWTHSIGMAMIDDLE=",
-                    Double.valueOf(2.5), GAParameters::parseLevelGrowthDouble);
-    public static final ParameterKey<Integer> LVL_GROWTH_PROBABILITY_SCHEME =
-            keyed("lvlGrowthProbabilityScheme", "LEVELGROWTHPROBSCHEME=",
-                    Integer.valueOf(0), GAParameters::parseLevelGrowthScheme);
-    public static final ParameterKey<Boolean> USE_MOL_SIZE_BASED_PROB =
-            gaFlag("useMolSizeBasedProb", "INTERNAL_USE_MOL_SIZE_BASED_PROB");
-    public static final ParameterKey<Double> MOL_GROWTH_MULTIPLIER =
-            keyed("molGrowthMultiplier", "MOLGROWTHMULTIPLIER=",
-                    Double.valueOf(0.5), GAParameters::parseMolGrowthDouble);
-    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_STEEPNESS =
-            keyed("molGrowthSigmaSteepness", "MOLGROWTHSIGMASTEEPNESS=",
-                    Double.valueOf(0.2), GAParameters::parseMolGrowthDouble);
-    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_MIDDLE =
-            keyed("molGrowthSigmaMiddle", "MOLGROWTHSIGMAMIDDLE=",
-                    Double.valueOf(25), GAParameters::parseMolGrowthDouble);
-    public static final ParameterKey<Integer> MOL_GROWTH_PROBABILITY_SCHEME =
-            keyed("molGrowthProbabilityScheme", "MOLGROWTHPROBSCHEME=",
-                    Integer.valueOf(2), GAParameters::parseMolGrowthScheme);
-    public static final ParameterKey<Double> CROWDING_MULTIPLIER =
-            gaDouble("crowdingMultiplier", "CROWDMULTIPLIER=", 0.5);
-    public static final ParameterKey<Double> CROWDING_SIGMA_STEEPNESS =
-            gaDouble("crowdingSigmaSteepness", "CROWDSIGMASTEEPNESS=", 1.0);
-    public static final ParameterKey<Double> CROWDING_SIGMA_MIDDLE =
-            gaDouble("crowdingSigmaMiddle", "CROWDSIGMAMIDDLE=", 2.5);
-    public static final ParameterKey<Double> SYMMETRIC_SUB_PROBABILITY =
-            gaDouble("symmetricSubProbability", "SYMMETRYPROBABILITY=", 0.8);
-    public static final ParameterKey<Integer> CROWDING_PROBABILITY_SCHEME =
-            keyed("crowdingProbabilityScheme", "CROWDPROBSCHEME=",
-                    Integer.valueOf(3), GAParameters::parseScheme);
-    public static final ParameterKey<Integer> NUM_GENERATIONS =
-            gaInt("numGenerations", "NUMGENERATIONS=", 100);
-    public static final ParameterKey<Integer> NUM_OF_CHILDREN =
-            gaInt("numOfChildren", "NUMCHILDREN=", 5);
-    public static final ParameterKey<Double> CROSSOVER_WEIGHT =
-            gaDouble("crossoverWeight", "CROSSOVERWEIGHT=", 1.0);
-    public static final ParameterKey<Double> MUTATION_WEIGHT =
-            gaDouble("mutationWeight", "MUTATIONWEIGHT=", 1.0);
-    public static final ParameterKey<Boolean> COUPLE_MUTATION_AND_CROSSOVER =
-            gaYesNo("coupleMutationAndCrossover", "COUPLEMUTATIONTOCROSSOVER=",
-                    false, true);
-    public static final ParameterKey<Boolean> PARENTS_SURVIVE =
-            gaYesNo("parentsSurvive", "PARENTSSURVIVE=", true, true);
-    public static final ParameterKey<List<MutationType>> EXCLUDED_MUTATION_TYPES =
-            ParameterKey.accumulate(ParametersType.GA_PARAMS, "EXCLUDEMUTATIONTYPE=",
-                    java.util.Collections.<MutationType>emptyList(),
-                    GAParameters::parseExcludedMutation).mirroredBy(
-                            (owner, value) -> writeField(owner,
-                                    "excludedMutationTypes", value));
-    public static final ParameterKey<Double> BUILT_ANEW_WEIGHT =
-            gaDouble("builtAnewWeight", "CONSTRUCTIONWEIGHT=", 1.0);
-    public static final ParameterKey<Integer> REPLACEMENT_STRATEGY =
-            keyed("replacementStrategy", "REPLACEMENTSTRATEGY=",
-                    Integer.valueOf(1), GAParameters::parseReplacement);
-    public static final ParameterKey<Integer> POPULATION_SIZE =
-            gaInt("populationSize", "POPULATIONSIZE=", 50);
-    public static final ParameterKey<Integer> NUM_CONV_GEN =
-            gaInt("numConvGen", "NUMCONVGEN=", 5);
-    public static final ParameterKey<Integer> MAX_RINGS_ADDED_BY_MUTATION =
-            gaInt("maxRingsAddedByMutation", "MAXRINGSADDEDBYMUTATION=", 1);
-    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_NON_SCAFF =
-            gaFlag("saveRingSystemsAsTemplatesNonScaff", "KEEPNEWRINGSYSTEMVERTEXES");
-    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_SCAFFOLDS =
-            gaFlag("saveRingSystemsAsTemplatesScaffolds", "KEEPNEWRINGSYSTEMSCAFFOLDS");
-    public static final ParameterKey<Double> SAVE_RING_SYSTEMS_FITNESS_THRESHOLD =
-            gaDouble("saveRingSystemsFitnessThreshold",
-                    "KEEPNEWRINGSYSTEMFITNESSTRSH=", 0.10);
-    public static final ParameterKey<double[]> MULTI_SITE_MUTATION_WEIGHTS =
-            keyed("mutliSiteMutationWeights", "MULTISITEMUTATIONWEIGHTS=",
-                    new double[]{0, 10, 1}, GAParameters::parseMultiSiteWeights);
-    public static final ParameterKey<String> STR_XOVER_SELECTION_MODE =
-            keyed("strXoverSelectionMode", "INTERNAL_XOVER_SELECTION_MODE",
-                    "3", ParameterKey.stringAlways());
-    public static final ParameterKey<Integer> XOVER_SELECTION_MODE =
-            keyed("xoverSelectionMode", "XOVERSELECTIONMODE=", Integer.valueOf(3),
-                    GAParameters::parseXoverSelection);
-    public static final ParameterKey<Integer> SELECTIVE_PRESSURE =
-            gaInt("selectivePressure", "SELECTIVEPRESSURE=", -1);
-    public static final ParameterKey<Integer> MAX_OFFSPRINT_FROM_XOVER =
-            keyed("maxOffsprintFromXover", "NUMOFFSPRINGFROMXOVER=",
-                    Integer.valueOf(1), GAParameters::parseNumOffspring);
-    public static final ParameterKey<Boolean> KEEP_BEST_SIBLING =
-            gaYesNo("keepBestSibling", "KEEPBESTSIBLING=", false, false);
-    public static final ParameterKey<Boolean> MUTATED_GRAPH_FAILED_EVAL_TOLERANT =
-            gaYesNo("mutatedGraphFailedEvalTolerant",
-                    "MUTATEDGRAPHCHECKFAILTOLERANT=", true, false);
-    public static final ParameterKey<Boolean> XOVER_GRAPH_FAILED_EVAL_TOLERANT =
-            gaYesNo("xoverGraphFailedEvalTolerant",
-                    "XOVERGRAPHCHECKFAILTOLERANT=", true, false);
-    public static final ParameterKey<Boolean> MUTATION_FAILURE_TOLERANT =
-            gaYesNo("mutationFailureTolerant", "MUTATIONFAILURETOLERANT=",
-                    true, false);
-    public static final ParameterKey<Boolean> XOVER_FAILURE_TOLERANT =
-            gaYesNo("xoverFailureTolerant", "XOVERFAILURETOLERANT=", true, false);
-    public static final ParameterKey<Boolean> BUILD_ANEW_FAILURE_TOLERANT =
-            gaYesNo("buildAnewFailureTolerant", "BUILDFAILURETOLERANT=",
-                    true, false);
-    public static final ParameterKey<Integer> MAX_XOVERABLE_SUBGRAPH_SIZE =
-            gaInt("maxXOverableSubGraphSize", "MAXXOVERSUBGRAPHSIZE=", 20);
-    public static final ParameterKey<Integer> MAX_COMPATIBLE_VRTX_PAIRS =
-            gaInt("maxCompatibleVrtxPairs", "MAXXOVERCOMPATVRTXPAIRS=", 20);
-    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_COMBINATIONS =
-            gaInt("maxXoverEndPointsCombinations",
-                    "MAXXOVERENDPOINTSCOMBINATIONS=", 50);
-    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_PERMUTATIONS =
-            gaInt("maxXoverEndPointsPermutations",
-                    "MAXXOVERENDPOINTSPERMUTATIONS=", 10);
-    public static final ParameterKey<Integer> MAX_AP_MAPPING_COMBINATIONS =
-            gaInt("maxAPMappingCombinations", "MAXAPMAPPINGCOMBINATIONS=", 250);
-    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_BRIDGES =
-            gaInt("maxAddFusedRingBridges", "MAXADDFUSEDRINGBRIDGES=",
-                    Integer.MAX_VALUE);
-    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_SITES =
-            gaInt("maxAddFusedRingSites", "MAXADDFUSEDRINGSITES=",
-                    Integer.MAX_VALUE);
-    public static final ParameterKey<String> REINVENT_SERVER_HOSTNAME =
-            gaString("reinventServerHostname", "REINVENTSERVERHOSTNAME=",
-                    "localhost");
-    public static final ParameterKey<Integer> REINVENT_SERVER_PORT =
-            gaInt("reinventServerPort", "REINVENTSERVERPORT=", 5973);
-    public static final ParameterKey<String> REINVENT_SERVER_REQUESTS_PATHNAME =
-            gaString("reinventServerRequestsPathname",
-                    "RECORDREINVENTREQUESTSTOFILE=", null);
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_CONSTRUCTION =
-            gaYesNo("useReinventForConstruction", "USEREINVENTFORCONSTRUCTION=",
-                    false, false);
-    public static final ParameterKey<String> REINVENT_DE_NOVO_CONFIG_PATHNAME =
-            gaString("reinventDeNovoConfigPathname", "REINVENTDENOVOCONFIGFILE=",
-                    null);
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_GROWTH =
-            gaYesNo("useReinventForGrowth", "USEREINVENTFORGROWTH=", false, false);
-    public static final ParameterKey<String> REINVENT_GROWTH_CONFIG_PATHNAME =
-            gaString("reinventGrowthConfigPathname", "REINVENTGROWTHCONFIGFILE=",
-                    null);
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_LINKERS =
-            gaYesNo("useReinventForLinkers", "USEREINVENTFORLINKERS=", false,
-                    false);
-    public static final ParameterKey<String> REINVENT_LINKERS_CONFIG_PATHNAME =
-            gaString("reinventLinkersConfigPathname",
-                    "REINVENTLINKERSCONFIGFILE=", null);
-    public static final ParameterKey<Boolean> WRITE_POP_ON_DISK =
-            gaFlag("writePopOnDisk", "WRITEPOPULATIONTOFILE");
-    public static final ParameterKey<String> DATA_DIR =
-            keyed("dataDir", "INTERNAL_DATA_DIR",
-                    System.getProperty("user.dir"), ParameterKey.stringAlways());
-    public static final ParameterKey<String> INTERFACE_DIR =
-            keyed("interfaceDir", "INTERNAL_INTERFACE_DIR", null,
-                    ParameterKey.stringAlways());
-    public static final ParameterKey<String> TIME_STAMP =
-            keyed("timeStamp", "INTERNAL_TIME_STAMP", "NOTIMESTAMP",
-                    ParameterKey.stringAlways());
 
-
+    /**
+     * Parser for the parallelization scheme: synchronous or asynchronous.
+     */
     private static Integer parseParallelization(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -329,6 +157,96 @@ public class GAParameters extends RunTimeParameters
         }
     }
 
+    /**
+     * Precision for reporting the value of the fitness
+     */
+    protected int precisionLevel = 3;
+
+    /**
+     * Parameter key for the precision for reporting the value of the
+     * fitness.
+     */
+    public static final ParameterKey<Integer> PRECISION_LEVEL =
+            gaInt("precisionLevel", "PRECISIONLEVEL=", 3);
+
+    /**
+     * Pathname of the file with the list of individuals unique identifiers that
+     * are initially known.
+     */
+    protected String uidFileIn = "";
+
+    /**
+     * Parameter key for the pathname of the file with the list of
+     * individuals unique identifiers that are initially known.
+     */
+    public static final ParameterKey<String> UID_FILE_IN =
+            gaString("uidFileIn", "UIDFILEIN=", "");
+
+    /**
+     * Pathname of the file where the individuals unique identifiers will be 
+     * recorded.
+     */
+    protected String uidFileOut = "";
+
+    /**
+     * Parameter key for the pathname of the file where the individuals
+     * unique identifiers will be recorded.
+     */
+    public static final ParameterKey<String> UID_FILE_OUT =
+            gaString("uidFileOut", "UIDFILEOUT=", "");
+
+    /**
+     * Pathname of file where EA monitors dumps are printed
+     */
+    private String monitorFile = "";
+
+    /**
+     * Parameter key for the pathname of file where EA monitors dumps are
+     * printed.
+     */
+    public static final ParameterKey<String> MONITOR_FILE =
+            gaString("monitorFile", "MONITORFILE=", "");
+
+    /**
+     * Flag defining whether we record which mates are selected or not
+     */
+    private boolean recordMateSelection = false;
+
+    /**
+     * Parameter key for the flag defining whether we record which mates
+     * are selected or not.
+     */
+    public static final ParameterKey<Boolean> RECORD_MATE_SELECTION =
+            gaYesNo("recordMateSelection", "RECORDMATESELECTION=", false, true);
+
+    /**
+     * Flag controlling if we dump monitored data or not
+     */
+    protected boolean dumpMonitor = false;
+
+    /**
+     * Parameter key for the flag controlling if we dump monitored data or
+     * not.
+     */
+    public static final ParameterKey<Boolean> DUMP_MONITOR =
+            gaFlag("dumpMonitor", "INTERNAL_DUMP_MONITOR");
+
+    /**
+     * Monitor dumps step. The EA {@link Monitor} will dump data to file every 
+     * this number of new attempts to generate candidate. 
+     */
+    protected int monitorDumpStep = 50;
+
+    /**
+     * Parameter key for the monitor dumps step.
+     */
+    public static final ParameterKey<Integer> MONITOR_DUMP_STEP =
+            keyed("monitorDumpStep", "MONITORDUMPSTEP=", Integer.valueOf(50),
+                    GAParameters::parseMonitorDumpStep);
+
+    /**
+     * Parser for the monitor dumps step.
+     */
     private static Integer parseMonitorDumpStep(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -340,6 +258,128 @@ public class GAParameters extends RunTimeParameters
         return Integer.valueOf(value.trim());
     }
 
+    /**
+     * The seed value for random number generation
+     */
+    protected long seed = 0L;
+
+    /**
+     * Parameter key for the seed value for random number generation.
+     */
+    public static final ParameterKey<Long> SEED =
+            keyed("seed", "RANDOMSEED=", Long.valueOf(0L),
+                    ParameterKey.longOrKeep());
+
+    /**
+     * Factor controlling the maximum number of attempts to build a graph
+     * so that the maximum number of attempts = factor * population size
+     */
+    protected int maxTriesPerPop = 25;
+
+    /**
+     * Parameter key for the factor controlling the maximum number of
+     * attempts to build a graph so that the maximum number of attempts =
+     * factor * population size.
+     */
+    public static final ParameterKey<Integer> MAX_TRIES_PER_POP =
+            gaInt("maxTriesPerPop", "MAXTRIESPERPOPULATION=", 25);
+
+    /**
+     * Maximum number of attempts to perform any genetic operation (i.e., either
+     * crossover or mutation) on any parents before giving up.
+     */
+    protected int maxGeneticOpAttempts = 100;
+
+    /**
+     * Parameter key for the maximum number of attempts to perform any
+     * genetic operation (i.e., either crossover or mutation) on any
+     * parents before giving up.
+     */
+    public static final ParameterKey<Integer> MAX_GENETIC_OP_ATTEMPTS =
+            gaInt("maxGeneticOpAttempts", "MAXGENETICOPSATTEMPTS=", 100);
+
+    /** 
+     * Pathname of the initial population file. The file itself can be an SDF or
+     * a list of pathnames
+     */
+    protected String initPoplnFile = "";
+
+    /**
+     * Parameter key for the pathname of the initial population file.
+     */
+    public static final ParameterKey<String> INIT_POPLN_FILE =
+            gaString("initPoplnFile", "INITPOPLNFILE=", "");
+
+    /**
+     * Pathname to the file collecting molecules to fragment to generate initial
+     * population.
+     */
+    protected String initMolsToFragmentFile = null;
+
+    /**
+     * Parameter key for the pathname to the file collecting molecules to
+     * fragment to generate initial population.
+     */
+    public static final ParameterKey<String> INIT_MOLS_TO_FRAGMENT_FILE =
+            gaString("initMolsToFragmentFile", "INITMOLSTOFRAGMENTFILE=", null);
+
+    /**
+     * Flag controlling how to sort the population based on the fitness
+     */
+    protected boolean sortOrderDecreasing = true;
+
+    /**
+     * Parameter key for the flag controlling how to sort the population
+     * based on the fitness.
+     */
+    public static final ParameterKey<Boolean> SORT_ORDER_DECREASING =
+            keyed("sortOrderDecreasing", "SORTBYINCREASINGFITNESS",
+                    Boolean.TRUE,
+                    (owner, current, value) -> Boolean.FALSE);
+
+    /**
+     * Flag controlling whether we allow NaN fitness to kill design experiments.
+     */
+    protected boolean nanFitnessKillsExperiment = false;
+
+    /**
+     * Parameter key for the flag controlling whether we allow NaN fitness
+     * to kill design experiments.
+     */
+    public static final ParameterKey<Boolean> NAN_FITNESS_KILLS_EXPERIMENT =
+            gaFlag("nanFitnessKillsExperiment", "NANFITNESSKILLSEXPERIMENT");
+
+    /**
+     * Flag recording the intention to use level-controlled graph extension 
+     * probability.
+     */
+    protected boolean useLevelBasedProb = false;
+
+    /**
+     * Parameter key for the flag recording the intention to use
+     * level-controlled graph extension probability.
+     */
+    public static final ParameterKey<Boolean> USE_LEVEL_BASED_PROB =
+            gaFlag("useLevelBasedProb", "INTERNAL_USE_LEVEL_BASED_PROB");
+
+    /**
+     * Parameter controlling the growth probability function of types
+     * 'EXP_DIFF' and 'TANH'
+     */
+    protected double lvlGrowthMultiplier = 0.5;
+
+    /**
+     * Parameter key for the parameter controlling the growth probability
+     * function of types 'EXP_DIFF' and 'TANH'.
+     */
+    public static final ParameterKey<Double> LVL_GROWTH_MULTIPLIER =
+            keyed("lvlGrowthMultiplier", "LEVELGROWTHMULTIPLIER=",
+                    Double.valueOf(0.5), GAParameters::parseLevelGrowthDouble);
+
+    /**
+     * Parser for {@link #LVL_GROWTH_MULTIPLIER}, {@link
+     * #LVL_GROWTH_SIGMA_STEEPNESS}, and {@link #LVL_GROWTH_SIGMA_MIDDLE}.
+     */
     private static Double parseLevelGrowthDouble(RunTimeParameters owner,
             Double current, String value) throws DENOPTIMException
     {
@@ -351,6 +391,49 @@ public class GAParameters extends RunTimeParameters
         return Double.valueOf(value.trim());
     }
 
+    /** 
+     * Parameters controlling the growth probability function
+     * of type 'SIGMA': steepness of the function where p=50%
+     */
+    protected double lvlGrowthSigmaSteepness = 1.0;
+
+    /**
+     * Parameter key for the parameters controlling the growth probability
+     * function of type 'SIGMA': steepness of the function where p=50%.
+     */
+    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_STEEPNESS =
+            keyed("lvlGrowthSigmaSteepness", "LEVELGROWTHSIGMASTEEPNESS=",
+                    Double.valueOf(1.0), GAParameters::parseLevelGrowthDouble);
+
+    /** 
+     * Parameters controlling the growth probability function
+     * of type 'SIGMA': level at which p=50% (can be  a float)
+     */
+    protected double lvlGrowthSigmaMiddle = 2.5;
+
+    /**
+     * Parameter key for the parameters controlling the growth probability
+     * function of type 'SIGMA': level at which p=50% (can be a float).
+     */
+    public static final ParameterKey<Double> LVL_GROWTH_SIGMA_MIDDLE =
+            keyed("lvlGrowthSigmaMiddle", "LEVELGROWTHSIGMAMIDDLE=",
+                    Double.valueOf(2.5), GAParameters::parseLevelGrowthDouble);
+
+    /**
+     * Definition of the growth probability function:
+     */
+    protected int lvlGrowthProbabilityScheme = 0;
+
+    /**
+     * Parameter key for the definition of the growth probability function.
+     */
+    public static final ParameterKey<Integer> LVL_GROWTH_PROBABILITY_SCHEME =
+            keyed("lvlGrowthProbabilityScheme", "LEVELGROWTHPROBSCHEME=",
+                    Integer.valueOf(0), GAParameters::parseLevelGrowthScheme);
+
+    /**
+     * Parser for the definition of the growth probability function.
+     */
     private static Integer parseLevelGrowthScheme(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -358,6 +441,37 @@ public class GAParameters extends RunTimeParameters
         return Integer.valueOf(convertProbabilityScheme(value));
     }
 
+    /**
+     * Flag recording the intention to use molecular size-controlled graph
+     * extension probability.
+     */
+    protected boolean useMolSizeBasedProb = false;
+
+    /**
+     * Parameter key for the flag recording the intention to use molecular
+     * size-controlled graph extension probability.
+     */
+    public static final ParameterKey<Boolean> USE_MOL_SIZE_BASED_PROB =
+            gaFlag("useMolSizeBasedProb", "INTERNAL_USE_MOL_SIZE_BASED_PROB");
+
+    /**
+     * Parameter controlling the molGrowth probability function of types
+     * 'EXP_DIFF' and 'TANH'
+     */
+    protected double molGrowthMultiplier = 0.5;
+
+    /**
+     * Parameter key for the parameter controlling the molGrowth
+     * probability function of types 'EXP_DIFF' and 'TANH'.
+     */
+    public static final ParameterKey<Double> MOL_GROWTH_MULTIPLIER =
+            keyed("molGrowthMultiplier", "MOLGROWTHMULTIPLIER=",
+                    Double.valueOf(0.5), GAParameters::parseMolGrowthDouble);
+
+    /**
+     * Parser for {@link #MOL_GROWTH_MULTIPLIER}, {@link
+     * #MOL_GROWTH_SIGMA_STEEPNESS}, and {@link #MOL_GROWTH_SIGMA_MIDDLE}.
+     */
     private static Double parseMolGrowthDouble(RunTimeParameters owner,
             Double current, String value) throws DENOPTIMException
     {
@@ -369,6 +483,52 @@ public class GAParameters extends RunTimeParameters
         return Double.valueOf(value.trim());
     }
 
+    /**
+     * Parameters controlling the molGrowth probability function
+     * of type 'SIGMA': steepness of the function where p=50%
+     */
+    protected double molGrowthSigmaSteepness = 0.2;
+
+    /**
+     * Parameter key for the parameters controlling the molGrowth
+     * probability function of type 'SIGMA': steepness of the function
+     * where p=50%.
+     */
+    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_STEEPNESS =
+            keyed("molGrowthSigmaSteepness", "MOLGROWTHSIGMASTEEPNESS=",
+                    Double.valueOf(0.2), GAParameters::parseMolGrowthDouble);
+
+    /**
+     * Parameters controlling the molGrowth probability function
+     * of type 'SIGMA': level at which p=50% (can be  a float)
+     */
+    protected double molGrowthSigmaMiddle = 25;
+
+    /**
+     * Parameter key for the parameters controlling the molGrowth
+     * probability function of type 'SIGMA': level at which p=50% (can be a
+     * float).
+     */
+    public static final ParameterKey<Double> MOL_GROWTH_SIGMA_MIDDLE =
+            keyed("molGrowthSigmaMiddle", "MOLGROWTHSIGMAMIDDLE=",
+                    Double.valueOf(25), GAParameters::parseMolGrowthDouble);
+
+    /**
+     * Definition of the molGrowth probability function:
+     */
+    protected int molGrowthProbabilityScheme = 2;
+
+    /**
+     * Parameter key for the definition of the molGrowth probability
+     * function.
+     */
+    public static final ParameterKey<Integer> MOL_GROWTH_PROBABILITY_SCHEME =
+            keyed("molGrowthProbabilityScheme", "MOLGROWTHPROBSCHEME=",
+                    Integer.valueOf(2), GAParameters::parseMolGrowthScheme);
+
+    /**
+     * Parser for the definition of the molGrowth probability function.
+     */
     private static Integer parseMolGrowthScheme(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -376,12 +536,184 @@ public class GAParameters extends RunTimeParameters
         return Integer.valueOf(convertProbabilityScheme(value));
     }
 
+    /**
+     * Parameter controlling the crowding probability function of types
+     * 'EXP_DIFF' and 'TANH'
+     */
+    protected double crowdingMultiplier = 0.5;
+
+    /**
+     * Parameter key for the parameter controlling the crowding probability
+     * function of types 'EXP_DIFF' and 'TANH'.
+     */
+    public static final ParameterKey<Double> CROWDING_MULTIPLIER =
+            gaDouble("crowdingMultiplier", "CROWDMULTIPLIER=", 0.5);
+
+    /** 
+     * Parameters controlling the crowding probability function
+     * of type 'SIGMA': steepness of the function where p=50%
+     */
+    protected double crowdingSigmaSteepness = 1.0;
+
+    /**
+     * Parameter key for the parameters controlling the crowding
+     * probability function of type 'SIGMA': steepness of the function
+     * where p=50%.
+     */
+    public static final ParameterKey<Double> CROWDING_SIGMA_STEEPNESS =
+            gaDouble("crowdingSigmaSteepness", "CROWDSIGMASTEEPNESS=", 1.0);
+
+    /** 
+     * Parameters controlling the crowding probability function
+     * of type 'SIGMA': level at which p=50% (can be  a float)
+     */
+    protected double crowdingSigmaMiddle = 2.5;
+
+    /**
+     * Parameter key for the parameters controlling the crowding
+     * probability function of type 'SIGMA': level at which p=50% (can be a
+     * float).
+     */
+    public static final ParameterKey<Double> CROWDING_SIGMA_MIDDLE =
+            gaDouble("crowdingSigmaMiddle", "CROWDSIGMAMIDDLE=", 2.5);
+
+    /**
+     * The probability at which symmetric substitution occurs
+     */
+    protected double symmetricSubProbability = 0.8;
+
+    /**
+     * Parameter key for the probability at which symmetric substitution
+     * occurs.
+     */
+    public static final ParameterKey<Double> SYMMETRIC_SUB_PROBABILITY =
+            gaDouble("symmetricSubProbability", "SYMMETRYPROBABILITY=", 0.8);
+
+    /**
+     * Definition of the crowding probability function. By default, the 
+     * probability of using an AP that is hosted on an atom that already has an 
+     * used AP is 100%.
+     */
+    protected int crowdingProbabilityScheme = 3;
+
+    /**
+     * Parameter key for the definition of the crowding probability
+     * function.
+     */
+    public static final ParameterKey<Integer> CROWDING_PROBABILITY_SCHEME =
+            keyed("crowdingProbabilityScheme", "CROWDPROBSCHEME=",
+                    Integer.valueOf(3), GAParameters::parseScheme);
+
+    /**
+     * Parser for the definition of the crowding probability function.
+     */
     private static Integer parseScheme(RunTimeParameters owner, Integer current,
             String value) throws DENOPTIMException
     {
         return Integer.valueOf(convertProbabilityScheme(value));
     }
 
+    /**
+     * Maximum number of generations to run for
+     */
+    protected int numGenerations = 100;
+
+    /**
+     * Parameter key for the maximum number of generations to run for.
+     */
+    public static final ParameterKey<Integer> NUM_GENERATIONS =
+            gaInt("numGenerations", "NUMGENERATIONS=", 100);
+
+    /**
+     * Number of children (i.e., new offspring) to be produced in each 
+     * generation
+     */
+    protected int numOfChildren = 5;
+
+    /**
+     * Parameter key for the number of children (i.e., new offspring) to be
+     * produced in each generation.
+     */
+    public static final ParameterKey<Integer> NUM_OF_CHILDREN =
+            gaInt("numOfChildren", "NUMCHILDREN=", 5);
+
+    /**
+     * The relative weight at which crossover is performed
+     */
+    protected double crossoverWeight = 1.0;
+
+    /**
+     * Parameter key for the relative weight at which crossover is
+     * performed.
+     */
+    public static final ParameterKey<Double> CROSSOVER_WEIGHT =
+            gaDouble("crossoverWeight", "CROSSOVERWEIGHT=", 1.0);
+
+    /**
+     * The relative weight at which mutation is performed
+     */
+    protected double mutationWeight = 1.0;
+
+    /**
+     * Parameter key for the relative weight at which mutation is
+     * performed.
+     */
+    public static final ParameterKey<Double> MUTATION_WEIGHT =
+            gaDouble("mutationWeight", "MUTATIONWEIGHT=", 1.0);
+
+    /**
+     * Flag defining if we want mutation to occur on offspring that
+     * result from crossover (i.e., mutation and crossover are coupled), 
+     * otherwise we want to mutate population members irrespectively on 
+     * crossover.
+     */
+    protected boolean coupleMutationAndCrossover = false;
+
+    /**
+     * Parameter key for the flag defining if we want mutation to occur on
+     * offspring that result from crossover (i.e., mutation and crossover
+     * are coupled), otherwise we want to mutate population members
+     * irrespectively on crossover.
+     */
+    public static final ParameterKey<Boolean> COUPLE_MUTATION_AND_CROSSOVER =
+            gaYesNo("coupleMutationAndCrossover", "COUPLEMUTATIONTOCROSSOVER=",
+                    false, true);
+
+    /**
+     * Flag defining if population members can survive multiple generations 
+     * (when this variable is <code>true</code>) or
+     * the population is refreshed at every generation (when this variable is
+     * <code>false</code>). 
+     */
+    protected boolean parentsSurvive = true;
+
+    /**
+     * Parameter key for the flag defining if population members can
+     * survive multiple generations (when this variable is
+     * <code>true</code>) or the population is refreshed at every
+     * generation (when this variable is <code>false</code>).
+     */
+    public static final ParameterKey<Boolean> PARENTS_SURVIVE =
+            gaYesNo("parentsSurvive", "PARENTSSURVIVE=", true, true);
+
+    /**
+     * Mutation types that are excluded everywhere.
+     */
+    List<MutationType> excludedMutationTypes = new ArrayList<MutationType>();
+
+    /**
+     * Parameter key for the mutation types that are excluded everywhere.
+     */
+    public static final ParameterKey<List<MutationType>> EXCLUDED_MUTATION_TYPES =
+            ParameterKey.accumulate(ParametersType.GA_PARAMS, "EXCLUDEMUTATIONTYPE=",
+                    java.util.Collections.<MutationType>emptyList(),
+                    GAParameters::parseExcludedMutation).mirroredBy(
+                            (owner, value) -> writeField(owner,
+                                    "excludedMutationTypes", value));
+
+    /**
+     * Parser for the mutation types that are excluded everywhere.
+     */
     private static List<MutationType> parseExcludedMutation(
             RunTimeParameters owner, List<MutationType> current, String value)
             throws DENOPTIMException
@@ -395,6 +727,39 @@ public class GAParameters extends RunTimeParameters
         return next;
     }
 
+    /**
+     * The relative weight at which construction from scratch is performed
+     */
+    protected double builtAnewWeight = 1.0;
+
+    /**
+     * Parameter key for the relative weight at which construction from
+     * scratch is performed.
+     */
+    public static final ParameterKey<Double> BUILT_ANEW_WEIGHT =
+            gaDouble("builtAnewWeight", "CONSTRUCTIONWEIGHT=", 1.0);
+
+    /**
+     * Replacement strategy: 1) replace worst individuals with new ones that are
+     * better than the worst, 2) no replacement (the population keeps growing).
+     * Obviously, with strategy 2 we consume a lot of resources.
+     */
+    protected int replacementStrategy = 1;
+
+    /**
+     * Parameter key for the replacement strategy: 1) replace worst
+     * individuals with new ones that are better than the worst, 2) no
+     * replacement (the population keeps growing).
+     */
+    public static final ParameterKey<Integer> REPLACEMENT_STRATEGY =
+            keyed("replacementStrategy", "REPLACEMENTSTRATEGY=",
+                    Integer.valueOf(1), GAParameters::parseReplacement);
+
+    /**
+     * Parser for the replacement strategy: 1) replace worst individuals
+     * with new ones that are better than the worst, 2) no replacement (the
+     * population keeps growing).
+     */
     private static Integer parseReplacement(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -409,6 +774,101 @@ public class GAParameters extends RunTimeParameters
         }
     }
 
+    /**
+     * Size of the population 
+     */
+    protected int populationSize = 50;
+
+    /**
+     * Parameter key for the size of the population.
+     */
+    public static final ParameterKey<Integer> POPULATION_SIZE =
+            gaInt("populationSize", "POPULATIONSIZE=", 50);
+
+    /**
+     * Number of identical generations before convergence is reached
+     */
+    protected int numConvGen = 5;
+
+    /**
+     * Parameter key for the number of identical generations before
+     * convergence is reached.
+     */
+    public static final ParameterKey<Integer> NUM_CONV_GEN =
+            gaInt("numConvGen", "NUMCONVGEN=", 5);
+
+    /**
+     * Maximum number of rings added by a single mutation operation
+     */
+    protected int maxRingsAddedByMutation = 1;
+
+    /**
+     * Parameter key for the maximum number of rings added by a single
+     * mutation operation.
+     */
+    public static final ParameterKey<Integer> MAX_RINGS_ADDED_BY_MUTATION =
+            gaInt("maxRingsAddedByMutation", "MAXRINGSADDEDBYMUTATION=", 1);
+
+    /**
+     * Flag controlling the possibility of collecting cyclic graph systems that 
+     * do NOT include a scaffold and save them as new template non-scaffold
+     * building blocks.
+     */
+    protected boolean saveRingSystemsAsTemplatesNonScaff = false;
+
+    /**
+     * Parameter key for the flag controlling the possibility of collecting
+     * cyclic graph systems that do NOT include a scaffold and save them as
+     * new template non-scaffold building blocks.
+     */
+    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_NON_SCAFF =
+            gaFlag("saveRingSystemsAsTemplatesNonScaff", "KEEPNEWRINGSYSTEMVERTEXES");
+
+    /**
+     * Flag controlling the possibility of collecting cyclic graph systems that 
+     * include a scaffold and save them as new template scaffolds.
+     */
+    protected boolean saveRingSystemsAsTemplatesScaffolds = false;
+
+    /**
+     * Parameter key for the flag controlling the possibility of collecting
+     * cyclic graph systems that include a scaffold and save them as new
+     * template scaffolds.
+     */
+    public static final ParameterKey<Boolean> SAVE_RING_SYSTEMS_AS_TEMPLATES_SCAFFOLDS =
+            gaFlag("saveRingSystemsAsTemplatesScaffolds", "KEEPNEWRINGSYSTEMSCAFFOLDS");
+
+    /**
+     * Fitness threshold for adding template to building block libraries. 
+     * This is expressed as percentage, i.e., if the fitness is in the best X%
+     * of the population, then the template is added to the scaffold/vertex
+     * library.
+     */
+    protected double saveRingSystemsFitnessThreshold = 0.10;
+
+    /**
+     * Parameter key for the fitness threshold for adding template to
+     * building block libraries.
+     */
+    public static final ParameterKey<Double> SAVE_RING_SYSTEMS_FITNESS_THRESHOLD =
+            gaDouble("saveRingSystemsFitnessThreshold",
+                    "KEEPNEWRINGSYSTEMFITNESSTRSH=", 0.10);
+
+    /**
+     * The weights of multi-site mutations
+     */
+    private double[] mutliSiteMutationWeights = new double[]{0,10,1};
+
+    /**
+     * Parameter key for the weights of multi-site mutations.
+     */
+    public static final ParameterKey<double[]> MULTI_SITE_MUTATION_WEIGHTS =
+            keyed("mutliSiteMutationWeights", "MULTISITEMUTATIONWEIGHTS=",
+                    new double[]{0, 10, 1}, GAParameters::parseMultiSiteWeights);
+
+    /**
+     * Parser for the weights of multi-site mutations.
+     */
     private static double[] parseMultiSiteWeights(RunTimeParameters owner,
             double[] current, String value) throws DENOPTIMException
     {
@@ -429,6 +889,22 @@ public class GAParameters extends RunTimeParameters
         return weights;
     }
 
+    /**
+     * Crossover parents selection strategy: integer code
+     */
+    protected int xoverSelectionMode = 3;
+
+    /**
+     * Parameter key for the crossover parents selection strategy: integer
+     * code.
+     */
+    public static final ParameterKey<Integer> XOVER_SELECTION_MODE =
+            keyed("xoverSelectionMode", "XOVERSELECTIONMODE=", Integer.valueOf(3),
+                    GAParameters::parseXoverSelection);
+
+    /**
+     * Parser for the crossover parents selection strategy: integer code.
+     */
     private static Integer parseXoverSelection(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -467,6 +943,48 @@ public class GAParameters extends RunTimeParameters
         return Integer.valueOf(mode);
     }
 
+    /**
+     * Crossover parents selection strategy: string
+     */
+    protected String strXoverSelectionMode = xoverSelectionMode+"";
+
+    /**
+     * Parameter key for the crossover parents selection strategy: string.
+     */
+    public static final ParameterKey<String> STR_XOVER_SELECTION_MODE =
+            keyed("strXoverSelectionMode", "INTERNAL_XOVER_SELECTION_MODE",
+                    "3", ParameterKey.stringAlways());
+
+    /**
+     * Intensity for selecting high fitness parents. For tournament selection
+     * acts as the size of the tournament pool. Default value is calculated 
+     * from population size.
+     */
+    protected int selectivePressure = -1;
+
+    /**
+     * Parameter key for the intensity for selecting high fitness parents.
+     */
+    public static final ParameterKey<Integer> SELECTIVE_PRESSURE =
+            gaInt("selectivePressure", "SELECTIVEPRESSURE=", -1);
+
+    /**
+     * Number of offspring that a single crossover operation can produce.
+     */
+    protected int maxOffsprintFromXover = 1;
+
+    /**
+     * Parameter key for the number of offspring that a single crossover
+     * operation can produce.
+     */
+    public static final ParameterKey<Integer> MAX_OFFSPRINT_FROM_XOVER =
+            keyed("maxOffsprintFromXover", "NUMOFFSPRINGFROMXOVER=",
+                    Integer.valueOf(1), GAParameters::parseNumOffspring);
+
+    /**
+     * Parser for the number of offspring that a single crossover operation
+     * can produce.
+     */
     private static Integer parseNumOffspring(RunTimeParameters owner,
             Integer current, String value) throws DENOPTIMException
     {
@@ -484,17 +1002,342 @@ public class GAParameters extends RunTimeParameters
         return Integer.valueOf(parsed);
     }
 
+    /**
+     * Flag controlling if we choose the best sibling out of crossover.
+     */
+    protected boolean keepBestSibling = false;
 
     /**
-     * Time stamp identifying this run
+     * Parameter key for the flag controlling if we choose the best sibling
+     * out of crossover.
      */
-    public String timeStamp = "NOTIMESTAMP";
-    
+    public static final ParameterKey<Boolean> KEEP_BEST_SIBLING =
+            gaYesNo("keepBestSibling", "KEEPBESTSIBLING=", false, false);
+
+    /**
+     * Flag that enables the ignoring of mutated graphs that lead to a failure 
+     * in the evaluation of graphs that generates SMILES, InChI and molecular
+     * representation.
+     */
+    public boolean mutatedGraphFailedEvalTolerant = true;
+
+    /**
+     * Parameter key for the flag that enables the ignoring of mutated
+     * graphs that lead to a failure in the evaluation of graphs that
+     * generates SMILES, InChI and molecular representation.
+     */
+    public static final ParameterKey<Boolean> MUTATED_GRAPH_FAILED_EVAL_TOLERANT =
+            gaYesNo("mutatedGraphFailedEvalTolerant",
+                    "MUTATEDGRAPHCHECKFAILTOLERANT=", true, false);
+
+    /**
+     * Flag that enables the ignoring of crossover-ed graphs that lead to a
+     * failure in the evaluation of graphs that generates SMILES, InChI and
+     * molecular representation.
+     */
+    public boolean xoverGraphFailedEvalTolerant = true;
+
+    /**
+     * Parameter key for the flag that enables the ignoring of crossover-ed
+     * graphs that lead to a failure in the evaluation of graphs that
+     * generates SMILES, InChI and molecular representation.
+     */
+    public static final ParameterKey<Boolean> XOVER_GRAPH_FAILED_EVAL_TOLERANT =
+            gaYesNo("xoverGraphFailedEvalTolerant",
+                    "XOVERGRAPHCHECKFAILTOLERANT=", true, false);
+
+    /**
+     * Flag that enables the ignoring of mutation events triggering exceptions.
+     * Such events will still be recorded in the GA run {@link Monitor}.
+     */
+    public boolean mutationFailureTolerant = true;
+
+    /**
+     * Parameter key for the flag that enables the ignoring of mutation
+     * events triggering exceptions.
+     */
+    public static final ParameterKey<Boolean> MUTATION_FAILURE_TOLERANT =
+            gaYesNo("mutationFailureTolerant", "MUTATIONFAILURETOLERANT=",
+                    true, false);
+
+    /**
+     * Flag that enables the ignoring of crossover events triggering exceptions.
+     * Such events will still be recorded in the GA run {@link Monitor}.
+     */
+    public boolean xoverFailureTolerant = true;
+
+    /**
+     * Parameter key for the flag that enables the ignoring of crossover
+     * events triggering exceptions.
+     */
+    public static final ParameterKey<Boolean> XOVER_FAILURE_TOLERANT =
+            gaYesNo("xoverFailureTolerant", "XOVERFAILURETOLERANT=", true, false);
+
+    /**
+     * Flag that enables the ignoring of construction from scratch events 
+     * triggering exceptions.
+     * Such events will still be recorded in the GA run {@link Monitor}.
+     */
+    public boolean buildAnewFailureTolerant = true;
+
+    /**
+     * Parameter key for the flag that enables the ignoring of construction
+     * from scratch events triggering exceptions.
+     */
+    public static final ParameterKey<Boolean> BUILD_ANEW_FAILURE_TOLERANT =
+            gaYesNo("buildAnewFailureTolerant", "BUILDFAILURETOLERANT=",
+                    true, false);
+
+    /**
+     * Limit to the size of subgraphs that are exchanged during crossover.
+     */
+    public int maxXOverableSubGraphSize = 20;
+
+    /**
+     * Parameter key for the limit to the size of subgraphs that are
+     * exchanged during crossover.
+     */
+    public static final ParameterKey<Integer> MAX_XOVERABLE_SUBGRAPH_SIZE =
+            gaInt("maxXOverableSubGraphSize", "MAXXOVERSUBGRAPHSIZE=", 20);
+
+    /**
+     * Limit to the number of compatible vertex pairs to consider for crossover.
+     * When more pairs are found, a random subset of this size is retained.
+     */
+    public int maxCompatibleVrtxPairs = 20;
+
+    /**
+     * Parameter key for the limit to the number of compatible vertex pairs
+     * to consider for crossover.
+     */
+    public static final ParameterKey<Integer> MAX_COMPATIBLE_VRTX_PAIRS =
+            gaInt("maxCompatibleVrtxPairs", "MAXXOVERCOMPATVRTXPAIRS=", 20);
+
+    /**
+     * Limit to the number of combinations of subgraph end points considered
+     * when locating crossover sites.
+     */
+    public int maxXoverEndPointsCombinations = 50;
+
+    /**
+     * Parameter key for the limit to the number of combinations of
+     * subgraph end points considered when locating crossover sites.
+     */
+    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_COMBINATIONS =
+            gaInt("maxXoverEndPointsCombinations",
+                    "MAXXOVERENDPOINTSCOMBINATIONS=", 50);
+
+    /**
+     * Limit to the number of permutations of subgraph end points considered
+     * for each combination when locating crossover sites.
+     */
+    public int maxXoverEndPointsPermutations = 10;
+
+    /**
+     * Parameter key for the limit to the number of permutations of
+     * subgraph end points considered for each combination when locating
+     * crossover sites.
+     */
+    public static final ParameterKey<Integer> MAX_XOVER_END_POINTS_PERMUTATIONS =
+            gaInt("maxXoverEndPointsPermutations",
+                    "MAXXOVERENDPOINTSPERMUTATIONS=", 10);
+
+    /**
+     * Limit to the number of AP-AP mapping combinations considered by
+     * {@link denoptim.fragspace.APMapFinder} (e.g., during crossover).
+     */
+    public int maxAPMappingCombinations = 250;
+
+    /**
+     * Parameter key for the limit to the number of AP-AP mapping
+     * combinations considered by {@link denoptim.fragspace.APMapFinder}
+     * (e.g., during crossover).
+     */
+    public static final ParameterKey<Integer> MAX_AP_MAPPING_COMBINATIONS =
+            gaInt("maxAPMappingCombinations", "MAXAPMAPPINGCOMBINATIONS=", 250);
+
+    /**
+     * Limit to the number of distinct bridge candidates considered in a single
+     * {@link denoptim.utils.MutationType#ADDFUSEDRING} mutation. When more
+     * bridges are found, a random subset of this size is retained before
+     * ring-size biasing. Default is no practical limit
+     * ({@link Integer#MAX_VALUE}).
+     */
+    public int maxAddFusedRingBridges = Integer.MAX_VALUE;
+
+    /**
+     * Parameter key for the limit to the number of distinct bridge
+     * candidates considered in a single {@link
+     * denoptim.utils.MutationType#ADDFUSEDRING} mutation.
+     */
+    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_BRIDGES =
+            gaInt("maxAddFusedRingBridges", "MAXADDFUSEDRINGBRIDGES=",
+                    Integer.MAX_VALUE);
+
+    /**
+     * Limit to the number of ring-fusion site combinations considered in a
+     * single {@link denoptim.utils.MutationType#ADDFUSEDRING} mutation (and
+     * when scanning mutable sites that may host that mutation). When more
+     * sites are found, a random subset of this size is retained before
+     * ring-size biasing. Default is no practical limit
+     * ({@link Integer#MAX_VALUE}).
+     */
+    public int maxAddFusedRingSites = Integer.MAX_VALUE;
+
+    /**
+     * Parameter key for the limit to the number of ring-fusion site
+     * combinations considered in a single {@link
+     * denoptim.utils.MutationType#ADDFUSEDRING} mutation (and when
+     * scanning mutable sites that may host that mutation).
+     */
+    public static final ParameterKey<Integer> MAX_ADD_FUSED_RING_SITES =
+            gaInt("maxAddFusedRingSites", "MAXADDFUSEDRINGSITES=",
+                    Integer.MAX_VALUE);
+
+    /**
+     * Hostname of the Reinvent Server
+     */
+    protected String reinventServerHostname = "localhost";
+
+    /**
+     * Parameter key for the hostname of the Reinvent Server.
+     */
+    public static final ParameterKey<String> REINVENT_SERVER_HOSTNAME =
+            gaString("reinventServerHostname", "REINVENTSERVERHOSTNAME=",
+                    "localhost");
+
+    /**
+     * Port of the Reinvent Server
+     */
+    protected Integer reinventServerPort = 5973;
+
+    /**
+     * Parameter key for the port of the Reinvent Server.
+     */
+    public static final ParameterKey<Integer> REINVENT_SERVER_PORT =
+            gaInt("reinventServerPort", "REINVENTSERVERPORT=", 5973);
+
+    /**
+     * Pathname to file where to record requests sent to the Reinvent Server.
+     * If <code>null</code>, no file is written.
+     */
+    protected String reinventServerRequestsPathname = null;
+
+    /**
+     * Parameter key for the pathname to file where to record requests sent
+     * to the Reinvent Server.
+     */
+    public static final ParameterKey<String> REINVENT_SERVER_REQUESTS_PATHNAME =
+            gaString("reinventServerRequestsPathname",
+                    "RECORDREINVENTREQUESTSTOFILE=", null);
+
+    /**
+     * Flag requesting to use the Reinvent engine for generating the initial population.
+     */
+    protected boolean useReinventForConstruction = false;
+
+    /**
+     * Parameter key for the flag requesting to use the Reinvent engine for
+     * generating the initial population.
+     */
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_CONSTRUCTION =
+            gaYesNo("useReinventForConstruction", "USEREINVENTFORCONSTRUCTION=",
+                    false, false);
+
+    /**
+     * Pathname to file where to store the configuration for the Reinvent de novo
+     * engine.
+     */
+    protected String reinventDeNovoConfigPathname = null;
+
+    /**
+     * Parameter key for the pathname to file where to store the
+     * configuration for the Reinvent de novo engine.
+     */
+    public static final ParameterKey<String> REINVENT_DE_NOVO_CONFIG_PATHNAME =
+            gaString("reinventDeNovoConfigPathname", "REINVENTDENOVOCONFIGFILE=",
+                    null);
+
+    /**
+     * Flag requesting to use the Reinvent graph growth engine.
+     */
+    protected boolean useReinventForGrowth = false;
+
+    /**
+     * Parameter key for the flag requesting to use the Reinvent graph
+     * growth engine.
+     */
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_GROWTH =
+            gaYesNo("useReinventForGrowth", "USEREINVENTFORGROWTH=", false, false);
+
+    /**
+     * Pathname to file where to store the configuration for the Reinvent graph
+     * growth engine.
+     */
+    protected String reinventGrowthConfigPathname = null;
+
+    /**
+     * Parameter key for the pathname to file where to store the
+     * configuration for the Reinvent graph growth engine.
+     */
+    public static final ParameterKey<String> REINVENT_GROWTH_CONFIG_PATHNAME =
+            gaString("reinventGrowthConfigPathname", "REINVENTGROWTHCONFIGFILE=",
+                    null);
+
+    /**
+     * Flag requesting to use the Reinvent linker substitution engine.
+     */
+    protected boolean useReinventForLinkers = false;
+
+    /**
+     * Parameter key for the flag requesting to use the Reinvent linker
+     * substitution engine.
+     */
+    public static final ParameterKey<Boolean> USE_REINVENT_FOR_LINKERS =
+            gaYesNo("useReinventForLinkers", "USEREINVENTFORLINKERS=", false,
+                    false);
+
+    /**
+     * Pathname to file where to store the configuration for the Reinvent linker
+     * substitution engine.
+     */
+    protected String reinventLinkersConfigPathname = null;
+
+    /**
+     * Parameter key for the pathname to file where to store the
+     * configuration for the Reinvent linker substitution engine.
+     */
+    public static final ParameterKey<String> REINVENT_LINKERS_CONFIG_PATHNAME =
+            gaString("reinventLinkersConfigPathname",
+                    "REINVENTLINKERSCONFIGFILE=", null);
+
+    /**
+     * Flag requesting to write a SDF file that collects all the population 
+     * members each time we report the population details on file.
+     */
+    protected boolean writePopOnDisk = false;
+
+    /**
+     * Parameter key for the flag requesting to write a SDF file that
+     * collects all the population members each time we report the
+     * population details on file.
+     */
+    public static final ParameterKey<Boolean> WRITE_POP_ON_DISK =
+            gaFlag("writePopOnDisk", "WRITEPOPULATIONTOFILE");
+
     /**
      * Pathname to the working directory for the current run
      */
     private String dataDir = System.getProperty("user.dir");
-    
+
+    /**
+     * Parameter key for the pathname to the working directory for the
+     * current run.
+     */
+    public static final ParameterKey<String> DATA_DIR =
+            keyed("dataDir", "INTERNAL_DATA_DIR",
+                    System.getProperty("user.dir"), ParameterKey.stringAlways());
+
     /**
      * Pathname to the interface directory for the current run. This is the
      * pathname that is watched for external instructions
@@ -502,39 +1345,48 @@ public class GAParameters extends RunTimeParameters
     private String interfaceDir = dataDir 
     		+ System.getProperty("file.separator") + "interface";
 
-    /** 
-     * Pathname of the initial population file. The file itself can be an SDF or
-     * a list of pathnames
-     */
-    protected String initPoplnFile = "";
-    
     /**
-     * Pathname to the file collecting molecules to fragment to generate initial
-     * population.
+     * Parameter key for the pathname to the interface directory for the
+     * current run.
      */
-    protected String initMolsToFragmentFile = null;
-    
-    /**
-     * Pathname of the file with the list of individuals unique identifiers that
-     * are initially known.
-     */
-    protected String uidFileIn = "";
+    public static final ParameterKey<String> INTERFACE_DIR =
+            keyed("interfaceDir", "INTERNAL_INTERFACE_DIR", null,
+                    ParameterKey.stringAlways());
 
     /**
-     * Pathname of the file where the individuals unique identifiers will be 
-     * recorded.
+     * Time stamp identifying this run
      */
-    protected String uidFileOut = "";
-    
+    public String timeStamp = "NOTIMESTAMP";
+
     /**
-     * Pathname of file where EA monitors dumps are printed
+     * Parameter key for the time stamp identifying this run.
      */
-    private String monitorFile = "";
-    
+    public static final ParameterKey<String> TIME_STAMP =
+            keyed("timeStamp", "INTERNAL_TIME_STAMP", "NOTIMESTAMP",
+                    ParameterKey.stringAlways());
+
     /**
-     * Flag defining whether we record which mates are selected or not
+     * Engine to use for converting SMILES to 3D.
      */
-    private boolean recordMateSelection = false;
+    protected SmilesTo3DConverter.Engine reinventSmilesTo3DEngine = null;
+
+    /**
+     * Parameter key for the engine to use for converting SMILES to 3D.
+     */
+    public static final ParameterKey<SmilesTo3DConverter.Engine> REINVENT_SMILES_TO_3D =
+            keyed("reinventSmilesTo3DEngine",
+                    "REINVENTSMILESTO3DENGINE=",
+                    SmilesTo3DConverter.Engine.RDKIT,
+                    GAParameters::parseSmilesTo3DEngine);
+
+    /**
+     * Parser for the engine to use for converting SMILES to 3D.
+     */
+    private static SmilesTo3DConverter.Engine parseSmilesTo3DEngine(RunTimeParameters owner,
+            SmilesTo3DConverter.Engine current, String value) throws DENOPTIMException
+    {
+        return SmilesTo3DConverter.Engine.valueOf(value.toUpperCase());
+    }
 
     /**
      * Default name of the UIDFileOut
@@ -545,274 +1397,11 @@ public class GAParameters extends RunTimeParameters
      * Pathname to the file containing the list of previously visited graph
      */
     protected String visitedGraphsFile = "GRAPHS.txt";
-
-    /**
-     * Size of the population 
-     */
-    protected int populationSize = 50;
-
-    /**
-     * Number of children (i.e., new offspring) to be produced in each 
-     * generation
-     */
-    protected int numOfChildren = 5;
-
-    /**
-     * Number of identical generations before convergence is reached
-     */
-    protected int numConvGen = 5;
-
-    /**
-     * Maximum number of generations to run for
-     */
-    protected int numGenerations = 100;
-
-    /**
-     * Factor controlling the maximum number of attempts to build a graph
-     * so that the maximum number of attempts = factor * population size
-     */
-    protected int maxTriesPerPop = 25;
-    
-    /**
-     * Maximum number of attempts to perform any genetic operation (i.e., either
-     * crossover or mutation) on any parents before giving up.
-     */
-    protected int maxGeneticOpAttempts = 100;
-
-    /**
-     * Replacement strategy: 1) replace worst individuals with new ones that are
-     * better than the worst, 2) no replacement (the population keeps growing).
-     * Obviously, with strategy 2 we consume a lot of resources.
-     */
-    protected int replacementStrategy = 1;
-    
-    /**
-     * Flag defining if population members can survive multiple generations 
-     * (when this variable is <code>true</code>) or
-     * the population is refreshed at every generation (when this variable is
-     * <code>false</code>). 
-     */
-    protected boolean parentsSurvive = true;
-
-    /**
-     * Definition of the growth probability function:
-     */
-    protected int lvlGrowthProbabilityScheme = 0;
- 
-    /**
-     * Parameter controlling the growth probability function of types
-     * 'EXP_DIFF' and 'TANH'
-     */
-    protected double lvlGrowthMultiplier = 0.5;
- 
-    /** 
-     * Parameters controlling the growth probability function
-     * of type 'SIGMA': steepness of the function where p=50%
-     */
-    protected double lvlGrowthSigmaSteepness = 1.0;
-
-    /** 
-     * Parameters controlling the growth probability function
-     * of type 'SIGMA': level at which p=50% (can be  a float)
-     */
-    protected double lvlGrowthSigmaMiddle = 2.5;
-    
-    /**
-     * Flag recording the intention to use level-controlled graph extension 
-     * probability.
-     */
-    protected boolean useLevelBasedProb = false;
-    
-    /**
-     * Flag recording the intention to use molecular size-controlled graph
-     * extension probability.
-     */
-    protected boolean useMolSizeBasedProb = false;
-    
-    /**
-     * Definition of the molGrowth probability function:
-     */
-    protected int molGrowthProbabilityScheme = 2;
-
-    /**
-     * Parameter controlling the molGrowth probability function of types
-     * 'EXP_DIFF' and 'TANH'
-     */
-    protected double molGrowthMultiplier = 0.5;
-
-    /**
-     * Parameters controlling the molGrowth probability function
-     * of type 'SIGMA': steepness of the function where p=50%
-     */
-    protected double molGrowthSigmaSteepness = 0.2;
-
-    /**
-     * Parameters controlling the molGrowth probability function
-     * of type 'SIGMA': level at which p=50% (can be  a float)
-     */
-    protected double molGrowthSigmaMiddle = 25;
-    
-    /**
-     * Definition of the crowding probability function. By default, the 
-     * probability of using an AP that is hosted on an atom that already has an 
-     * used AP is 100%.
-     */
-    protected int crowdingProbabilityScheme = 3;
- 
-    /**
-     * Parameter controlling the crowding probability function of types
-     * 'EXP_DIFF' and 'TANH'
-     */
-    protected double crowdingMultiplier = 0.5;
- 
-    /** 
-     * Parameters controlling the crowding probability function
-     * of type 'SIGMA': steepness of the function where p=50%
-     */
-    protected double crowdingSigmaSteepness = 1.0;
-
-    /** 
-     * Parameters controlling the crowding probability function
-     * of type 'SIGMA': level at which p=50% (can be  a float)
-     */
-    protected double crowdingSigmaMiddle = 2.5;
-
-    /**
-     * The probability at which symmetric substitution occurs
-     */
-    protected double symmetricSubProbability = 0.8;
-    
-    /**
-     * The relative weight at which mutation is performed
-     */
-    protected double mutationWeight = 1.0;
-    
-    /**
-     * Flag defining if we want mutation to occur on offspring that
-     * result from crossover (i.e., mutation and crossover are coupled), 
-     * otherwise we want to mutate population members irrespectively on 
-     * crossover.
-     */
-    protected boolean coupleMutationAndCrossover = false;
-    
-    /**
-     * The relative weight at which construction from scratch is performed
-     */
-    protected double builtAnewWeight = 1.0;
-    
-    /**
-     * The relative weight at which crossover is performed
-     */
-    protected double crossoverWeight = 1.0;
-
-    /**
-     * Crossover parents selection strategy: integer code
-     */
-    protected int xoverSelectionMode = 3;
-
-    /**
-     * Crossover parents selection strategy: string
-     */
-    protected String strXoverSelectionMode = xoverSelectionMode+"";
-    
-    /**
-     * Intensity for selecting high fitness parents. For tournament selection
-     * acts as the size of the tournament pool. Default value is calculated 
-     * from population size.
-     */
-    protected int selectivePressure = -1;
-    
-    /**
-     * Number of offspring that a single crossover operation can produce.
-     */
-    protected int maxOffsprintFromXover = 1;
-    
-    /**
-     * Flag controlling if we choose the best sibling out of crossover.
-     */
-    protected boolean keepBestSibling = false;
-
-    /**
-     * Mutation types that are excluded everywhere.
-     */
-    List<MutationType> excludedMutationTypes = new ArrayList<MutationType>();
-    
-    /**
-     * The seed value for random number generation
-     */
-    protected long seed = 0L;
-   
-    /**
-     * Parallelization scheme: synchronous or asynchronous 
-     */
-    protected int parallelizationScheme = 1;
-
-    /**
-     * Maximum number of parallel tasks
-     */
-    protected int numParallelTasks = 0;
-
-    /**
-     * Flag controlling how to sort the population based on the fitness
-     */
-    protected boolean sortOrderDecreasing = true;
-
-    /**
-     * Flag controlling whether we allow NaN fitness to kill design experiments.
-     */
-    protected boolean nanFitnessKillsExperiment = false;
-
-    /**
-     * Precision for reporting the value of the fitness
-     */
-    protected int precisionLevel = 3;
-
-    /**
-     * Monitor dumps step. The EA {@link Monitor} will dump data to file every 
-     * this number of new attempts to generate candidate. 
-     */
-    protected int monitorDumpStep = 50;
-    
-    /**
-     * Flag controlling if we dump monitored data or not
-     */
-    protected boolean dumpMonitor = false;
     
     /**
      * Minimal standard deviation accepted in the fitness values of the initial population
      */
     protected double minFitnessSD = 0.000001;
-    
-    /**
-     * Maximum number of rings added by a single mutation operation
-     */
-    protected int maxRingsAddedByMutation = 1;
-    
-    /**
-     * Flag controlling the possibility of collecting cyclic graph systems that 
-     * include a scaffold and save them as new template scaffolds.
-     */
-    protected boolean saveRingSystemsAsTemplatesScaffolds = false;
-    
-    /**
-     * Flag controlling the possibility of collecting cyclic graph systems that 
-     * do NOT include a scaffold and save them as new template non-scaffold
-     * building blocks.
-     */
-    protected boolean saveRingSystemsAsTemplatesNonScaff = false;
-
-    /**
-     * Fitness threshold for adding template to building block libraries. 
-     * This is expressed as percentage, i.e., if the fitness is in the best X%
-     * of the population, then the template is added to the scaffold/vertex
-     * library.
-     */
-    protected double saveRingSystemsFitnessThreshold = 0.10;
-
-    /**
-     * The weights of multi-site mutations
-     */
-    private double[] mutliSiteMutationWeights = new double[]{0,10,1};
 
     /**
      * Maximum number of unique identifiers kept in memory. Beyond this value
@@ -825,143 +1414,6 @@ public class GAParameters extends RunTimeParameters
      * memory (see {@link GAParameters#maxUIDMemory}).
      */
     public String uidMemoryOnDisk = "memory_UIDs.txt";
-    
-    /**
-     * Flag that enables the ignoring of mutated graphs that lead to a failure 
-     * in the evaluation of graphs that generates SMILES, InChI and molecular
-     * representation.
-     */
-    public boolean mutatedGraphFailedEvalTolerant = true;
-    
-    /**
-     * Flag that enables the ignoring of crossover-ed graphs that lead to a f
-     * ailure 
-     * in the evaluation of graphs that generates SMILES, InChI and molecular
-     * representation.
-     */
-    public boolean xoverGraphFailedEvalTolerant = true;
-    
-    /**
-     * Flag that enables the ignoring of crossover events triggering exceptions.
-     * Such events will still be recorded in the GA run {@link Monitor}.
-     */
-    public boolean xoverFailureTolerant = true;
-    
-    /**
-     * Flag that enables the ignoring of mutation events triggering exceptions.
-     * Such events will still be recorded in the GA run {@link Monitor}.
-     */
-    public boolean mutationFailureTolerant = true;
-    
-    /**
-     * Flag that enables the ignoring of construction from scratch events 
-     * triggering exceptions.
-     * Such events will still be recorded in the GA run {@link Monitor}.
-     */
-    public boolean buildAnewFailureTolerant = true;
-    
-    /**
-     * Limit to the size of subgraphs that are exchanged during crossover.
-     */
-    public int maxXOverableSubGraphSize = 20;
-
-    /**
-     * Limit to the number of compatible vertex pairs to consider for crossover.
-     * When more pairs are found, a random subset of this size is retained.
-     */
-    public int maxCompatibleVrtxPairs = 20;
-
-    /**
-     * Limit to the number of combinations of subgraph end points considered
-     * when locating crossover sites.
-     */
-    public int maxXoverEndPointsCombinations = 50;
-
-    /**
-     * Limit to the number of permutations of subgraph end points considered
-     * for each combination when locating crossover sites.
-     */
-    public int maxXoverEndPointsPermutations = 10;
-
-    /**
-     * Limit to the number of AP-AP mapping combinations considered by
-     * {@link denoptim.fragspace.APMapFinder} (e.g., during crossover).
-     */
-    public int maxAPMappingCombinations = 250;
-
-    /**
-     * Limit to the number of distinct bridge candidates considered in a single
-     * {@link denoptim.utils.MutationType#ADDFUSEDRING} mutation. When more
-     * bridges are found, a random subset of this size is retained before
-     * ring-size biasing. Default is no practical limit
-     * ({@link Integer#MAX_VALUE}).
-     */
-    public int maxAddFusedRingBridges = Integer.MAX_VALUE;
-
-    /**
-     * Limit to the number of ring-fusion site combinations considered in a
-     * single {@link denoptim.utils.MutationType#ADDFUSEDRING} mutation (and
-     * when scanning mutable sites that may host that mutation). When more
-     * sites are found, a random subset of this size is retained before
-     * ring-size biasing. Default is no practical limit
-     * ({@link Integer#MAX_VALUE}).
-     */
-    public int maxAddFusedRingSites = Integer.MAX_VALUE;
-    
-    /**
-     * Flag requesting to write a SDF file that collects all the population 
-     * members each time we report the population details on file.
-     */
-    protected boolean writePopOnDisk = false;
-
-    /**
-     * Hostname of the Reinvent Server
-     */
-    protected String reinventServerHostname = "localhost";
-
-    /**
-     * Port of the Reinvent Server
-     */
-    protected Integer reinventServerPort = 5973;
-
-    /**
-     * Pathname to file where to record requests sent to the Reinvent Server.
-     * If <code>null</code>, no file is written.
-     */
-    protected String reinventServerRequestsPathname = null;
-
-    /**
-     * Flag requesting to use the Reinvent engine for generating the initial population.
-     */
-    protected boolean useReinventForConstruction = false;
-
-    /**
-     * Pathname to file where to store the configuration for the Reinvent de novo
-     * engine.
-     */
-    protected String reinventDeNovoConfigPathname = null;
-
-    /**
-     * Flag requesting to use the Reinvent graph growth engine.
-     */
-    protected boolean useReinventForGrowth = false;
-
-    /**
-     * Pathname to file where to store the configuration for the Reinvent graph
-     * growth engine.
-     */
-    protected String reinventGrowthConfigPathname = null;
-
-    /**
-     * Flag requesting to use the Reinvent linker substitution engine.
-     */
-    protected boolean useReinventForLinkers = false;
-
-    /**
-     * Pathname to file where to store the configuration for the Reinvent linker
-     * substitution engine.
-     */
-    protected String reinventLinkersConfigPathname = null;
 
 //------------------------------------------------------------------------------
     
@@ -1725,5 +2177,4 @@ public class GAParameters extends RunTimeParameters
      */
 
 //------------------------------------------------------------------------------
-
 }

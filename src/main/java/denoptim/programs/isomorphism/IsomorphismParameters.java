@@ -33,6 +33,11 @@ import denoptim.programs.RunTimeParameters;
 public class IsomorphismParameters extends RunTimeParameters
 {
     /**
+     * Input file containing graph A
+     */
+    protected String inpFileGraphA;
+
+    /**
      * Input file containing graph A.
      */
     public static final ParameterKey<String> INP_GRAPH_A =
@@ -42,6 +47,11 @@ public class IsomorphismParameters extends RunTimeParameters
                     ((IsomorphismParameters) owner).inpFileGraphA = value);
 
     /**
+     * Input file containing graph B
+     */
+    protected String inpFileGraphB;
+
+    /**
      * Input file containing graph B.
      */
     public static final ParameterKey<String> INP_GRAPH_B =
@@ -49,16 +59,6 @@ public class IsomorphismParameters extends RunTimeParameters
                     "INPGRAPHB=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((IsomorphismParameters) owner).inpFileGraphB = value);
-
-    /**
-     * Input file containing graph A
-     */
-    protected String inpFileGraphA;
-
-    /**
-     * Input file containing graph B
-     */
-    protected String inpFileGraphB;
 
 //-----------------------------------------------------------------------------
     
@@ -138,5 +138,4 @@ public class IsomorphismParameters extends RunTimeParameters
      */
 
 //----------------------------------------------------------------------------
-
 }

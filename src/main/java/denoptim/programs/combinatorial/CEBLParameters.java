@@ -64,6 +64,12 @@ public class CEBLParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * Flag declaring that generation of graphs will use a given list of graphs 
+     * as starting points for the exploration.
+     */
+    private boolean useGivenRoots = false;
+
+    /**
      * Exploration starts from the graphs in this file.
      */
     public static final ParameterKey<Boolean> USE_GIVEN_ROOTS =
@@ -73,6 +79,11 @@ public class CEBLParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).useGivenRoots =
                             value.booleanValue());
+
+    /**
+     * File with user defined list of root graphs
+     */
+    private String rootGraphsFile = null;
 
     /**
      * File with the user-defined list of root graphs. Also selects
@@ -85,6 +96,21 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).rootGraphsFile = value);
 
     /**
+     * Parser for the file with user defined list of root graphs.
+     */
+    private static String parseRootGraphs(RunTimeParameters owner,
+            String current, String value)
+    {
+        owner.set(USE_GIVEN_ROOTS, Boolean.TRUE);
+        return value;
+    }
+
+    /**
+     * User defined list of root graphs
+     */
+    private List<DGraph> rootGraphs;
+
+    /**
      * Root graphs loaded from {@link #ROOT_GRAPHS_FILE}.
      */
     public static final ParameterKey<List<DGraph>> ROOT_GRAPHS =
@@ -95,6 +121,11 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).rootGraphs = value);
 
     /**
+     * Unique identifier file
+     */
+    private String uidFile = "UID.txt";
+
+    /**
      * Unique-identifier file.
      */
     public static final ParameterKey<String> UID_FILE =
@@ -102,6 +133,11 @@ public class CEBLParameters extends RunTimeParameters
                     "UID.txt", ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).uidFile = value);
+
+    /**
+     * Flag defining a restart from checkpoint file
+     */
+    private boolean chkptRestart = false;
 
     /**
      * Restart from the checkpoint named by this keyword.
@@ -115,6 +151,11 @@ public class CEBLParameters extends RunTimeParameters
                             value.booleanValue());
 
     /**
+     * Name of checkpoint file for restarting an interrupted FSE run
+     */
+    private String chkptFile = null;
+
+    /**
      * Checkpoint file. When the keyword is read, restart is enabled.
      */
     public static final ParameterKey<String> CHECKPOINT_FILE =
@@ -125,6 +166,22 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).chkptFile = value);
 
     /**
+     * Parser for the name of checkpoint file for restarting an interrupted
+     * FSE run.
+     */
+    private static String parseRestart(RunTimeParameters owner, String current,
+            String value)
+    {
+        owner.set(RESTART_FROM_CHECKPOINT, Boolean.TRUE);
+        return value;
+    }
+
+    /**
+     * Checkpoint for restarting an interrupted FSE run
+     */
+    private CheckPoint chkpt = null;
+
+    /**
      * Checkpoint restored or created for this run.
      */
     public static final ParameterKey<CheckPoint> CHECKPOINT =
@@ -133,6 +190,14 @@ public class CEBLParameters extends RunTimeParameters
                     (owner, current, value) -> current)
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).chkpt = value);
+
+    /**
+     * Flag requiring generation of the checkpoint files for the testing suite.
+     * When <code>true</code> allows to stop the asyncronous, parallelized 
+     * exploration of a fragment space so that checkpoint files and 
+     * serialized graphs can be generated and used to prepare the test suite.
+     */
+    private boolean prepareChkAndSerForTests = false;
 
     /**
      * Prepare checkpoint and serialized-graph files for the test suite.
@@ -147,6 +212,12 @@ public class CEBLParameters extends RunTimeParameters
                             value.booleanValue());
 
     /**
+     * Number of combinations between every check out of the current position
+     * into a checkpoint file.
+     */
+    private int chkptStep = 100;
+
+    /**
      * Number of combinations between checkpoint writes.
      */
     public static final ParameterKey<Integer> CHECKPOINT_STEP_LENGTH =
@@ -158,6 +229,12 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).chkptStep = value.intValue());
 
     /**
+     * Folder containing <code>DENOPTIMGraph</code>s sorted by level
+     * and reported as <code>String</code>s.
+     */
+    private String dbRootDir = ".";
+
+    /**
      * Folder that stores generated graphs sorted by level.
      */
     public static final ParameterKey<String> DB_ROOT_FOLDER =
@@ -165,6 +242,11 @@ public class CEBLParameters extends RunTimeParameters
                     ".", ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).dbRootDir = value);
+
+    /**
+     * Number of processors
+     */
+    private int numCPU = 1;
 
     /**
      * Number of processors.
@@ -176,6 +258,11 @@ public class CEBLParameters extends RunTimeParameters
                             "NUMOFPROCESSORS=", value))
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).numCPU = value.intValue());
+
+    /**
+     * Maximum wait for completion of a level (millisec)
+     */
+    private long maxWait = 600000L; //Default 10 min
 
     /**
      * Maximum wait for completion of a level, in milliseconds. The keyword
@@ -190,6 +277,11 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).maxWait = value.longValue());
 
     /**
+     * Time step between each check for completion of a level (millisec)
+     */
+    private long waitStep = 5000L; //Default 5 sec
+
+    /**
      * Time between checks for completion of a level, in milliseconds. The
      * keyword value is a number of seconds.
      */
@@ -202,6 +294,12 @@ public class CEBLParameters extends RunTimeParameters
                     ((CEBLParameters) owner).waitStep = value.longValue());
 
     /**
+     * Maximum level accepted: number of frag-frag bond from the origin 
+     * (i.e., the scaffolds)
+     */
+    private int maxLevel = 2;
+
+    /**
      * Maximum level, counted as fragment-fragment bonds from the scaffold.
      */
     public static final ParameterKey<Integer> MAX_LEVEL =
@@ -211,6 +309,12 @@ public class CEBLParameters extends RunTimeParameters
                             value))
             .mirroredBy((owner, value) ->
                     ((CEBLParameters) owner).maxLevel = value.intValue());
+
+    /**
+     * Flag: optionally perform an evaluation of the fitness/descriptors on
+     *  each accepted graph
+     */
+    private boolean runFitnessTask = false;
 
     /**
      * Run a fitness evaluation on each accepted graph.
@@ -228,89 +332,6 @@ public class CEBLParameters extends RunTimeParameters
      */
     public static final ParameterKey<Integer> VERBOSITY =
             ParameterKey.verbosity(ParametersType.CEBL_PARAMS);
-
-    /**
-     * File with user defined list of root graphs
-     */
-    private String rootGraphsFile = null;
-    
-    /**
-     * Flag declaring that generation of graphs will use a given list of graphs 
-     * as starting points for the exploration.
-     */
-    private boolean useGivenRoots = false;
-   
-    /**
-     * User defined list of root graphs
-     */
-    private List<DGraph> rootGraphs;
-
-    /**
-     * Unique identifier file
-     */
-    private String uidFile = "UID.txt";
-
-    /**
-     * Flag: optionally perform an evaluation of the fitness/descriptors on
-     *  each accepted graph
-     */
-    private boolean runFitnessTask = false;
-
-    /**
-     * Folder containing <code>DENOPTIMGraph</code>s sorted by level
-     * and reported as <code>String</code>s.
-     */
-    private String dbRootDir = ".";
-
-    /**
-     * Number of processors
-     */
-    private int numCPU = 1;
-
-    /**
-     * Maximum wait for completion of a level (millisec)
-     */
-    private long maxWait = 600000L; //Default 10 min
-
-    /**
-     * Time step between each check for completion of a level (millisec)
-     */
-    private long waitStep = 5000L; //Default 5 sec
- 
-    /**
-     * Maximum level accepted: number of frag-frag bond from the origin 
-     * (i.e., the scaffolds)
-     */
-    private int maxLevel = 2;
-
-    /**
-     * Number of combinations between every check out of the current position
-     * into a checkpoint file.
-     */
-    private int chkptStep = 100;
-
-    /**
-     * Checkpoint for restarting an interrupted FSE run
-     */
-    private CheckPoint chkpt = null;
-
-    /**
-     * Name of checkpoint file for restarting an interrupted FSE run
-     */
-    private String chkptFile = null;
-
-    /**
-     * Flag defining a restart from checkpoint file
-     */
-    private boolean chkptRestart = false;
-
-    /**
-     * Flag requiring generation of the checkpoint files for the testing suite.
-     * When <code>true</code> allows to stop the asyncronous, parallelized 
-     * exploration of a fragment space so that checkpoint files and 
-     * serialized graphs can be generated and used to prepare the test suite.
-     */
-    private boolean prepareChkAndSerForTests = false;
 
 //-----------------------------------------------------------------------------
     
@@ -444,24 +465,6 @@ public class CEBLParameters extends RunTimeParameters
                     + " is not a known FragmentSpaceExplorer-"
                     + "related keyword. Check input files.");
         }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseRootGraphs(RunTimeParameters owner,
-            String current, String value)
-    {
-        owner.set(USE_GIVEN_ROOTS, Boolean.TRUE);
-        return value;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static String parseRestart(RunTimeParameters owner, String current,
-            String value)
-    {
-        owner.set(RESTART_FROM_CHECKPOINT, Boolean.TRUE);
-        return value;
     }
 
 //------------------------------------------------------------------------------
@@ -643,5 +646,4 @@ public class CEBLParameters extends RunTimeParameters
      */
 
 //----------------------------------------------------------------------------
-
 }

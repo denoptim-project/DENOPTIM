@@ -37,7 +37,12 @@ import denoptim.utils.MutationType;
  */
 
 public class GeneOpsRunnerParameters extends RunTimeParameters
-{   
+{
+    /**
+     * Chosen operator
+     */
+    protected Operator operatorToTest = Operator.XOVER;
+
     /**
      * Testable Operators. {@link #XOVER} is an alias for {@link #CROSSOVER}
      */
@@ -55,6 +60,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).operatorToTest = value);
 
     /**
+     * Input File male
+     */
+    protected String inpFileM;
+
+    /**
      * Input file. Alias of {@link #INPUT_FILE_MALE}.
      */
     public static final ParameterKey<String> INPUT_FILE =
@@ -62,6 +72,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).inpFileM = value);
+
+    /**
+     * Output file male
+     */
+    protected String outFileM;
 
     /**
      * Output file. Alias of {@link #OUTPUT_FILE_MALE}.
@@ -73,6 +88,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).outFileM = value);
 
     /**
+     * Target vertex ID for mutation. Multiple values indicate embedding into 
+     * nested graphs.
+     */
+    protected int[] mutationTarget;
+
+    /**
      * Target vertex id for mutation. Comma-separated ids mark embedding.
      */
     public static final ParameterKey<int[]> MUTATION_TARGET =
@@ -80,6 +101,28 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     "MUTATIONTARGET=", null, GeneOpsRunnerParameters::parseIdPath)
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).mutationTarget = value);
+
+    /**
+     * Parser for {@link #MUTATION_TARGET}, {@link #VERTEX_MALE}, and
+     * {@link #VERTEX_FEMALE}.
+     */
+    private static int[] parseIdPath(RunTimeParameters owner, int[] current,
+            String value)
+    {
+        String[] parts = value.split(",");
+        int[] ids = new int[parts.length];
+        for (int i = 0; i < parts.length; i++)
+        {
+            ids[i] = Integer.parseInt(parts[i].trim());
+        }
+        return ids;
+    }
+
+    /**
+     * Target attachment point ID for mutation (AP belonging already to the 
+     * graph). Zero-based index.
+     */
+    protected int idTargetAP = -1;
 
     /**
      * Attachment point already on the mutation target. Zero-based.
@@ -93,6 +136,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                             value.intValue());
 
     /**
+     * Type of mutation to perform
+     */
+    protected MutationType mutationType;
+
+    /**
      * Type of mutation to perform.
      */
     public static final ParameterKey<MutationType> MUTATION_TYPE =
@@ -101,6 +149,13 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     (owner, current, value) -> MutationType.valueOf(value))
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).mutationType = value);
+
+    /**
+     * The given vertex index. Zero-based index.
+     * Used whenever a vertex id has to be given. For
+     * example, when specifying how to mutate a graph. 
+     */
+    protected int idNewVrt = -1;
 
     /**
      * Vertex id supplied to the mutation. Zero-based.
@@ -112,6 +167,13 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).idNewVrt =
                             value.intValue());
+
+    /**
+     * The given attachment point index. 
+     * Used whenever an AP id has to be given. 
+     * For example, when specifying how to mutate a graph. Zero-based index.
+     */
+    protected int idNewAP = -1;
 
     /**
      * Attachment-point id supplied to the mutation. Zero-based.
@@ -145,6 +207,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).inpFileM = value);
 
     /**
+     * Input File female
+     */
+    protected String inpFileF;
+
+    /**
      * Female input file.
      */
     public static final ParameterKey<String> INPUT_FILE_FEMALE =
@@ -154,6 +221,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).inpFileF = value);
 
     /**
+     * Male VertedID (not index) on which perform xover. 
+     * Multiple values indicate embedding into nested graphs.
+     */
+    protected int[] xoverSrcMale;
+
+    /**
      * Male vertex id for crossover. Comma-separated ids mark embedding.
      */
     public static final ParameterKey<int[]> VERTEX_MALE =
@@ -161,6 +234,13 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     null, GeneOpsRunnerParameters::parseIdPath)
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).xoverSrcMale = value);
+
+    /**
+     * Male VertedID (not index) that represent the end of the subgraph that
+     * is swapped by crossover.
+     * Multiple values indicate embedding into nested graphs.
+     */
+    protected List<int[]> xoverSubGraphEndMale = new ArrayList<int[]>();
 
     /**
      * End of the male subgraph swapped by crossover. Repeated keywords add
@@ -175,6 +255,25 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                             value);
 
     /**
+     * Parser for {@link #SUBGRAPH_END_MALE} and {@link
+     * #SUBGRAPH_END_FEMALE}.
+     */
+    private static List<int[]> addSubGraphEnd(RunTimeParameters owner,
+            List<int[]> current, String value)
+    {
+        List<int[]> next = new ArrayList<int[]>(current);
+        next.add(parseIdPath(owner, null, value));
+        return next;
+    }
+
+    /**
+     * Female VertedID (not index) that represent the end of the subgraph that
+     * is swapped by crossover.
+     * Multiple values indicate embedding into nested graphs.
+     */
+    protected List<int[]> xoverSubGraphEndFemale = new ArrayList<int[]>();
+
+    /**
      * End of the female subgraph swapped by crossover. Repeated keywords add
      * endpoints.
      */
@@ -187,6 +286,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                             value);
 
     /**
+     * Male AP index on which perform xover
+     */
+    protected int mapid;
+
+    /**
      * Male attachment-point index for crossover.
      */
     public static final ParameterKey<Integer> AP_MALE =
@@ -195,6 +299,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).mapid = value.intValue());
+
+    /**
+     * Type of crossover to perform
+     */
+    protected CrossoverType xoverType = CrossoverType.BRANCH;
 
     /**
      * Type of crossover to perform.
@@ -217,6 +326,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).xoverType = value);
 
     /**
+     * Female VertexID (not index) on which perform xover.
+     * Multiple values indicate embedding into nested graphs.
+     */
+    protected int[] xoverSrcFemale;
+
+    /**
      * Female vertex id for crossover. Comma-separated ids mark embedding.
      */
     public static final ParameterKey<int[]> VERTEX_FEMALE =
@@ -224,6 +339,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     "VERTEXFEMALE=", null, GeneOpsRunnerParameters::parseIdPath)
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).xoverSrcFemale = value);
+
+    /**
+     * Female AP index on which perform xover
+     */
+    protected int fapid;
 
     /**
      * Female attachment-point index for crossover.
@@ -245,6 +365,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).outFileM = value);
 
     /**
+     * Output file female
+     */
+    protected String outFileF;
+
+    /**
      * Female output file.
      */
     public static final ParameterKey<String> OUTPUT_FILE_FEMALE =
@@ -252,6 +377,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     "OUTFILEFEMALE=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).outFileF = value);
+
+    /**
+     * File containing precomputed answer from Reinvent's server (for testing purposes)
+     */
+    protected String precomputedReinventAnswerFile;
 
     /**
      * File of precomputed Reinvent answers, used by tests.
@@ -265,6 +395,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                             .precomputedReinventAnswerFile = value);
 
     /**
+     * Pathname to file where to record answers from the Reinvent Server.
+     * If <code>null</code>, no file is written.
+     */
+    protected String reinventServerAnswersPathname = null;
+
+    /**
      * Pathname where answers from the Reinvent server are recorded. An empty
      * value leaves the current pathname in place.
      */
@@ -275,119 +411,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner)
                             .reinventServerAnswersPathname = value);
-    
-    /**
-     * Chosen operator
-     */
-    protected Operator operatorToTest = Operator.XOVER;
 
-    /**
-     * Target vertex ID for mutation. Multiple values indicate embedding into 
-     * nested graphs.
-     */
-    protected int[] mutationTarget;
-    
-    /**
-     * Target attachment point ID for mutation (AP belonging already to the 
-     * graph). Zero-based index.
-     */
-    protected int idTargetAP = -1;
-    
-    /**
-     * Type of mutation to perform
-     */
-    protected MutationType mutationType;
-    
-    /**
-     * The given vertex index. Zero-based index.
-     * Used whenever a vertex id has to be given. For
-     * example, when specifying how to mutate a graph. 
-     */
-    protected int idNewVrt = -1;
-    
-    /**
-     * The given attachment point index. 
-     * Used whenever an AP id has to be given. 
-     * For example, when specifying how to mutate a graph. Zero-based index.
-     */
-    protected int idNewAP = -1;
-    
-    /**
-     * Input File male
-     */
-    protected String inpFileM;
-
-    /**
-     * Input File female
-     */
-    protected String inpFileF;
-    
-    /**
-     * Type of crossover to perform
-     */
-    protected CrossoverType xoverType = CrossoverType.BRANCH;
     
     /**
      * Maximum length of the subgraph that is swapped in a crossover operation
      */
     protected int maxSwappableChainLength = Integer.MAX_VALUE;
-
-    /**
-     * Male VertedID (not index) on which perform xover. 
-     * Multiple values indicate embedding into nested graphs.
-     */
-    protected int[] xoverSrcMale;
-    
-    /**
-     * Male VertedID (not index) that represent the end of the subgraph that
-     * is swapped by crossover.
-     * Multiple values indicate embedding into nested graphs.
-     */
-    protected List<int[]> xoverSubGraphEndMale = new ArrayList<int[]>();
-
-    /**
-     * Male AP index on which perform xover
-     */
-    protected int mapid;
-
-    /**
-     * Female VertexID (not index) on which perform xover.
-     * Multiple values indicate embedding into nested graphs.
-     */
-    protected int[] xoverSrcFemale;
-    
-    /**
-     * Female VertedID (not index) that represent the end of the subgraph that
-     * is swapped by crossover.
-     * Multiple values indicate embedding into nested graphs.
-     */
-    protected List<int[]> xoverSubGraphEndFemale = new ArrayList<int[]>();
-
-    /**
-     * Female AP index on which perform xover
-     */
-    protected int fapid;
-
-    /**
-     * Output file male
-     */
-    protected String outFileM;
-
-    /**
-     * Output file female
-     */
-    protected String outFileF;
-
-    /**
-     * File containing precomputed answer from Reinvent's server (for testing purposes)
-     */
-    protected String precomputedReinventAnswerFile;
-
-    /**
-     * Pathname to file where to record answers from the Reinvent Server.
-     * If <code>null</code>, no file is written.
-     */
-    protected String reinventServerAnswersPathname = null;
     
 //-----------------------------------------------------------------------------
     
@@ -441,30 +470,6 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     + " is not a known TestOperator-"
                     + "related keyword. Check input files.");
         }
-    }
-
-//------------------------------------------------------------------------------
-
-    private static int[] parseIdPath(RunTimeParameters owner, int[] current,
-            String value)
-    {
-        String[] parts = value.split(",");
-        int[] ids = new int[parts.length];
-        for (int i = 0; i < parts.length; i++)
-        {
-            ids[i] = Integer.parseInt(parts[i].trim());
-        }
-        return ids;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static List<int[]> addSubGraphEnd(RunTimeParameters owner,
-            List<int[]> current, String value)
-    {
-        List<int[]> next = new ArrayList<int[]>(current);
-        next.add(parseIdPath(owner, null, value));
-        return next;
     }
 
 //-----------------------------------------------------------------------------
@@ -534,5 +539,4 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
      */
 
 //----------------------------------------------------------------------------
-
 }

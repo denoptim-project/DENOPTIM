@@ -36,6 +36,11 @@ import denoptim.programs.RunTimeParameters;
 public class FitnessParameters extends RunTimeParameters
 {
     /**
+     * Flag indication we want to use external fitness provider
+     */
+    private boolean useExternalFitness = true;
+
+    /**
      * Use an external fitness provider. Cleared when {@link #EQUATION} is read.
      */
     public static final ParameterKey<Boolean> USE_EXTERNAL_FITNESS =
@@ -47,6 +52,11 @@ public class FitnessParameters extends RunTimeParameters
                             value.booleanValue());
 
     /**
+     * Pathname of an external fitness provider executable
+     */
+    private String externalExe = "";
+
+    /**
      * Pathname of an external fitness provider executable.
      */
     public static final ParameterKey<String> SOURCE =
@@ -54,6 +64,11 @@ public class FitnessParameters extends RunTimeParameters
                     ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).externalExe = value);
+
+    /**
+     * Interpreter for the external fitness provider
+     */
+    private String interpreterExternalExe = "bash";
 
     /**
      * Interpreter for the external fitness provider.
@@ -65,6 +80,11 @@ public class FitnessParameters extends RunTimeParameters
                     ((FitnessParameters) owner).interpreterExternalExe = value);
 
     /**
+     * Formulation of the internally provided fitness
+     */
+    private String fitnessExpression = "";
+
+    /**
      * Formulation of the internally provided fitness. Also selects the
      * internal provider.
      */
@@ -73,6 +93,24 @@ public class FitnessParameters extends RunTimeParameters
                     FitnessParameters::parseEquation)
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).fitnessExpression = value);
+
+    /**
+     * Parser for the formulation of the internally provided fitness.
+     */
+    private static String parseEquation(RunTimeParameters owner, String current,
+            String value)
+    {
+        owner.set(USE_EXTERNAL_FITNESS, Boolean.FALSE);
+        return value;
+    }
+
+    /**
+     * List of custom variable definitions read from input. 
+     * These lines are the definition of atom/bond specific 
+     * descriptors, and custom parametrised descriptors.
+     */
+	private List<String> customVarDescExpressions = 
+			new ArrayList<String>();
 
     /**
      * Custom variable definitions. Each occurrence of the keyword adds one
@@ -86,6 +124,24 @@ public class FitnessParameters extends RunTimeParameters
                     ((FitnessParameters) owner).customVarDescExpressions = value);
 
     /**
+     * Parser for the list of custom variable definitions read from input.
+     */
+    private static List<String> addDescriptorSpec(RunTimeParameters owner,
+            List<String> current, String value)
+    {
+        List<String> next = new ArrayList<String>(current);
+        next.add(value);
+        return next;
+    }
+
+    /**
+     * The list of descriptors needed to calculate the variables that are
+     * used to calculate the fitness with the internal fitness provider.
+     */
+    private List<DescriptorForFitness> descriptors = 
+            new ArrayList<DescriptorForFitness>();
+
+    /**
      * Descriptors produced while processing {@link #EQUATION}.
      */
     public static final ParameterKey<List<DescriptorForFitness>> DESCRIPTORS =
@@ -97,6 +153,11 @@ public class FitnessParameters extends RunTimeParameters
                     ((FitnessParameters) owner).descriptors = value);
 
     /**
+     * Flag controlling production of png graphics for each candidate
+     */
+    private boolean makePictures = false;
+
+    /**
      * Produce a picture for each candidate.
      */
     public static final ParameterKey<Boolean> MAKE_PICTURES =
@@ -104,6 +165,16 @@ public class FitnessParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).makePictures =
                             value.booleanValue());
+
+    /**
+     * Flag requesting the generation of a 3d-tree model instead of a plain
+     * collection of 3d building blocks. In the latter, the coordinated of each
+     * fragment are not changed when building the molecular representation that
+     * is sent to the fitness provider. Setting this to <code>true</code> asks
+     * for roto-translation of each fragment, but does not perform any 
+     * energy-driven refinement of the geometry.
+     */
+    private boolean make3DTrees = true;
 
     /**
      * Skip the 3D-tree molecular model.
@@ -114,6 +185,15 @@ public class FitnessParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).make3DTrees =
                             value.booleanValue());
+
+    /**
+     * Flag requesting to write a file that collects all info on an evaluated
+     * candidate, i.e., the "FIT" file, even in case of internal fitness. 
+     * When this is <code>true</code>, we write one file for each evaluated 
+     * candidate. Note that in case of external fitness provider this file is
+     * created by the external fitness provider and this flag has no effect.
+     */
+    private boolean writeCandidatesOnDisk = true;
 
     /**
      * Do not write one file per evaluated candidate.
@@ -127,6 +207,12 @@ public class FitnessParameters extends RunTimeParameters
                             value.booleanValue());
 
     /**
+     * Flag recording that we have explicitly expressed the choice of 
+     * checkPreFitnessUID.
+     */
+    private boolean checkPreFitnessUIDFromInput = false;
+
+    /**
      * The choice of {@link #CHECK_PRE_FITNESS_UID} was written in the input.
      */
     public static final ParameterKey<Boolean> CHECK_UID_FROM_INPUT =
@@ -136,6 +222,13 @@ public class FitnessParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).checkPreFitnessUIDFromInput =
                             value.booleanValue());
+
+    /**
+     * Flag requesting to test for uniqueness of a candidate based on the 
+     * unique identifier (UID) generated by conversion of the graph into
+     * a molecular entity. 
+     */
+    private boolean checkPreFitnessUID = true;
 
     /**
      * Test uniqueness from the molecular UID before calling the fitness
@@ -150,76 +243,17 @@ public class FitnessParameters extends RunTimeParameters
                             value.booleanValue());
 
     /**
-     * Flag indication we want to use external fitness provider
+     * Parser for the flag requesting to test for uniqueness of a candidate
+     * based on the unique identifier (UID) generated by conversion of the
+     * graph into a molecular entity.
      */
-    private boolean useExternalFitness = true;
+    private static Boolean parseCheckUid(RunTimeParameters owner,
+            Boolean current, String value)
+    {
+        owner.set(CHECK_UID_FROM_INPUT, Boolean.TRUE);
+        return Boolean.valueOf(RunTimeParameters.readYesNoTrueFalse(value));
+    }
 
-    /**
-     * Pathname of an external fitness provider executable
-     */
-    private String externalExe = "";
-
-    /**
-     * Interpreter for the external fitness provider
-     */
-    private String interpreterExternalExe = "bash";
-
-    /**
-     * Formulation of the internally provided fitness
-     */
-    private String fitnessExpression = "";
-    
-    /**
-     * List of custom variable definitions read from input. 
-     * These lines are the definition of atom/bond specific 
-     * descriptors, and custom parametrised descriptors.
-     */
-	private List<String> customVarDescExpressions = 
-			new ArrayList<String>();
-    
-    /**
-     * The list of descriptors needed to calculate the variables that are
-     * used to calculate the fitness with the internal fitness provider.
-     */
-    private List<DescriptorForFitness> descriptors = 
-            new ArrayList<DescriptorForFitness>();
-    
-    /**
-     * Flag controlling production of png graphics for each candidate
-     */
-    private boolean makePictures = false;
-    
-    /**
-     * Flag requesting the generation of a 3d-tree model instead of a plain
-     * collection of 3d building blocks. In the latter, the coordinated of each
-     * fragment are not changed when building the molecular representation that
-     * is sent to the fitness provider. Setting this to <code>true</code> asks
-     * for roto-translation of each fragment, but does not perform any 
-     * energy-driven refinement of the geometry.
-     */
-    private boolean make3DTrees = true;
-    
-    /**
-     * Flag requesting to test for uniqueness of a candidate based on the 
-     * unique identifier (UID) generated by conversion of the graph into
-     * a molecular entity. 
-     */
-    private boolean checkPreFitnessUID = true;
-    
-    /**
-     * Flag recording that we have explicitly expressed the choice of 
-     * checkPreFitnessUID.
-     */
-    private boolean checkPreFitnessUIDFromInput = false;
-    
-    /**
-     * Flag requesting to write a file that collects all info on an evaluated
-     * candidate, i.e., the "FIT" file, even in case of internal fitness. 
-     * When this is <code>true</code>, we write one file for each evaluated 
-     * candidate. Note that in case of external fitness provider this file is
-     * created by the external fitness provider and this flag has no effect.
-     */
-    private boolean writeCandidatesOnDisk = true;
     
     
 //------------------------------------------------------------------------------
@@ -335,34 +369,6 @@ public class FitnessParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
-    private static String parseEquation(RunTimeParameters owner, String current,
-            String value)
-    {
-        owner.set(USE_EXTERNAL_FITNESS, Boolean.FALSE);
-        return value;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static List<String> addDescriptorSpec(RunTimeParameters owner,
-            List<String> current, String value)
-    {
-        List<String> next = new ArrayList<String>(current);
-        next.add(value);
-        return next;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static Boolean parseCheckUid(RunTimeParameters owner,
-            Boolean current, String value)
-    {
-        owner.set(CHECK_UID_FROM_INPUT, Boolean.TRUE);
-        return Boolean.valueOf(RunTimeParameters.readYesNoTrueFalse(value));
-    }
-
-//------------------------------------------------------------------------------
-
     public void checkParameters() throws DENOPTIMException
     {
         String msg = "";
@@ -412,5 +418,4 @@ public class FitnessParameters extends RunTimeParameters
     }
     
 //------------------------------------------------------------------------------
-
 }

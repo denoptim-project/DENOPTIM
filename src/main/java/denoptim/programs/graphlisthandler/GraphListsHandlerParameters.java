@@ -52,6 +52,11 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * File with input graphs
+     */
+    private String inGraphsFileA = null;
+
+    /**
      * File with the first list of input graphs.
      */
     public static final ParameterKey<String> INPUT_GRAPHS_FILE_A =
@@ -59,6 +64,8 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     "INPUTGRAPHS-A=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphListsHandlerParameters) owner).inGraphsFileA = value);
+
+    private String inGraphsFileB = null;
 
     /**
      * File with the second list of input graphs.
@@ -68,6 +75,12 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     "INPUTGRAPHS-B=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphListsHandlerParameters) owner).inGraphsFileB = value);
+
+    /**
+     * Input graphs: first list
+     */
+    protected List<DGraph> inGraphsA =
+                             new ArrayList<DGraph>();
 
     /**
      * Graphs loaded from {@link #INPUT_GRAPHS_FILE_A}.
@@ -80,6 +93,12 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     ((GraphListsHandlerParameters) owner).inGraphsA = value);
 
     /**
+     * Input graphs: second list
+     */
+    protected List<DGraph> inGraphsB =
+                             new ArrayList<DGraph>();
+
+    /**
      * Graphs loaded from {@link #INPUT_GRAPHS_FILE_B}.
      */
     public static final ParameterKey<List<DGraph>> LOADED_GRAPHS_B =
@@ -90,6 +109,11 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     ((GraphListsHandlerParameters) owner).inGraphsB = value);
 
     /**
+     * File with output graphs
+     */
+    private String outGraphsFile = null;
+
+    /**
      * File with output graphs.
      */
     public static final ParameterKey<String> OUTPUT_GRAPHS =
@@ -97,6 +121,8 @@ public class GraphListsHandlerParameters extends RunTimeParameters
                     "OUTPUTGRAPHS=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GraphListsHandlerParameters) owner).outGraphsFile = value);
+
+    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF; //Default
 
     /**
      * Format of {@link #OUTPUT_GRAPHS}.
@@ -126,29 +152,6 @@ public class GraphListsHandlerParameters extends RunTimeParameters
     public static final ParameterKey<Integer> VERBOSITY =
             ParameterKey.verbosity(ParametersType.GLH_PARAMS);
 
-    /**
-     * File with input graphs
-     */
-    private String inGraphsFileA = null;
-    private String inGraphsFileB = null;
-
-    /**
-     * Input graphs: first list
-     */
-    protected List<DGraph> inGraphsA =
-                             new ArrayList<DGraph>();
-    
-    /**
-     * Input graphs: second list
-     */
-    protected List<DGraph> inGraphsB =
-                             new ArrayList<DGraph>();
-
-    /**
-     * File with output graphs
-     */
-    private String outGraphsFile = null;
-    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF; //Default
     
 //-----------------------------------------------------------------------------
     
@@ -283,5 +286,4 @@ public class GraphListsHandlerParameters extends RunTimeParameters
     }
 
 //------------------------------------------------------------------------------
-
 }

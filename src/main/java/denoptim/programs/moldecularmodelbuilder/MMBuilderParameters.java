@@ -38,6 +38,11 @@ import denoptim.programs.RunTimeParameters;
 public class MMBuilderParameters extends RunTimeParameters
 {
     /**
+     * Pathname to Tinker's pssrot executable
+     */
+    protected String toolPSSROT;
+
+    /**
      * Pathname to Tinker's pssrot executable.
      */
     public static final ParameterKey<String> TOOL_PSSROT =
@@ -45,6 +50,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     "TOOLPSSROT=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).toolPSSROT = value);
+
+    /**
+     * Pathname to Tinker's xyzint executable
+     */
+    protected String toolXYZINT;
 
     /**
      * Pathname to Tinker's xyzint executable.
@@ -56,6 +66,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).toolXYZINT = value);
 
     /**
+     * Pathname to Tinker's intxyz executable
+     */
+    protected String toolINTXYZ;
+
+    /**
      * Pathname to Tinker's intxyz executable.
      */
     public static final ParameterKey<String> TOOL_INTXYZ =
@@ -63,6 +78,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     "TOOLINTXYZ=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).toolINTXYZ = value);
+
+    /**
+     * Pathname to force field parameters file for Tinker
+     */
+    protected String forceFieldFile;
 
     /**
      * Pathname to the force-field parameters file.
@@ -74,6 +94,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).forceFieldFile = value);
 
     /**
+     * Pathname to keywords file for Tinker's conformational search
+     */
+    protected String keyFile;
+
+    /**
      * Pathname to the keywords file for conformational search.
      */
     public static final ParameterKey<String> KEY_FILE =
@@ -81,6 +106,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).keyFile = value);
+
+    /**
+     * Pathname to keywords file for Tinker's ring-closing conformational search
+     */
+    protected String rsKeyFile;
 
     /**
      * Pathname to the keywords file for ring-closing conformational search.
@@ -98,6 +128,11 @@ public class MMBuilderParameters extends RunTimeParameters
             ParameterKey.verbosity(ParametersType.MMB_PARAM);
 
     /**
+     * Flag controlling debug verbosity
+     */
+    protected boolean debug = false;
+
+    /**
      * Turn debug output on. The text after the keyword is ignored.
      */
     public static final ParameterKey<Boolean> DEBUG =
@@ -105,6 +140,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     Boolean.FALSE, (owner, current, value) -> Boolean.TRUE)
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).debug = value.booleanValue());
+
+    /**
+     * Pathname to parameters file for PSS part of Tinker's PSSROT
+     */
+    protected String pssrotFile;
 
     /**
      * Pathname to the PSSROT parameters file.
@@ -116,6 +156,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).pssrotFile = value);
 
     /**
+     * Pathname to parameters file for PSS part of Tinker's ring-closing PSSROT
+     */
+    protected String rsPssrotFile;
+
+    /**
      * Pathname to the ring-closing PSSROT parameters file.
      */
     public static final ParameterKey<String> RC_PSSROT_PARAMS_FILE =
@@ -125,6 +170,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).rsPssrotFile = value);
 
     /**
+     * Flag controlling removal of dummy atoms from output geometry
+     */
+    protected boolean keepDummy = false;
+
+    /**
      * Keep dummy atoms in the output geometry.
      */
     public static final ParameterKey<Boolean> KEEP_DUMMY_ATOMS =
@@ -132,6 +182,13 @@ public class MMBuilderParameters extends RunTimeParameters
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).keepDummy =
                             value.booleanValue());
+
+    /**
+     * Flag controlling the criterion used to reorder atom lists.
+     * 1: branch-oriented (completes a branch before moving to the next one).
+     * 2: layer-oriented) completes a layer before moving to the next one).
+     */
+    protected int atomOrderingScheme = 1;
 
     /**
      * Criterion used to reorder atom lists. 1 is branch-oriented, 2 is
@@ -147,6 +204,11 @@ public class MMBuilderParameters extends RunTimeParameters
                             value.intValue());
 
     /**
+     * Pathname of input SDF file
+     */
+    protected String inpSDFFile;
+
+    /**
      * Pathname of the input SDF file.
      */
     public static final ParameterKey<String> INPUT_SDF =
@@ -154,6 +216,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).inpSDFFile = value);
+
+    /**
+     * Pathname of output SDF file
+     */
+    protected String outSDFFile;
 
     /**
      * Pathname of the output SDF file.
@@ -176,6 +243,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * Hostname of the RCOServer
+     */
+    protected String rcoServerHostname = "localhost";
+
+    /**
      * Hostname of the ring-closure optimization server.
      */
     public static final ParameterKey<String> RCO_SERVER_HOSTNAME =
@@ -183,6 +255,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     "localhost", ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).rcoServerHostname = value);
+
+    /**
+     * Port of the RCOServer
+     */
+    protected Integer rcoServerPort = 5972;
 
     /**
      * Port of the ring-closure optimization server.
@@ -193,6 +270,12 @@ public class MMBuilderParameters extends RunTimeParameters
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).rcoServerPort = value);
+
+    /**
+     * Pathname to file where to record requests sent to the RCOServer.
+     * If <code>null</code>, no file is written.
+     */
+    protected String rcoServerRequestsFileName = null;
 
     /**
      * Pathname of the file that records requests sent to the RCO server.
@@ -206,6 +289,11 @@ public class MMBuilderParameters extends RunTimeParameters
                             value);
 
     /**
+     * Parameters for PSS part of Tinker's PSSROT step
+     */
+    protected List<String> pssrotParams_Init;
+
+    /**
      * Parameters for the PSS part of Tinker's PSSROT step.
      */
     public static final ParameterKey<List<String>> PSSROT_PARAMS_INIT =
@@ -214,6 +302,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     (owner, current, value) -> current)
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).pssrotParams_Init = value);
+
+    /**
+     * Parameters for linear search part of Tinker's PSSROT step
+     */
+    protected List<String> pssrotParams_Rest;
 
     /**
      * Parameters for the linear-search part of Tinker's PSSROT step.
@@ -226,6 +319,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).pssrotParams_Rest = value);
 
     /**
+     * Keywords for Tinker's conformational search
+     */
+    protected List<String> keyFileParams;
+
+    /**
      * Keywords for Tinker's conformational search.
      */
     public static final ParameterKey<List<String>> KEY_FILE_PARAMS =
@@ -234,6 +332,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     (owner, current, value) -> current)
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).keyFileParams = value);
+
+    /**
+     * Parameters for PSS part of Tinker's ring-closing PSSROT step
+     */
+    protected List<String> rsPssrotParams_Init;
 
     /**
      * Parameters for the PSS part of the ring-closing PSSROT step.
@@ -246,6 +349,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).rsPssrotParams_Init = value);
 
     /**
+     * Parameters for linear search part of Tinker's ring-closing PSSROT step
+     */
+    protected List<String> rsPssrotParams_Rest;
+
+    /**
      * Parameters for the linear-search part of the ring-closing PSSROT step.
      */
     public static final ParameterKey<List<String>> RS_PSSROT_PARAMS_REST =
@@ -254,6 +362,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     (owner, current, value) -> current)
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).rsPssrotParams_Rest = value);
+
+    /**
+     * Keywords for Tinker's ring-closing conformational search
+     */
+    protected List<String> rsKeyFileParams;
 
     /**
      * Keywords for Tinker's ring-closing conformational search.
@@ -266,6 +379,11 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).rsKeyFileParams = value);
 
     /**
+     * Atom type map for Tinker
+     */
+    protected HashMap<String, Integer> tinkerMap;
+
+    /**
      * Atom-type map read from the force-field file.
      */
     public static final ParameterKey<HashMap<String, Integer>> TINKER_MAP =
@@ -276,127 +394,9 @@ public class MMBuilderParameters extends RunTimeParameters
                     ((MMBuilderParameters) owner).tinkerMap = value);
 
     /**
-     * Flag controlling debug verbosity
-     */
-    protected boolean debug = false;
-
-    /**
-     * Pathname to Tinker's pssrot executable
-     */
-    protected String toolPSSROT;
-
-    /**
-     * Pathname to Tinker's xyzint executable
-     */
-    protected String toolXYZINT;
-
-    /**
-     * Pathname to Tinker's intxyz executable
-     */
-    protected String toolINTXYZ;
-
-    /**
-     * Flag controlling removal of dummy atoms from output geometry
-     */
-    protected boolean keepDummy = false;
-
-    /**
-     * Pathname to force field parameters file for Tinker
-     */
-    protected String forceFieldFile;
-
-    /**
-     * Pathname to parameters file for PSS part of Tinker's PSSROT
-     */
-    protected String pssrotFile;
-
-    /**
-     * Pathname to parameters file for PSS part of Tinker's ring-closing PSSROT
-     */
-    protected String rsPssrotFile;
-
-    /**
-     * Pathname to keywords file for Tinker's conformational search
-     */
-    protected String keyFile;
-
-    /**
-     * Pathname to keywords file for Tinker's ring-closing conformational search
-     */
-    protected String rsKeyFile;
-
-    /**
-     * Parameters for PSS part of Tinker's PSSROT step
-     */
-    protected List<String> pssrotParams_Init;
-
-    /**
-     * Parameters for linear search part of Tinker's PSSROT step
-     */
-    protected List<String> pssrotParams_Rest;
-
-    /**
-     * Keywords for Tinker's conformational search
-     */
-    protected List<String> keyFileParams;
-
-    /**
-     * Parameters for PSS part of Tinker's ring-closing PSSROT step
-     */
-    protected List<String> rsPssrotParams_Init;
-
-    /**
-     * Parameters for linear search part of Tinker's ring-closing PSSROT step
-     */
-    protected List<String> rsPssrotParams_Rest;
-
-    /**
-     * Keywords for Tinker's ring-closing conformational search
-     */
-    protected List<String> rsKeyFileParams;
-
-    /**
-     * Flag controlling the criterion used to reorder atom lists.
-     * 1: branch-oriented (completes a branch before moving to the next one).
-     * 2: layer-oriented) completes a layer before moving to the next one).
-     */
-    protected int atomOrderingScheme = 1;
-
-    /**
-     * Atom type map for Tinker
-     */    
-    protected HashMap<String, Integer> tinkerMap;
-
-    /**
      * Unique task identifier
      */
     protected int taskID;
-
-    /**
-     * Pathname of input SDF file
-     */
-    protected String inpSDFFile;
-
-    /**
-     * Pathname of output SDF file
-     */
-    protected String outSDFFile;
-
-    /**
-     * Hostname of the RCOServer
-     */
-    protected String rcoServerHostname = "localhost";
-
-    /**
-     * Port of the RCOServer
-     */
-    protected Integer rcoServerPort = 5972;
-
-    /**
-     * Pathname to file where to record requests sent to the RCOServer.
-     * If <code>null</code>, no file is written.
-     */
-    protected String rcoServerRequestsFileName = null;
 
 //------------------------------------------------------------------------------
     

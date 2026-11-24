@@ -47,6 +47,11 @@ import denoptim.programs.fragmenter.FragmenterParameters;
 public class Mol2GraphParameters extends RunTimeParameters
 {
     /**
+     * File with input graphs
+     */
+    private String inFile;
+
+    /**
      * File with input molecules.
      */
     public static final ParameterKey<String> INPUT_FILE =
@@ -54,6 +59,11 @@ public class Mol2GraphParameters extends RunTimeParameters
                     "INPUTFILE=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((Mol2GraphParameters) owner).inFile = value);
+
+    /**
+     * Input molecular objects
+     */
+    private List<IAtomContainer> inMols;
 
     /**
      * Molecules loaded from {@link #INPUT_FILE}.
@@ -77,6 +87,11 @@ public class Mol2GraphParameters extends RunTimeParameters
                     }).mirroredBy((owner, value) -> owner.setWorkDirectory(value));
 
     /**
+     * File with output graphs
+     */
+    private String outGraphsFile = null;
+
+    /**
      * File with output graphs.
      */
     public static final ParameterKey<String> OUTPUT_GRAPHS =
@@ -84,6 +99,8 @@ public class Mol2GraphParameters extends RunTimeParameters
                     "OUTPUTGRAPHS=", null, ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((Mol2GraphParameters) owner).outGraphsFile = value);
+
+    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF;;
 
     /**
      * Format of {@link #OUTPUT_GRAPHS}.
@@ -94,6 +111,23 @@ public class Mol2GraphParameters extends RunTimeParameters
                     Mol2GraphParameters::parseOutputFormat)
             .mirroredBy((owner, value) ->
                     ((Mol2GraphParameters) owner).outGraphsFormat = value);
+
+    /**
+     * Parser for the format of {@link #OUTPUT_GRAPHS}.
+     */
+    private static FileFormat parseOutputFormat(RunTimeParameters owner,
+            FileFormat current, String value)
+    {
+        switch (value.toUpperCase())
+        {
+            case "SDF":
+                return FileFormat.GRAPHSDF;
+            case "JSON":
+                return FileFormat.GRAPHJSON;
+            default:
+                return FileFormat.valueOf(value.toUpperCase());
+        }
+    }
 
     /**
      * Log file.
@@ -111,22 +145,6 @@ public class Mol2GraphParameters extends RunTimeParameters
      */
     public static final ParameterKey<Integer> VERBOSITY =
             ParameterKey.verbosity(ParametersType.M2G_PARAMS);
-
-    /**
-     * File with input graphs
-     */
-    private String inFile;
-
-    /**
-     * Input molecular objects
-     */
-    private List<IAtomContainer> inMols;
-
-    /**
-     * File with output graphs
-     */
-    private String outGraphsFile = null;
-    private FileFormat outGraphsFormat = FileFormat.GRAPHSDF;;
 
 //-----------------------------------------------------------------------------
     
@@ -225,22 +243,6 @@ public class Mol2GraphParameters extends RunTimeParameters
                     + "related keyword. Check input files.");
         }
     }
-
-//------------------------------------------------------------------------------
-
-    private static FileFormat parseOutputFormat(RunTimeParameters owner,
-            FileFormat current, String value)
-    {
-        switch (value.toUpperCase())
-        {
-            case "SDF":
-                return FileFormat.GRAPHSDF;
-            case "JSON":
-                return FileFormat.GRAPHJSON;
-            default:
-                return FileFormat.valueOf(value.toUpperCase());
-        }
-    }
     
 //------------------------------------------------------------------------------
 
@@ -309,5 +311,4 @@ public class Mol2GraphParameters extends RunTimeParameters
     }
     
 //-----------------------------------------------------------------------------
-
 }
