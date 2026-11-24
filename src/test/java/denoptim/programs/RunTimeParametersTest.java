@@ -129,7 +129,7 @@ public class RunTimeParametersTest
         assertNotNull(bare.getParameters(ParametersType.FIT_PARAMS));
 
         CEBLParameters withFitness = new CEBLParameters();
-        withFitness.readParameterLine("FP-MAKEPICTURES");
+        withFitness.readParameterLine("FP-CHECKUIDBEFOREFITNESS=true");
         withFitness.checkParameters();
         assertTrue(withFitness.submitFitnessTask());
     }

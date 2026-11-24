@@ -67,11 +67,6 @@ public class Candidate implements Comparable<Candidate>, Cloneable
      * Pathname to SDF file
      */
     private String sdfFile;
-
-    /**
-     * Pathname to an image (i.e., PNG file)
-     */
-    private String imgFile;
     
     /**
      * Any comments
@@ -158,7 +153,7 @@ public class Candidate implements Comparable<Candidate>, Cloneable
 //------------------------------------------------------------------------------
 
     private Candidate(String name, DGraph graph,
-            String uid, String smiles, String molFile, String imgFile,
+            String uid, String smiles, String molFile,
             String comment, int generationId, int level)
     {
         this();
@@ -168,7 +163,6 @@ public class Candidate implements Comparable<Candidate>, Cloneable
         this.uid = uid;
         this.smiles = smiles;
         this.sdfFile = molFile;
-        this.imgFile = imgFile;
         this.comment = comment;
         this.generationId = generationId;
         this.level = level; 
@@ -467,13 +461,6 @@ public class Candidate implements Comparable<Candidate>, Cloneable
     
 //------------------------------------------------------------------------------
 
-    public void setImageFile(String imgFile)
-    {
-        this.imgFile = imgFile;
-    }
-
-//------------------------------------------------------------------------------
-
     public void setGraph(DGraph graph)
     {
         this.graph = graph;
@@ -550,13 +537,6 @@ public class Candidate implements Comparable<Candidate>, Cloneable
         return sdfFile;
     }
     
-//------------------------------------------------------------------------------
-
-    public String getImageFile()
-    {
-        return imgFile;
-    }
-
 //------------------------------------------------------------------------------
 
     public DGraph getGraph()
@@ -696,7 +676,7 @@ public class Candidate implements Comparable<Candidate>, Cloneable
     public Candidate clone()
     {
         Candidate c = new Candidate(name, graph.clone(), uid,
-                smiles, sdfFile, imgFile, comment, generationId, level);
+                smiles, sdfFile, comment, generationId, level);
         
         if (hasFitness)
         {

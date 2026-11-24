@@ -96,8 +96,6 @@ public class OffspringEvaluationTask extends FitnessTask
                 DENOPTIMConstants.FITFILENAMEEXTOUT;
         fitProvInputFile = this.workDir + SEP + this.molName + 
                 DENOPTIMConstants.FITFILENAMEEXTIN;
-        fitProvPNGFile = this.workDir + SEP + this.molName + 
-                DENOPTIMConstants.CANDIDATE2DEXTENSION;
         fitProvUIDFile = fileUID;
     }
 

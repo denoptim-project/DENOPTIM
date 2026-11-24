@@ -1514,7 +1514,6 @@ public class EAUtils
         {
             Candidate c = popln.get(i);
             String sdfile = c.getSDFFile();
-            String imgfile = c.getImageFile();
 
             try {
                 if (intermediateCandidatesAreOnDisk && sdfile!=null)
@@ -1530,16 +1529,6 @@ public class EAUtils
                 throw new DENOPTIMException("Failed to copy file '" 
                         + sdfile + "' to '" + fileDir + "' for candidate "
                         + c.getName(), ioe);
-            }
-            if (imgfile != null && intermediateCandidatesAreOnDisk)
-            {
-                try {
-                    FileUtils.copyFileToDirectory(new File(imgfile), fileDir);
-                } catch (IOException ioe) {
-                    throw new DENOPTIMException("Failed to copy file '" 
-                            + imgfile + "' to '" + fileDir + "' for candidate "
-                            + c.getName(), ioe);
-                }
             }
         }
         outputPopulationDetails(popln,
@@ -1591,7 +1580,6 @@ public class EAUtils
                 String sdfPathName = genDir + System.getProperty("file.separator") 
                             + molName + DENOPTIMConstants.FITFILENAMEEXTOUT;
                 candidate.setSDFFile(sdfPathName);
-                candidate.setImageFile(null);
                 
                 // Write the candidate to file as if it had been processed by fitness provider
                 DenoptimIO.writeCandidateToFile(new File(sdfPathName), 

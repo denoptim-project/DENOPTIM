@@ -153,20 +153,6 @@ public class FitnessParameters extends RunTimeParameters
                     ((FitnessParameters) owner).descriptors = value);
 
     /**
-     * Flag controlling production of png graphics for each candidate
-     */
-    private boolean makePictures = false;
-
-    /**
-     * Produce a picture for each candidate.
-     */
-    public static final ParameterKey<Boolean> MAKE_PICTURES =
-            ParameterKey.flag(ParametersType.FIT_PARAMS, "MAKEPICTURES")
-            .mirroredBy((owner, value) ->
-                    ((FitnessParameters) owner).makePictures =
-                            value.booleanValue());
-
-    /**
      * Flag requesting the generation of a 3d-tree model instead of a plain
      * collection of 3d building blocks. In the latter, the coordinated of each
      * fragment are not changed when building the molecular representation that
@@ -275,17 +261,6 @@ public class FitnessParameters extends RunTimeParameters
     public boolean useExternalFitness()
     {
         return useExternalFitness;
-    }
-    
-//------------------------------------------------------------------------------
-
-    /**
-     * @return <code>true</code> if generation of the candidate's picture is 
-     * required.
-     */
-    public boolean makePictures()
-    {
-        return makePictures;
     }
     
 //------------------------------------------------------------------------------

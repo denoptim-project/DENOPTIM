@@ -45,8 +45,6 @@ import org.openscience.cdk.PseudoAtom;
 import org.openscience.cdk.aromaticity.Kekulization;
 import org.openscience.cdk.config.IsotopeFactory;
 import org.openscience.cdk.config.Isotopes;
-import org.openscience.cdk.depict.Depiction;
-import org.openscience.cdk.depict.DepictionGenerator;
 import org.openscience.cdk.exception.CDKException;
 import org.openscience.cdk.geometry.GeometryUtil;
 import org.openscience.cdk.graph.ConnectivityChecker;
@@ -697,41 +695,6 @@ public class MoleculeUtils
         return map;
     }
 
-//------------------------------------------------------------------------------
-    
-    /**
-     * Generate a PNG image from molecule <code>mol</code>
-     * @param mol generate molecule PNG from
-     * @param filename name of file to store generated PNG as
-     * @param logger program-specific logger.
-     * @throws DENOPTIMException
-     */
-    
-    public static void moleculeToPNG(IAtomContainer mol, String filename, 
-            Logger logger) throws DENOPTIMException
-    {
-        IAtomContainer iac = mol;
-
-        if (!GeometryUtil.has2DCoordinates(mol))
-        {
-            iac = generate2DCoordinates(mol, logger);
-        }
-        
-        if (iac == null)
-        {
-            throw new DENOPTIMException("Failed to generate 2D coordinates.");
-        }
-        
-        try
-        {
-            Depiction depiction = new DepictionGenerator().depict(iac);
-            depiction.writeTo(filename);
-        } catch (Exception e)
-        {
-            throw new DENOPTIMException("Failed to write image to "+filename);
-        }
-    }
-    
 //------------------------------------------------------------------------------
 
     /**

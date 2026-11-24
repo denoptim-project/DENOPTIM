@@ -39,7 +39,6 @@ import denoptim.graph.Candidate;
 import denoptim.graph.DGraph;
 import denoptim.io.DenoptimIO;
 import denoptim.molecularmodeling.ThreeDimTreeBuilder;
-import denoptim.utils.MoleculeUtils;
 import denoptim.utils.TaskUtils;
 
 /**
@@ -79,13 +78,6 @@ public abstract class FitnessTask extends Task
      */
     protected String fitProvOutFile = "noName" 
             + DENOPTIMConstants.FITFILENAMEEXTOUT;
-    
-    /**
-     * The file where we store the graphical representation of the candidate 
-     * (i.e., a picture).
-     */
-    protected String fitProvPNGFile = "noName"
-            + DENOPTIMConstants.CANDIDATE2DEXTENSION;
     
     /**
      * The file where we store the list of unique identifiers or previously 
@@ -164,23 +156,6 @@ public abstract class FitnessTask extends Task
         {
             DenoptimIO.writeCandidateToFile(new File(fitProvOutFile), result, 
                     false);
-        }
-        
-        // Optional image creation
-        if (status && fitnessSettings.makePictures())
-        {
-            try
-            {
-                MoleculeUtils.moleculeToPNG(fitProvMol,fitProvPNGFile,
-                        fitnessSettings.getLogger());
-                result.setImageFile(fitProvPNGFile);
-            }
-            catch (Exception ex)
-            {
-                result.setImageFile(null);
-                fitnessSettings.getLogger().log(Level.WARNING, 
-                    "Unable to create image. {0}", ex.getMessage());
-            }
         }
     }
     

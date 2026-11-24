@@ -12,7 +12,6 @@ FSE-ROOTGRAPHS=OTF_WDIR/roots.json
 # Setting fitness evaluation
 FP-Source=OTF_WDIR/fitness_provider.py
 FP-INTERPRETER=python
-FP-MAKEPICTURES
 #FP-NO3DTREEMODEL
 
 # Definition of the Fragment Space 
