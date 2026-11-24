@@ -98,9 +98,9 @@ public class EdgeQueryTest
         Edge edgeV1V3 = v3.getEdgeToParent(); // ap#1 to ap#0
         Edge edgeV1V5 = v5.getEdgeToParent(); // ap#2 to ap#1
 
-        AttachmentPointQuery ap0 = new AttachmentPointQuery(null, 0, null, null, null, null);
-        AttachmentPointQuery ap1 = new AttachmentPointQuery(null, 1, null, null, null, null);
-        AttachmentPointQuery ap2 = new AttachmentPointQuery(null, 2, null, null, null, null);
+        AttachmentPointQuery ap0 = new AttachmentPointQuery(null, 0, (APClass) null, null, null, null);
+        AttachmentPointQuery ap1 = new AttachmentPointQuery(null, 1, (APClass) null, null, null, null);
+        AttachmentPointQuery ap2 = new AttachmentPointQuery(null, 2, (APClass) null, null, null, null);
         EdgeQuery match = new EdgeQuery(null, null, ap0, null, null);
         assertTrue(match.matches(edgeV1V2));
         assertFalse(match.matches(edgeV1V5));
@@ -192,7 +192,7 @@ public class EdgeQueryTest
     public void testFindEdgesUsesMatches()
     {
         EdgeQuery query = new EdgeQuery(null, null, null, 
-            new AttachmentPointQuery(null, 0, null, null, null, null),
+            new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
             null);
 
         int directMatches = 0;

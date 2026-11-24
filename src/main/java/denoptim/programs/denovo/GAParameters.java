@@ -2197,8 +2197,6 @@ public class GAParameters extends RunTimeParameters
     public void checkParameters() throws DENOPTIMException
     {
         String error = "";
-        //TODO-gg: use something like the following for checking the parameters:
-        //ensureIsPositive("GA-NUMOFFSPRING", numOfChildren, "blabla");
         if (numOfChildren <= 0)
         {
             error = "Number of children must be a positive number.";

@@ -62,13 +62,12 @@ import denoptim.fragmenter.FragmenterTools;
 import denoptim.fragmenter.ScaffoldingPolicy;
 import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
-import denoptim.ga.EAUtils;
 import denoptim.graph.APClass;
+import denoptim.graph.APClassQuery;
 import denoptim.graph.APMapping;
 import denoptim.graph.AttachmentPoint;
 import denoptim.graph.AttachmentPointQuery;
 import denoptim.graph.DGraph;
-import denoptim.graph.Edge.BondType;
 import denoptim.graph.Fragment;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
@@ -720,15 +719,10 @@ public class ReinventServerClient
 
         // Since the scaffoldGraph is decorated with placeholder fragments,
         // we can use the placeholder class to identify attachment points.
-        List<AttachmentPoint> placeholdingAPs = new ArrayList<>();
-        //TODO-gg consider APClassQuery
-        for (AttachmentPoint ap : graph.getAttachmentPoints())
-        {
-            if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
-            {
-                placeholdingAPs.add(ap);
-            }
-        }
+        AttachmentPointQuery apQuery = new AttachmentPointQuery(null, null, null, 
+            new APClassQuery(null, PLACEHOLDERAPCLASSNAME, null, null),
+            null, null, null);
+        List<AttachmentPoint> placeholdingAPs = graph.findAPs(apQuery, gaSettings.getLogger());
 
         // Each placeholdingAPs is on a fragment that we must try to chop further.
         Map<Vertex,DGraph> replacements = new HashMap<>();
@@ -765,14 +759,10 @@ public class ReinventServerClient
             DGraph incomingGraph = e.getValue();
 
             List<AttachmentPoint> placeholdingAPsOnIncGraph = new ArrayList<>();
-            //TODO-gg consider APClassQuery
-            for (AttachmentPoint ap : incomingGraph.getAttachmentPoints())
-            {
-                if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
-                {
-                    placeholdingAPsOnIncGraph.add(ap);
-                }
-            }
+            AttachmentPointQuery apQueryPrefix = new AttachmentPointQuery(null, null, null, 
+                new APClassQuery(null, PLACEHOLDERAPCLASSNAME, null, null),
+                null, null, null);
+            placeholdingAPsOnIncGraph = incomingGraph.findAPs(apQueryPrefix, gaSettings.getLogger());
 
             APMapping apMapOldToIncoming = new APMapping();
             for (AttachmentPoint apOnIncGraph : placeholdingAPsOnIncGraph)

@@ -1128,6 +1128,9 @@ To following JSON syntax allows to define queries that identify graph elements t
             "rule": "RuL",
             "subClass": 0
         },
+        "apClassQuery": {
+            (see syntax of attachment point class query)...
+        },
         "vertexQuery": {
             (see syntax of vertex query)...
         },
@@ -1137,6 +1140,15 @@ To following JSON syntax allows to define queries that identify graph elements t
         "linkedAPQuery": {
             (see syntax of attachment point query)...
         }
+    }
+    ```
+* Attachment point class query may include these fields (example values are shown here). `rule` matches the rule name exactly, and `rulePrefix` matches any rule name that starts with the given text:
+    ```
+    {
+        "rule": "RuL",
+        "rulePrefix": "Ru",
+        "subClass": 0,
+        "bondType": "SINGLE"
     }
     ```
 * Edge query may include these fields (example values are shown here):

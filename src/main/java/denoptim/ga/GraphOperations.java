@@ -769,9 +769,6 @@ public class GraphOperations
      * @throws DENOPTIMException
      */
 
-    // TODO-gg: optimize, for now there is plenty of redundancy with extendLinkUsingReinvent
-    // because the latter replaces an empty linker, which cannot be used here
-
     public static boolean substituteLinkUsingReinvent(Vertex vertex,
             Monitor mnt, GAParameters settings)
                     throws DENOPTIMException

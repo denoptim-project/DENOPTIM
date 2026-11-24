@@ -39,6 +39,11 @@ public class AttachmentPointQuery
     private APClass apClass = null;
 
     /**
+     * Query on the {@link APClass} of the target attachment point, or null.
+     */
+    private APClassQuery apClassQuery = null;
+
+    /**
      * Query on vertex owning the target attachment point, or null.
      */
     private VertexQuery vertexQuery = null;
@@ -74,14 +79,53 @@ public class AttachmentPointQuery
      * @param edgeQuery the query on the {@link Edge} using the target attachment point, or null.
      * @param linkedAPQuery the query on the attachment point linked by an edge to the target attachment point, or null.
      */
-    public AttachmentPointQuery(Long apID, 
-        Integer apIndex, APClass apClass, VertexQuery vertexQuery, 
+    public AttachmentPointQuery(Long apID, Integer apIndex, 
+        APClassQuery apClassQuery,
+        VertexQuery vertexQuery, 
+        EdgeQuery edgeQuery, AttachmentPointQuery linkedAPQuery)
+    {
+        this(apID, apIndex, null, apClassQuery, vertexQuery, edgeQuery, linkedAPQuery);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Constructor from individual criteria.
+     * @param apID the query on the unique identifier of the target attachment point, or null.
+     * @param apIndex the query on the index of the target attachment point, or null.
+     * @param apClass the query on the {@link APClass} of the target attachment point, or null.
+     * @param vertexQuery the query on the vertex owning the target attachment point, or null.
+     * @param edgeQuery the query on the {@link Edge} using the target attachment point, or null.
+     * @param linkedAPQuery the query on the attachment point linked by an edge to the target attachment point, or null.
+     */
+    public AttachmentPointQuery(Long apID, Integer apIndex, 
+        APClass apClass, 
+        VertexQuery vertexQuery, 
+        EdgeQuery edgeQuery, AttachmentPointQuery linkedAPQuery)
+    {
+        this(apID, apIndex, apClass, null, vertexQuery, edgeQuery, linkedAPQuery);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Constructor from individual criteria.
+     * @param apID the query on the unique identifier of the target attachment point, or null.
+     * @param apIndex the query on the index of the target attachment point, or null.
+     * @param apClass the query on the {@link APClass} of the target attachment point, or null.
+     * @param vertexQuery the query on the vertex owning the target attachment point, or null.
+     * @param edgeQuery the query on the {@link Edge} using the target attachment point, or null.
+     * @param linkedAPQuery the query on the attachment point linked by an edge to the target attachment point, or null.
+     */
+    public AttachmentPointQuery(Long apID, Integer apIndex, 
+        APClass apClass, APClassQuery apClassQuery, 
+        VertexQuery vertexQuery, 
         EdgeQuery edgeQuery, AttachmentPointQuery linkedAPQuery)
     {
         this.apID = apID;
         this.apIndex = apIndex;
-        //TODO-gg consider using APClassQuery instead of APClass
         this.apClass = apClass;
+        this.apClassQuery = apClassQuery;
         this.vertexQuery = vertexQuery;
         this.edgeQuery = edgeQuery;
         this.linkedAPQuery = linkedAPQuery;
@@ -112,6 +156,14 @@ public class AttachmentPointQuery
         if (apClass != null)
         {
             if (ap.getAPClass() == null || !ap.getAPClass().equals(apClass))
+            {
+                return false;
+            }
+        }
+
+        if (apClassQuery != null)
+        {
+            if (ap.getAPClass() == null || !apClassQuery.matches(ap.getAPClass()))
             {
                 return false;
             }

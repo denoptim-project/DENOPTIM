@@ -193,7 +193,7 @@ public class VertexQueryTest
             APClass.make("B",1), null, null, null);
 
         // More than two attachment points
-        AttachmentPointQuery apIdx = new AttachmentPointQuery(null, 2, null, null, null, null);
+        AttachmentPointQuery apIdx = new AttachmentPointQuery(null, 2, (APClass) null, null, null, null);
 
         VertexQuery query = new VertexQuery(null, null, null, null, null,
                 Arrays.asList(apClB1, apIdx), null, null);

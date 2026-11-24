@@ -3826,7 +3826,7 @@ public class DGraphTest
         allExpected.add(e9); // trg vertex id is ignored on incoming edges
         
         EdgeQuery eq10 = new EdgeQuery(null, null,
-            new AttachmentPointQuery(null, 1, null, null, null, null),
+            new AttachmentPointQuery(null, 1, (APClass) null, null, null, null),
             null, null);
         VertexQuery q10 = new VertexQuery(null, null, null, null, null, 
                 null, eq10, null);
@@ -3837,7 +3837,7 @@ public class DGraphTest
         allExpected.add(e10);
         
         EdgeQuery eq11 = new EdgeQuery(null, null, null,
-            new AttachmentPointQuery(null, 0, null, null, null, null),
+            new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
             null);
         VertexQuery q11 = new VertexQuery(null, null, null, null, null, 
                 null, eq11, null);
@@ -3907,7 +3907,7 @@ public class DGraphTest
         allExpected.add(e16);
 
         EdgeQuery eq17 = new EdgeQuery(null, null,
-            new AttachmentPointQuery(null, 1, null, null, null, null),
+            new AttachmentPointQuery(null, 1, (APClass) null, null, null, null),
             null, null);
         VertexQuery q17 = new VertexQuery(null, null, null, null, null, null, null,
                 eq17);
@@ -3918,7 +3918,7 @@ public class DGraphTest
         allExpected.add(e17);
   
         EdgeQuery eq18 = new EdgeQuery(null, null, null, 
-            new AttachmentPointQuery(null, 0, null, null, null, null),
+            new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
             null);
         VertexQuery q18 = new VertexQuery(null, null, null, null, null, null, null,
                 eq18);
@@ -3966,10 +3966,10 @@ public class DGraphTest
         //
        
         EdgeQuery eq22in = new EdgeQuery(null, null, null,
-            new AttachmentPointQuery(null, 0, null, null, null, null),
+            new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
             null);
         EdgeQuery eq22out = new EdgeQuery(null, null,
-            new AttachmentPointQuery(null, 1, null, null, null, null),
+            new AttachmentPointQuery(null, 1, (APClass) null, null, null, null),
             null, null);
         VertexQuery q22 = new VertexQuery(null, null, null, null, null, null,
                 eq22in, eq22out);

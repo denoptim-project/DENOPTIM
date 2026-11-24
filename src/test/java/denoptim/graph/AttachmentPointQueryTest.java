@@ -53,8 +53,8 @@ public class AttachmentPointQueryTest
     @Test
     public void testMatchesAllNullCriteria()
     {
-        AttachmentPointQuery query = new AttachmentPointQuery(null, null, null,
-                null, null, null);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, null,
+                (APClass) null, null, null, null);
         for (AttachmentPoint ap : graph.getAttachmentPoints())
         {
             assertTrue(query.matches(ap));
@@ -67,7 +67,7 @@ public class AttachmentPointQueryTest
     public void testMatchesAttachmentPointId()
     {
         AttachmentPointQuery query = new AttachmentPointQuery(
-                (long) v1Ap0.getID(), null, null, null, null, null);
+                (long) v1Ap0.getID(), null, (APClass) null, null, null, null);
         assertTrue(query.matches(v1Ap0));
         assertFalse(query.matches(v1Ap1));
     }
@@ -77,8 +77,8 @@ public class AttachmentPointQueryTest
     @Test
     public void testMatchesAttachmentPointIndex()
     {
-        AttachmentPointQuery query = new AttachmentPointQuery(null, 1, null,
-                null, null, null);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, 1,
+                (APClass) null, null, null, null);
         assertTrue(query.matches(v1Ap1));
         assertFalse(query.matches(v1Ap0));
     }
@@ -101,8 +101,8 @@ public class AttachmentPointQueryTest
     {
         VertexQuery vertexQuery = new VertexQuery(null, null, BBType.SCAFFOLD,
                 null, null, null, null, null);
-        AttachmentPointQuery query = new AttachmentPointQuery(null, null, null,
-                vertexQuery, null, null);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, null,
+                (APClass) null, vertexQuery, null, null);
 
         assertTrue(query.matches(v1Ap0));
         assertFalse(query.matches(v3Ap0));
@@ -117,11 +117,11 @@ public class AttachmentPointQueryTest
         EdgeQuery edgeQuery = new EdgeQuery(
                 new VertexQuery(v1.getVertexId(), null, null, null, null, null, null, null),
                 new VertexQuery(graph.getVertexAtPosition(1).getVertexId(), null, null, null, null, null, null, null),
-                new AttachmentPointQuery(null, 0, null, null, null, null),
-                new AttachmentPointQuery(null, 0, null, null, null, null),
+                new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
+                new AttachmentPointQuery(null, 0, (APClass) null, null, null, null),
                 BondType.TRIPLE);
-        AttachmentPointQuery query = new AttachmentPointQuery(null, null, null,
-                null, edgeQuery, null);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, null,
+                (APClass) null, null, edgeQuery, null);
 
         assertTrue(query.matches(v1Ap0));
         assertFalse(query.matches(v1Ap1));
@@ -151,8 +151,8 @@ public class AttachmentPointQueryTest
             }
         }
         EdgeQuery emptyEdgeQuery = new EdgeQuery(null, null, null, null, null);
-        AttachmentPointQuery query = new AttachmentPointQuery(null, null, null,
-                null, emptyEdgeQuery, null);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, null,
+                (APClass) null, null, emptyEdgeQuery, null);
 
         assertFalse(query.matches(unusedAp));
         assertTrue(query.matches(usedAp));
@@ -187,8 +187,8 @@ public class AttachmentPointQueryTest
             linkedAp.getAPClass(), 
             new VertexQuery(linkedAp.getOwner().getVertexId(), null, null, null, null, null, null, null), 
             null, null);
-        AttachmentPointQuery query = new AttachmentPointQuery(null, null, null,
-                null, null, linkedAPQuery);
+        AttachmentPointQuery query = new AttachmentPointQuery(null, null,
+                (APClass) null, null, null, linkedAPQuery);
 
         assertTrue(query.matches(usedAp));
         assertFalse(query.matches(unusedAp));
