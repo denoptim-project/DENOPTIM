@@ -1,14 +1,14 @@
 #
 # Substitution of a non-scaffold vertex that is part of a ring
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-2.sdf
-TESTGENOPS-outFile=graph_mut-2.sdf
-TESTGENOPS-MutationTarget=13
-#TESTGENOPS-MutationType=EXPAND
-#TESTGENOPS-MutationType=CONTRACT
-TESTGENOPS-MutationType=CHANGELINK
-TESTGENOPS-NewVertexMolID=9
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-2.sdf
+GENOPS-outFile=graph_mut-2.sdf
+GENOPS-MutationTarget=13
+#GENOPS-MutationType=EXPAND
+#GENOPS-MutationType=CONTRACT
+GENOPS-MutationType=CHANGELINK
+GENOPS-NewVertexMolID=9
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=OTF_WDIR/lib_scaff.sdf

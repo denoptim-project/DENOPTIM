@@ -1,12 +1,12 @@
 #
 # Substitution inside a template: new vertex having less APs than original
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-7.sdf
-TESTGENOPS-outFile=graph_mut-7.sdf
-TESTGENOPS-MutationTarget=1,3
-TESTGENOPS-MutationType=CHANGELINK
-TESTGENOPS-NewVertexMolID=13
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-7.sdf
+GENOPS-outFile=graph_mut-7.sdf
+GENOPS-MutationTarget=1,3
+GENOPS-MutationType=CHANGELINK
+GENOPS-NewVertexMolID=13
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf

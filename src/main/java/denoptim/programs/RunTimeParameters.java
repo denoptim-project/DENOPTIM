@@ -246,7 +246,7 @@ public abstract class RunTimeParameters
             FIT_PARAMS.keywordRoot = "FP-";
             FR_PARAMS.keywordRoot = "FR-";
             MMB_PARAM.keywordRoot = "3DB-";
-            GO_PARAMS.keywordRoot = "TESTGENOPS-";
+            GO_PARAMS.keywordRoot = "GENOPS-";
             GE_PARAMS.keywordRoot = "GRAPHEDIT-";
             GLH_PARAMS.keywordRoot = "GRAPHLISTS-";
             ISO_PARAMS.keywordRoot = "ISOMORPHISM-";

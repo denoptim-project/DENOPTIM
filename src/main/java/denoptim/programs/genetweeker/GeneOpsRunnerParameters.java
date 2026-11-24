@@ -31,7 +31,7 @@ import denoptim.utils.MutationType;
 
 
 /**
- * Parameters controlling execution of TestOperator.
+ * Parameters controlling a stand-alone genetic-operator run.
  * 
  * @author Marco Foscato
  */
@@ -467,7 +467,7 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
         if (!applyRegisteredKeyword(key, value))
         {
             throw new DENOPTIMException("Keyword " + key
-                    + " is not a known TestOperator-"
+                    + " is not a known GENOPS-"
                     + "related keyword. Check input files.");
         }
     }
@@ -509,7 +509,7 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                 msg = "ID of target AP is negative. "
                     + "For mutation " + mutationType + " you should specify also "
                     + "the index of the AP on the mutation target as "
-                    + "TESTGENOPS-APIDONTARGETVERTEX.";
+                    + "GENOPS-APIDONTARGETVERTEX.";
                 throw new DENOPTIMException(msg);
             }
         }

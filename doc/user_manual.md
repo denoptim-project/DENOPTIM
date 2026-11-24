@@ -791,29 +791,29 @@ Default settings apply to the fragmentation process and the management of fragme
 
 | Keyword | Description |
 | :------- | :----------- |
-|`TESTGENOPS-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
-|`TESTGENOPS-OP`| Operator to run. Acceptable values are `MUTATION`, `XOVER` (default), and `CROSSOVER`. `XOVER` and `CROSSOVER` select the same operator.|
-|`TESTGENOPS-InpFile`| Pathname of the input graph. Alias of `TESTGENOPS-InpFileMale`.|
-|`TESTGENOPS-OutFile`| Pathname of the output graph. Alias of `TESTGENOPS-OutFileMale`.|
-|`TESTGENOPS-InpFileMale`| Pathname of the male parent graph.|
-|`TESTGENOPS-InpFileFemale`| Pathname of the female parent graph.|
-|`TESTGENOPS-OutFileMale`| Pathname where the male offspring is written.|
-|`TESTGENOPS-OutFileFemale`| Pathname where the female offspring is written.|
-|`TESTGENOPS-MutationType`| Mutation to apply. Acceptable values are the same names accepted by `GA-ExcludeMutationType`.|
-|`TESTGENOPS-MutationTarget`| Comma-separated integer ids that locate the vertex to mutate.|
-|`TESTGENOPS-APIdOnTargetVertex`| Attachment-point id on the mutation target. Default is -1.|
-|`TESTGENOPS-NewVertexMolId`| Zero-based id of the vertex supplied to the mutation. Default is -1.|
-|`TESTGENOPS-NewAPId`| Zero-based id of the attachment point supplied to the mutation. Default is -1.|
-|`TESTGENOPS-XoverType`| Crossover to apply. Acceptable values are `BRANCH` (default) and `SUBGRAPH`.|
-|`TESTGENOPS-CrossoverType`| Alias of `TESTGENOPS-XoverType`.|
-|`TESTGENOPS-VertexMale`| Comma-separated integer ids of the male vertex where crossover starts.|
-|`TESTGENOPS-VertexFemale`| Comma-separated integer ids of the female vertex where crossover starts.|
-|`TESTGENOPS-SubGraphEndMale`| Comma-separated integer ids of one male subgraph end point. Repeat the keyword to add further end points.|
-|`TESTGENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
-|`TESTGENOPS-APMale`| Attachment-point id on the male crossover vertex.|
-|`TESTGENOPS-APFemale`| Attachment-point id on the female crossover vertex.|
-|`TESTGENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests.|
-|`TESTGENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
+|`GENOPS-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
+|`GENOPS-OP`| Operator to run. Acceptable values are `MUTATION`, `XOVER` (default), and `CROSSOVER`. `XOVER` and `CROSSOVER` select the same operator.|
+|`GENOPS-InpFile`| Pathname of the input graph. Alias of `GENOPS-InpFileMale`.|
+|`GENOPS-OutFile`| Pathname of the output graph. Alias of `GENOPS-OutFileMale`.|
+|`GENOPS-InpFileMale`| Pathname of the male parent graph.|
+|`GENOPS-InpFileFemale`| Pathname of the female parent graph.|
+|`GENOPS-OutFileMale`| Pathname where the male offspring is written.|
+|`GENOPS-OutFileFemale`| Pathname where the female offspring is written.|
+|`GENOPS-MutationType`| Mutation to apply. Acceptable values are the same names accepted by `GA-ExcludeMutationType`.|
+|`GENOPS-MutationTarget`| Comma-separated integer ids that locate the vertex to mutate.|
+|`GENOPS-APIdOnTargetVertex`| Attachment-point id on the mutation target. Default is -1.|
+|`GENOPS-NewVertexMolId`| Zero-based id of the vertex supplied to the mutation. Default is -1.|
+|`GENOPS-NewAPId`| Zero-based id of the attachment point supplied to the mutation. Default is -1.|
+|`GENOPS-XoverType`| Crossover to apply. Acceptable values are `BRANCH` (default) and `SUBGRAPH`.|
+|`GENOPS-CrossoverType`| Alias of `GENOPS-XoverType`.|
+|`GENOPS-VertexMale`| Comma-separated integer ids of the male vertex where crossover starts.|
+|`GENOPS-VertexFemale`| Comma-separated integer ids of the female vertex where crossover starts.|
+|`GENOPS-SubGraphEndMale`| Comma-separated integer ids of one male subgraph end point. Repeat the keyword to add further end points.|
+|`GENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
+|`GENOPS-APMale`| Attachment-point id on the male crossover vertex.|
+|`GENOPS-APFemale`| Attachment-point id on the female crossover vertex.|
+|`GENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests.|
+|`GENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
 
 
 ## Stand-alone Fitness Runner

@@ -3,12 +3,12 @@
 #
 
 # Parameters for running the test
-TESTGENOPS-inpFileMale=OTF_WDIR/male.sdf
-TESTGENOPS-inpFileFemale=OTF_WDIR/female.sdf
-TESTGENOPS-outFileMale=male_xo.sdf
-TESTGENOPS-outFileFemale=female_xo.sdf
-TESTGENOPS-VERTEXMALE=5
-TESTGENOPS-VERTEXFEMALE=5
+GENOPS-inpFileMale=OTF_WDIR/male.sdf
+GENOPS-inpFileFemale=OTF_WDIR/female.sdf
+GENOPS-outFileMale=male_xo.sdf
+GENOPS-outFileFemale=female_xo.sdf
+GENOPS-VERTEXMALE=5
+GENOPS-VERTEXFEMALE=5
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=OTF_WDIR/lib_scaff.sdf

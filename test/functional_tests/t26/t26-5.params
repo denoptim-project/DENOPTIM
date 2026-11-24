@@ -1,13 +1,13 @@
 #
 # Adding a vertex in between two connected vertices, inside a template
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-5.sdf
-TESTGENOPS-outFile=graph_mut-5.sdf
-TESTGENOPS-MutationTarget=1,3
-TESTGENOPS-MutationType=ADDLINK
-TESTGENOPS-ApIdOnTargetVertex=0
-TESTGENOPS-NewVertexMolID=11
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-5.sdf
+GENOPS-outFile=graph_mut-5.sdf
+GENOPS-MutationTarget=1,3
+GENOPS-MutationType=ADDLINK
+GENOPS-ApIdOnTargetVertex=0
+GENOPS-NewVertexMolID=11
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf

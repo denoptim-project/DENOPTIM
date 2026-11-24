@@ -1,12 +1,12 @@
 #
 # Substitution deep inside nested template
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-8.sdf
-TESTGENOPS-outFile=graph_mut-8.sdf
-TESTGENOPS-MutationTarget=1,1,1,1
-TESTGENOPS-MutationType=CHANGELINK
-TESTGENOPS-NewVertexMolID=19
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-8.sdf
+GENOPS-outFile=graph_mut-8.sdf
+GENOPS-MutationTarget=1,1,1,1
+GENOPS-MutationType=CHANGELINK
+GENOPS-NewVertexMolID=19
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf

@@ -3,12 +3,12 @@
 #
 
 # Parameters for running the test
-TESTGENOPS-inpFileMale=OTF_WDIR/male.sdf
-TESTGENOPS-inpFileFemale=OTF_WDIR/female.sdf
-TESTGENOPS-outFileMale=male_xo.sdf
-TESTGENOPS-outFileFemale=female_xo.sdf
-TESTGENOPS-VERTEXMALE=95
-TESTGENOPS-VERTEXFEMALE=6
+GENOPS-inpFileMale=OTF_WDIR/male.sdf
+GENOPS-inpFileFemale=OTF_WDIR/female.sdf
+GENOPS-outFileMale=male_xo.sdf
+GENOPS-outFileFemale=female_xo.sdf
+GENOPS-VERTEXMALE=95
+GENOPS-VERTEXFEMALE=6
 
 # Definition of the Fragment Space
 FS-MAXMW=100000

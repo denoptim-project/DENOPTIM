@@ -1,18 +1,18 @@
 #
 # Parameters for DENOPTIM
 #
-TESTGENOPS-OP=xover
-TESTGENOPS-inpFileMale=OTF_WDIR/male-1.sdf
-TESTGENOPS-inpFileFemale=OTF_WDIR/female-1.sdf
-TESTGENOPS-outFileMale=OTF_WDIR/male-1_xo.sdf
-TESTGENOPS-outFileFemale=OTF_WDIR/female-1_xo.sdf
+GENOPS-OP=xover
+GENOPS-inpFileMale=OTF_WDIR/male-1.sdf
+GENOPS-inpFileFemale=OTF_WDIR/female-1.sdf
+GENOPS-outFileMale=OTF_WDIR/male-1_xo.sdf
+GENOPS-outFileFemale=OTF_WDIR/female-1_xo.sdf
 # this will change the structure of both templates.
 # So, they must have a permissive contract
-TESTGENOPS-VERTEXMALE=2, 4
-TESTGENOPS-SUBGRAPHENDMALE=2, 6
-TESTGENOPS-VERTEXFEMALE=6, 3
-TESTGENOPS-SUBGRAPHENDFEMALE=6, 5
-TESTGENOPS-XOVERTYPE=SUBGRAPH
+GENOPS-VERTEXMALE=2, 4
+GENOPS-SUBGRAPHENDMALE=2, 6
+GENOPS-VERTEXFEMALE=6, 3
+GENOPS-SUBGRAPHENDFEMALE=6, 5
+GENOPS-XOVERTYPE=SUBGRAPH
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=OTF_WDIR/lib_scaff.sdf

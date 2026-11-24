@@ -1,9 +1,9 @@
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-23.sdf
-TESTGENOPS-outFile=graph_mut-26.sdf
-TESTGENOPS-MutationTarget=4,1,6
-TESTGENOPS-MutationType=DELETECHAIN
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-23.sdf
+GENOPS-outFile=graph_mut-26.sdf
+GENOPS-MutationTarget=4,1,6
+GENOPS-MutationType=DELETECHAIN
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf

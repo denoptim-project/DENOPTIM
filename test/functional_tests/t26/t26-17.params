@@ -1,11 +1,11 @@
 #
 # Substitution deep inside nested template
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-17.sdf
-TESTGENOPS-outFile=graph_mut-17.sdf
-TESTGENOPS-MutationTarget=3,2
-TESTGENOPS-MutationType=DELETELINK
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-17.sdf
+GENOPS-outFile=graph_mut-17.sdf
+GENOPS-MutationTarget=3,2
+GENOPS-MutationType=DELETELINK
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf

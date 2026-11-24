@@ -3,11 +3,11 @@
 # atom in a 3-membered ring, thus it woul result in the change of order of
 # the bond between the two remaining atoms.
 #
-TESTGENOPS-OP=MUTATION
-TESTGENOPS-inpFile=graph-19.sdf
-TESTGENOPS-outFile=graph_mut-19.sdf
-TESTGENOPS-MutationTarget=6
-TESTGENOPS-MutationType=DELETELINK
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-19.sdf
+GENOPS-outFile=graph_mut-19.sdf
+GENOPS-MutationTarget=6
+GENOPS-MutationType=DELETELINK
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf
