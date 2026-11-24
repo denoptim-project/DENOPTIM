@@ -1774,18 +1774,12 @@ public class EAUtils
 
         // Molecular model for ring search: no JSON embedding (deferred to
         // fitness/SDF writing). Topology only; BB alignment already off.
-        boolean prevEmbedJson = Vertex.embedJsonInIAtomContainer();
-        IAtomContainer mol;
-        try
-        {
-            Vertex.setEmbedJsonInIAtomContainer(false);
-            ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
-                    settings.getRandomizer());
-            t3d.setAlignBBsIn3D(false);
-            mol = t3d.convertGraphTo3DAtomContainer(molGraph,true);
-        } finally {
-            Vertex.setEmbedJsonInIAtomContainer(prevEmbedJson);
-        }
+        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
+                settings.getRandomizer());
+        t3d.setAlignBBsIn3D(false);
+        // removeUsedRCAs, setCDKRequirements, rebuild, embedJson
+        IAtomContainer mol = t3d.convertGraphTo3DAtomContainer(molGraph, true,
+                true, false, false);
         
         // Set rotatability property as property of IBond
         String rotoSpaceFile = settings.getParameter(ParametersType.FS_PARAMS,

@@ -6104,24 +6104,16 @@ public class DGraph implements Cloneable
         FragmentSpaceParameters fsSettings = settings.getParameters(
                 ParametersType.FS_PARAMS);
 
-        // Graph-only filters first, then a molecular model without JSON.
-        // Graph/vertex JSON is deferred to fitness/SDF writing of survivors.
-        boolean prevEmbedJson = Vertex.embedJsonInIAtomContainer();
-        try
-        {
-            Vertex.setEmbedJsonInIAtomContainer(false);
-            return checkConsistencyNoJsonEmbed(settings, permissive, rcSettings,
-                    fsSettings);
-        } finally {
-            Vertex.setEmbedJsonInIAtomContainer(prevEmbedJson);
-        }
+        return checkConsistencyNoJsonEmbed(settings, permissive, rcSettings,
+                fsSettings);
     }
 
 //------------------------------------------------------------------------------
 
     /**
-     * Body of {@link #checkConsistency(RunTimeParameters, boolean)} assuming
-     * {@link Vertex#embedJsonInIAtomContainer()} is already {@code false}.
+     * Body of {@link #checkConsistency(RunTimeParameters, boolean)}.
+     * The molecular model is built without embedding graph or vertex JSON;
+     * that text is added later when writing fitness or SDF output.
      */
     private Object[] checkConsistencyNoJsonEmbed(RunTimeParameters settings,
             boolean permissive, RingClosureParameters rcSettings,
@@ -6161,7 +6153,7 @@ public class DGraph implements Cloneable
                 {
                     if (v.containsAtoms())
                     {
-                        IAtom atm = v.getIAtomContainer().getAtom(0);
+                        IAtom atm = v.getIAtomContainer(false).getAtom(0);
                         if (MoleculeUtils.getSymbolOrLabel(atm).equals(rcaTyp))
                         {
                             nThisType++;
@@ -6212,7 +6204,9 @@ public class DGraph implements Cloneable
         ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
                 settings.getRandomizer());
         t3d.setAlignBBsIn3D(false);
-        IAtomContainer mol = t3d.convertGraphTo3DAtomContainer(this,true);
+        // removeUsedRCAs, setCDKRequirements, rebuild, embedJson
+        IAtomContainer mol = t3d.convertGraphTo3DAtomContainer(this, true,
+                true, false, false);
         if (mol == null)
         {
             String msg ="Evaluation of graph: graph-to-mol returned null!"
@@ -6337,20 +6331,13 @@ public class DGraph implements Cloneable
         if (!evaluateRings)
             return lstGraphs;
 
-        // get a atoms/bonds molecular representation (no 3D needed; no JSON)
-        boolean prevEmbedJson = Vertex.embedJsonInIAtomContainer();
-        IAtomContainer mol;
-        try
-        {
-//TODO-gg: remove usage of this flag in the Vertex class.
-            Vertex.setEmbedJsonInIAtomContainer(false);
-            ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
-                    settings.getRandomizer());
-            t3d.setAlignBBsIn3D(false);
-            mol = t3d.convertGraphTo3DAtomContainer(this,false);
-        } finally {
-            Vertex.setEmbedJsonInIAtomContainer(prevEmbedJson);
-        }
+        // Atoms and bonds only: ring search does not need vertex or graph JSON.
+        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
+                settings.getRandomizer());
+        t3d.setAlignBBsIn3D(false);
+        // removeUsedRCAs, setCDKRequirements, rebuild, embedJson
+        IAtomContainer mol = t3d.convertGraphTo3DAtomContainer(this, false,
+                true, false, false);
 
         // Set rotatable property as property of IBond
         RotationalSpaceUtils.defineRotatableBonds(mol,
@@ -6563,8 +6550,7 @@ public class DGraph implements Cloneable
         DGraph incomingGraph = apOnIncomingGraph.getOwner().getGraphOwner();
         incomingGraph.renumberGraphVertices();
 
-        Edge edge = new Edge(apOnThisGraph, apOnIncomingGraph, 
-                bndType); //TODO-gg remove newline
+        Edge edge = new Edge(apOnThisGraph, apOnIncomingGraph, bndType); 
         addEdge(edge);
         
         //Import vertices

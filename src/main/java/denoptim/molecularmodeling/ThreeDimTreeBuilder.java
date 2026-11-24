@@ -233,10 +233,38 @@ public class ThreeDimTreeBuilder
      * @throws DENOPTIMException
      */
 
+    public IAtomContainer convertGraphTo3DAtomContainer(DGraph graph,
+            boolean removeUsedRCAs, boolean setCDKRequirements, boolean rebuild) 
+                    throws DENOPTIMException
+    {
+        return convertGraphTo3DAtomContainer(graph, removeUsedRCAs,
+                setCDKRequirements, rebuild, true);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * As {@link #convertGraphTo3DAtomContainer(DGraph, boolean, boolean, boolean)},
+     * with explicit control over JSON embedding on vertices and on the
+     * resulting molecule.
+     * @param graph the {@link DGraph} to be transformed into a 3D molecule
+     * @param removeUsedRCAs when <code>true</code> used ring-closing attractors
+     * are removed and ring-closing bonds are added.
+     * @param setCDKRequirements when <code>true</code> CDK requirements for
+     * the atom container are enforced.
+     * @param rebuild when <code>true</code> each building block's chemical
+     * representation is rebuilt.
+     * @param embedJson use <code>true</code> to embed vertex and graph JSON.
+     * Use <code>false</code> when the model is only needed for topology or
+     * descriptor checks; JSON is written later with fitness or SDF output.
+     * @return the <code>AtomContainer</code> representation
+     * @throws DENOPTIMException
+     */
     //NB: there is unused code that could turn out useful in debugging.
     @SuppressWarnings("unused") 
     public IAtomContainer convertGraphTo3DAtomContainer(DGraph graph,
-            boolean removeUsedRCAs, boolean setCDKRequirements, boolean rebuild) 
+            boolean removeUsedRCAs, boolean setCDKRequirements, boolean rebuild,
+            boolean embedJson) 
                     throws DENOPTIMException
     {
         // initialize data structures for storing logging info
@@ -250,8 +278,9 @@ public class ThreeDimTreeBuilder
         
         // We start from the scaffold, if any, otherwise we start from the first vertex
         Vertex rootVrtx = graph.getSourceVertex();
-        append3DFragmentsDisconnected(rootVrtx, mol, graph, removeUsedRCAs, rebuild, 
-            apsPerVertexId, apsPerEdge, apsPerAtom, apsPerBond);
+        append3DFragmentsDisconnected(rootVrtx, mol, graph, removeUsedRCAs,
+            rebuild, embedJson, apsPerVertexId, apsPerEdge, apsPerAtom,
+            apsPerBond);
 
         // Deal with disconnected graphs: not all vertexes are reachable from the root
         for (Vertex v : graph.getVertexList())
@@ -271,7 +300,7 @@ public class ThreeDimTreeBuilder
             }
 
             append3DFragmentsDisconnected(nextBranchRoot,
-                mol, graph, removeUsedRCAs, rebuild, 
+                mol, graph, removeUsedRCAs, rebuild, embedJson,
                 apsPerVertexId, apsPerEdge, apsPerAtom, apsPerBond);
         }
         for (Vertex v : graph.getVertexList())
@@ -403,7 +432,7 @@ public class ThreeDimTreeBuilder
                 AttachmentPoint.getAPDefinitionsForSDF(freeAPPerAtm));
         
         // Add usual graph-related string-based data to SDF properties
-        GraphUtils.writeSDFFields(mol, graph);
+        GraphUtils.writeSDFFields(mol, graph, embedJson);
         
         mol.setProperty(DENOPTIMConstants.MOLPROPAPxVID, apsPerVertexId);
         mol.setProperty(DENOPTIMConstants.MOLPROPAPxEDGE, apsPerEdge);
@@ -427,6 +456,8 @@ public class ThreeDimTreeBuilder
      * defined by the DENOPTIMRings in the graph (does not alter the graph).
      * @param rebuild when <code>true</code> the chemical representation of 
      * every building block is rebuilt ignoring previously available structures.
+     * @param embedJson use <code>true</code> to embed vertex JSON on each
+     * building block.
      * @param apsPerVertexId the map of APs per vertex ID
      * @param apsPerEdge the map of APs per edge
      * @param apsPerAtom the map of APs per atom
@@ -435,7 +466,7 @@ public class ThreeDimTreeBuilder
      */
     private void append3DFragmentsDisconnected(Vertex rootVrtx, 
             IAtomContainer mol, DGraph graph,
-            boolean removeUsedRCAs, boolean rebuild,
+            boolean removeUsedRCAs, boolean rebuild, boolean embedJson,
             Map<Long, List<AttachmentPoint>> apsPerVertexId,
             Map<Edge,List<AttachmentPoint>> apsPerEdge,
             Map<IAtom,List<AttachmentPoint>> apsPerAtom,
@@ -450,7 +481,7 @@ public class ThreeDimTreeBuilder
         if (rootVrtx.containsAtoms())
         {
             iacRootVrtx = rootVrtx.getIAtomContainer(logger, randomizer, 
-                    removeUsedRCAs, rebuild);
+                    removeUsedRCAs, rebuild, embedJson);
         
             if (iacRootVrtx == null)
             {
@@ -532,13 +563,14 @@ public class ThreeDimTreeBuilder
                 // Append next building block on AP-vector - start recursion
                 append3DFragmentsViaEdges(mol, graph,
                         apOnRoot.getAtomPositionNumberInMol(),
-                        srcPtApSrc,trgPtApSrc,edge,apOnRoot,removeUsedRCAs, rebuild,
+                        srcPtApSrc,trgPtApSrc,edge,apOnRoot,removeUsedRCAs,
+                        rebuild, embedJson,
                         apsPerVertexId, apsPerEdge, apsPerAtom, apsPerBond);
             } else {
                 // Append next building block - start recursion
                 Point3d pt = getRandomPoint(mol);
                 append3DFragmentsViaEdges(mol, graph, -1, pt, pt, edge, apOnRoot,
-                        removeUsedRCAs, rebuild,
+                        removeUsedRCAs, rebuild, embedJson,
                         apsPerVertexId, apsPerEdge, apsPerAtom, apsPerBond);
             }
         }
@@ -581,6 +613,10 @@ public class ThreeDimTreeBuilder
      * with the 
      * {@link GraphConversionTool#replaceUnusedRCVsWithCapps(DGraph)}
      * method.
+     * @param rebuild when <code>true</code> the chemical representation of
+     * the incoming building block is rebuilt.
+     * @param embedJson use <code>true</code> to embed vertex JSON on the
+     * incoming building block.
      * @param apsPerVertexId the map of APs per vertex ID
      * @param apsPerEdge the map of APs per edge
      * @param apsPerAtom the map of APs per atom
@@ -591,7 +627,7 @@ public class ThreeDimTreeBuilder
     private void append3DFragmentsViaEdges(IAtomContainer mol, DGraph graph,
             int idSrcAtmA, Point3d srcApA, Point3d trgApA, Edge edge,
             AttachmentPoint placedAp,
-            boolean removeUsedRCAs, boolean rebuild,
+            boolean removeUsedRCAs, boolean rebuild, boolean embedJson,
             Map<Long, List<AttachmentPoint>> apsPerVertexId,
             Map<Edge,List<AttachmentPoint>> apsPerEdge,
             Map<IAtom,List<AttachmentPoint>> apsPerAtom,
@@ -620,7 +656,7 @@ public class ThreeDimTreeBuilder
         if (inVtx.containsAtoms())
         {
             inFrag = inVtx.getIAtomContainer(logger, randomizer, removeUsedRCAs, 
-                    true);
+                    true, embedJson);
             if (inFrag == null)
             {
                 String msg = "ThreeDimTreeBuilder found a building block "
@@ -929,13 +965,13 @@ public class ThreeDimTreeBuilder
                 append3DFragmentsViaEdges(mol, graph,
                         apOnThis.getAtomPositionNumberInMol(), 
                         srcNextApA, trgNextApA, nextEdge, apOnThis, removeUsedRCAs,
-                        rebuild,
+                        rebuild, embedJson,
                         apsPerVertexId,apsPerEdge,apsPerAtom,apsPerBond);
             } else {
                 // Append next building block - start recursion
                 Point3d pt = getRandomPoint(mol);
                 append3DFragmentsViaEdges(mol, graph, -1, pt, pt, nextEdge, apOnThis,
-                        removeUsedRCAs, rebuild,
+                        removeUsedRCAs, rebuild, embedJson,
                         apsPerVertexId,apsPerEdge,apsPerAtom,apsPerBond);
             }
         }

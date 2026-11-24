@@ -195,7 +195,7 @@ public class GraphUtils
     public static void writeSDFFields(IAtomContainer iac, DGraph g)
             throws DENOPTIMException
     {
-        writeSDFFields(iac, g, Vertex.embedJsonInIAtomContainer());
+        writeSDFFields(iac, g, true);
     }
 
 //------------------------------------------------------------------------------

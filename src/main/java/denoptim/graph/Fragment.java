@@ -27,7 +27,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.logging.Logger;
 
 import javax.vecmath.Point3d;
 
@@ -48,7 +47,6 @@ import denoptim.json.DENOPTIMgson;
 import denoptim.utils.MathUtils;
 import denoptim.utils.MoleculeUtils;
 import denoptim.utils.MutationType;
-import denoptim.utils.Randomizer;
 
 /**
  * Class representing a continuously connected portion of chemical object
@@ -803,7 +801,7 @@ public class Fragment extends Vertex
 //-----------------------------------------------------------------------------
 
     @Override
-    public IAtomContainer getIAtomContainer()
+    public IAtomContainer getIAtomContainer(boolean embedJson)
     {
         this.projectAPsToProperties();
         for (int atmPos=0; atmPos<mol.getAtomCount(); atmPos++)
@@ -814,7 +812,7 @@ public class Fragment extends Vertex
         }
         mol.setProperty(DENOPTIMConstants.APSTAG, 
                 getProperty(DENOPTIMConstants.APSTAG));
-        if (embedJsonInIAtomContainer())
+        if (embedJson)
         {
             mol.setProperty(DENOPTIMConstants.VERTEXJSONTAG,this.toJson());
         } else {
@@ -823,21 +821,6 @@ public class Fragment extends Vertex
         mol.setProperty(DENOPTIMConstants.ISOMORPHICFAMILYID,
                 getProperty(DENOPTIMConstants.ISOMORPHICFAMILYID));
         return mol;
-    }
-    
-//------------------------------------------------------------------------------
-    
-    /**
-     * Although this type of vertex contains atoms, its content is fixed. 
-     * So, there is no need to regenerate its chemical representation. 
-     * Accordingly, this method is ignoring all the parameters and calling
-     * {@link #getIAtomContainer()}
-     */
-    @Override
-    public IAtomContainer getIAtomContainer(Logger logger, 
-            Randomizer rng, boolean removeUsedRCAs, boolean rebuild)
-    {
-        return getIAtomContainer();
     }
     
 //-----------------------------------------------------------------------------

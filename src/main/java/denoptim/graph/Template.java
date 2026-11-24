@@ -821,12 +821,7 @@ public class Template extends Vertex
         mol.setProperty(DENOPTIMConstants.APSTAG, 
                 AttachmentPoint.getAPDefinitionsForSDF(apsPerAtom));
         
-        if (embedJsonInIAtomContainer())
-        {
-            mol.setProperty(DENOPTIMConstants.VERTEXJSONTAG,this.toJson());
-        } else {
-            mol.removeProperty(DENOPTIMConstants.VERTEXJSONTAG);
-        }
+        mol.setProperty(DENOPTIMConstants.VERTEXJSONTAG, this.toJson());
         
         mol.removeProperty(DENOPTIMConstants.GRAPHJSONTAG);
         mol.removeProperty(DENOPTIMConstants.GRAPHTAG);
@@ -847,12 +842,12 @@ public class Template extends Vertex
      * @return the molecular representation of the content of this template.
      */
     @Override
-    public IAtomContainer getIAtomContainer()
+    public IAtomContainer getIAtomContainer(boolean embedJson)
     {
         Logger logger = Logger.getLogger("DummyLogger");
         Randomizer rng = new Randomizer();
         boolean removeUsedRCAs = true;
-        return getIAtomContainer(logger, rng, removeUsedRCAs, false);
+        return getIAtomContainer(logger, rng, removeUsedRCAs, false, embedJson);
     }
     
 //-----------------------------------------------------------------------------
@@ -870,15 +865,18 @@ public class Template extends Vertex
      * bond type defined by the ring.
      * @param rebuild use <code>true</code> to ignore any previously stored 
      * chemical representation of this vertex and re-build from scratch.
+     * @param embedJson use <code>true</code> to embed this template's JSON
+     * representation, and to request the same from vertices in the inner graph.
      * @return the molecular representation of the content of this template.
      */
     @Override
     public IAtomContainer getIAtomContainer(Logger logger, 
-            Randomizer rng, boolean removeUsedRCAs, boolean rebuild)
+            Randomizer rng, boolean removeUsedRCAs, boolean rebuild,
+            boolean embedJson)
     {
         if (mol!=null && !rebuild)
         {
-            if (embedJsonInIAtomContainer())
+            if (embedJson)
             {
                 if (mol.getProperty(DENOPTIMConstants.VERTEXJSONTAG) == null)
                 {
@@ -893,7 +891,7 @@ public class Template extends Vertex
         {
             ThreeDimTreeBuilder t3b = new ThreeDimTreeBuilder(logger ,rng);
             IAtomContainer iac = t3b.convertGraphTo3DAtomContainer(
-                    innerGraph, removeUsedRCAs);
+                    innerGraph, removeUsedRCAs, true, false, embedJson);
             
             // We have to ensure outer APs point to the correct source atom in
             // the atom list of the entire molecular representation of the 
@@ -945,7 +943,7 @@ public class Template extends Vertex
             iac.setProperty(DENOPTIMConstants.APSTAG, 
                     AttachmentPoint.getAPDefinitionsForSDF(apsPerAtom));
             
-            if (embedJsonInIAtomContainer())
+            if (embedJson)
             {
                 iac.setProperty(DENOPTIMConstants.VERTEXJSONTAG,this.toJson());
             } else {

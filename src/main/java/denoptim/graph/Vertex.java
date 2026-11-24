@@ -60,15 +60,6 @@ import denoptim.utils.Randomizer;
 public abstract class Vertex implements Cloneable
 {
     /**
-     * When <code>false</code>, {@link #getIAtomContainer()} implementations skip
-     * embedding JSON string properties on the molecular representation. Used to
-     * avoid expensive Gson serialization on hot GA paths (consistency checks,
-     * ring setup); JSON is added later when writing fitness/SDF output.
-     */
-    private static final ThreadLocal<Boolean> EMBED_JSON_IN_IAC =
-            ThreadLocal.withInitial(() -> Boolean.TRUE);
-
-    /**
      * Graph that includes this vertex
      */
     private DGraph owner;
@@ -770,29 +761,6 @@ public abstract class Vertex implements Cloneable
 
 //------------------------------------------------------------------------------
 
-    /**
-     * Controls whether chemical representations returned by
-     * {@link #getIAtomContainer()} embed JSON properties. Thread-local so nested
-     * template builds inherit the caller's choice.
-     * @param embed use <code>false</code> to skip JSON embedding (hot path).
-     */
-    public static void setEmbedJsonInIAtomContainer(boolean embed)
-    {
-        EMBED_JSON_IN_IAC.set(embed);
-    }
-
-//------------------------------------------------------------------------------
-
-    /**
-     * @return whether {@link #getIAtomContainer()} should embed JSON properties.
-     */
-    public static boolean embedJsonInIAtomContainer()
-    {
-        return EMBED_JSON_IN_IAC.get();
-    }
-
-//------------------------------------------------------------------------------
-
     public abstract int getHeavyAtomsCount();
 
 //------------------------------------------------------------------------------
@@ -801,7 +769,26 @@ public abstract class Vertex implements Cloneable
 
 //------------------------------------------------------------------------------
 
-    public abstract IAtomContainer getIAtomContainer();
+    /**
+     * Chemical representation of this vertex, including its JSON property.
+     * @return the chemical representation
+     */
+    public IAtomContainer getIAtomContainer()
+    {
+        return getIAtomContainer(true);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Chemical representation of this vertex.
+     * @param embedJson use <code>true</code> to embed this vertex's JSON
+     * representation as a property of the atom container. Use
+     * <code>false</code> to skip that serialization, and to drop any JSON
+     * property already stored on a cached representation.
+     * @return the chemical representation
+     */
+    public abstract IAtomContainer getIAtomContainer(boolean embedJson);
 
 //------------------------------------------------------------------------------
 
@@ -810,15 +797,47 @@ public abstract class Vertex implements Cloneable
      * typically needed to drop a low quality structure that is good enough for 
      * most cheminformatic tasks, and replace it with a better quality structure
      * that is suitable to be fed to molecular modeling tasks.
-     * tasks,
+     * JSON is embedded. Use
+     * {@link #getIAtomContainer(Logger, Randomizer, boolean, boolean, boolean)}
+     * to skip it.
      * @param logger
      * @param rng
      * @param removeUsedRCAs
      * @param rebuild
      * @return the generated structure
      */
-    public abstract IAtomContainer getIAtomContainer(Logger logger, 
-            Randomizer rng, boolean removeUsedRCAs, boolean rebuild);
+    public IAtomContainer getIAtomContainer(Logger logger, 
+            Randomizer rng, boolean removeUsedRCAs, boolean rebuild)
+    {
+        return getIAtomContainer(logger, rng, removeUsedRCAs, rebuild, true);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Method meant to trigger regeneration of the chemical representation, 
+     * typically needed to drop a low quality structure that is good enough for 
+     * most cheminformatic tasks, and replace it with a better quality structure
+     * that is suitable to be fed to molecular modeling tasks.
+     * <p>The default implementation ignores the regeneration parameters and
+     * returns {@link #getIAtomContainer(boolean)}. Override this when the
+     * chemical representation must be rebuilt from an inner graph.</p>
+     * @param logger
+     * @param rng
+     * @param removeUsedRCAs
+     * @param rebuild use <code>true</code> to ignore any previously stored
+     * chemical representation and re-build from scratch.
+     * @param embedJson use <code>true</code> to embed this vertex's JSON
+     * representation. Use <code>false</code> when only atoms, bonds, and
+     * coordinates are needed.
+     * @return the generated structure
+     */
+    public IAtomContainer getIAtomContainer(Logger logger, 
+            Randomizer rng, boolean removeUsedRCAs, boolean rebuild,
+            boolean embedJson)
+    {
+        return getIAtomContainer(embedJson);
+    }
 
 //-----------------------------------------------------------------------------
 

@@ -20,7 +20,6 @@ package denoptim.graph;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Logger;
 
 import org.openscience.cdk.AtomContainer;
 import org.openscience.cdk.interfaces.IAtomContainer;
@@ -32,7 +31,6 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.json.DENOPTIMgson;
 import denoptim.utils.GraphUtils;
 import denoptim.utils.MutationType;
-import denoptim.utils.Randomizer;
 
 
 /**
@@ -386,36 +384,22 @@ public class EmptyVertex extends Vertex
     /**
      * Although empty vertex do not contain atoms, by definitions, we allow
      * the generation of an SDF representation that uses an empty atom list.
-     * @return an empty atom container that contains the definition of the
-     * vertex in the JSON-formatted property.
+     * @param embedJson use <code>true</code> to store this vertex's JSON
+     * definition on the atom container.
+     * @return an empty atom container
      */
     
     @Override
-    public IAtomContainer getIAtomContainer()
+    public IAtomContainer getIAtomContainer(boolean embedJson)
     {
         IAtomContainer iac = new AtomContainer();
         iac.setProperty(DENOPTIMConstants.APSTAG, "");
-        if (embedJsonInIAtomContainer())
+        if (embedJson)
         {
             iac.setProperty(DENOPTIMConstants.VERTEXJSONTAG,this.toJson());
         }
         
         return iac;
-    }
-    
-//------------------------------------------------------------------------------
-    
-    /**
-     * Although empty vertex do not contain atoms, by definitions, we allow
-     * the generation of an SDF representation that uses an empty atom list.
-     * However, this method is ignoring all the parameters and calling
-     * {@link #getIAtomContainer()}
-     */
-    @Override
-    public IAtomContainer getIAtomContainer(Logger logger, 
-            Randomizer rng, boolean removeUsedRCAs, boolean rebuild)
-    {
-        return getIAtomContainer();
     }
     
 //------------------------------------------------------------------------------
