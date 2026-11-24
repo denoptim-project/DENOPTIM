@@ -304,12 +304,12 @@ fi
 # Run all tests
 
 #
-# t1: use DenoptimCG to build funny molecules using the RingClosingMM server.
+# t1: use 3D-builder to build funny molecules using the RingClosingMM server.
 #
 runTest "t1"
 
 #
-# t1tnk: use DenoptimCG to build funny molecules using the Tinker and MM engine.
+# t1tnk: use 3D-builder to build funny molecules using the Tinker and MM engine.
 #
 runTest "t1tnk"
 
@@ -444,7 +444,7 @@ runTest "t12g"
 runTest "t12i"
 
 #
-# t13: DenoptimGA recovering symmetry from SDF field with graph representation
+# t13: GA run recovering symmetry from SDF field with graph representation
 #
 runTest "t13"
 

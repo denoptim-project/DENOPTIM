@@ -67,7 +67,7 @@ public class Main
         GUI, 
         
         /**
-         * Run the genetic algorithm with {@link DenoptimGA}
+         * Run the genetic algorithm with GA run
          */
         GA, 
         

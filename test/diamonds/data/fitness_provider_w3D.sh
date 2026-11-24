@@ -223,7 +223,7 @@ fi
 #
 # Build 3D via ring-closing potential
 #
-echo "Starting DenoptimCG..."
+echo "Starting 3D-builder..."
 DnCG3Dinp="$wrkDir/${molNum}_inp.sdf"
 DnCG3Dout="$wrkDir/${molNum}_3D-DnCG.sdf"
 DnCGParFile="$wrkDir/${molNum}_DnCG.par"
@@ -261,13 +261,13 @@ rm "$currentScaffLib" "$currentFragLib"
 if [ -f "$DnCG3Dout" ]; then
     if grep -q "MOL_ERROR" "$DnCG3Dout" ; then
         errMsg=$(grep "MOL_ERROR" "$DnCG3Dout")
-        echo "Exiting! Found ERROR in output of DenoptimCG ($errMsg)"
+        echo "Exiting! Found ERROR in output of 3D-builder ($errMsg)"
         cat "$DnCG3Dout" > "$outSDF"
         exit "$E_OPTERROR"
     fi
 else
     echo "$DnCG3Dout not found."
-    errMsg="#DenoptimCG: $DnCG3Dout not found."
+    errMsg="#3D-builder: $DnCG3Dout not found."
     abandon "$inpSDF" "$E_OPTERROR"
 fi
 

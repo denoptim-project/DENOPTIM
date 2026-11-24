@@ -69,7 +69,7 @@ fi
 
 # Run DENOPTIM	
 echo " "
-echo "Starting DenoptimGA (ctrl+c to kill)"
+echo "Starting GA run (ctrl+c to kill)"
 echo " "
 "$javaDENOPTIM" -jar "$denoptimJar" -r GA input_parameters
 

@@ -22,7 +22,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
 /**
- * Master form containing all sub-forms that need to be filled to define the input parameters for DenoptimGA.
+ * Master form containing all sub-forms that need to be filled to define the input parameters for GA run.
  * 
  * @author Marco Foscato
  *
@@ -62,6 +62,11 @@ public class GUIPrepareGARun extends GUIPrepare
 		        mainPanel.getSize());
 		super.allParams.add(fseParsPane);
 		super.tabbedPane.addTab("Space of Building Blocks", null, fseParsPane, null);
+		
+		ReinventParametersForm rnParsPane = new ReinventParametersForm(
+		        mainPanel.getSize());
+		super.allParams.add(rnParsPane);
+		super.tabbedPane.addTab("Reinvent Engine", null, rnParsPane, null);
 		
 		FitnessParametersForm fitParsPane = new FitnessParametersForm(
 		        mainPanel.getSize());

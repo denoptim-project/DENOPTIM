@@ -701,7 +701,12 @@ public class ParametersForm extends JPanel implements IParametersForm
     
     protected String getTextForUnformattedSettings()
     {
-        return txtUnformattedInput.getText();
+        String txt = txtUnformattedInput.getText();
+        if (txt == null || txt.isBlank() || txt.equals(UNSETUNFORMATTEDINPUTTXT))
+        {
+            return "";
+        }
+        return txt;
     }
     
 //-----------------------------------------------------------------------------

@@ -485,7 +485,7 @@ public class RingClosureTool
      * that to saturate the free AP
      * Note that to do that the capping og the RingClosure-related APclasses 
      * must be reported in the CompatibilityMatrix. Thus, it is also necessary 
-     * to make DenoptimGA prefer RingClosure-related APclasses over other 
+     * to make GA run prefer RingClosure-related APclasses over other 
      * capping groups
      * 
      * @param mol the molecule
@@ -518,7 +518,7 @@ public class RingClosureTool
         
         //TODO: select capping group (if any) and use that to saturate the free AP
         // Note that to do that the capping og the RingClosure-related APclasses must be
-        // reported in the CompatibilityMatrix. Thus, it is also necessary to make DenoptimGA
+        // reported in the CompatibilityMatrix. Thus, it is also necessary to make GA run
         // prefer RingClosure-related APclasses over other capping groups
         /*
                         //Choose capping group
