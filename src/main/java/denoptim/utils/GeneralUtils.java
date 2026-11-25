@@ -39,6 +39,16 @@ public class GeneralUtils
     private static Runtime RUNTIME = Runtime.getRuntime();
     private final static String NL = DENOPTIMConstants.EOL;
 
+    /**
+     * English decimal formatter confined to the calling thread.
+     * {@link DecimalFormat} keeps mutable state and is not safe to share,
+     * while {@link NumberFormat#getNumberInstance(Locale)} rebuilds locale
+     * symbols on every call.
+     */
+    private static final ThreadLocal<DecimalFormat> ENGLISH_DECIMAL_FORMAT =
+            ThreadLocal.withInitial(() -> (DecimalFormat) NumberFormat
+                    .getNumberInstance(Locale.ENGLISH));
+
 //------------------------------------------------------------------------------
 
     /**
@@ -190,8 +200,7 @@ public class GeneralUtils
     public static String getEnglishFormattedDecimal(String pattern, 
             int decimals, double value)
     {
-        NumberFormat nf = NumberFormat.getNumberInstance(Locale.ENGLISH);
-        DecimalFormat df = (DecimalFormat) nf;
+        DecimalFormat df = ENGLISH_DECIMAL_FORMAT.get();
         df.applyPattern(pattern);
         df.setMinimumFractionDigits(decimals);
         return df.format(value);
