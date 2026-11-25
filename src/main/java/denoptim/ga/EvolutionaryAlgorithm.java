@@ -556,7 +556,8 @@ public class EvolutionaryAlgorithm
                 }
                 
                 int nextBatchSize = settings.getPopulationSize()
-                        - (numSubmittedTasks + tasksToBeSubmitted.size());
+                    - (numSubmittedTasks + tasksToBeSubmitted.size() + population.size());
+
                 if (nextBatchSize <= 0)
                 {
                     // Every population slot already has a submitted evaluation.

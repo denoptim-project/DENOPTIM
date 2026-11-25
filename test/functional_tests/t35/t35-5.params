@@ -16,9 +16,6 @@ GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-5.json
 
 # Interface with Reinvent
 GA-UseReinventForLinkers=true
-# This is not really used because of the pre-computed answer, but needs to be here
-GA-ReinventLinkersConfigFile=dummy_reinvent_config.json
-GA-ReinventLinkersServer=localhost:9999
 GA-ReinventSmilesTo3D=true
 # CDK engine is meant only for making very crude 3D guess geometries!
 # We use it here because it is independent on external microservices

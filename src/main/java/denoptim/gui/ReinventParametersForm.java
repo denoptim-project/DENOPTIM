@@ -61,9 +61,9 @@ public class ReinventParametersForm extends ParametersForm
      */
     private static final long serialVersionUID = 1L;
 
-    private static final String DEFAULT_DE_NOVO_SERVER = "localhost:5973";
-    private static final String DEFAULT_GROWTH_SERVER = "localhost:5974";
-    private static final String DEFAULT_LINKERS_SERVER = "localhost:5975";
+    private static final String DEFAULT_DE_NOVO_SERVER = "127.0.0.1:5973";
+    private static final String DEFAULT_GROWTH_SERVER = "127.0.0.1:5974";
+    private static final String DEFAULT_LINKERS_SERVER = "127.0.0.1:5975";
 
     /**
      * Map connecting the parameter keyword and the field containing its value.
@@ -219,8 +219,9 @@ public class ReinventParametersForm extends ParametersForm
                 DEFAULT_DE_NOVO_SERVER, false);
         txtDeNovoConfig = addText(localBlock2, keyDeNovoConfig,
                 "Configuration file:",
-                "<html>JSON configuration file for the Reinvent de novo "
-                + "engine.</html>",
+                "<html>Optional JSON file. Its members are added to each de novo "
+                + "request, but model and device settings belong to the server "
+                + "configuration.</html>",
                 "", true);
 
         localBlock2.add(new JSeparator());
@@ -235,8 +236,9 @@ public class ReinventParametersForm extends ParametersForm
                 DEFAULT_GROWTH_SERVER, false);
         txtGrowthConfig = addText(localBlock2, keyGrowthConfig,
                 "Configuration file:",
-                "<html>JSON configuration file for the Reinvent growth "
-                + "engine.</html>",
+                "<html>Optional JSON file. Its members are added to each growth "
+                + "request, but model and device settings belong to the server "
+                + "configuration.</html>",
                 "", true);
 
         localBlock2.add(new JSeparator());
@@ -251,8 +253,9 @@ public class ReinventParametersForm extends ParametersForm
                 DEFAULT_LINKERS_SERVER, false);
         txtLinkersConfig = addText(localBlock2, keyLinkersConfig,
                 "Configuration file:",
-                "<html>JSON configuration file for the Reinvent linker "
-                + "engine.</html>",
+                "<html>Optional JSON file. Its members are added to each linker "
+                + "request, but model and device settings belong to the server "
+                + "configuration.</html>",
                 "", true);
 
         ChangeListener useSwitchListener = new ChangeListener() {

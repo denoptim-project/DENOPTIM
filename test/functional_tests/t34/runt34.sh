@@ -6,12 +6,10 @@
 # WARNING!
 # To run these tests we depend on the Reinvent software 
 # (https://github.com/MolecularAI/REINVENT4), which must be
-# reachable through a socket server.
-# 
-# WARNING!
-# We also depend on the availability of specific Reinvent models,
-# which must be available in the socket server. The filenames
-# of the models are specified in the reinvent_config_*.json files.
+# reachable through a socket server. The model, the device, and the
+# other general settings are chosen when that server is started.
+# GA-Reinvent*ConfigFile is optional: when present, its members are
+# copied into the request, and the test does not require the file.
 #
 
 # TODO: consider using a fake Reinvent server that only answers with 
@@ -19,36 +17,11 @@
 
 wrkDir=`pwd`
 
-# First JSON string value of key $1 in file $2. Portable on BSD and GNU sed.
-jsonStringValue() {
-    sed -n 's/.*"'"$1"'"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$2" | head -n 1
-}
-
 if [[ "$(uname)" == CYGWIN* ]] || [[ "$(uname)" == MINGW* ]] || [[ "$(uname)" == MSYS* ]]
 then
     echo "Test SKIPPED on Windows"
     exit 0
 fi
-
-# Check if Reinvent-specific dependencies are satisfied
-reinventConfigFiles=($(ls data/reinvent_config_*.json))
-if [[ ${#reinventConfigFiles[@]} -eq 0 ]]
-then
-    # This is not possible unless you temper with the repo, but it's a good check.
-    echo " "
-    echo "Test 't34' NOT PASSED: No Reinvent configuration files found"
-    exit 1
-fi
-for config in "${reinventConfig[@]}"
-do
-    modelFilePathname=$(jsonStringValue model_file "$config")
-    if [[ ! -f "$modelFilePathname" ]]
-    then
-        echo " "
-        echo "Test 't34' SKIPPED: Reinvent model file not found: $modelFilePathname"
-        exit 0
-    fi
-done
 
 # Check if the Reinvent socket server is reachable
 paramFiles=($(ls t*.params))
@@ -101,10 +74,9 @@ done
 
 #
 # Strings searched in the candidate SDF files, and the minimum number of
-# matches expected for t34-1, t34-2, and t34-3. To add a check, append one
+# matches expected for t34-* runs. To add a check, append one
 # entry to each array, in the same position.
 #
-expectedTotalCandidates=(20 20 20)
 
 queryPatterns=(
     '"source":"CONSTRUCTION".*"attribute":"Reinvent (with scaffolds)"'
@@ -115,6 +87,8 @@ queryPatterns=(
     '"source":"MUTATION".*"mutationType":"CHANGELINK"'
     '"source":"MUTATION".*"mutationType":"ADDLINK"'
 )
+
+expectedTotalCandidates=(20 20 20 20 20 20)
 
 #t34-x x:1   2   3   4   5   6
 queryExpected=(

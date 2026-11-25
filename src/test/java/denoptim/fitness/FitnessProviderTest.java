@@ -327,7 +327,7 @@ public class FitnessProviderTest
             fitPar.interpretKeyword("FP-Equation=${fromSocket}");
             fitPar.interpretKeyword("FP-DescriptorSpecs="
                     + "${Variable.parametrized('fromSocket',"
-                    + "'SocketProvidedDescriptor','localhost, "
+                    + "'SocketProvidedDescriptor','127.0.0.1, "
                     + socketServerUtil.descriptor.getParameters()[1] + "')}");
             fitPar.processParameters();
 

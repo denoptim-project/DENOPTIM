@@ -22,12 +22,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 
 import org.junit.jupiter.api.Test;
+
+import denoptim.exception.DENOPTIMException;
 
 import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
@@ -203,6 +207,49 @@ public class RunTimeParametersTest
         assertSame(originalTemplate, frgParams.getFragmentationTmpls().get(0));
         assertEquals(1, frgParams.getFragmentationTmpls().size());
         assertSame(scaffold, copied.getFragmentationTmpls().get(0));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testMissingReinventServerIsRejectedUnlessAnswerIsPrecomputed()
+            throws Exception
+    {
+        GAParameters missingServer = new GAParameters();
+        missingServer.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
+        missingServer.set(GAParameters.REINVENT_GROWTH_SERVER, null);
+
+        DENOPTIMException error = assertThrows(DENOPTIMException.class,
+                missingServer::checkParameters);
+        assertTrue(error.getMessage().contains("GA-REINVENTGROWTHSERVER="));
+
+        GAParameters missingConfig = new GAParameters();
+        missingConfig.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
+        missingConfig.checkParameters();
+
+        File input = File.createTempFile("reinvent-answer", ".sdf");
+        input.deleteOnExit();
+
+        GAParameters withAnswer = new GAParameters();
+        withAnswer.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
+        withAnswer.set(GAParameters.REINVENT_GROWTH_SERVER, null);
+        GeneOpsRunnerParameters embedded = new GeneOpsRunnerParameters();
+        embedded.interpretKeyword("OP=", "MUTATION");
+        embedded.interpretKeyword("INPFILE=", input.getAbsolutePath());
+        embedded.interpretKeyword("PRECOMPUTEDREINVENTANSWERFILE=",
+                "answers.json");
+        withAnswer.setParameters(embedded);
+        withAnswer.checkParameters();
+
+        GeneOpsRunnerParameters goParams = new GeneOpsRunnerParameters();
+        goParams.interpretKeyword("OP=", "MUTATION");
+        goParams.interpretKeyword("INPFILE=", input.getAbsolutePath());
+        goParams.interpretKeyword("PRECOMPUTEDREINVENTANSWERFILE=",
+                "answers.json");
+        GAParameters child = goParams.getParameters(ParametersType.GA_PARAMS);
+        child.set(GAParameters.USE_REINVENT_FOR_LINKERS, Boolean.TRUE);
+        child.set(GAParameters.REINVENT_LINKERS_SERVER, null);
+        goParams.checkParameters();
     }
 
 //------------------------------------------------------------------------------

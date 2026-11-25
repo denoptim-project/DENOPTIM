@@ -245,14 +245,14 @@ public class MMBuilderParameters extends RunTimeParameters
     /**
      * Hostname of the RCOServer
      */
-    protected String rcoServerHostname = "localhost";
+    protected String rcoServerHostname = "127.0.0.1";
 
     /**
      * Hostname of the ring-closure optimization server.
      */
     public static final ParameterKey<String> RCO_SERVER_HOSTNAME =
             ParameterKey.replace(ParametersType.MMB_PARAM, "RCOSERVERHOSTNAME=",
-                    "localhost", ParameterKey.stringAlways())
+                    "127.0.0.1", ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((MMBuilderParameters) owner).rcoServerHostname = value);
 

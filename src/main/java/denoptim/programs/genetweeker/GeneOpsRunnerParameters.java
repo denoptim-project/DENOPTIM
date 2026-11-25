@@ -26,6 +26,7 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
+import denoptim.programs.denovo.GAParameters;
 import denoptim.utils.CrossoverType;
 import denoptim.utils.MutationType;
 
@@ -512,6 +513,13 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     + "GENOPS-APIDONTARGETVERTEX.";
                 throw new DENOPTIMException(msg);
             }
+        }
+
+        if (precomputedReinventAnswerFile != null
+                && !precomputedReinventAnswerFile.trim().isEmpty())
+        {
+            GAParameters gaParams = getParameters(ParametersType.GA_PARAMS);
+            gaParams.acceptOmittedReinventServers();
         }
 
         checkOtherParameters();

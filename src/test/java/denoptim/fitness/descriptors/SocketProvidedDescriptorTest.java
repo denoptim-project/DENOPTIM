@@ -56,7 +56,7 @@ public class SocketProvidedDescriptorTest
     
     public String fakeErrorMsg = "#SocketServer: fake error.";
     
-    private static final String HOSTNAME = "localhost";
+    private static final String HOSTNAME = "127.0.0.1";
     
 
 //------------------------------------------------------------------------------

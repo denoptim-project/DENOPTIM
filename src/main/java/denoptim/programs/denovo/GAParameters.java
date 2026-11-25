@@ -34,6 +34,7 @@ import denoptim.logging.Monitor;
 import denoptim.molecularmodeling.SmilesTo3DConverter;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
+import denoptim.programs.genetweeker.GeneOpsRunnerParameters;
 import denoptim.utils.MutationType;
 
 
@@ -1222,16 +1223,22 @@ public class GAParameters extends RunTimeParameters
                     false, false);
 
     /**
+     * When {@code true}, a missing Reinvent server is acceptable because
+     * answers come from {@code GENOPS-PrecomputedReinventAnswerFile}.
+     */
+    private boolean reinventServersOptional = false;
+
+    /**
      * Reinvent de novo server, stored as {@code hostname:port}.
      */
-    protected String reinventDeNovoServer = "localhost:5973";
+    protected String reinventDeNovoServer = "127.0.0.1:5973";
 
     /**
      * Parameter key for the Reinvent de novo server ({@code hostname:port}).
      */
     public static final ParameterKey<String> REINVENT_DE_NOVO_SERVER =
             keyed("reinventDeNovoServer", "REINVENTDENOVOSERVER=",
-                    "localhost:5973", GAParameters::parseReinventServer);
+                    "127.0.0.1:5973", GAParameters::parseReinventServer);
 
     /**
      * Parser for a Reinvent server given as {@code hostname:port}.
@@ -1277,8 +1284,9 @@ public class GAParameters extends RunTimeParameters
     }
 
     /**
-     * Pathname to file where to store the configuration for the Reinvent de novo
-     * engine.
+     * Optional JSON file whose members are copied into each de novo request.
+     * Model, device, and the other settings chosen when the server starts are
+     * not read from this file.
      */
     protected String reinventDeNovoConfigPathname = null;
 
@@ -1305,18 +1313,17 @@ public class GAParameters extends RunTimeParameters
     /**
      * Reinvent growth server, stored as {@code hostname:port}.
      */
-    protected String reinventGrowthServer = "localhost:5974";
+    protected String reinventGrowthServer = "127.0.0.1:5974";
 
     /**
      * Parameter key for the Reinvent growth server ({@code hostname:port}).
      */
     public static final ParameterKey<String> REINVENT_GROWTH_SERVER =
             keyed("reinventGrowthServer", "REINVENTGROWTHSERVER=",
-                    "localhost:5974", GAParameters::parseReinventServer);
+                    "127.0.0.1:5974", GAParameters::parseReinventServer);
 
     /**
-     * Pathname to file where to store the configuration for the Reinvent graph
-     * growth engine.
+     * Optional JSON file whose members are copied into each growth request.
      */
     protected String reinventGrowthConfigPathname = null;
 
@@ -1344,18 +1351,17 @@ public class GAParameters extends RunTimeParameters
     /**
      * Reinvent linker server, stored as {@code hostname:port}.
      */
-    protected String reinventLinkersServer = "localhost:5975";
+    protected String reinventLinkersServer = "127.0.0.1:5975";
 
     /**
      * Parameter key for the Reinvent linker server ({@code hostname:port}).
      */
     public static final ParameterKey<String> REINVENT_LINKERS_SERVER =
             keyed("reinventLinkersServer", "REINVENTLINKERSSERVER=",
-                    "localhost:5975", GAParameters::parseReinventServer);
+                    "127.0.0.1:5975", GAParameters::parseReinventServer);
 
     /**
-     * Pathname to file where to store the configuration for the Reinvent linker
-     * substitution engine.
+     * Optional JSON file whose members are copied into each linker request.
      */
     protected String reinventLinkersConfigPathname = null;
 
@@ -1952,6 +1958,38 @@ public class GAParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
+    /**
+     * Records that {@code GENOPS-PrecomputedReinventAnswerFile} is set, so
+     * the Reinvent server keywords may be left unset.
+     */
+    public void acceptOmittedReinventServers()
+    {
+        reinventServersOptional = true;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return {@code true} when a precomputed Reinvent answer file is
+     * configured on the embedded gene-operations parameters
+     */
+    public boolean hasPrecomputedReinventAnswer()
+    {
+        if (reinventServersOptional)
+        {
+            return true;
+        }
+        if (!containsParameters(ParametersType.GO_PARAMS))
+        {
+            return false;
+        }
+        GeneOpsRunnerParameters goParams = getParameters(ParametersType.GO_PARAMS);
+        String answerFile = goParams.getPrecomputedReinventAnswerFile();
+        return answerFile != null && !answerFile.trim().isEmpty();
+    }
+
+//------------------------------------------------------------------------------
+
     public String getReinventDeNovoServerHostname()
     {
         return reinventServerHost(reinventDeNovoServer);
@@ -2273,17 +2311,43 @@ public class GAParameters extends RunTimeParameters
         } else if (!useMolSizeBasedProb && !useLevelBasedProb) {
             set(USE_MOL_SIZE_BASED_PROB, Boolean.TRUE);
         }
+        if (!hasPrecomputedReinventAnswer())
+        {
+            if (useReinventForConstruction)
+            {
+                requireReinventServer(reinventDeNovoServer,
+                        "REINVENTDENOVOSERVER=");
+            }
+            if (useReinventForGrowth)
+            {
+                requireReinventServer(reinventGrowthServer,
+                        "REINVENTGROWTHSERVER=");
+            }
+            if (useReinventForLinkers)
+            {
+                requireReinventServer(reinventLinkersServer,
+                        "REINVENTLINKERSSERVER=");
+            }
+        }
         checkOtherParameters();
     }
-    
+
 //------------------------------------------------------------------------------
 
     /**
-     * Returns the list of parameters in a string with newline characters as
-     * delimiters.
-     * @return the list of parameters in a string with newline characters as
-     * delimiters.
+     * Rejects a Reinvent engine that has no server address. A blank value is
+     * the same as an omitted keyword. The documented defaults are not blank.
      */
+    private void requireReinventServer(String server, String keyword)
+            throws DENOPTIMException
+    {
+        if (server == null || server.trim().isEmpty())
+        {
+            throw new DENOPTIMException("Reinvent server is missing. Add GA-"
+                    + keyword + " unless GENOPS-PrecomputedReinventAnswerFile "
+                    + "is set.");
+        }
+    }
 
 //------------------------------------------------------------------------------
 }

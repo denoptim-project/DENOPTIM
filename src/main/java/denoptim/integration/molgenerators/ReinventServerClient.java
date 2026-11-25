@@ -35,7 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.logging.Level;
-import java.util.logging.Logger;
 
 import javax.vecmath.Point3d;
 
@@ -51,10 +50,7 @@ import org.openscience.cdk.smiles.SmilesParser;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
-import com.google.gson.JsonElement;
-import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
-import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSyntaxException;
 
 import denoptim.exception.DENOPTIMException;
@@ -218,44 +214,55 @@ public class ReinventServerClient
         ServiceType serviceType, GAParameters gaSettings)
     {
         if (instances.get(serviceType) == null) {
-            String hostname;
-            Integer port;
-            switch (serviceType) {
-                case DE_NOVO:
-                    hostname = gaSettings.getReinventDeNovoServerHostname();
-                    port = gaSettings.getReinventDeNovoServerPort();
-                    break;
-                case GROWTH:
-                    hostname = gaSettings.getReinventGrowthServerHostname();
-                    port = gaSettings.getReinventGrowthServerPort();
-                    break;
-                case LINK:
-                    hostname = gaSettings.getReinventLinkersServerHostname();
-                    port = gaSettings.getReinventLinkersServerPort();
-                    break;
-                default:
-                    throw new IllegalArgumentException(
-                            "Unknown Reinvent service " + serviceType);
+            boolean precomputed = gaSettings.hasPrecomputedReinventAnswer();
+            String hostname = null;
+            Integer port = null;
+            if (!precomputed)
+            {
+                switch (serviceType) {
+                    case DE_NOVO:
+                        hostname = gaSettings.getReinventDeNovoServerHostname();
+                        port = gaSettings.getReinventDeNovoServerPort();
+                        break;
+                    case GROWTH:
+                        hostname = gaSettings.getReinventGrowthServerHostname();
+                        port = gaSettings.getReinventGrowthServerPort();
+                        break;
+                    case LINK:
+                        hostname = gaSettings.getReinventLinkersServerHostname();
+                        port = gaSettings.getReinventLinkersServerPort();
+                        break;
+                    default:
+                        throw new IllegalArgumentException(
+                                "Unknown Reinvent service " + serviceType);
+                }
             }
             ReinventServerClient client = new ReinventServerClient(
                 serviceType, hostname, port);
             client.randomizer = gaSettings.getRandomizer();
             client.gaSettings = gaSettings;
+            String configPathname;
             switch (serviceType) {
                 case DE_NOVO:
-                    client.configurations = readReinventConfigurationFile(
-                        gaSettings.getReinventDeNovoConfigPathname());
+                    configPathname = gaSettings.getReinventDeNovoConfigPathname();
                     break;
                 case GROWTH:
-                    client.configurations = readReinventConfigurationFile(
-                        gaSettings.getReinventGrowthConfigPathname());
+                    configPathname = gaSettings.getReinventGrowthConfigPathname();
                     break;
                 case LINK:
-                    client.configurations = readReinventConfigurationFile(
-                        gaSettings.getReinventLinkersConfigPathname());
+                    configPathname = gaSettings.getReinventLinkersConfigPathname();
                     break;
+                default:
+                    throw new IllegalArgumentException(
+                            "Unknown Reinvent service " + serviceType);
             }
-            checkConfigurations(client.configurations);
+            boolean configOmitted = configPathname == null
+                    || configPathname.trim().isEmpty();
+            if (!configOmitted)
+            {
+                client.configurations = readReinventConfigurationFile(
+                        configPathname);
+            }
             instances.put(serviceType, client);
         }
         return instances.get(serviceType);
@@ -264,61 +271,31 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
-     * Checks the configurations for the Reinvent server.
-     * @param configurations The configurations
-     */
-    private static void checkConfigurations(JsonObject configurations)
-    {
-        if (configurations == null) {
-            throw new IllegalArgumentException(
-                "Reinvent configurations are null");
-        }
-        if (!configurations.has("parameters")) {
-            throw new IllegalArgumentException(
-                "Reinvent configurations do not have 'parameters' member");
-        }
-        if (!configurations.getAsJsonObject("parameters").has(
-                "model_file")) {
-            throw new IllegalArgumentException(
-                "Reinvent configurations do not have 'parameters' member with 'model_file' member");
-        }
-    }
-
-//------------------------------------------------------------------------------
-
-    /**
-     * Parses the Reinvent de novo configuration file and returns a JSON object.
-     * The file follows the structure of REINVENT4 configuration file, i.e., 
-     * contains a JSON object with properties like 
-     * <code>run_type</code>, <code>device</code>, <code>seed</code>, and a 
-     * nested <code>parameters</code> object with properties like 
-     * <code>num_smiles</code>, <code>model_file</code>, and <code>smiles_file</code>, etc.
-     * @param pathname the pathname to the Reinvent de novo configuration file.
-     * @return the JSON object representing the configuration.
+     * Parses an optional Reinvent request overlay. Members of the object are
+     * copied into each request. An empty object adds nothing. Model, device,
+     * and the other settings chosen when the server starts are not required.
+     * @param pathname the pathname of the JSON file.
+     * @return the object in the file, or an empty object when the file has no
+     * content.
      */
     private static JsonObject readReinventConfigurationFile(String pathname) 
     {
-        if (pathname == null || pathname.isEmpty()) {
-            throw new IllegalArgumentException(
-                "Reinvent de novo configuration file pathname is empty");
-        }
         File file = new File(pathname);
         if (!file.exists()) {
             throw new IllegalArgumentException(
-                "Reinvent de novo configuration file does not exist: " + pathname);
+                "Reinvent configuration file does not exist: " + pathname);
         }
         try (BufferedReader reader = new BufferedReader(new FileReader(pathname)))
         {
             JsonObject config = new Gson().fromJson(reader, JsonObject.class);
             if (config == null)
             {
-                throw new IllegalArgumentException(
-                    "Reinvent de novo configuration file is empty: " + pathname);
+                return new JsonObject();
             }
             return config;
         } catch (IOException | JsonSyntaxException e) {
             throw new IllegalArgumentException(
-                "Failed to parse Reinvent de novo configuration file: " 
+                "Failed to parse Reinvent configuration file: " 
                 + pathname, e);
         }
     }
@@ -467,7 +444,7 @@ public class ReinventServerClient
                     + "including 'status' member. " 
                     + "Aborting! " + answer.toString());
         }
-        if (answer.get("status").getAsString().equals("ERROR"))
+        if (answer.get("status").getAsString().equalsIgnoreCase("ERROR"))
         {
             String errorMessage = "Unknown error";
             if (answer.has("error_message")) {
@@ -484,7 +461,7 @@ public class ReinventServerClient
             throw new Error("Reinvent socket server replied with unhandled error: '" 
                 + errorMessage + "'. Aborting! " + answer.toString());
         }
-        if (!answer.get("status").getAsString().equals("SUCCESS"))
+        if (!answer.get("status").getAsString().equalsIgnoreCase("SUCCESS"))
         {
             throw new Error("Reinvent socket server replied with unexpected status=" 
                 + answer.get("status").getAsString() + ". " 
@@ -1172,12 +1149,15 @@ public class ReinventServerClient
 
     /**
      * Formulates the request to be sent to the Reinvent socket server.
-     * @param scaffolds input strings based on SMILES with attachment points, but 
-     * that may include two warheads in case of linker generation.
+     * The object always contains {@code num_smiles}. It contains {@code smiles}
+     * when {@code inputs} is not empty. Members of the optional configuration
+     * file are copied in as well.
+     * @param inputs SMILES strings with attachment points, or two warheads in
+     * the case of linker generation. May be empty.
      * @param n the number of candidates to generate.
      * @return The request as a JSON string.
      */
-    public String formulateRequest(List<String> inputs, int n) throws IOException
+    public String formulateRequest(List<String> inputs, int n)
     {    
         // compute the number of molecules to generate so that they are almost equally 
         // distributed among the scaffolds.
@@ -1187,22 +1167,16 @@ public class ReinventServerClient
                 ? new JsonObject()
                 : configurations.deepCopy();
 
-        // The seed for the random number generator: used it for ensuring reproducibility
-        overwriteProperty(jsonObj, new JsonPrimitive(randomizer.nextInt(1000000)),
-                "seed");
+        jsonObj.addProperty("num_smiles", totalNumMols);
 
-        // The number of new molecules to generate. This replaces parameters.num_smiles
-        // when that element is already present and leaves the other parameters in place.
-        overwriteProperty(jsonObj, new JsonPrimitive(totalNumMols), "parameters", "num_smiles");
-        
         if (inputs != null && !inputs.isEmpty())
         {
-            JsonArray inputsArray = new JsonArray();
+            JsonArray smiles = new JsonArray();
             for (String oneInput : inputs)
             {
-                inputsArray.add(oneInput);
+                smiles.add(oneInput);
             }
-            jsonObj.add("input_strings", inputsArray);
+            jsonObj.add("smiles", smiles);
         }
         return jsonConverter.toJson(jsonObj);
     }
@@ -1226,42 +1200,6 @@ public class ReinventServerClient
         }
         int numInputs = inputs.size();
         return (int) (((long) n + numInputs - 1) / numInputs);
-    }
-
-//------------------------------------------------------------------------------
-
-    /**
-     * Replaces the element addressed by {@code path} inside {@code root}.
-     * The path may have any length, so the element can sit at any nesting
-     * level. Intermediate objects that already exist are reused, and missing
-     * ones are created. The element itself is replaced as a whole.
-     * @param root the object that contains the element.
-     * @param value the new value. {@code null} is stored as JSON null.
-     * @param path property names from {@code root} down to the element.
-     */
-    private static void overwriteProperty(JsonObject root, JsonElement value,
-            String... path)
-    {
-        if (path == null || path.length == 0)
-        {
-            throw new IllegalArgumentException("Property path is empty");
-        }
-        JsonObject current = root;
-        for (int i = 0; i < path.length - 1; i++)
-        {
-            String key = path[i];
-            JsonElement child = current.get(key);
-            if (child != null && child.isJsonObject())
-            {
-                current = child.getAsJsonObject();
-            } else {
-                JsonObject created = new JsonObject();
-                current.add(key, created);
-                current = created;
-            }
-        }
-        current.add(path[path.length - 1],
-                value == null ? JsonNull.INSTANCE : value);
     }
 
 //------------------------------------------------------------------------------
@@ -1378,8 +1316,8 @@ public class ReinventServerClient
                             + "including " + "status" + " member. " 
                             + "Something is badly wrong: aborting! " + answer.toString());
                 }
-                if (!answer.get("status").getAsString().equals("SUCCESS")
-                    && !answer.get("status").getAsString().equals("ERROR"))
+                if (!answer.get("status").getAsString().equalsIgnoreCase("SUCCESS")
+                    && !answer.get("status").getAsString().equalsIgnoreCase("ERROR"))
                 {
                     // Only when the status is neither SUCCESS nor ERROR, we throw an error.
                     throw new Error("Socket server replied but with status=" 

@@ -35,6 +35,9 @@ import javax.vecmath.Point3d;
 
 import org.apache.commons.lang3.StringUtils;
 import org.junit.jupiter.api.Test;
+
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import org.openscience.cdk.Atom;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.interfaces.IAtom;
@@ -158,6 +161,45 @@ public class ReinventServerClientTest
 
 //------------------------------------------------------------------------------
 
+    @Test
+    public void testFormulateRequestKeepsOnlyNumSmilesUnlessOverlayAddsMore()
+            throws Exception
+    {
+        ReinventServerClient client = newClient();
+        Gson gson = new Gson();
+
+        JsonObject bare = gson.fromJson(client.formulateRequest(null, 7),
+                JsonObject.class);
+        assertEquals(1, bare.size());
+        assertEquals(7, bare.get("num_smiles").getAsInt());
+        assertFalse(bare.has("seed"));
+        assertFalse(bare.has("smiles"));
+
+        setField(client, "configurations", new JsonObject());
+        JsonObject emptyConfig = gson.fromJson(
+                client.formulateRequest(Arrays.asList("C", "O"), 5),
+                JsonObject.class);
+        assertEquals(2, emptyConfig.size());
+        assertEquals(3, emptyConfig.get("num_smiles").getAsInt());
+        assertEquals("C", emptyConfig.getAsJsonArray("smiles").get(0)
+                .getAsString());
+        assertEquals("O", emptyConfig.getAsJsonArray("smiles").get(1)
+                .getAsString());
+        assertFalse(emptyConfig.has("input_strings"));
+
+        JsonObject overlay = new JsonObject();
+        overlay.addProperty("temperature", 0.2);
+        setField(client, "configurations", overlay);
+        JsonObject withOverlay = gson.fromJson(
+                client.formulateRequest(new ArrayList<String>(), 4),
+                JsonObject.class);
+        assertEquals(0.2, withOverlay.get("temperature").getAsDouble(), 0.0);
+        assertEquals(4, withOverlay.get("num_smiles").getAsInt());
+        assertFalse(withOverlay.has("smiles"));
+    }
+
+//------------------------------------------------------------------------------
+
     private static ReinventServerClient newClient() throws Exception
     {
         Constructor<ReinventServerClient> ctor = ReinventServerClient.class
@@ -166,7 +208,7 @@ public class ReinventServerClientTest
                         String.class, Integer.class);
         ctor.setAccessible(true);
         return ctor.newInstance(ReinventServerClient.ServiceType.DE_NOVO,
-                "localhost", 1);
+                "127.0.0.1", 1);
     }
 
 //------------------------------------------------------------------------------

@@ -32,14 +32,11 @@ GA-ExcludeMutationType=DELETECHAIN
 GA-UseReinventForConstruction=true
 GA-UseReinventForGrowth=true
 GA-UseReinventForLinkers=true
-GA-ReinventDeNovoConfigFile=OTF_WDIR/reinvent_config_denovo.json
-GA-ReinventGrowthConfigFile=OTF_WDIR/reinvent_config_fromScaffold.json
-GA-ReinventLinkersConfigFile=OTF_WDIR/reinvent_config_linkers.json
 
 # There is a default, but we want to ensure this info is shared
-GA-ReinventDeNovoServer=localhost:5974
-GA-ReinventGrowthServer=localhost:5974
-GA-ReinventLinkersServer=localhost:5974
+GA-ReinventDeNovoServer=127.0.0.1:5973
+GA-ReinventGrowthServer=127.0.0.1:5974
+GA-ReinventLinkersServer=127.0.0.1:5975
 
 # fitness provider
 FP-EQUATION=${3*Zagreb - 0.2*nAtom}

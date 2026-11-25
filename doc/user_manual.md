@@ -609,14 +609,14 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
 |__Reinvent Integration__||
 |`GA-UseReinventForConstruction`| Use `true` to build the initial population with the Reinvent de novo engine. Default is `false`. The server is `GA-ReinventDeNovoServer` and the engine configuration is `GA-ReinventDeNovoConfigFile`.|
-|`GA-ReinventDeNovoServer`| Reinvent server used for de novo construction, given as `hostname:port`. Default is `localhost:5973`.|
-|`GA-ReinventDeNovoConfigFile`| Pathname of the configuration file for the Reinvent de novo engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4)).|
+|`GA-ReinventDeNovoServer`| Reinvent server used for de novo construction, given as `hostname:port`. Default is `127.0.0.1:5973`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
+|`GA-ReinventDeNovoConfigFile`| Optional JSON file whose members are copied into each de novo request. Model, device, and the other general settings are chosen when the Reinvent server starts. With no file, or with an empty object `{}`, the request contains `num_smiles` and, when inputs are sent, `smiles`.|
 |`GA-UseReinventForGrowth`| Use `true` to extend graphs with the Reinvent growth engine. Default is `false`. The server is `GA-ReinventGrowthServer` and the engine configuration is `GA-ReinventGrowthConfigFile`.|
-|`GA-ReinventGrowthServer`| Reinvent server used for graph growth, given as `hostname:port`. Default is `localhost:5974`.|
-|`GA-ReinventGrowthConfigFile`| Pathname of the configuration file for the Reinvent growth engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
+|`GA-ReinventGrowthServer`| Reinvent server used for graph growth, given as `hostname:port`. Default is `127.0.0.1:5974`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
+|`GA-ReinventGrowthConfigFile`| Optional JSON file whose members are copied into each growth request. Model, device, and the other general settings are chosen when the Reinvent server starts. With no file, or with an empty object `{}`, the request contains `num_smiles` and, when inputs are sent, `smiles`.|
 |`GA-UseReinventForLinkers`| Use `true` to replace linkers with the Reinvent linker engine. Default is `false`. The server is `GA-ReinventLinkersServer` and the engine configuration is `GA-ReinventLinkersConfigFile`.|
-|`GA-ReinventLinkersServer`| Reinvent server used for linker substitution, given as `hostname:port`. Default is `localhost:5975`.|
-|`GA-ReinventLinkersConfigFile`| Pathname of the configuration file for the Reinvent linker engine. This file is the JSON formatted file that can be used to run Reinvent (see [REINVENT4 documentation](https://github.com/MolecularAI/REINVENT4))|
+|`GA-ReinventLinkersServer`| Reinvent server used for linker substitution, given as `hostname:port`. Default is `127.0.0.1:5975`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
+|`GA-ReinventLinkersConfigFile`| Optional JSON file whose members are copied into each linker request. Model, device, and the other general settings are chosen when the Reinvent server starts. With no file, or with an empty object `{}`, the request contains `num_smiles` and, when inputs are sent, `smiles`.|
 |`GA-ReinventSmilesTo3D`| Use `true` to convert each Reinvent SMILES into a 3D model before fragmentation. Default is `false`. The converter is `GA-ReinventSmilesTo3DEngine`.|
 |`GA-ReinventSmilesTo3DEngine`| Engine used when `GA-ReinventSmilesTo3D` is enabled. Acceptable values are `RDKIT` (default), `CDK`, and `CACTVS`. `CACTVS` calls the NCI Chemical Identifier Resolver and needs a network connection.|
 |`GA-RecordReinventRequestsToFile`| Pathname of a file where requests sent to the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
@@ -647,7 +647,7 @@ The following tables list all the keywords grouped according to the main functio
 |`3DB-AtomOrderingScheme`| Criterion used to reorder atom lists. Use `1` (default) to finish one branch before the next, or `2` to finish one layer before the next.|
 |`3DB-Debug`| Turns debug output on. Any text after `=`, including an empty value, stores true. Default is off.|
 |__RCO Service__||
-|`3DB-RCOServerHostName`| Specifies a custom hostname for the ring-closing molecular modeling service (see [RingClosingMM](https://github.com/denoptim-project/RingClosingMM)). By default we use `localhost`.|
+|`3DB-RCOServerHostName`| Specifies a custom hostname for the ring-closing molecular modeling service (see [RingClosingMM](https://github.com/denoptim-project/RingClosingMM)). By default we use `127.0.0.1`.|
 |`3DB-RCOServerPort`| Specifies a custom port for the ring-closing molecular modeling service  (see [RingClosingMM](https://github.com/denoptim-project/RingClosingMM)). By default we use port 5972.|
 |`3DB-RecordRCOServerRequestsToFile`| Specifies the pathname of a file where to write the requests sent to the RCO server. By default no request is recorded alsewhere than in the log, if logging level is sufficiently high.|
 |__Tinker Interface__||
@@ -814,7 +814,7 @@ Default settings apply to the fragmentation process and the management of fragme
 |`GENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
 |`GENOPS-APMale`| Attachment-point id on the male crossover vertex.|
 |`GENOPS-APFemale`| Attachment-point id on the female crossover vertex.|
-|`GENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests.|
+|`GENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests. When this keyword is set, the `GA-Reinvent*Server` keywords may be omitted, because no request is sent to a Reinvent server. The `GA-Reinvent*ConfigFile` keywords are optional in every run.|
 |`GENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
 
 

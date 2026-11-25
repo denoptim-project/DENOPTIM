@@ -16,7 +16,4 @@ GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-4.json
 
 # Interface with Reinvent
 GA-UseReinventForLinkers=true
-# This is not really used because of the pre-computed answer, but needs to be here
-GA-ReinventLinkersConfigFile=dummy_reinvent_config.json
-GA-ReinventLinkersServer=localhost:9999
 

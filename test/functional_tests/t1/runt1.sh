@@ -44,7 +44,7 @@ function compareElementalAnalysis()
     done
 }
 
-HOST="${1:-localhost}"
+HOST="${1:-127.0.0.1}"
 PORT="${2:-59557}"
 
 wrkDir=`pwd`
