@@ -434,10 +434,12 @@ public class EvolutionaryAlgorithm
                 settings.dumpMonitor(),
                 settings.getLogger());
         
-        // Screen molecules to be fragmented (these can be very many!)
+        // in case we got some initial molecules to fragment, screen them before
+        // starting to build candidates from scratch. However, note that the
+        // given input molecules may not be very many!
+        IteratingAtomContainerReader iterMolsToFragment = null;
         if (settings.getInitMolsToFragmentFile()!=null)
         {
-            IteratingAtomContainerReader iterMolsToFragment = null;
             try
             {
                 iterMolsToFragment = new IteratingAtomContainerReader(new File(
@@ -454,93 +456,27 @@ public class EvolutionaryAlgorithm
                 throw new DENOPTIMException("Could not set reader on file ''"
                         + settings.getInitMolsToFragmentFile() + ".", ex);
             }
-            
-            // This is very similar to the standard population initialization 
-            // async loop, but it allows to screen many more candidates because
-            // it keeps only best N, where N is the size of the population.
-            // Yet, there is plenty of repeated code, which is sub-optimal.
-            List<Task> batchOfSyncParallelTasks = new ArrayList<>();
-            try 
-            {
-                int numMolFragmented = 0;
-                while (iterMolsToFragment.hasNext()) 
-                {
-                    numMolFragmented++;
-                    
-                    if (stopped)
-                    {
-                        break;
-                    }
-                    
-                    if (checkForException())
-                    {
-                        stopRun();
-                        throw new DENOPTIMException("Errors found during sub "
-                                + "tasks execution.", ex);
-                    }
-                    
-                    Candidate candidate = 
-                        EAUtils.buildCandidateByFragmentingMolecule(
-                            iterMolsToFragment.next(), mnt, settings, 
-                            numMolFragmented);
-                    if (candidate != null)
-                    {
-                        candidate.getGraph().setProvenance(
-                                Provenance.input("fragmented"));
-                    }
-
-                    // NB: here we request to keep only the best candidates
-                    // so that the tmp population does not become too large
-                    // before being trimmed.
-                    processInitialPopCandidate(candidate, 
-                        population, mnt, batchOfSyncParallelTasks,
-                        numMolFragmented,
-                        true, true);
-                }
-                // Tasks are removed from the list when a batch is submitted, so
-                // anything left here is a partial batch that never reached the
-                // submission threshold.
-                if (!batchOfSyncParallelTasks.isEmpty())
-                {
-                    // submits and waits for completion
-                    submitSyncParallelBatch(batchOfSyncParallelTasks);
-                }
-            } catch (DENOPTIMException dex)
-            {
-                if (isAsync)
-                {
-                    cleanupAsync();
-                    tpe.shutdown();
-                }
-                throw dex;
-            }
-            catch (Exception ex)
-            {
-                if (isAsync)
-                {
-                    cleanupAsync();
-                    tpe.shutdown();
-                }
-                ex.printStackTrace();
-                throw new DENOPTIMException(ex);
-            }
         }
-        
-        // Loop for creation of candidates until we have created enough new valid 
-        // candidates or we have reached the max number of attempts.
-        // WARNING: careful about the duplication of code in this loop and in 
-        // the one above (with iterMolsToFragment)
-        List<Task> tasksToBeSubmitted = new ArrayList<>();
+            
+        // Keep submitting until we fill the population
+        List<Task> batchOfSyncParallelTasks = new ArrayList<>();
+        int numMolFragmented = 0;
         int numSubmittedTasks = 0;
-        int maxSubmittedTasks = settings.getPopulationSize() * settings.getMaxTriesFactor();
+        int numBuildBatches = 0;
+        int maxSubmittedTasks = 
+            settings.getPopulationSize() * settings.getMaxTriesFactor();
+        int maxBuildBatches = (int) 
+            settings.getPopulationSize() * settings.getMaxTriesFactor() / 5;
         try 
         {
-            int numBuildBatches = 0;
-            while (numSubmittedTasks < maxSubmittedTasks) 
+            while (numSubmittedTasks < maxSubmittedTasks 
+                && numBuildBatches < maxBuildBatches)
             {
                 numBuildBatches++;
                 if (stopped)
+                {
                     break;
+                }
 
                 if (checkForException())
                 {
@@ -556,17 +492,19 @@ public class EvolutionaryAlgorithm
                 }
                 
                 int nextBatchSize = settings.getPopulationSize()
-                    - (numSubmittedTasks + tasksToBeSubmitted.size() + population.size());
+                    - (numSubmittedTasks + batchOfSyncParallelTasks.size() 
+                       + population.size());
 
                 if (nextBatchSize <= 0)
                 {
                     // Every population slot already has a submitted evaluation.
-                    // Wait until one of them finishes and frees a thread, then
-                    // build one more candidate if the population is still short.
-                    if (!isAsync && !tasksToBeSubmitted.isEmpty())
+                    // Wait until one of them finishes and liberates a thread, 
+                    // then build one more candidate if the population is still 
+                    // short.
+                    if (!isAsync && !batchOfSyncParallelTasks.isEmpty())
                     {
-                        numSubmittedTasks += tasksToBeSubmitted.size();
-                        submitSyncParallelBatch(tasksToBeSubmitted);
+                        numSubmittedTasks += batchOfSyncParallelTasks.size();
+                        submitSyncParallelBatch(batchOfSyncParallelTasks);
                         continue;
                     }
                     waitForOneAvailableThread();
@@ -579,22 +517,98 @@ public class EvolutionaryAlgorithm
                     }
                 }
                 nextBatchSize = Math.max(nextBatchSize, 1);
-                
-                // NB: we might build more than necessary, but later we will trim.
-                List<Candidate> candidates = EAUtils.buildCandidatesFromScratch(mnt, 
-                    settings, nextBatchSize);
-                for (Candidate candidate : candidates)
+
+                List<Candidate> candidatesToSubmit = new ArrayList<>();
+
+                // Decide how to make the new candidates: prioritize fragmenting
+                // given molecules over generation from scratch
+                boolean buildFromFragmentingInput = 
+                    (iterMolsToFragment != null && iterMolsToFragment.hasNext());
+                if (buildFromFragmentingInput)
                 {
-                    numSubmittedTasks += processInitialPopCandidate(candidate, 
-                        population, mnt, 
-                        tasksToBeSubmitted, numBuildBatches, 
-                        false, false);
+                    for (int i = 0; i < nextBatchSize; i++)
+                    {
+                        if (iterMolsToFragment!=null && !iterMolsToFragment.hasNext())
+                            break;
+
+                        Candidate candidate = 
+                            EAUtils.buildCandidateByFragmentingMolecule(
+                                iterMolsToFragment.next(), mnt, settings, 
+                                numMolFragmented);
+                        numMolFragmented++;
+                        if (candidate != null)
+                        {
+                            candidate.getGraph().setProvenance(
+                                    Provenance.input("fragmented"));
+                            candidatesToSubmit.add(candidate);
+                        }
+                    }
+                } else {
+                    candidatesToSubmit = EAUtils.buildCandidatesFromScratch(mnt, 
+                        settings, nextBatchSize);
+                }
+            
+                // NB: we might submit more than necessary, but later we trim.
+                for (Candidate candidate : candidatesToSubmit)
+                {
+                    // NB: when building from fragmenting input, we request to 
+                    // keep only the best candidates so that the tmp population 
+                    // does not become too large before being trimmed.
+                    FitnessTask task = processInitialPopCandidate(candidate, 
+                        population, mnt, buildFromFragmentingInput);
+
+                    // Submission is dependent on the parallelization scheme
+                    if (isAsync)
+                    {
+                        if (task != null)
+                        {
+                            numSubmittedTasks++;
+                            submitted.add(task);
+                            futures.put(task, tpe.submit(task));
+                        }
+                    } else {
+                        if (task != null)
+                        {
+                            batchOfSyncParallelTasks.add(task);
+                        }
+                        // Decide if we submit the synchronous batch of tasks.
+                        boolean submitSyncBatch = 
+                                // when we have enough tasks to fill up the population
+                                batchOfSyncParallelTasks.size() >= Math.abs(
+                                    population.size() - settings.getPopulationSize())
+                                ||
+                                // or we are sick of waiting
+                                numBuildBatches >= (0.05 * settings.getPopulationSize() *
+                                        settings.getMaxTriesFactor());
+
+                        if (submitSyncBatch && !batchOfSyncParallelTasks.isEmpty())
+                        {
+                            // Execution service takes the collection of tasks and runs
+                            // them in batches of N according to the GA settings.
+                            // The batch is cleared by the submission, so the count has to
+                            // be taken first.
+                            numSubmittedTasks += batchOfSyncParallelTasks.size();
+                            // submits and waits for completion
+                            submitSyncParallelBatch(batchOfSyncParallelTasks);
+                        }
+                    }
+                }
+
+                if (isAsync)
+                {
+                    // We keep some memory of previous tasks, but must
+                    // avoid memory leak due to storage of too many  
+                    // references to submitted tasks.
+                    if (submitted.size() > 2*settings.getNumberOfCPU())
+                    {
+                        cleanupCompleted();
+                    }
                 }
             }
-            if (!tasksToBeSubmitted.isEmpty())
+            if (!batchOfSyncParallelTasks.isEmpty())
             {
                 // submits and waits for completion
-                submitSyncParallelBatch(tasksToBeSubmitted);
+                submitSyncParallelBatch(batchOfSyncParallelTasks);
             }
         } catch (DENOPTIMException dex)
         {
@@ -618,22 +632,31 @@ public class EvolutionaryAlgorithm
         
         mnt.printSummary();
 
-        if (numSubmittedTasks >= maxSubmittedTasks
-            && population.size() < settings.getPopulationSize())
+        if (population.size() < settings.getPopulationSize())
         {
             if (isAsync)
             {
                 cleanupCompleted();
                 stopRun();
             }
-            logger.log(Level.SEVERE,
-                    "Unable to initialize population in {0} attempts." + NL, 
-                        numSubmittedTasks);
+            String reason = "";
+            if (numSubmittedTasks >= maxSubmittedTasks)
+            {
+                reason = "; max submitted tasks: " + maxSubmittedTasks;
+            }
+            if (numBuildBatches >= maxBuildBatches)
+            {
+                reason = "; max build batches: " + maxBuildBatches;
+            }
 
-            throw new DENOPTIMException("Unable to initialize population in " 
-                    + numSubmittedTasks + " attempts "
-                    + "(Population size: " + population.size() 
-                    + ", max submitted tasks: " + maxSubmittedTasks + ").");
+            String msg = "Unable to initialize population with " 
+                + numSubmittedTasks + " submitted tasks and " 
+                + numBuildBatches + " build batches. (Population size: " 
+                + population.size()  + reason + ")";
+
+            logger.log(Level.SEVERE, msg + NL);
+
+            throw new DENOPTIMException(msg);
         }
 
         // sort the population and trim it to size: we might have produced more
@@ -653,28 +676,23 @@ public class EvolutionaryAlgorithm
 //------------------------------------------------------------------------------
     
     /**
+     * Prepares the task for processing a single candidate
      * @param candidate the candidate to process.
      * @param population the population where the candidate may enter.
      * @param mnt the monitor of events.
-     * @param batchOfSyncParallelTasks used only in synchronous parallelization.
-     * @param attemptsToFillBatch counter of attempts to fill a sync parallel
-     * batch of tasks.
      * @param replaceWorstPopMember <code>true</code> to add evaluated 
      * candidates to the population only if they are better than the worst
      * member in the population.
-     * @param candidatesOverflow <code>true</code> to allow submission of 
-     * more candidates than the size of the population.
-     * @return the number of submitted tasks.
+     * @return the task to be submitted.
      * @throws DENOPTIMException
      */
-    private int processInitialPopCandidate(Candidate candidate, 
+    private FitnessTask processInitialPopCandidate(Candidate candidate, 
             Population population, Monitor mnt,
-            List<Task> batchOfSyncParallelTasks, int attemptsToFillBatch,
-            boolean replaceWorstPopMember, boolean candidatesOverflow)
+            boolean replaceWorstPopMember)
                     throws DENOPTIMException
     {
         if (candidate == null)
-            return 0;
+            return null;
 
         candidate.setGeneration(0);
         
@@ -686,11 +704,11 @@ public class EvolutionaryAlgorithm
                 if (!scs.addNewUniqueEntry(candidate.getUID()))
                 {
                     mnt.increase(CounterID.DUPLICATEPREFITNESS);
-                    return 0;
+                    return null;
                 }
             } catch (Exception e) {
                 mnt.increase(CounterID.FAILEDDUPLICATEPREFITNESSDETECTION);
-                return 0;
+                return null;
             }
         }
        
@@ -702,52 +720,7 @@ public class EvolutionaryAlgorithm
                 population, mnt, settings.getUIDFileOut(),
                 replaceWorstPopMember);
         
-        // Submission is dependent on the parallelization scheme
-        if (isAsync)
-        {
-            submitted.add(task);
-            futures.put(task, tpe.submit(task));
-            // We keep some memory of previous tasks, but must
-            // avoid memory leak due to storage of too many references 
-            // to submitted tasks.
-            if (submitted.size() > 2*settings.getNumberOfCPU())
-            {
-                cleanupCompleted();
-            }
-            return 1;
-        } else {
-            batchOfSyncParallelTasks.add(task);
-            boolean submitSyncBatch = false;
-            if (!candidatesOverflow)
-            {
-                submitSyncBatch = batchOfSyncParallelTasks.size() >= Math.abs(
-                        population.size() - settings.getPopulationSize())
-                        ||
-                        //This to avoid the fixed batch size to block the
-                        //generation of new candidates for too long
-                        attemptsToFillBatch >= (0.05 * settings.getPopulationSize() *
-                                settings.getMaxTriesFactor());
-            } else {
-                submitSyncBatch = batchOfSyncParallelTasks.size() 
-                        >= settings.getNumberOfCPU();
-            }
-            if (submitSyncBatch)
-            {
-                // Now we have as many tasks as are needed to fill up the 
-                // population or the batch.
-                // Therefore we can run the execution service.
-                // TasksBatchManager takes the collection of tasks and runs
-                // them in batches of N according to the GA settings.
-                // The batch is cleared by the submission, so the count has to
-                // be taken first.
-                int numTasksInBatch = batchOfSyncParallelTasks.size();
-                // submits and waits for completion
-                submitSyncParallelBatch(batchOfSyncParallelTasks);
-                return numTasksInBatch;
-            } else {
-                return 0;
-            }
-        }
+        return task;
     }
     
 //------------------------------------------------------------------------------
