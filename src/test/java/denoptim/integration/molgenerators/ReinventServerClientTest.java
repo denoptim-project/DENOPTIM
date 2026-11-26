@@ -165,21 +165,23 @@ public class ReinventServerClientTest
     public void testFormulateRequestKeepsOnlyNumSmilesUnlessOverlayAddsMore()
             throws Exception
     {
+        int randomSeed = 1234567890;
+
         ReinventServerClient client = newClient();
         Gson gson = new Gson();
 
-        JsonObject bare = gson.fromJson(client.formulateRequest(null, 7),
+        JsonObject bare = gson.fromJson(client.formulateRequest(null, 7, randomSeed),
                 JsonObject.class);
-        assertEquals(1, bare.size());
+        assertEquals(2, bare.size());
         assertEquals(7, bare.get("num_smiles").getAsInt());
-        assertFalse(bare.has("seed"));
+        assertTrue(bare.has("seed"));
         assertFalse(bare.has("smiles"));
 
         setField(client, "configurations", new JsonObject());
         JsonObject emptyConfig = gson.fromJson(
-                client.formulateRequest(Arrays.asList("C", "O"), 5),
+                client.formulateRequest(Arrays.asList("C", "O"), 5, randomSeed),
                 JsonObject.class);
-        assertEquals(2, emptyConfig.size());
+        assertEquals(3, emptyConfig.size());
         assertEquals(3, emptyConfig.get("num_smiles").getAsInt());
         assertEquals("C", emptyConfig.getAsJsonArray("smiles").get(0)
                 .getAsString());
@@ -191,7 +193,7 @@ public class ReinventServerClientTest
         overlay.addProperty("temperature", 0.2);
         setField(client, "configurations", overlay);
         JsonObject withOverlay = gson.fromJson(
-                client.formulateRequest(new ArrayList<String>(), 4),
+                client.formulateRequest(new ArrayList<String>(), 4, randomSeed),
                 JsonObject.class);
         assertEquals(0.2, withOverlay.get("temperature").getAsDouble(), 0.0);
         assertEquals(4, withOverlay.get("num_smiles").getAsInt());

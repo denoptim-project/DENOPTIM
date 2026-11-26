@@ -375,7 +375,8 @@ public class ReinventServerClient
             canonicalSmilesDGraphMap.put(scaffKey, smilesDGraphMap.get(scaffSMI));
         }
 
-        String requestAsJSONString = formulateRequest(inputSmiles, n);
+        String requestAsJSONString = formulateRequest(inputSmiles, n, 
+            randomizer.nextInt(1000000000));
         
         //This might be useful for debugging to get the actual request placed to the server
         gaSettings.getLogger().log(Level.FINE, 
@@ -1157,7 +1158,7 @@ public class ReinventServerClient
      * @param n the number of candidates to generate.
      * @return The request as a JSON string.
      */
-    public String formulateRequest(List<String> inputs, int n)
+    public String formulateRequest(List<String> inputs, int n, int randomSeed)
     {    
         // compute the number of molecules to generate so that they are almost equally 
         // distributed among the scaffolds.
@@ -1168,6 +1169,7 @@ public class ReinventServerClient
                 : configurations.deepCopy();
 
         jsonObj.addProperty("num_smiles", totalNumMols);
+        jsonObj.addProperty("seed", randomSeed);
 
         if (inputs != null && !inputs.isEmpty())
         {
