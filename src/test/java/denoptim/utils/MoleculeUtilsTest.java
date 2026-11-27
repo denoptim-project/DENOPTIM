@@ -521,7 +521,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testFindUniqueAtomMappingsMultipleOccurrences() throws Exception
+    public void testFindMaximumDisjointPlacementsMultipleOccurrences() throws Exception
     {
         Logger logger = Logger.getLogger("TestLogger");
         
@@ -553,7 +553,7 @@ public class MoleculeUtilsTest
         
         // Find all unique atom mappings. Overall mappings nest the individual
         // placements; flatten them so the checks below still see each placement.
-        List<List<Map<IAtom, IAtom>>> overallMappings = MoleculeUtils.findUniqueAtomMappings(
+        List<List<Map<IAtom, IAtom>>> overallMappings = MoleculeUtils.findMaximumDisjointPlacements(
                 substructure, mol, logger);
         List<Map<IAtom, IAtom>> mappings = new ArrayList<>();
         for (List<Map<IAtom, IAtom>> overallMapping : overallMappings)
@@ -686,7 +686,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingCombinesDisjointMatchesAndSplitsOverlaps()
+    public void testMaximumDisjointPlacementPacksCombinesDisjointMatchesAndSplitsOverlaps()
     {
         // ABC, ADE and ADG all share atoms. MNO and XYZ do not overlap anything.
         IAtom[] t = targetAtoms(12);
@@ -710,7 +710,7 @@ public class MoleculeUtilsTest
         placements.add(placement(m, n, o));
         placements.add(placement(x, y, z));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(placements);
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(placements);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
         expected.add(packOf(new int[] {0, 1, 2}, new int[] {6, 7, 8}, new int[] {9, 10, 11}));
@@ -722,7 +722,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingKeepsBothEndsOfAnOverlapChain()
+    public void testMaximumDisjointPlacementPacksKeepsBothEndsOfAnOverlapChain()
     {
         // AB overlaps BC and BC overlaps CD. AB and CD are disjoint, so the
         // only maximum overall mapping is AB with CD.
@@ -737,7 +737,7 @@ public class MoleculeUtilsTest
         placements.add(placement(b, c));
         placements.add(placement(c, d));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(placements);
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(placements);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
         expected.add(packOf(new int[] {0, 1}, new int[] {2, 3}));
@@ -747,7 +747,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingOfAnOverlapCycle()
+    public void testMaximumDisjointPlacementPacksOfAnOverlapCycle()
     {
         // Four pairwise overlaps around a cycle. The two maximum overall
         // mappings are the pairs of opposite placements.
@@ -763,7 +763,7 @@ public class MoleculeUtilsTest
         placements.add(placement(c, d));
         placements.add(placement(d, a));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(placements);
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(placements);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
         expected.add(packOf(new int[] {0, 1}, new int[] {2, 3}));
@@ -774,7 +774,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingIsProductOfIndependentOverlaps()
+    public void testMaximumDisjointPlacementPacksIsProductOfIndependentOverlaps()
     {
         // {AB, AC} overlap each other, and {XY, XZ} overlap each other.
         // Nothing overlaps across the two groups.
@@ -792,7 +792,7 @@ public class MoleculeUtilsTest
         placements.add(placement(x, y));
         placements.add(placement(x, z));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(placements);
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(placements);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
         expected.add(packOf(new int[] {0, 1}, new int[] {3, 4}));
@@ -805,7 +805,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingOfDisjointPlacementsIsASinglePack()
+    public void testMaximumDisjointPlacementPacksOfDisjointPlacementsIsASinglePack()
     {
         IAtom[] t = targetAtoms(6);
         List<Map<IAtom,IAtom>> placements = new ArrayList<>();
@@ -813,7 +813,7 @@ public class MoleculeUtilsTest
         placements.add(placement(t[2], t[3]));
         placements.add(placement(t[4], t[5]));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(placements);
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(placements);
 
         assertEquals(1, overall.size());
         assertEquals(3, overall.get(0).size());
@@ -825,9 +825,9 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testOverallMappingOfNoPlacementsIsEmpty()
+    public void testMaximumDisjointPlacementPacksOfNoPlacementsIsEmpty()
     {
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.buildOverallAtomMappings(
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(
                 new ArrayList<>());
         assertTrue(overall.isEmpty());
     }
@@ -835,7 +835,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testFindUniqueAtomMappingsPacksChainMatches() throws Exception
+    public void testFindMaximumDisjointPlacementsPacksChainMatches() throws Exception
     {
         Logger logger = Logger.getLogger("TestLogger");
         IAtomContainer substructure = bondedPair("C", "C");
@@ -855,7 +855,7 @@ public class MoleculeUtilsTest
         mol.addBond(new Bond(c1, c2));
         mol.addBond(new Bond(c2, c3));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findUniqueAtomMappings(
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findMaximumDisjointPlacements(
                 substructure, mol, logger);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
@@ -866,7 +866,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testFindUniqueAtomMappingsPacksSeparateCopiesAndLocalAlternatives()
+    public void testFindMaximumDisjointPlacementsPacksSeparateCopiesAndLocalAlternatives()
             throws Exception
     {
         Logger logger = Logger.getLogger("TestLogger");
@@ -898,7 +898,7 @@ public class MoleculeUtilsTest
         mol.addBond(new Bond(c4, o5));
         mol.addBond(new Bond(c6, o7));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findUniqueAtomMappings(
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findMaximumDisjointPlacements(
                 substructure, mol, logger);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
@@ -911,7 +911,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testFindUniqueAtomMappingsPacksRingBonds() throws Exception
+    public void testFindMaximumDisjointPlacementsPacksRingBonds() throws Exception
     {
         Logger logger = Logger.getLogger("TestLogger");
         IAtomContainer substructure = bondedPair("C", "C");
@@ -930,7 +930,7 @@ public class MoleculeUtilsTest
         mol.addBond(new Bond(c2, c3));
         mol.addBond(new Bond(c3, c0));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findUniqueAtomMappings(
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findMaximumDisjointPlacements(
                 substructure, mol, logger);
 
         Set<Set<Set<Integer>>> expected = new HashSet<>();
@@ -942,7 +942,7 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testFindUniqueAtomMappingsReturnsEmptyWhenSubstructureIsAbsent()
+    public void testFindMaximumDisjointPlacementsReturnsEmptyWhenSubstructureIsAbsent()
             throws Exception
     {
         Logger logger = Logger.getLogger("TestLogger");
@@ -954,7 +954,7 @@ public class MoleculeUtilsTest
         mol.addAtom(c1);
         mol.addBond(new Bond(c0, c1));
 
-        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findUniqueAtomMappings(
+        List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.findMaximumDisjointPlacements(
                 substructure, mol, logger);
         assertTrue(overall.isEmpty());
     }

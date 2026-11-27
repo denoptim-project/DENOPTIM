@@ -1586,7 +1586,7 @@ public class MoleculeUtils
     public static Map<IAtom,IAtom> findBestAtomMapping(
             IAtomContainer substructure, IAtomContainer mol, Logger logger)
     {
-        List<Map<IAtom,IAtom>> uniqueAtomMappings = collectUniqueAtomMappings(substructure, mol, logger);
+        List<Map<IAtom,IAtom>> uniqueAtomMappings = bestPlacementPerTargetAtomSet(substructure, mol, logger);
         double bestScore = Double.MAX_VALUE;
         Map<IAtom,IAtom> bestTemplateToMolMap = new HashMap<>();
         for (Map<IAtom,IAtom> templateToMolMap : uniqueAtomMappings)
@@ -1605,24 +1605,24 @@ public class MoleculeUtils
 //------------------------------------------------------------------------------
 
     /**
-     * Finds overall mappings of {@code substructure} onto {@code mol}.
-     * Each overall mapping is a largest set of placements with pairwise
+     * Finds the maximum disjoint placements of {@code substructure} onto
+     * {@code mol}. Each pack is a largest set of placements with pairwise
      * disjoint target atoms. Placements that cover the same target atoms
      * are reduced to the best bond-angle assignment. Overlapping placements
-     * are split across separate overall mappings, and disjoint placements
-     * are combined. A chain of partial overlaps contributes only the
-     * combinations that contain the most placements.
+     * are split across separate packs, and disjoint placements are combined.
+     * A chain of partial overlaps contributes only the combinations that
+     * contain the most placements.
      * @param substructure the substructure to search for
      * @param mol the target molecule
      * @param logger logger for reporting
-     * @return one inner list per overall mapping, from query atom to target
-     * atom. Empty when {@code substructure} does not occur in {@code mol}.
+     * @return one inner list per pack, from query atom to target atom.
+     * Empty when {@code substructure} does not occur in {@code mol}.
      */
-    public static List<List<Map<IAtom,IAtom>>> findUniqueAtomMappings(
+    public static List<List<Map<IAtom,IAtom>>> findMaximumDisjointPlacements(
             IAtomContainer substructure, IAtomContainer mol, Logger logger)
     {
-        return buildOverallAtomMappings(
-                collectUniqueAtomMappings(substructure, mol, logger));
+        return maximumDisjointPlacementPacks(
+                bestPlacementPerTargetAtomSet(substructure, mol, logger));
     }
 
 //------------------------------------------------------------------------------
@@ -1636,8 +1636,13 @@ public class MoleculeUtils
      * embeddings are visited. {@code templateId} is the atom property
      * {@code DENOPTIM_ORIGINAL_ATOM_INDEX} when that property is set, and the
      * container index otherwise.
+     * @param substructure the substructure to search for
+     * @param mol the target molecule
+     * @param logger logger for reporting
+     * @return one placement per distinct target-atom set, from query atom to
+     * target atom. Empty when {@code substructure} does not occur in {@code mol}.
      */
-    private static List<Map<IAtom,IAtom>> collectUniqueAtomMappings(
+    public static List<Map<IAtom,IAtom>> bestPlacementPerTargetAtomSet(
             IAtomContainer substructure, IAtomContainer mol, Logger logger)
     {
         try
@@ -1755,14 +1760,14 @@ public class MoleculeUtils
 //------------------------------------------------------------------------------
 
     /**
-     * Groups placements into overall mappings. Two placements conflict when
-     * their target atoms intersect. Each connected component of that conflict
-     * graph is solved on its own, and the overall mappings are the Cartesian
+     * Groups placements into maximum disjoint packs. Two placements conflict
+     * when their target atoms intersect. Each connected component of that
+     * conflict graph is solved on its own, and the packs are the Cartesian
      * product of the maximum independent sets of the components.
      * @param uniqueMappings one placement per distinct target-atom set
-     * @return one inner list per overall mapping, reusing the input maps
+     * @return one inner list per pack, reusing the input maps
      */
-    static List<List<Map<IAtom,IAtom>>> buildOverallAtomMappings(
+    public static List<List<Map<IAtom,IAtom>>> maximumDisjointPlacementPacks(
             List<Map<IAtom,IAtom>> uniqueMappings)
     {
         if (uniqueMappings.isEmpty())

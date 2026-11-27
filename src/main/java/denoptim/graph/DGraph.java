@@ -5193,7 +5193,7 @@ public class DGraph implements Cloneable
      * @param members vertices of this graph that should appear in the result.
      * @return a new graph defined on clones of the given members.
      */
-    private DGraph buildSubgraphFromMembers(Collection<Vertex> members)
+    public DGraph buildSubgraphFromMembers(Collection<Vertex> members)
     {
         Set<Vertex> memberSet = (members instanceof Set)
                 ? (Set<Vertex>) members

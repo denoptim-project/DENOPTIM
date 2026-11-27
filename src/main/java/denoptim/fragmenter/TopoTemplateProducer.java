@@ -72,7 +72,7 @@ public class TopoTemplateProducer
     {
         // Find all boundary atoms: atoms connected to atoms with different 
         // different vertex "paths" (IDs separated by commas, thus representing 
-        // path from outernmost vertes to innermost vertes , across template 
+        // path from outernmost vertexes to innermost vertexes , across template 
         // barriers).
         Set<IAtom> boundaryAtoms = new HashSet<>();
         Map<IAtom, String> atomToVertexId = new HashMap<>();
@@ -285,7 +285,7 @@ public class TopoTemplateProducer
             IAtomContainer query = getTemplateWithBufferShell(0);
             IAtomContainer target = MoleculeUtils.makeSameAs(originalIAC);
             List<List<Map<IAtom,IAtom>>> mappings =
-                    MoleculeUtils.findUniqueAtomMappings(query, target, logger);
+                    MoleculeUtils.findMaximumDisjointPlacements(query, target, logger);
             Set<String> distinctSets = new HashSet<>();
             for (List<Map<IAtom,IAtom>> overall : mappings)
             {
@@ -315,7 +315,7 @@ public class TopoTemplateProducer
     /**
      * Produced a new {@link IAtomContainer} containing all the atoms needed to
      * define the topology of the original graph plus all the atoms that are 
-     * connected by the number of bonds fedined by the buffer shell size.
+     * connected by the number of bonds defined by the buffer shell size.
      * @param bufferShellSize the number of bonds to consider when defining the
      * depth of the buffer shell around the topology-critical atoms.
      * @return a new {@link IAtomContainer} containing all the atoms needed to

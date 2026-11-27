@@ -614,145 +614,169 @@ public class FragmenterTools
                 }
             }
 
-            // Use the smallest possible template needed to identify the graph topology
-            // in the molecular structure.
             if (frgParams.getNextCutIdGenerator() == null)
             {
                 frgParams.restartNextCutId();
             }
-            for (int bufferShellSize = 0; 
+
+            // Use the smallest possible template (Fastest match) needed to 
+            // identify the graph topology in the molecular structure, but 
+            // avoid trivial templates that match very many hits that would
+            // lead to combinatorial explosion.
+            List<Map<IAtom,IAtom>> redTmplToMolPlacements = 
+                MoleculeUtils.bestPlacementPerTargetAtomSet(
+                    ttp.getTemplateWithBufferShell(0), 
+                    mol, 
+                    frgParams.getLogger());
+            for (int bufferShellSize = 1; // 0 was done above
                 bufferShellSize < frgParams.getMaxBufferShellSize(); bufferShellSize++)
             {
-                // Use a reduced templateMol for isomorphism search (faster)
-                IAtomContainer reducedTemplateMol = 
-                    ttp.getTemplateWithBufferShell(bufferShellSize);
-                List<List<Map<IAtom,IAtom>>> redTmpltoMolMappings = 
-                    MoleculeUtils.findUniqueAtomMappings(
-                        reducedTemplateMol, mol, frgParams.getLogger());
+                IAtomContainer tmplForBS = ttp.getTemplateWithBufferShell(bufferShellSize);
+                List<Map<IAtom,IAtom>> placementsForBS = 
+                    MoleculeUtils.bestPlacementPerTargetAtomSet(
+                        tmplForBS, mol, frgParams.getLogger());
 
-                // Convert mappings from reducedTemplateMol:mol to templateMol:mol using stored indices
-                List<List<Map<IAtom,IAtom>>> tmplToMolMappings = new ArrayList<>();
-                for (List<Map<IAtom,IAtom>> redMapping : redTmpltoMolMappings)
+                if (placementsForBS.isEmpty())
                 {
-                    List<Map<IAtom,IAtom>> tmplMapping = new ArrayList<>();
-                    for (Map<IAtom,IAtom> redSingleMatch : redMapping)
+                    // The current topological template that is too demanding
+                    // so it produced no mappings. Therefore, we stop making 
+                    // the template more large and we adopt the previous one.
+                    break;
+                }
+                if (placementsForBS.size() < redTmplToMolPlacements.size())
+                {
+                    // The current template leads to fewer mappings than the
+                    // previous one, which simplifies the matching process.
+                    // Therefore, we adopt it!
+                    redTmplToMolPlacements = placementsForBS;
+                }
+            }
+
+            List<List<Map<IAtom,IAtom>>> redTmpltoMolMappings = 
+                MoleculeUtils.maximumDisjointPlacementPacks(redTmplToMolPlacements);
+
+            // Convert mappings from reducedTemplateMol:mol to templateMol:mol using stored indices
+            List<List<Map<IAtom,IAtom>>> tmplToMolMappings = new ArrayList<>();
+            for (List<Map<IAtom,IAtom>> redMapping : redTmpltoMolMappings)
+            {
+                List<Map<IAtom,IAtom>> tmplMapping = new ArrayList<>();
+                for (Map<IAtom,IAtom> redSingleMatch : redMapping)
+                {
+                    Map<IAtom,IAtom> singleMatch = new HashMap<>();
+                    for (Map.Entry<IAtom,IAtom> redEntry : redSingleMatch.entrySet())
                     {
-                        Map<IAtom,IAtom> singleMatch = new HashMap<>();
-                        for (Map.Entry<IAtom,IAtom> redEntry : redSingleMatch.entrySet())
+                        IAtom reducedAtom = redEntry.getKey();
+                        IAtom molAtom = redEntry.getValue();
+                        
+                        // Get original atom index from reduced atom property
+                        Object indexObj = reducedAtom.getProperty(
+                            "DENOPTIM_ORIGINAL_ATOM_INDEX");
+                        if (indexObj != null)
                         {
-                            IAtom reducedAtom = redEntry.getKey();
-                            IAtom molAtom = redEntry.getValue();
-                            
-                            // Get original atom index from reduced atom property
-                            Object indexObj = reducedAtom.getProperty(
-                                "DENOPTIM_ORIGINAL_ATOM_INDEX");
-                            if (indexObj != null)
+                            int originalIndex = ((Number) indexObj).intValue();
+                            IAtom tmplAtom = templateMol.getAtom(originalIndex);
+                            if (tmplAtom != null)
                             {
-                                int originalIndex = ((Number) indexObj).intValue();
-                                IAtom tmplAtom = templateMol.getAtom(originalIndex);
-                                if (tmplAtom != null)
-                                {
-                                    singleMatch.put(tmplAtom, molAtom);
-                                }
+                                singleMatch.put(tmplAtom, molAtom);
                             }
                         }
-                        if (!singleMatch.isEmpty())
-                        {
-                            tmplMapping.add(singleMatch);
-                        }
                     }
-                    if (!tmplMapping.isEmpty())
+                    if (!singleMatch.isEmpty())
                     {
-                        tmplToMolMappings.add(tmplMapping);
+                        tmplMapping.add(singleMatch);
                     }
                 }
-                
-                // Try to apply each mapping independently
-                for (List<Map<IAtom,IAtom>> atomMappings : tmplToMolMappings)
+                if (!tmplMapping.isEmpty())
                 {
-                    Fragment masterFrag = new Fragment(mol, BBType.UNDEFINED);
-                    IAtomContainer masterFragIAC = masterFrag.getIAtomContainer();
+                    tmplToMolMappings.add(tmplMapping);
+                }
+            }
+            
+            // Try to apply each mapping independently
+            for (List<Map<IAtom,IAtom>> atomMappings : tmplToMolMappings)
+            {
+                Fragment masterFrag = new Fragment(mol, BBType.UNDEFINED);
+                IAtomContainer masterFragIAC = masterFrag.getIAtomContainer();
 
-                    // For each atom mapping, replace bonds corresponding to edges 
-                    // with attachment points. Do not enter graph embeddings!
-                    for (Map<IAtom,IAtom> atomMapping : atomMappings)
+                // For each atom mapping, replace bonds corresponding to edges 
+                // with attachment points. Do not enter graph embeddings!
+                for (Map<IAtom,IAtom> atomMapping : atomMappings)
+                {
+                    try {
+                        exploreDGraphForMappings(templateGraph, templateMol,
+                            masterFrag, masterFragIAC, mol, atomMapping, frgParams.getNextCutIdGenerator());
+                    } catch (Throwable e) {
+                        e.printStackTrace();
+                        frgParams.getLogger().log(Level.WARNING, 
+                            "Error while exploring the template graph: " + e.getMessage());
+                        continue;
+                    }
+                }
+
+                // Extract isolated fragments
+                List<Vertex> locfragments = new ArrayList<Vertex>();
+                Set<Integer> doneAlready = new HashSet<Integer>();
+                for (int idx=0 ; idx<masterFrag.getAtomCount(); idx++)
+                {
+                    if (doneAlready.contains(idx))
+                        continue;
+                    
+                    Fragment cloneOfMaster = masterFrag.clone();
+                    IAtomContainer iac = cloneOfMaster.getIAtomContainer();
+                    Set<IAtom> atmsToKeep = exploreConnectivity(iac.getAtom(idx), iac);
+                    atmsToKeep.stream().forEach(atm -> doneAlready.add(iac.indexOf(atm)));
+                    
+                    Set<IAtom> atmsToRemove = new HashSet<IAtom>();
+                    for (IAtom atm : cloneOfMaster.atoms())
                     {
-                        try {
-                            exploreDGraphForMappings(templateGraph, templateMol,
-                                masterFrag, masterFragIAC, mol, atomMapping, frgParams.getNextCutIdGenerator());
-                        } catch (Throwable e) {
-                            e.printStackTrace();
-                            frgParams.getLogger().log(Level.WARNING, 
-                                "Error while exploring the template graph: " + e.getMessage());
-                            continue;
+                        if (!atmsToKeep.contains(atm))
+                        {
+                            atmsToRemove.add(atm);
                         }
                     }
+                    cloneOfMaster.removeAtoms(atmsToRemove);
 
-                    // Extract isolated fragments
-                    List<Vertex> locfragments = new ArrayList<Vertex>();
-                    Set<Integer> doneAlready = new HashSet<Integer>();
-                    for (int idx=0 ; idx<masterFrag.getAtomCount(); idx++)
+                    // Inherit buildong block type from info stored in atoms, if any
+                    cloneOfMaster.setBuildingBlockType(BBType.UNDEFINED);
+                    for (AttachmentPoint ap : cloneOfMaster.getAttachmentPoints())
                     {
-                        if (doneAlready.contains(idx))
-                            continue;
-                        
-                        Fragment cloneOfMaster = masterFrag.clone();
-                        IAtomContainer iac = cloneOfMaster.getIAtomContainer();
-                        Set<IAtom> atmsToKeep = exploreConnectivity(iac.getAtom(idx), iac);
-                        atmsToKeep.stream().forEach(atm -> doneAlready.add(iac.indexOf(atm)));
-                        
-                        Set<IAtom> atmsToRemove = new HashSet<IAtom>();
-                        for (IAtom atm : cloneOfMaster.atoms())
+                        Object objProp = ap.getProperty(AttachmentPoint.APPROPMATCHEDAP);
+                        if (objProp != null)
                         {
-                            if (!atmsToKeep.contains(atm))
-                            {
-                                atmsToRemove.add(atm);
-                            }
-                        }
-                        cloneOfMaster.removeAtoms(atmsToRemove);
-
-                        // Inherit buildong block type from info stored in atoms, if any
-                        cloneOfMaster.setBuildingBlockType(BBType.UNDEFINED);
-                        for (AttachmentPoint ap : cloneOfMaster.getAttachmentPoints())
-                        {
-                            Object objProp = ap.getProperty(AttachmentPoint.APPROPMATCHEDAP);
-                            if (objProp != null)
-                            {
-                                cloneOfMaster.setBuildingBlockType(
-                                    ((AttachmentPoint) objProp).getOwner().getBuildingBlockType());
-                                break;
-                            }
-                        }
-
-                        if (cloneOfMaster.getAttachmentPoints().size()>0)
-                            locfragments.add(cloneOfMaster);
-                    }
-                
-                    int localScore = 0;
-                    for (Vertex frag : locfragments)
-                    {
-                        if (!(frag instanceof Fragment))
-                        {
-                            continue;
-                        }
-                        for (Vertex templateVertex : templateGraph.getVertexList())
-                        {
-                            if (((Fragment) frag).isIsomorphicTo(templateVertex))
-                            {
-                                localScore++;
-                            }
-                        }
-                    }
-
-                    if (localScore > maxNumIsomorfFrgsFromThisTmpl)
-                    {
-                        maxNumIsomorfFrgsFromThisTmpl = localScore;
-                        fragsFromThisTemplate = locfragments;
-                        if (maxNumIsomorfFrgsFromThisTmpl == 
-                            maxTheoreticalScorePerMapping*atomMappings.size())
-                        {
+                            cloneOfMaster.setBuildingBlockType(
+                                ((AttachmentPoint) objProp).getOwner().getBuildingBlockType());
                             break;
                         }
+                    }
+
+                    if (cloneOfMaster.getAttachmentPoints().size()>0)
+                        locfragments.add(cloneOfMaster);
+                }
+            
+                int localScore = 0;
+                for (Vertex frag : locfragments)
+                {
+                    if (!(frag instanceof Fragment))
+                    {
+                        continue;
+                    }
+                    for (Vertex templateVertex : templateGraph.getVertexList())
+                    {
+                        if (((Fragment) frag).isIsomorphicTo(templateVertex))
+                        {
+                            localScore++;
+                        }
+                    }
+                }
+
+                if (localScore > maxNumIsomorfFrgsFromThisTmpl)
+                {
+                    maxNumIsomorfFrgsFromThisTmpl = localScore;
+                    fragsFromThisTemplate = locfragments;
+                    if (maxNumIsomorfFrgsFromThisTmpl == 
+                        maxTheoreticalScorePerMapping*atomMappings.size())
+                    {
+                        break;
                     }
                 }
             }

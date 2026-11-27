@@ -172,6 +172,13 @@ public class ParallelFragmentationAlgorithm extends ParallelAsynchronousTaskExec
                 // We should be here only when we run on single thread with no
                 // handling of isomorphic families (i.e., no removal of 
                 // duplicates)
+                if (results.isEmpty()
+                   || results.get(0)==null)
+                {
+                    settings.getLogger().log(Level.INFO, "No results to collect. "
+                            + "All done.");
+                    return true;
+                }
                 resultFiles.add(new File ((String) results.get(0)));
             }
         }

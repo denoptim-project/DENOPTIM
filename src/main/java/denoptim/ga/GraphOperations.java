@@ -858,7 +858,7 @@ public class GraphOperations
         List<DGraph> linkerSubgraphs;
         try {
             // Ask for more than one hoping that at least one survives.
-            linkerSubgraphs = reinventClient.generateGraphs(smilesDGraphMap ,5); 
+            linkerSubgraphs = reinventClient.generateGraphs(smilesDGraphMap,5); 
         } catch (IOException e) {
             throw new DENOPTIMException(
                 "Error extending graph with Reinvent service", e);

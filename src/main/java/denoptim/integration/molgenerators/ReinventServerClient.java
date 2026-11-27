@@ -699,34 +699,71 @@ public class ReinventServerClient
         AttachmentPointQuery apQuery = new AttachmentPointQuery(null, null, null, 
             new APClassQuery(null, PLACEHOLDERAPCLASSNAME, null, null),
             null, null, null);
-        List<AttachmentPoint> placeholdingAPs = graph.findAPs(apQuery, gaSettings.getLogger());
+        List<AttachmentPoint> prePlaceholdingAPs = graph.findAPs(apQuery, gaSettings.getLogger());
 
-        // Each placeholdingAPs is on a fragment that we must try to chop further.
+        // The scaffold may have been matched by more than one substructure in
+        // the atom container, se we take only one as a fragment and threat 
+        // the others as simple fragments
+        Vertex scaffoldFragment = null;
+        List<AttachmentPoint> placeholdingAPs = new ArrayList<>();
+        for (AttachmentPoint prePlaceholdingAP : prePlaceholdingAPs)
+        {
+            if (scaffoldFragment == null) {
+                placeholdingAPs.add(prePlaceholdingAP);
+                scaffoldFragment = prePlaceholdingAP.getLinkedAP().getOwner();
+                continue;
+            }
+            if (prePlaceholdingAP.getLinkedAP().getOwner().equals(scaffoldFragment)) {
+                placeholdingAPs.add(prePlaceholdingAP);
+            }
+        }
+
+        // Prepare the 3D converter for the subgraphs
+        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(frgParams.getLogger(),
+        frgParams.getRandomizer());
+        t3d.setAlignBBsIn3D(false); // any 3d corods will remain as it is
+
+        // Each placeholdingAPs is on a SUBGRAPH that we must try to chop further
+        // ignoring any attempts to match the template in that subgraph.
         Map<Vertex,DGraph> replacements = new HashMap<>();
-        Set<Vertex> visitedFragments = new HashSet<>();
+        Set<Vertex> visitedBranchSeeds = new HashSet<>();
         for (AttachmentPoint placeholdingAP : placeholdingAPs)
         {
-            Vertex fragToFragment = placeholdingAP.getOwner();
-            if (visitedFragments.contains(fragToFragment)) {
+            Vertex branchSeed = placeholdingAP.getOwner();
+            if (visitedBranchSeeds.contains(branchSeed)) {
                 continue;
             }
 
-            // TODO: this will benefit from copying of RunTimeParameters
-            IAtomContainer fragIAC = fragToFragment.getIAtomContainer();
-            DGraph fragGraph = null;
+            // Get the subgraph away from the scaffold fragment
+            Set<Vertex> branchVertices = new HashSet<>();
+            branchVertices.add(branchSeed);
+            DGraph.exploreGraph(
+                branchSeed,
+                new HashSet<Vertex>(Arrays.asList(scaffoldFragment)),
+                branchVertices);
+
+            DGraph preFragBranchSubgraph = graph.buildSubgraphFromMembers(branchVertices);
+            IAtomContainer branchIAC;
             try {
-                FragmenterParameters frgParamsNoScaffolding = new FragmenterParameters();
-                frgParamsNoScaffolding.setCuttingRules(frgParams.getCuttingRules());
-                frgParamsNoScaffolding.setScaffoldingPolicy(ScaffoldingPolicy.NONE);
-                fragGraph = FragmenterTools.makeGraphFromFragmentationOfMol(
-                    fragIAC, frgParamsNoScaffolding, fragSpace, false);
+                branchIAC = t3d.convertGraphTo3DAtomContainer(preFragBranchSubgraph, true);
+            } catch (DENOPTIMException e) {
+                // Cannot convert to 3D: abbandon
+                return null;
+            }
+
+            DGraph postFragBranchSubgraph = null;
+            try {
+                FragmenterParameters branchFrgParams = (FragmenterParameters) frgParams.copy();
+                branchFrgParams.setScaffoldingPolicy(ScaffoldingPolicy.NONE);
+                postFragBranchSubgraph = FragmenterTools.makeGraphFromFragmentationOfMol(
+                    branchIAC, branchFrgParams, fragSpace, false);
             } catch (DENOPTIMException e) {
                 // Keep the original un-fragmented fragment, so do nothing.
             }
-            if (fragGraph != null && fragGraph.getVertexList().size() > 1) {
-                replacements.put(fragToFragment, fragGraph);
+            if (postFragBranchSubgraph != null && postFragBranchSubgraph.getVertexList().size() > 1) {
+                replacements.put(branchSeed, postFragBranchSubgraph);
             }
-            visitedFragments.add(fragToFragment);
+            visitedBranchSeeds.add(branchSeed);
         }
 
         // Replace un-fragmented fragments with the graphs resulting from fragmentation.
