@@ -1950,8 +1950,6 @@ public class DGraphTest
         assertNotNull("Original ring rebuilt through the insertion", rebuilt);
         assertEquals(5,rebuilt.getDistance(originalRingHead,originalRingTail),
                 "Distance Head-Tail in ring of inner graph");
-
-    //TODO-ai something wrong in the template insertion as we cannot display the inner graph from version 4.1.2 
     }
 
 //------------------------------------------------------------------------------
@@ -3667,6 +3665,69 @@ public class DGraphTest
         assertEquals(target, inserted.getAP(1).getLinkedAP().getOwner());
         assertEquals(3, inserted.getAttachmentPoints().size());
         assertTrue(inserted.getAP(2).isAvailable());
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * The inserted vertex is taken from the fragment library by id, and the
+     * map values are attachment-point indexes on that building block.
+     */
+    @Test
+    public void testInsertVertex_betweenTwoVertices() throws Exception
+    {
+        FragmentSpace fs = prepare();
+        DGraph graph = new DGraph();
+        Vertex source = Vertex.newVertexFromLibrary(0, BBType.SCAFFOLD, fs);
+        Vertex target = Vertex.newVertexFromLibrary(0, BBType.FRAGMENT, fs);
+        graph.addVertex(source);
+        graph.addVertex(target);
+        Edge edge = new Edge(source.getAP(0), target.getAP(0));
+        graph.addEdge(edge);
+
+        LinkedHashMap<AttachmentPoint,Integer> apMap =
+                new LinkedHashMap<AttachmentPoint,Integer>();
+        apMap.put(edge.getSrcAP(), 0);
+        apMap.put(edge.getTrgAP(), 2);
+
+        assertTrue(graph.insertVertex(edge, 1, BBType.FRAGMENT, apMap, fs));
+
+        assertEquals(3, graph.getVertexCount());
+        assertEquals(2, graph.getEdgeCount());
+        assertFalse(graph.getEdgeList().contains(edge));
+
+        Vertex inserted = source.getAP(0).getLinkedAP().getOwner();
+        assertEquals(1, inserted.getBuildingBlockId());
+        assertEquals(BBType.FRAGMENT, inserted.getBuildingBlockType());
+        assertEquals(source, inserted.getAP(0).getLinkedAP().getOwner());
+        assertEquals(target, inserted.getAP(2).getLinkedAP().getOwner());
+        assertEquals(inserted, target.getAP(0).getLinkedAP().getOwner());
+        assertTrue(inserted.getAP(1).isAvailable());
+        assertTrue(inserted.getAP(3).isAvailable());
+        assertTrue(inserted.getAP(4).isAvailable());
+    }
+
+//-----------------------------------------------------------------------------
+
+    @Test
+    public void testInsertVertex_rejectsEdgeOutsideTheGraph() throws Exception
+    {
+        FragmentSpace fs = prepare();
+        DGraph graph = new DGraph();
+        Vertex source = Vertex.newVertexFromLibrary(0, BBType.SCAFFOLD, fs);
+        Vertex target = Vertex.newVertexFromLibrary(0, BBType.FRAGMENT, fs);
+        graph.addVertex(source);
+        graph.addVertex(target);
+        Edge edge = new Edge(source.getAP(0), target.getAP(0));
+
+        LinkedHashMap<AttachmentPoint,Integer> apMap =
+                new LinkedHashMap<AttachmentPoint,Integer>();
+        apMap.put(edge.getSrcAP(), 0);
+        apMap.put(edge.getTrgAP(), 2);
+
+        assertFalse(graph.insertVertex(edge, 1, BBType.FRAGMENT, apMap, fs));
+        assertEquals(2, graph.getVertexCount());
+        assertEquals(0, graph.getEdgeCount());
     }
     
 //-----------------------------------------------------------------------------
