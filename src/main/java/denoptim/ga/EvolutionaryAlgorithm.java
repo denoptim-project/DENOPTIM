@@ -473,22 +473,22 @@ public class EvolutionaryAlgorithm
                 && numBuildBatches < maxBuildBatches)
             {
                 numBuildBatches++;
-                if (stopped)
+             
+                // Decide how to make the new candidates: prioritize fragmenting
+                // given molecules over generation from scratch
+                boolean buildFromFragmentingInput = 
+                    (iterMolsToFragment != null && iterMolsToFragment.hasNext());
+
+                // Evaluates SOME conditions to stop building
+                if (stopFillingPopulation(population, buildFromFragmentingInput))
                 {
                     break;
                 }
-
                 if (checkForException())
                 {
                     stopRun();
                     throw new DENOPTIMException("Errors found during sub tasks "
                             + "execution.", ex);
-                }
-
-                synchronized (population)
-                {
-                    if (population.size() >= settings.getPopulationSize())
-                        break;
                 }
                 
                 int nextBatchSize = settings.getPopulationSize()
@@ -508,25 +508,18 @@ public class EvolutionaryAlgorithm
                         continue;
                     }
                     waitForOneAvailableThread();
-                    if (stopped)
-                        continue;
-                    synchronized (population)
+                    if (stopFillingPopulation(population, buildFromFragmentingInput))
                     {
-                        if (population.size() >= settings.getPopulationSize())
-                            continue;
+                        break;
                     }
                 }
                 nextBatchSize = Math.max(nextBatchSize, 1);
 
                 List<Candidate> candidatesToSubmit = new ArrayList<>();
 
-                // Decide how to make the new candidates: prioritize fragmenting
-                // given molecules over generation from scratch
-                boolean buildFromFragmentingInput = 
-                    (iterMolsToFragment != null && iterMolsToFragment.hasNext());
                 if (buildFromFragmentingInput)
                 {
-                    for (int i = 0; i < nextBatchSize; i++)
+                    for (int i = 0; i < settings.getPopulationSize(); i++)
                     {
                         if (iterMolsToFragment!=null && !iterMolsToFragment.hasNext())
                             break;
@@ -671,6 +664,31 @@ public class EvolutionaryAlgorithm
             // NB: this does not remove any item from the list
             population.trimToSize();
         }
+    }
+
+//------------------------------------------------------------------------------
+
+    private boolean stopFillingPopulation(Population population, 
+        boolean buildFromFragmentingInput)
+    {
+        boolean stopit = false;
+        if (stopped)
+        {
+            stopit = true;
+        }
+        synchronized (population)
+        {
+            if (population.size() >= settings.getPopulationSize())
+            {
+                if (buildFromFragmentingInput)
+                {
+                    // We continue processing ALL the input molecules
+                } else {
+                    stopit = true;
+                }
+            }
+        }
+        return stopit;
     }
 
 //------------------------------------------------------------------------------
