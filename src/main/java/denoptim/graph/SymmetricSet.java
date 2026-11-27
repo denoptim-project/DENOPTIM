@@ -20,7 +20,6 @@
 package denoptim.graph;
 
 import java.util.ArrayList;
-import java.util.Collection;
 
 /**
  * Class representing a list of references pointing to instances that are 

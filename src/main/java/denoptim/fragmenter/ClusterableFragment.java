@@ -11,7 +11,6 @@ import org.apache.commons.math3.ml.clustering.Clusterable;
 import org.jgrapht.graph.DefaultUndirectedGraph;
 import org.openscience.cdk.interfaces.IAtom;
 
-import denoptim.constants.DENOPTIMConstants;
 import denoptim.graph.AttachmentPoint;
 import denoptim.graph.FragIsomorphEdge;
 import denoptim.graph.FragIsomorphNode;

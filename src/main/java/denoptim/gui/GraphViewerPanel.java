@@ -52,7 +52,6 @@ import javax.swing.JSeparator;
 
 import com.google.common.base.Function;
 
-import denoptim.graph.APClass;
 import denoptim.graph.AttachmentPoint;
 import denoptim.graph.DGraph;
 import denoptim.graph.Edge;

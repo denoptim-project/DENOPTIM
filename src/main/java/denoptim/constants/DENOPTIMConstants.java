@@ -29,17 +29,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import org.openscience.cdk.interfaces.IAtom;
-import org.openscience.cdk.interfaces.IAtomContainer;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
-import denoptim.graph.APClass;
-import denoptim.graph.AttachmentPoint;
-import denoptim.graph.Edge.BondType;
-import denoptim.graph.Vertex;
-import denoptim.graph.rings.RingClosingAttractor;
 
 
 /**

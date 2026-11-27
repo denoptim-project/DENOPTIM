@@ -40,7 +40,6 @@ import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
-import denoptim.fragmenter.FragmentClusterer;
 import denoptim.fragmenter.ScaffoldingPolicy;
 import denoptim.graph.DGraph;
 import denoptim.graph.Template.ContractLevel;

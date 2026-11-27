@@ -29,8 +29,6 @@ import java.util.concurrent.TimeUnit;
 
 import javax.swing.JProgressBar;
 
-import denoptim.programs.combinatorial.FragSpaceExplorer;
-import denoptim.programs.denovo.GARunner;
 
 /**
  * Manager for tasks submitted by the GUI. The main purpose is to launch and

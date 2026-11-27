@@ -22,7 +22,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.logging.Logger;
 
@@ -42,7 +41,6 @@ import denoptim.graph.APClass;
 import denoptim.graph.DGraph;
 import denoptim.graph.Fragment;
 import denoptim.graph.Ring;
-import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
 import denoptim.molecularmodeling.ThreeDimTreeBuilder;
 import denoptim.utils.Randomizer;

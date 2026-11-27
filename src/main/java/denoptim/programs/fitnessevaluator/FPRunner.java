@@ -41,8 +41,6 @@ import denoptim.graph.Candidate;
 import denoptim.graph.DGraph;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
-import denoptim.programs.combinatorial.FragSpaceExplorer;
-import denoptim.programs.denovo.GARunner;
 import denoptim.task.FitnessTask;
 
 

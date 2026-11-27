@@ -27,7 +27,6 @@ import java.util.Set;
 import denoptim.graph.APClass;
 import denoptim.graph.APMapping;
 import denoptim.graph.AttachmentPoint;
-import denoptim.graph.DGraph;
 import denoptim.graph.Vertex;
 
 /**

@@ -21,8 +21,6 @@ package denoptim.utils;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-import denoptim.fragspace.FragmentSpace;
-import denoptim.graph.AttachmentPoint;
 import denoptim.graph.AttachmentPointQuery;
 import denoptim.graph.DGraph;
 import denoptim.graph.EdgeQuery;

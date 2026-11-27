@@ -30,7 +30,6 @@ import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.graph.rings.RingClosureParameters;
-import denoptim.logging.Monitor;
 import denoptim.molecularmodeling.SmilesTo3DConverter;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;

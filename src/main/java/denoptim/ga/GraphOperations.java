@@ -39,7 +39,6 @@ import org.paukov.combinatorics3.Generator;
 
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
-import denoptim.files.FileFormat;
 import denoptim.fragmenter.BridgeHeadFindingRule;
 import denoptim.fragspace.APMapFinder;
 import denoptim.fragspace.FragmentSpace;
@@ -51,7 +50,6 @@ import denoptim.graph.APMapping;
 import denoptim.graph.AttachmentPoint;
 import denoptim.graph.DGraph;
 import denoptim.graph.Edge;
-import denoptim.graph.Fragment;
 import denoptim.graph.RelatedAPPair;
 import denoptim.graph.Ring;
 import denoptim.graph.SymmetricAPs;
@@ -1094,10 +1092,8 @@ public class GraphOperations
                 ParametersType.FS_PARAMS);
             
         DGraph graph = edge.getSrcAP().getOwner().getGraphOwner();
-        int initialNumberOfFragments = graph.getVertexCount();
             
         // Define the warheads: the subgraphs to be linked by the linker
-        AttachmentPoint parentSubgraphApToLinker = linkerApToParent.getLinkedAP();
         DGraph parentSubgraph = graph.extractComplementarySubgraph(linkerApToParent.getOwner());
         AttachmentPoint childSubgraphApToLinker = linkerApToChild.getLinkedAP();
         DGraph childSubgraph = graph.extractSubgraph(childSubgraphApToLinker.getOwner());

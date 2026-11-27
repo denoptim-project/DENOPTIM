@@ -101,13 +101,8 @@ public class ReinventServerClient
     /**
      * Service type
      */
+    @SuppressWarnings("unused")
     private ServiceType serviceType;
-
-    /**
-     * Version identifier
-     */
-    //TODO-ai: version is needed to exclude incompatibility between Server and Client
-    private final int version = 1;
     
     /**
      * The name of the host or ID address used to communicate with the socket

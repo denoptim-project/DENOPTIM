@@ -14,7 +14,6 @@ import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
 
 import denoptim.constants.DENOPTIMConstants;
-import denoptim.exception.DENOPTIMException;
 import denoptim.fragspace.FragmentSpace;
 import denoptim.graph.APClass;
 import denoptim.graph.AttachmentPoint;
@@ -22,7 +21,6 @@ import denoptim.graph.DGraph;
 import denoptim.graph.Edge;
 import denoptim.graph.EmptyVertex;
 import denoptim.graph.Fragment;
-import denoptim.graph.Ring;
 import denoptim.graph.Vertex;
 import denoptim.graph.Edge.BondType;
 import denoptim.utils.MoleculeUtils;

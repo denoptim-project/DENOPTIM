@@ -18,7 +18,6 @@
 
 package denoptim.fitness;
 
-import org.openscience.cdk.qsar.DescriptorEngine;
 
 /**
  * This interface forces descriptors that are not defined in the CDK ontology

@@ -20,8 +20,6 @@ package denoptim.programs.fitnessevaluator;
 
 import java.io.File;
 
-import denoptim.programs.combinatorial.FragSpaceExplorer;
-import denoptim.programs.denovo.GARunner;
 import denoptim.task.ProgramTask;
 
 

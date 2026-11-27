@@ -40,7 +40,6 @@ import denoptim.exception.DENOPTIMException;
 import denoptim.exception.ExceptionUtils;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
-import denoptim.programs.denovo.GAParameters;
 
 /**
  * Service that watches the <code>interface</code> folder (i.e., see 

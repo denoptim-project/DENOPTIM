@@ -16,7 +16,6 @@ import org.apache.commons.math3.stat.descriptive.SummaryStatistics;
 import org.biojava.nbio.structure.geometry.CalcPoint;
 import org.biojava.nbio.structure.geometry.SuperPositionSVD;
 
-import denoptim.exception.DENOPTIMException;
 import denoptim.graph.Fragment;
 import denoptim.programs.fragmenter.FragmenterParameters;
 import denoptim.utils.MathUtils;
