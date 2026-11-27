@@ -125,6 +125,8 @@ public class ReinventServerClientTest
         scaffolds.add(makeSingleAtomVertex("O", 2));
         GAParameters settings = settingsWithScaffolds(scaffolds);
         settings.getRandomizer().initialiseRNG(1L);
+        setField(client, "gaSettings", settings);
+        client.installThreeDimTreeBuilder();
 
         Map<String, List<DGraph>> smilesDGraphMap = 
             client.getSMILESToDGraphMapForScaffolds(settings);
@@ -395,6 +397,7 @@ public class ReinventServerClientTest
         settings.setParameters(frgParams);
 
         setField(client, "gaSettings", settings);
+        client.installThreeDimTreeBuilder();
         return client;
     }
 

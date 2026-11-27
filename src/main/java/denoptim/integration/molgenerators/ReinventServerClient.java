@@ -159,6 +159,13 @@ public class ReinventServerClient
     private GAParameters gaSettings;
 
     /**
+     * Converts graphs to atom containers without moving building blocks,
+     * so the coordinates stored on the blocks are kept. Uses the logger and
+     * randomizer of {@link #gaSettings}.
+     */
+    private ThreeDimTreeBuilder threeDimTreeBuilder;
+
+    /**
      * Template configuration for de novo molecualr generation (i.e., unbiased
      * generation of molecules)
      */
@@ -203,6 +210,20 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
+     * Builds {@link #threeDimTreeBuilder} from {@link #gaSettings}. Alignment
+     * stays off, so atom coordinates already stored on the building blocks
+     * are copied through unchanged.
+     */
+    void installThreeDimTreeBuilder()
+    {
+        threeDimTreeBuilder = new ThreeDimTreeBuilder(
+                gaSettings.getLogger(), gaSettings.getRandomizer());
+        threeDimTreeBuilder.setAlignBBsIn3D(false);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
      * Gets the singleton instance of RCOSocketServerClient.
      * @param serviceType The service type
      * @param hostname The hostname or IP address of the socket server
@@ -241,6 +262,7 @@ public class ReinventServerClient
                 serviceType, hostname, port);
             client.randomizer = gaSettings.getRandomizer();
             client.gaSettings = gaSettings;
+            client.installThreeDimTreeBuilder();
             String configPathname;
             switch (serviceType) {
                 case DE_NOVO:
@@ -631,7 +653,6 @@ public class ReinventServerClient
             try {
                 iac = smilesTo3DConverter.smilesTo3DMolecule(smiles, engine);
             } catch (DENOPTIMException e) {
-                //TODO-ai consider counting events in monitor
                 return null;
             }
         }
@@ -648,7 +669,6 @@ public class ReinventServerClient
                 graph = FragmenterTools.makeGraphFromFragmentationOfMol(
                     iac, frgParams, fragSpace, false);
             } catch (DENOPTIMException e) {
-                //TODO-ai consider counting events in monitor
                 return null;
             }
         } else {
@@ -690,7 +710,6 @@ public class ReinventServerClient
         try {
             graph = makeTemplatedGraph(iac, scaffoldGraph);
         } catch (DENOPTIMException e) {
-            //TODO-ai consider counting events in monitor
             return null;
         } 
 
@@ -718,11 +737,6 @@ public class ReinventServerClient
             }
         }
 
-        // Prepare the 3D converter for the subgraphs
-        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(frgParams.getLogger(),
-        frgParams.getRandomizer());
-        t3d.setAlignBBsIn3D(false); // any 3d corods will remain as it is
-
         // Each placeholdingAPs is on a SUBGRAPH that we must try to chop further
         // ignoring any attempts to match the template in that subgraph.
         Map<Vertex,DGraph> replacements = new HashMap<>();
@@ -745,7 +759,7 @@ public class ReinventServerClient
             DGraph preFragBranchSubgraph = graph.buildSubgraphFromMembers(branchVertices);
             IAtomContainer branchIAC;
             try {
-                branchIAC = t3d.convertGraphTo3DAtomContainer(preFragBranchSubgraph, true);
+                branchIAC = threeDimTreeBuilder.convertGraphTo3DAtomContainer(preFragBranchSubgraph, true);
             } catch (DENOPTIMException e) {
                 // Cannot convert to 3D: abbandon
                 return null;
@@ -795,7 +809,6 @@ public class ReinventServerClient
                 graph.replaceSubGraph(Arrays.asList(fragToReplace), incomingGraph, 
                     apMapOldToIncoming, fragSpace);
             } catch (DENOPTIMException e2) {
-                //TODO-ai consider counting events in monitor
                 return null;
             }
         }
@@ -853,7 +866,6 @@ public class ReinventServerClient
         try {
             parentSideGraph = makeTemplatedGraph(iac, parentWarhead);
         } catch (DENOPTIMException e) {
-            //TODO-ai consider counting events in monitor
             return null;
         }
         if (parentSideGraph == null) 
@@ -913,13 +925,9 @@ public class ReinventServerClient
         for (Vertex v : parentSideVertices)
             parentSideGraph.removeVertex(v);
 
-        //TODO-ai t3d coule be a field in the client?
-        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(frgParams.getLogger(),
-            frgParams.getRandomizer());
-        t3d.setAlignBBsIn3D(false);
         IAtomContainer linkerAndChildIAC;
         try {
-            linkerAndChildIAC = t3d.convertGraphTo3DAtomContainer(
+            linkerAndChildIAC = threeDimTreeBuilder.convertGraphTo3DAtomContainer(
                 parentSideGraph, true);
         } catch (DENOPTIMException e) {
             // Cannot convert to 3D: abbandon
@@ -939,7 +947,6 @@ public class ReinventServerClient
             childSideGraph = FragmenterTools.makeGraphFromFragmentationOfMol(
                 linkerAndChildIAC, 
                 frgParsChildSide, fragSpace, false);
-            //TODO-ai vertex types seem wrong, here
         } catch (DENOPTIMException e) {
             // Cannot identify child warhead: abbandon
             return null;
@@ -994,7 +1001,7 @@ public class ReinventServerClient
 
         IAtomContainer linkerIAC;
         try {
-            linkerIAC = t3d.convertGraphTo3DAtomContainer(
+            linkerIAC = threeDimTreeBuilder.convertGraphTo3DAtomContainer(
                 childSideGraph, true);
         } catch (DENOPTIMException e) {
             // Cannot convert to 3D: abbandon
@@ -1440,10 +1447,7 @@ public class ReinventServerClient
     {
         addCapOnAllFreeAPs(graph);
 
-        ThreeDimTreeBuilder t3d = new ThreeDimTreeBuilder(settings.getLogger(),
-            settings.getRandomizer());
-        t3d.setAlignBBsIn3D(false);
-        IAtomContainer mol = t3d.convertGraphTo3DAtomContainer(graph,true);
+        IAtomContainer mol = threeDimTreeBuilder.convertGraphTo3DAtomContainer(graph,true);
         
         return MoleculeUtils.getSMILESForMolecule(mol, true, settings.getLogger());
     }
