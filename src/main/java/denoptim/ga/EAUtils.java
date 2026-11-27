@@ -863,6 +863,7 @@ public class EAUtils
         GAParameters settings, int nextBatchSize) throws DENOPTIMException
     {
         mnt.increaseBy(CounterID.BUILDANEWATTEMPTS, nextBatchSize);
+        mnt.increaseBy(CounterID.BUILDANEWATTEMPTS_REINVENT, nextBatchSize);
         mnt.increaseBy(CounterID.NEWCANDIDATEATTEMPTS, nextBatchSize);
         ReinventServerClient reinventClient = ReinventServerClient.getInstance(
             ReinventServerClient.ServiceType.DE_NOVO,
@@ -882,7 +883,7 @@ public class EAUtils
             // No more need to do AP-AP mapping, so cleanup to free-up memory
             graphs.forEach(g -> g.clearAPProperty(AttachmentPoint.APPROPMATCHEDAP));
         } catch (IOException e) {
-            mnt.increaseBy(CounterID.FAILEDBUILDATTEMPTS, nextBatchSize);
+            mnt.increaseBy(CounterID.FAILEDBUILDATTEMPTS_REINVENT_GENERATE, nextBatchSize);
             throw new DENOPTIMException(
                 "Error generating candidates from Reinvent service", e);
         }
@@ -893,7 +894,7 @@ public class EAUtils
             try {
                 candidate = graphToCandidate(graph, mnt, settings);
             } catch (DENOPTIMException e) {
-                //TODO-ai consider counting events in monitor
+                mnt.increase(CounterID.FAILEDBUILDATTEMPTS_REINVENT_MOL2GRAPH);
             }
             if (candidate != null)
             {

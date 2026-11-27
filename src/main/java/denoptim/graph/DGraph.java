@@ -2844,9 +2844,6 @@ public class DGraph implements Cloneable
             GraphUtils.getUniqueVertexIndex(), bbId, bbt, fragSpace);
         DGraph incomingGraph = new DGraph();
         incomingGraph.addVertex(newLink);
-
-        //TODO-ai verify
-
         return insertSubgraph(edge, newLink.getAP(apMap.get(edge.getSrcAP())), 
             newLink.getAP(apMap.get(edge.getTrgAP())), fragSpace);
     }

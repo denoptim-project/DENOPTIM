@@ -831,12 +831,11 @@ public class GraphOperations
                 ParametersType.FS_PARAMS);
 
         // Define the warheads: the subgraphs to be linked by the linker
-        AttachmentPoint parentSubgraphApToLinker = linkerApToParent.getLinkedAP();
         DGraph parentSubgraph = graph.extractComplementarySubgraph(linkerApToParent.getOwner());
         AttachmentPoint childSubgraphApToLinker = linkerApToChild.getLinkedAP();
         DGraph childSubgraph = graph.extractSubgraph(childSubgraphApToLinker.getOwner());
 
-        //TODO-ai: check what happens with a ring involgins both warheads
+        //TODO-gg: check what happens with a ring involgins both warheads
 
         // Configure Reinvent microservice
         ReinventServerClient reinventClient = ReinventServerClient.getInstance(
@@ -903,101 +902,6 @@ public class GraphOperations
                 return true;
             }   
         }
-
-        /*
-        
-        // Attempt to do it by making the client return complete graphs
-        // with parent+linker+child. However, that means that we have to identify 
-        // the APs at the paretn/chail-linker interfaces twice.
-
-
-        // Keep track of the APs holding the placeholders
-        AttachmentPoint apHoldingPlaceholderOnParentSubgraph = null;
-        //TODO-ai: consider APClassQuery
-        for (AttachmentPoint ap : parentSubgraph.getAttachmentPoints())
-        {
-            if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
-            {
-                // Only one expected
-                apHoldingPlaceholderOnParentSubgraph = ap;
-                break;
-            }
-        }
-        AttachmentPoint apHoldingPlaceholderOnChildSubgraph = null;
-        //TODO-ai: consider APClassQuery
-        for (AttachmentPoint ap : childSubgraph.getAttachmentPoints())
-        {
-            if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
-            {
-                // Only one expected
-                apHoldingPlaceholderOnChildSubgraph = ap;
-                break;
-            }
-        }
-
-        // Get the modified graphs from Reinvent
-        List<DGraph> graphs;
-        try {
-            // Ask for more than one hoping that at least one survives.
-            graphs = reinventClient.generateGraphs(smilesDGraphMap ,5); 
-        } catch (IOException e) {
-            throw new DENOPTIMException(
-                "Error extending graph with Reinvent service", e);
-        }
-
-        // NB: at this point we got a set of complete graphs with parent+linker+child,
-        // but the parent and child are clones of the 'graph' we are asked to mutate,
-        // so we need to port the linker into the 'graph' instance.
-
-        // We try any of the results, in random order 
-        // they are not sorted, so natural order is random order.
-        for (DGraph modGraph : graphs)
-        {
-            // Get mapping between APs on original graph and APs on incoming 
-            // subgraphs:
-            LinkedHashMap<AttachmentPoint, AttachmentPoint> apMapInitToIncoming = 
-               new LinkedHashMap<>();
-            for (AttachmentPoint apOnModifiedGraph : modGraph.getAttachmentPoints())
-            {
-                Object objApOnModGraph = apOnModifiedGraph.getProperty(
-                    AttachmentPoint.APPROPMATCHEDAP);
-                if (objApOnModGraph == null)
-                {
-                    continue;
-                }
-                AttachmentPoint apMatchedByModGraph = (AttachmentPoint) objApOnModGraph;
-
-                // NB: the AP stored in the property belongs to the parent/child 
-                // subgraph, not to the original 'graph'!
-                if (apMatchedByModGraph == linkerApToChild)
-                {
-                    apMapInitToIncoming.put(linkerApToChild, apOnModifiedGraph);
-                } else {
-                    apMapInitToIncoming.put(linkerApToParent, apOnModifiedGraph);
-                }
-                if (apMapInitToIncoming.size() == 2)
-                {
-                    break;
-                }
-            }
-
-            // Isolate Linker subgraph 
-            // NB: again, we are exploiting assumption of only two warheads
-            List<Vertex> endOfLinker = Arrays.asList(
-                apMapInitToIncoming.get(linkerApToChild).getOwner());
-            DGraph linkerSubgraph = modGraph.extractSubgraph(
-                apMapInitToIncoming.get(linkerApToChild).getOwner(),
-                endOfLinker, false);
-
-            // Replace old linker with new one
-            if (graph.replaceSubGraph(Arrays.asList(vertex), linkerSubgraph, 
-                apMapInitToIncoming, fsParams.getFragmentSpace()))
-            {
-                graph.clearAPProperty(AttachmentPoint.APPROPMATCHEDAP);
-                return true;
-            }            
-        }
-        */
         
         return false;
     }
@@ -3219,11 +3123,7 @@ public class GraphOperations
             MutationType mType, boolean force, int chosenVrtxIdx, 
             int chosenApId, Monitor mnt, GAParameters settings) 
                     throws DENOPTIMException
-    {
-        // TODO: benefir for embedding of parameters in GAParameters
-        FragmentSpaceParameters fsParams = settings.getParameters(
-                ParametersType.FS_PARAMS);
-        
+    {   
         DGraph graph = vertex.getGraphOwner();
         if (graph == null)
         {
@@ -3270,20 +3170,20 @@ public class GraphOperations
                 
             case CHANGELINK:
                 done = substituteLink(vertex, chosenVrtxIdx, mnt, 
-                    fsParams.getFragmentSpace(), settings);
+                    settings.getFragmentSpace(), settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOCHANGELINK);
                 break;
                 
             case DELETELINK:
                 done = deleteLink(vertex, chosenApId, mnt, 
-                        fsParams.getFragmentSpace());
+                        settings.getFragmentSpace());
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOCHANGELINK);
                 break;
                 
             case DELETECHAIN:
-                done = deleteChain(vertex, mnt, fsParams.getFragmentSpace());
+                done = deleteChain(vertex, mnt, settings.getFragmentSpace());
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NODELETECHAIN);
                 break;
@@ -3308,20 +3208,20 @@ public class GraphOperations
                             candidates);
                 }
                 done = extendLink(vertex, chosenApId, chosenVrtxIdx, mnt,
-                        fsParams.getFragmentSpace(), settings);
+                        settings.getFragmentSpace(), settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDLINK);
                 break;
                 
             case ADDRING:
-                done = addRing(vertex, mnt, false, fsParams.getFragmentSpace(), 
+                done = addRing(vertex, mnt, false, settings.getFragmentSpace(), 
                         settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDRING);
                 break;
                 
             case ADDFUSEDRING:
-                done = addFusedRing(vertex, mnt, false, fsParams.getFragmentSpace(), 
+                done = addFusedRing(vertex, mnt, false, settings.getFragmentSpace(), 
                         settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDRING);
@@ -3364,7 +3264,5 @@ public class GraphOperations
     }
 
 //------------------------------------------------------------------------------
-
-
 
 }
