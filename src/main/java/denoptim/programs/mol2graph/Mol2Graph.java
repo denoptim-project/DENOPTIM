@@ -80,6 +80,7 @@ public class Mol2Graph extends ProgramTask
             IAtomContainer mol = m2gParams.getInputMol(i);
             DGraph graph = null;
             try {
+                frgParams.setSelectedConnectionsMoleculeIndex(i);
                 graph = EAUtils.makeGraphFromFragmentationOfMol(mol, frgParams);
             } catch (DENOPTIMException de)
             {

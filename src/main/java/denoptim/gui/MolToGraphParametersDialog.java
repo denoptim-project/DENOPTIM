@@ -4,6 +4,7 @@ import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Iterator;
 import java.util.List;
 
 import javax.swing.JComboBox;
@@ -12,6 +13,8 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JSeparator;
 import javax.swing.JTextField;
+
+import org.openscience.cdk.interfaces.IAtomContainer;
 
 import denoptim.fragmenter.ScaffoldingPolicy;
 import denoptim.graph.Template.ContractLevel;
@@ -41,11 +44,13 @@ public class MolToGraphParametersDialog extends CuttingRulesSelectionDialog
     
 //------------------------------------------------------------------------------
 
-    public MolToGraphParametersDialog(List<CuttingRule> defaultCuttingRules,
+    public MolToGraphParametersDialog(
+            Iterator<IAtomContainer> molIterator,
+            List<CuttingRule> defaultCuttingRules,
             List<CuttingRule> customCuttingRules, boolean preselectDefault,
             Component refForPlacement, FragmenterParameters settings)
     {
-        super(defaultCuttingRules, customCuttingRules, preselectDefault,
+        super(molIterator, defaultCuttingRules, customCuttingRules, preselectDefault,
                 refForPlacement, settings);
 
         setTitle("Settings for Converting Molecules to Graphs");
@@ -144,10 +149,7 @@ public class MolToGraphParametersDialog extends CuttingRulesSelectionDialog
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (tmplGrphUse.isSelected()) {
-                    cmbScaffoldingPolicy.setEnabled(false);
-                    txtScaffoldingPolicy.setEnabled(false);
-                    cmbTemplateContract.setEnabled(false);
-                    rdbEmbTmpl.setEnabled(false);
+                    enableGraphBuildingControls(false);
                 }
             }
         });
@@ -156,10 +158,7 @@ public class MolToGraphParametersDialog extends CuttingRulesSelectionDialog
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (rdbUseDefault.isSelected()) {
-                    cmbScaffoldingPolicy.setEnabled(true);
-                    txtScaffoldingPolicy.setEnabled(true);
-                    cmbTemplateContract.setEnabled(true);
-                    rdbEmbTmpl.setEnabled(true);
+                    enableGraphBuildingControls(true);
                 }
             }
         });
@@ -168,13 +167,32 @@ public class MolToGraphParametersDialog extends CuttingRulesSelectionDialog
             @Override
             public void actionPerformed(ActionEvent e) {
                 if (rdbUseCustom.isSelected()) {
-                    cmbScaffoldingPolicy.setEnabled(true);
-                    txtScaffoldingPolicy.setEnabled(true);
-                    cmbTemplateContract.setEnabled(true);
-                    rdbEmbTmpl.setEnabled(true);
+                    enableGraphBuildingControls(true);
                 }
             }
         });
+
+        if (rdbManualCuts != null)
+        {
+            rdbManualCuts.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    if (rdbManualCuts.isSelected()) {
+                        enableGraphBuildingControls(true);
+                    }
+                }
+            });
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private void enableGraphBuildingControls(boolean enabled)
+    {
+        cmbScaffoldingPolicy.setEnabled(enabled);
+        txtScaffoldingPolicy.setEnabled(enabled);
+        cmbTemplateContract.setEnabled(enabled);
+        rdbEmbTmpl.setEnabled(enabled);
     }
     
 //-----------------------------------------------------------------------------

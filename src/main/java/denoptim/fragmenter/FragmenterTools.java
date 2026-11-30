@@ -394,7 +394,27 @@ public class FragmenterTools
             throws DENOPTIMException
     {
         List<Vertex> fragments = new ArrayList<Vertex>();
-        if (settings.getFragmentationTmpls().size()>0)
+        List<List<List<IAtom>>> moleculeCuts = null;
+        List<List<APClass>> moleculeCutClasses = null;
+        List<List<List<List<IAtom>>>> selectedConnections =
+                settings.getSelectedConnections();
+        int moleculeIndex = settings.getSelectedConnectionsMoleculeIndex();
+        if (selectedConnections != null && moleculeIndex >= 0
+                && moleculeIndex < selectedConnections.size())
+        {
+            moleculeCuts = selectedConnections.get(moleculeIndex);
+            List<List<List<APClass>>> selectedClasses =
+                    settings.getSelectedConnectionsAPClasses();
+            if (selectedClasses != null && moleculeIndex < selectedClasses.size())
+            {
+                moleculeCutClasses = selectedClasses.get(moleculeIndex);
+            }
+        }
+        if (moleculeCuts != null && moleculeCuts.size()>0)
+        {
+            // Fragmentation of specific bonds
+            fragments = fragmentation(mol, moleculeCuts, moleculeCutClasses);
+        } else if (settings.getFragmentationTmpls().size()>0)
         {
             // Fragmentation by template graphs
             fragments = fragmentation(mol, settings.getFragmentationTmpls(), 
@@ -452,6 +472,7 @@ public class FragmenterTools
                     molName = mol.getTitle();
                 
                 // Generate the fragments
+                settings.setSelectedConnectionsMoleculeIndex(index);
                 List<Vertex> fragments = fragmentation(mol, settings);
                 if (logger!=null)
                 {
@@ -841,6 +862,8 @@ public class FragmenterTools
 
                     FragmenterParameters innerFrgParams =
                             (FragmenterParameters) frgParams.copy();
+                    innerFrgParams.setSelectedConnections(null);
+                    innerFrgParams.setSelectedConnectionsAPClasses(null);
                     innerFrgParams.setFragmentationTmpls(
                             Arrays.asList(innerGraphTmpl));
                     innerFrgParams.setNextCutIdGenerator(

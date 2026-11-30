@@ -32,6 +32,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -513,202 +514,13 @@ public class GUIVertexInspector extends GUICardPanel
 			public void actionPerformed(ActionEvent e) {
 				vertex = vertexViewer.getLoadedStructure();
 
-                GUIAtomSelectionDialog firstAtomSelectionDialog = new GUIAtomSelectionDialog(
-                    btnAtmToAP, vertex, null, 2, 1);
-                Object firstSelected = firstAtomSelectionDialog.showDialog();
-                if (firstSelected == null)
-                {
-                    return;
-                }
-                List<IAtom> firstSelAtoms = (List<IAtom>) firstSelected;
-
-                GUIAtomSelectionDialog secondAtomSelectionDialog = new GUIAtomSelectionDialog(
-                    btnAtmToAP, vertex, firstSelAtoms, 2, 2);
-                Object secondSelected = secondAtomSelectionDialog.showDialog();
-                if (secondSelected == null)
-                {
-                    return;
-                }
-                List<IAtom> secondSelAtoms = (List<IAtom>) secondSelected;
-
                 List<List<List<IAtom>>> atomPairs = new ArrayList<>();
-                if (firstSelAtoms.size() == secondSelAtoms.size())
-                {
-                    // Assume 2-center bonds
-                    for (int i = 0; i < firstSelAtoms.size(); i++)
-                    {
-                        if (firstSelAtoms.get(i).getBond(secondSelAtoms.get(i)) == null)
-                        {
-                            String[] options = new String[]{"Ignore bonds", "Cancel"};
-                            String txt =  "<html>Atom " 
-                                + MoleculeUtils.getAtomRef(firstSelAtoms.get(i), vertex.getIAtomContainer()) 
-                                + " is not bound to "
-                                + MoleculeUtils.getAtomRef(secondSelAtoms.get(i), vertex.getIAtomContainer()) 
-                                + ". Proceed the creation of AP pairs irrespective of the bonds?</html>";
-                            int answer = JOptionPane.showOptionDialog(btnBondToAPPair,
-                                    String.format(txt,200),
-                                    "Ignore bonds?",
-                                    JOptionPane.DEFAULT_OPTION,
-                                    JOptionPane.QUESTION_MESSAGE,
-                                    UIManager.getIcon("OptionPane.warningIcon"),
-                                    options,
-                                    options[1]);
-                            if (answer == 1) 
-                            {
-                                return;
-                            }
-                        }
-                        atomPairs.add(Arrays.asList(Arrays.asList(firstSelAtoms.get(i)), 
-                        Arrays.asList(secondSelAtoms.get(i))));
-                    }
-                } else {
-                    String[] options = new String[]{"Multihaptic bond", 
-                        "Multidentate bonds",
-                        "Cancel"};
-                    String txt = "<html>Unequal number of atoms in the two sets. Bonds may "
-                        + "be treated as:<ul>"
-                        + "<li> multihapto bond (create a single AP pair)</li>"
-                        + "<li> multiple multidentate bonds (create multiple AP pairs)</li>"
-                        + "</ul>"
-                        + "<br>How to threat the selected atoms?</html>";
-                    int answer = JOptionPane.showOptionDialog(btnBondToAPPair,
-                            String.format(txt,200),
-                            "Multihaptic or Multidentate?",
-                            JOptionPane.DEFAULT_OPTION,
-                            JOptionPane.QUESTION_MESSAGE,
-                            UIManager.getIcon("OptionPane.warningIcon"),
-                            options,
-                            options[2]);
-                    
-                    if (answer == 0) 
-                    {
-                        // Assume multihapto bonds
-                        if (firstSelAtoms.size() < secondSelAtoms.size())
-                        {
-                            Set<IAtom> assignedSecondAtoms = new HashSet<>();
-                            for (int i = 0; i < firstSelAtoms.size(); i++)
-                            {
-                                IAtom firstAtom = firstSelAtoms.get(i);
-                                List<IAtom> secondAtomsConnectedToFirstAtom = new ArrayList<>();
-                                for (int j = 0; j < secondSelAtoms.size(); j++)
-                                {
-                                    IAtom secondAtom = secondSelAtoms.get(j);
-                                    if (firstAtom.getBond(secondAtom) != null)
-                                    {
-                                        if (i>0 && assignedSecondAtoms.contains(secondSelAtoms.get(j)))
-                                        {
-                                            JOptionPane.showMessageDialog(btnBondToAPPair,
-                                                "<html>Atom " 
-                                                + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
-                                                + " is bound to "
-                                                + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
-                                                + " but is already assigned to another atom. "
-                                                + "<br>Aborting: you'll have to break bonds involving "
-                                                + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
-                                                + " one at the time.</html>",
-                                                "Error",
-                                                JOptionPane.ERROR_MESSAGE,
-                                                UIManager.getIcon("OptionPane.errorIcon"));
-                                            return;
-                                        }
-                                        assignedSecondAtoms.add(secondAtom);
-                                        secondAtomsConnectedToFirstAtom.add(secondAtom);
-                                    }
-                                }
-                                if (secondAtomsConnectedToFirstAtom.size() == 0)
-                                {
-                                    JOptionPane.showMessageDialog(btnBondToAPPair,
-                                        "<html>No atoms in the second set is connected to atom " 
-                                        + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
-                                        + ". Aborting.</html>",
-                                        "Error",
-                                        JOptionPane.ERROR_MESSAGE,
-                                        UIManager.getIcon("OptionPane.errorIcon"));
-                                    return;
-                                }
-                                atomPairs.add(Arrays.asList(Arrays.asList(firstAtom), secondAtomsConnectedToFirstAtom));
-                            }
-                        } else {
-                        Set<IAtom> assignedFirstAtoms = new HashSet<>();
-                        for (int i = 0; i < secondSelAtoms.size(); i++)
-                        {
-                            IAtom secondAtom = secondSelAtoms.get(i);
-                            List<IAtom> firstAtomsConnectedToSecondAtom = new ArrayList<>();
-                            for (int j = 0; j < firstSelAtoms.size(); j++)
-                            {
-                                IAtom firstAtom = firstSelAtoms.get(j);
-                                if (firstAtom.getBond(secondAtom) != null)
-                                {
-                                    if (i>0 && assignedFirstAtoms.contains(firstSelAtoms.get(j)))
-                                    {
-                                        JOptionPane.showMessageDialog(btnBondToAPPair,
-                                            "<html>Atom " 
-                                            + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
-                                            + " is bound to "
-                                            + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
-                                            + " but is already assigned to another atom. "
-                                            + "<br>Aborting: you'll have to break bonds involving "
-                                            + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
-                                            + " one at the time.</html>",
-                                            "Error",
-                                            JOptionPane.ERROR_MESSAGE,
-                                            UIManager.getIcon("OptionPane.errorIcon"));
-                                        return;
-                                    }
-                                    assignedFirstAtoms.add(firstAtom);
-                                    firstAtomsConnectedToSecondAtom.add(firstAtom);
-                                }
-                            }
-                            if (firstAtomsConnectedToSecondAtom.size() == 0)
-                            {
-                                JOptionPane.showMessageDialog(btnBondToAPPair,
-                                    "<html>No atoms in the second set is connected to atom " 
-                                    + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
-                                    + ". Aborting.</html>",
-                                    "Error",
-                                    JOptionPane.ERROR_MESSAGE,
-                                    UIManager.getIcon("OptionPane.errorIcon"));
-                                return;
-                            }
-                            atomPairs.add(Arrays.asList(firstAtomsConnectedToSecondAtom, Arrays.asList(secondAtom)));
-                        }
-                    }
-                    } else if (answer == 1) {
-                        // Assume multiple multidentate bonds
-                        for (IAtom firstAtom : firstSelAtoms)
-                        {
-                            for (IAtom secondAtom : secondSelAtoms)
-                            {
-                                if (firstAtom.getBond(secondAtom) != null)
-                                {
-                                    atomPairs.add(Arrays.asList(Arrays.asList(firstAtom), Arrays.asList(secondAtom)));
-                                }
-                            }
-                        }
-                    } else {
-                        return;
-                    }
-                }
-
                 List<List<APClass>> apClasses = new ArrayList<>();
-                List<APClass> selectedAPCs = choseOrCreateNewAPClass(
-                    btnBondToAPPair, true, "APClass on 1st set of atoms");
-                if (selectedAPCs.size() == 0)
-                {
-                    return;
-                }
-                APClass apc0 = selectedAPCs.get(0);
+                dialogToDefineBondsToCut(btnBondToAPPair, vertex, atomPairs, apClasses);
 
-                selectedAPCs = choseOrCreateNewAPClass(
-                    btnBondToAPPair, true, "APClass on 2nd set of atoms");
-                if (selectedAPCs.size() == 0)
+                if (atomPairs.size() == 0 || apClasses.size() == 0)
                 {
                     return;
-                }
-                APClass apc1 = selectedAPCs.get(0);
-                for (int i = 0; i < atomPairs.size(); i++)
-                {
-                    apClasses.add(Arrays.asList(apc0, apc1));
                 }
 
                 // Get default parameters
@@ -1281,11 +1093,245 @@ public class GUIVertexInspector extends GUICardPanel
 		});
 		commandsPane.add(btnHelp);
 	}
-	
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Starts a dialog to define the bonds to cut and how to cut them.
+	*/
+    public static void dialogToDefineBondsToCut(
+        JComponent parent,
+        Vertex vertex,
+        List<List<List<IAtom>>> atomPairs, 
+        List<List<APClass>> apClasses)
+    {
+        GUIAtomSelectionDialog firstAtomSelectionDialog = new GUIAtomSelectionDialog(
+            parent, vertex, null, 2, 1);
+        Object firstSelected = firstAtomSelectionDialog.showDialog();
+        if (firstSelected == null)
+        {
+            return;
+        }
+        @SuppressWarnings("unchecked")
+        List<IAtom> firstSelAtoms = (List<IAtom>) firstSelected;
+
+        GUIAtomSelectionDialog secondAtomSelectionDialog = new GUIAtomSelectionDialog(
+            parent, vertex, firstSelAtoms, 2, 2);
+        Object secondSelected = secondAtomSelectionDialog.showDialog();
+        if (secondSelected == null)
+        {
+            return;
+        }
+        @SuppressWarnings("unchecked")
+        List<IAtom> secondSelAtoms = (List<IAtom>) secondSelected;
+
+        if (firstSelAtoms.size() == secondSelAtoms.size())
+        {
+            // Assume 2-center bonds
+            for (int i = 0; i < firstSelAtoms.size(); i++)
+            {
+                if (firstSelAtoms.get(i).getBond(secondSelAtoms.get(i)) == null)
+                {
+                    String[] options = new String[]{"Ignore bonds", "Cancel"};
+                    String txt =  "<html>Atom " 
+                        + MoleculeUtils.getAtomRef(
+                            firstSelAtoms.get(i), vertex.getIAtomContainer()) 
+                        + " is not bound to "
+                        + MoleculeUtils.getAtomRef(
+                            secondSelAtoms.get(i), vertex.getIAtomContainer()) 
+                        + ". Proceed the creation of AP pairs irrespective of the bonds?</html>";
+                    int answer = JOptionPane.showOptionDialog(parent,
+                            String.format(txt,200),
+                            "Ignore bonds?",
+                            JOptionPane.DEFAULT_OPTION,
+                            JOptionPane.QUESTION_MESSAGE,
+                            UIManager.getIcon("OptionPane.warningIcon"),
+                            options,
+                            options[1]);
+                    if (answer == 1) 
+                    {
+                        return;
+                    }
+                }
+                atomPairs.add(Arrays.asList(Arrays.asList(firstSelAtoms.get(i)), 
+                Arrays.asList(secondSelAtoms.get(i))));
+            }
+        } else {
+            String[] options = new String[]{"Multihaptic bond", 
+                "Multidentate bonds",
+                "Cancel"};
+            String txt = "<html>Unequal number of atoms in the two sets. Bonds may "
+                + "be treated as:<ul>"
+                + "<li> multihapto bond (create a single AP pair)</li>"
+                + "<li> multiple multidentate bonds (create multiple AP pairs)</li>"
+                + "</ul>"
+                + "<br>How to threat the selected atoms?</html>";
+            int answer = JOptionPane.showOptionDialog(parent,
+                    String.format(txt,200),
+                    "Multihaptic or Multidentate?",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.QUESTION_MESSAGE,
+                    UIManager.getIcon("OptionPane.warningIcon"),
+                    options,
+                    options[2]);
+            
+            if (answer == 0) 
+            {
+                // Assume multihapto bonds
+                if (firstSelAtoms.size() < secondSelAtoms.size())
+                {
+                    Set<IAtom> assignedSecondAtoms = new HashSet<>();
+                    for (int i = 0; i < firstSelAtoms.size(); i++)
+                    {
+                        IAtom firstAtom = firstSelAtoms.get(i);
+                        List<IAtom> secondAtomsConnectedToFirstAtom = new ArrayList<>();
+                        for (int j = 0; j < secondSelAtoms.size(); j++)
+                        {
+                            IAtom secondAtom = secondSelAtoms.get(j);
+                            if (firstAtom.getBond(secondAtom) != null)
+                            {
+                                if (i>0 && assignedSecondAtoms.contains(secondSelAtoms.get(j)))
+                                {
+                                    JOptionPane.showMessageDialog(parent,
+                                        "<html>Atom " 
+                                        + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
+                                        + " is bound to "
+                                        + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
+                                        + " but is already assigned to another atom. "
+                                        + "<br>Aborting: you'll have to break bonds involving "
+                                        + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
+                                        + " one at the time.</html>",
+                                        "Error",
+                                        JOptionPane.ERROR_MESSAGE,
+                                        UIManager.getIcon("OptionPane.errorIcon"));
+                                    return;
+                                }
+                                assignedSecondAtoms.add(secondAtom);
+                                secondAtomsConnectedToFirstAtom.add(secondAtom);
+                            }
+                        }
+                        if (secondAtomsConnectedToFirstAtom.size() == 0)
+                        {
+                            JOptionPane.showMessageDialog(parent,
+                                "<html>No atoms in the second set is connected to atom " 
+                                + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
+                                + ". Aborting.</html>",
+                                "Error",
+                                JOptionPane.ERROR_MESSAGE,
+                                UIManager.getIcon("OptionPane.errorIcon"));
+                            return;
+                        }
+                        atomPairs.add(Arrays.asList(Arrays.asList(firstAtom), secondAtomsConnectedToFirstAtom));
+                    }
+                } else {
+                Set<IAtom> assignedFirstAtoms = new HashSet<>();
+                for (int i = 0; i < secondSelAtoms.size(); i++)
+                {
+                    IAtom secondAtom = secondSelAtoms.get(i);
+                    List<IAtom> firstAtomsConnectedToSecondAtom = new ArrayList<>();
+                    for (int j = 0; j < firstSelAtoms.size(); j++)
+                    {
+                        IAtom firstAtom = firstSelAtoms.get(j);
+                        if (firstAtom.getBond(secondAtom) != null)
+                        {
+                            if (i>0 && assignedFirstAtoms.contains(firstSelAtoms.get(j)))
+                            {
+                                JOptionPane.showMessageDialog(parent,
+                                    "<html>Atom " 
+                                    + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
+                                    + " is bound to "
+                                    + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
+                                    + " but is already assigned to another atom. "
+                                    + "<br>Aborting: you'll have to break bonds involving "
+                                    + MoleculeUtils.getAtomRef(firstAtom, vertex.getIAtomContainer()) 
+                                    + " one at the time.</html>",
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE,
+                                    UIManager.getIcon("OptionPane.errorIcon"));
+                                return;
+                            }
+                            assignedFirstAtoms.add(firstAtom);
+                            firstAtomsConnectedToSecondAtom.add(firstAtom);
+                        }
+                    }
+                    if (firstAtomsConnectedToSecondAtom.size() == 0)
+                    {
+                        JOptionPane.showMessageDialog(parent,
+                            "<html>No atoms in the second set is connected to atom " 
+                            + MoleculeUtils.getAtomRef(secondAtom, vertex.getIAtomContainer()) 
+                            + ". Aborting.</html>",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE,
+                            UIManager.getIcon("OptionPane.errorIcon"));
+                        return;
+                    }
+                    atomPairs.add(Arrays.asList(firstAtomsConnectedToSecondAtom, Arrays.asList(secondAtom)));
+                }
+            }
+            } else if (answer == 1) {
+                // Assume multiple multidentate bonds
+                for (IAtom firstAtom : firstSelAtoms)
+                {
+                    for (IAtom secondAtom : secondSelAtoms)
+                    {
+                        if (firstAtom.getBond(secondAtom) != null)
+                        {
+                            atomPairs.add(Arrays.asList(Arrays.asList(firstAtom), Arrays.asList(secondAtom)));
+                        }
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+
+        List<APClass> selectedAPCs = choseOrCreateNewAPClass(
+            parent, true, "APClass on 1st set of atoms");
+        if (selectedAPCs.size() == 0)
+        {
+            return;
+        }
+        APClass apc0 = selectedAPCs.get(0);
+
+        selectedAPCs = choseOrCreateNewAPClass(
+            parent, true, "APClass on 2nd set of atoms");
+        if (selectedAPCs.size() == 0)
+        {
+            return;
+        }
+        APClass apc1 = selectedAPCs.get(0);
+        for (int i = 0; i < atomPairs.size(); i++)
+        {
+            apClasses.add(Arrays.asList(apc0, apc1));
+        }
+    } 
+
+//-----------------------------------------------------------------------------
+    
+    /**
+     * Starts a dialog to define the on-the-fly fragmentation settings.
+     * @param settings where settings will be stored
+     * @param classLoader used to find resources
+     * @param parent used to place dialog windows in the relevant position.
+     * @param setMolToGraphSettings if <code>true</code> enabled the setting of
+     * parameters that make sense only when we convert molecules to 
+     * {@link DGraph}s.
+     * @return <code>true</code> if it all went well.
+     */
+    public static boolean dialogToDefineCuttingRules(
+            FragmenterParameters settings, ClassLoader classLoader,
+            Component parent,
+            boolean setMolToGraphSettings)
+    {
+        return dialogToDefineCuttingRules(null, settings, 
+            classLoader, parent, setMolToGraphSettings);
+    }
+
 //-----------------------------------------------------------------------------
 	
 	/**
 	 * Starts a dialog to define the on-the-fly fragmentation settings.
+     * @param molIterator the iterator over the molecules to fragment.
 	 * @param settings where settings will be stored
 	 * @param classLoader used to find resources
 	 * @param parent used to place dialog windows in the relevant position.
@@ -1295,6 +1341,7 @@ public class GUIVertexInspector extends GUICardPanel
 	 * @return <code>true</code> if it all went well.
 	 */
 	public static boolean dialogToDefineCuttingRules(
+            Iterator<IAtomContainer> molIterator,
 	        FragmenterParameters settings, ClassLoader classLoader,
 	        Component parent,
 	        boolean setMolToGraphSettings)
@@ -1352,6 +1399,7 @@ public class GUIVertexInspector extends GUICardPanel
         if (setMolToGraphSettings)
         {
             crs = new MolToGraphParametersDialog(
+                molIterator,
                 defaultCuttingRules, customCuttingRules, 
                 useDefaultCuttingRules, parent, settings);
         } else {

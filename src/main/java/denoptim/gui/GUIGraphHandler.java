@@ -383,11 +383,18 @@ public class GUIGraphHandler extends GUICardPanel
                                 UIManager.getIcon("OptionPane.errorIcon"));
                             return;
                         }
+
+                        //TODO-gg parse list of SMILES use space-separater syntax
+
+                        // Convert molecules one by one, but there is only one!
+                        List<IAtomContainer> mols = new ArrayList<IAtomContainer>(1);
+                        mols.add(mol);
                         
                         // All settings of the process are defined in the dialog 
                         // and collected in the FragmenterParameters
                         FragmenterParameters settings = new FragmenterParameters();
                         boolean result = GUIVertexInspector.dialogToDefineCuttingRules(
+                                    mols.iterator(),
                                     settings, 
                                     this.getClass().getClassLoader(), 
                                     btnAddGraph, 
@@ -403,10 +410,8 @@ public class GUIGraphHandler extends GUICardPanel
                             GUIPreferences.lastCutRulesFile = 
                                     new File(pathnameLastUsedCutRules);
                         }
-                        
-                        // Convert molecules one by one, but there is only one!
-                        List<IAtomContainer> mols = new ArrayList<IAtomContainer>(1);
-                        mols.add(mol);
+
+                        // Do the actual conversion
                         appendGraphsFromConvertingMolecule(mols.iterator(), null, false, 
                             settings, btnAddGraph);
                         break;
@@ -420,12 +425,65 @@ public class GUIGraphHandler extends GUICardPanel
                         {
                             return;
                         }
+
+
+                        FragmenterParameters settings = new FragmenterParameters();
+
+                        // Reading molecules is format-agnostic manner
+                        boolean make2D = false;
+                        StructureDiagramGenerator sdg = null;
+                        IteratingAtomContainerReader iterMolsToFragment = null;
+                        try
+                        {
+                            iterMolsToFragment = new IteratingAtomContainerReader(inFile);
+                            if (iterMolsToFragment.getIteratorType().equals(
+                                    IteratingSMILESReader.class))
+                            {
+                                settings.setWorkingIn3D(false);
+                                settings.setAddExplicitH(true);
+                                make2D = true;
+                                sdg = new StructureDiagramGenerator();
+                            }
+                        } catch (Exception e1)
+                        {
+                            String msg = "<html><body width='%1s'>Could not read molecules "
+                                    + "from '" + inFile.getAbsolutePath() + "' and convert them "
+                                            + "to graphs.</html>";
+                            JOptionPane.showMessageDialog(btnAddGraph, String.format(msg,400),
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE,
+                                    UIManager.getIcon("OptionPane.errorIcon"));
+                            return;
+                        }
+
+                        // Keep the molecules in a list so defining cuts can walk
+                        // an iterator without dropping structures from conversion.
+                        List<IAtomContainer> molsToConvert =
+                                new ArrayList<IAtomContainer>();
+                        try
+                        {
+                            while (iterMolsToFragment.hasNext())
+                            {
+                                molsToConvert.add(iterMolsToFragment.next());
+                            }
+                            iterMolsToFragment.close();
+                        } catch (Exception e1)
+                        {
+                            String msg = "<html><body width='%1s'>Could not read molecules "
+                                    + "from '" + inFile.getAbsolutePath() + "' and convert them "
+                                            + "to graphs.</html>";
+                            JOptionPane.showMessageDialog(btnAddGraph, String.format(msg,400),
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE,
+                                    UIManager.getIcon("OptionPane.errorIcon"));
+                            return;
+                        }
                         
                         // All settings of the process are defined in the dialog 
                         // and collected in the FragmenterParameters
-                        FragmenterParameters settings = new FragmenterParameters();
                         boolean result = 
                                 GUIVertexInspector.dialogToDefineCuttingRules(
+                                    molsToConvert.iterator(),
                                     settings, 
                                     this.getClass().getClassLoader(), 
                                     btnAddGraph, 
@@ -442,7 +500,8 @@ public class GUIGraphHandler extends GUICardPanel
                                     new File(pathnameLastUsedCutRules);
                         }
                         
-                        appendGraphsFromConvertingMoleculesFromFile(inFile, 
+                        // Convert molecules one by one
+                        appendGraphsFromConvertingMolecule(molsToConvert.iterator(), sdg, make2D, 
                             settings, btnAddGraph);
                         break;
 				    }
@@ -1685,43 +1744,6 @@ public class GUIGraphHandler extends GUICardPanel
             updateGraphListSpinner();
         }
     }
-	
-//-----------------------------------------------------------------------------
-	
-	private void appendGraphsFromConvertingMoleculesFromFile(File file, 
-	        FragmenterParameters frgParams, Component parent)
-	{
-	    // Reading molecules is format-agnostic manner
-	    boolean make2D = false;
-        StructureDiagramGenerator sdg = null;
-	    IteratingAtomContainerReader iterMolsToFragment = null;
-        try
-        {
-            iterMolsToFragment = new IteratingAtomContainerReader(file);
-            if (iterMolsToFragment.getIteratorType().equals(
-                    IteratingSMILESReader.class))
-            {
-                frgParams.setWorkingIn3D(false);
-                frgParams.setAddExplicitH(true);
-                make2D = true;
-                sdg = new StructureDiagramGenerator();
-            }
-        } catch (Exception e1)
-        {
-            String msg = "<html><body width='%1s'>Could not read molecules "
-                    + "from '" + file.getAbsolutePath() + "' and convert them "
-                            + "to graphs.</html>";
-            JOptionPane.showMessageDialog(parent, String.format(msg,400),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE,
-                    UIManager.getIcon("OptionPane.errorIcon"));
-            return;
-        }
-        
-        // Convert molecules one by one
-        appendGraphsFromConvertingMolecule(iterMolsToFragment, sdg, make2D, 
-            frgParams, parent);
-	}
 
 //-----------------------------------------------------------------------------
 
@@ -1743,6 +1765,7 @@ public class GUIGraphHandler extends GUICardPanel
         }
         DGraph graph = null;
         try {
+            frgParams.setSelectedConnectionsMoleculeIndex(i - 1);
             graph = EAUtils.makeGraphFromFragmentationOfMol(mol, frgParams);
         } catch (DENOPTIMException de)
         {

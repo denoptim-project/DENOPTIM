@@ -25,6 +25,9 @@ import java.awt.Cursor;
 import java.awt.Desktop;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.GraphicsEnvironment;
+import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusEvent;
@@ -32,12 +35,15 @@ import java.awt.event.FocusListener;
 import java.awt.event.InputEvent;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Vector;
 
@@ -55,6 +61,7 @@ import javax.swing.JSplitPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.table.DefaultTableModel;
 
@@ -62,12 +69,17 @@ import org.apache.batik.swing.JSVGCanvas;
 import org.apache.batik.swing.gvt.AbstractImageZoomInteractor;
 import org.apache.batik.swing.gvt.AbstractPanInteractor;
 import org.apache.batik.swing.gvt.AbstractResetTransformInteractor;
+import org.openscience.cdk.interfaces.IAtom;
+import org.openscience.cdk.interfaces.IAtomContainer;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileAndFormat;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
+import denoptim.graph.APClass;
 import denoptim.graph.DGraph;
+import denoptim.graph.Fragment;
+import denoptim.graph.Vertex.BBType;
 import denoptim.io.DenoptimIO;
 import denoptim.programs.fragmenter.CuttingRule;
 import denoptim.programs.fragmenter.FragmenterParameters;
@@ -100,6 +112,13 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
     protected JRadioButton tmplGrphUse;
     protected JRadioButton rdbUseDefault;
     protected JRadioButton rdbUseCustom;
+    protected JRadioButton rdbManualCuts;
+
+    /**
+     * Groups the mutually exclusive ways of turning a structure into fragments
+     * or a graph. Subclasses may add further choices.
+     */
+    protected ButtonGroup rdbGroup;
 
     private JLabel lblTmplGrphSource;
     private JTextField txtTmplGrphSource;
@@ -107,6 +126,61 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
     
     private DefaultTableModel defaultRulesTabModel;
     private DefaultTableModel customRulesTabModel;
+
+    /**
+     * Default-rules table and the scroll pane that shows it. The pane is kept
+     * scrolled to the first rule when the dialog opens.
+     */
+    private JTable defaultRulesTable;
+    private JScrollPane defaultRulesScrollPane;
+    private JPanel defaultRulesPanel;
+    private JPanel tmplGrphPanel;
+    private JPanel manualCutsPanel;
+    private JTable manualCutsTable;
+    private DefaultTableModel manualCutsTabModel;
+
+    /**
+     * Molecules the user can pick cuts on. Consumed when cuts are added.
+     */
+    private Iterator<IAtomContainer> molIterator;
+
+    /**
+     * Molecules for which manual cuts were recorded, in the same order as the
+     * outer lists on {@link FragmenterParameters}.
+     */
+    private final List<IAtomContainer> manualCutMolecules =
+            new ArrayList<IAtomContainer>();
+
+    /**
+     * Table row to {@code [molecule index, cut index]}. Rebuilt with the table.
+     */
+    private final List<int[]> manualCutRowLocation = new ArrayList<int[]>();
+
+    /**
+     * Radio selected by the pre-selection logic. Restored after the dialog
+     * opens, because the manual-cuts table would otherwise take the initial
+     * focus and become the selected option.
+     */
+    private JRadioButton optionSelectedOnOpen;
+
+    /**
+     * Focus on the manual-cuts table selects that option only after the
+     * dialog has finished opening.
+     */
+    private boolean manualCutFocusSelectsRadio;
+
+    private JSplitPane masterPane;
+
+    /**
+     * How many default cutting rules are kept in view when the dialog opens.
+     */
+    private static final int VISIBLE_DEFAULT_RULES = 10;
+
+    /**
+     * Upper bound on the custom-rules viewport so a long list cannot squeeze
+     * the default-rules pane off the top of the dialog.
+     */
+    private static final int MAX_VISIBLE_CUSTOM_RULES = 8;
     
     /**
      * The file where we last saved cutting rules different from the default.
@@ -152,11 +226,27 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
      * @throws DENOPTIMException 
      */
     public CuttingRulesSelectionDialog(List<CuttingRule> defaultCuttingRules,
+        List<CuttingRule> customCuttingRules, boolean preselectDefault,
+        Component refForPlacement, FragmenterParameters settings) 
+    {
+        this(null, defaultCuttingRules, customCuttingRules, preselectDefault, refForPlacement, settings);
+    }
+    
+//-----------------------------------------------------------------------------
+    
+    /**
+     * Constructor 
+     * @throws DENOPTIMException 
+     */
+    public CuttingRulesSelectionDialog(
+            Iterator<IAtomContainer> molIterator,
+            List<CuttingRule> defaultCuttingRules,
             List<CuttingRule> customCuttingRules, boolean preselectDefault,
             Component refForPlacement, FragmenterParameters settings) 
     {
         super(refForPlacement);
         this.frgParams = settings;
+        this.molIterator = molIterator;
         setTitle("Choose Cutting Rules");
 
         tmplGrphUse = new JRadioButton("Use template graph.");
@@ -173,20 +263,24 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         rdbUseCustom = new JRadioButton(
                 "Use the following curtomized cutting rules.");
 
-        tmplGrphUse.setSelected(false);
-        if (preselectDefault)
-        {
-            rdbUseDefault.setSelected(true);
-            rdbUseCustom.setSelected(false);
-        } else {
-            rdbUseDefault.setSelected(false);
-            rdbUseCustom.setSelected(true);
-        }
-
-        ButtonGroup rdbGroup = new ButtonGroup();
+        rdbGroup = new ButtonGroup();
         rdbGroup.add(tmplGrphUse);
         rdbGroup.add(rdbUseDefault);
         rdbGroup.add(rdbUseCustom);
+        if (preselectDefault)
+        {
+            rdbUseDefault.setSelected(true);
+        } else {
+            rdbUseCustom.setSelected(true);
+        }
+        optionSelectedOnOpen = rdbUseDefault.isSelected()
+                ? rdbUseDefault : rdbUseCustom;
+
+        if (molIterator != null)
+        {
+            rdbManualCuts = new JRadioButton("Manual definition of cuts.");
+            rdbGroup.add(rdbManualCuts);
+        }
 
         lblTmplGrphSource = new JLabel("Graph to be used as fragmentation template:", 
             SwingConstants.LEFT);
@@ -214,7 +308,7 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                 "<html><b>SMARTS Atom 2</b></html>",
                 "<html><b>Options</b></html>"};
         defaultRulesTabModel.setColumnIdentifiers(column_names);
-        JTable defaultRulesTable = new JTable(defaultRulesTabModel);
+        defaultRulesTable = new JTable(defaultRulesTabModel);
         try
         {
             nextWrittenCutRulFile = getTmpFileForCuttingRules();
@@ -253,9 +347,19 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
             values[5] = sb.toString();
             defaultRulesTabModel.addRow(values);
         }
-        JScrollPane defaultRulesScrollPane = new JScrollPane(defaultRulesTable);
+        int visibleDefaultRows = Math.max(1, Math.min(VISIBLE_DEFAULT_RULES,
+                defaultRulesTable.getRowCount()));
+        int defaultRulesViewportHeight = defaultRulesTable.getRowHeight()
+                * visibleDefaultRows;
+        defaultRulesTable.setPreferredScrollableViewportSize(new Dimension(
+                640, defaultRulesViewportHeight));
+        defaultRulesScrollPane = new JScrollPane(defaultRulesTable);
         defaultRulesTable.getTableHeader().setPreferredSize(
-                new Dimension(defaultRulesScrollPane.getWidth(), 40));
+                new Dimension(640, 40));
+        int minDefaultRulesHeight = defaultRulesTable.getRowHeight() * 4
+                + defaultRulesTable.getTableHeader().getPreferredSize().height;
+        defaultRulesScrollPane.setMinimumSize(
+                new Dimension(320, minDefaultRulesHeight));
         
         String[] emptyRow = new String[] {
                 "double click to edit...","","","","",""};
@@ -301,10 +405,12 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         JTable customRulesTable = new JTable(customRulesTabModel) {
             @Override
             public Dimension getPreferredScrollableViewportSize() {
+                int rows = Math.max(1, Math.min(getRowCount(),
+                        MAX_VISIBLE_CUSTOM_RULES));
                 return new Dimension(super.getPreferredSize().width,
-                    getRowHeight() * getRowCount());
+                    getRowHeight() * rows);
             }
-        };;
+        };
         customRulesTable.setToolTipText("<html>"
                 + "Double click to edit any entry. <br>"
                 + "Edited lists are saved in '" 
@@ -470,15 +576,89 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         customRulesTable.getTableHeader().setPreferredSize(
                 new Dimension(customRulesScrollPane.getWidth(), 40));
         
-        JPanel lineTmplGrphSource = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        lineTmplGrphSource.setToolTipText(toolTipTmplGrphSource);
-        lineTmplGrphSource.add(tmplGrphUse);
-        lineTmplGrphSource.add(lblTmplGrphSource);
-        lineTmplGrphSource.add(txtTmplGrphSource);
-        lineTmplGrphSource.add(btnTmplGrphSource);
-        appendToCentralPanel(lineTmplGrphSource);
-        
+        tmplGrphPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        tmplGrphPanel.setToolTipText(toolTipTmplGrphSource);
+        tmplGrphPanel.add(tmplGrphUse);
+        tmplGrphPanel.add(lblTmplGrphSource);
+        tmplGrphPanel.add(txtTmplGrphSource);
+        tmplGrphPanel.add(btnTmplGrphSource);
 
+        String toolTipManualCutsSource = "<html>Manual definition of cuts.</html>";
+        if (rdbManualCuts != null)
+        {
+            manualCutsTabModel = new DefaultTableModel();
+            manualCutsTabModel.setColumnIdentifiers(new String[] {
+                    "<html><b>Molecule</b></html>",
+                    "<html><b>Atoms A</b></html>",
+                    "<html><b>APClass APs on AtomsA</b></html>",
+                    "<html><b>Atoms B</b></html>",
+                    "<html><b>APClass APs on AtomsB</b></html>"});
+            manualCutsTabModel.addRow(new String[] {"", "", "", "", ""});
+            manualCutsTable = new JTable(manualCutsTabModel);
+            manualCutsTable.setToolTipText(
+                    "<html>Double click to edit any entry.</html>");
+            manualCutsTable.putClientProperty("terminateEditOnFocusLost",
+                    Boolean.TRUE);
+            manualCutsTable.addFocusListener(new FocusListener() {
+
+                @Override
+                public void focusGained(FocusEvent e)
+                {
+                    if (manualCutFocusSelectsRadio)
+                    {
+                        rdbManualCuts.setSelected(true);
+                    }
+                }
+
+                @Override
+                public void focusLost(FocusEvent e) {}
+            });
+            int manualCutsViewportHeight = manualCutsTable.getRowHeight() * 5;
+            manualCutsTable.setPreferredScrollableViewportSize(new Dimension(
+                    640, manualCutsViewportHeight));
+            JScrollPane manualCutsScrollPane = new JScrollPane(manualCutsTable);
+            manualCutsTable.getTableHeader().setPreferredSize(
+                    new Dimension(640, 40));
+            manualCutsScrollPane.setMinimumSize(new Dimension(320,
+                    manualCutsViewportHeight
+                            + manualCutsTable.getTableHeader()
+                                    .getPreferredSize().height));
+
+            JButton btnAddCuts = new JButton("Add cuts...");
+            btnAddCuts.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e)
+                {
+                    addManualCuts(btnAddCuts);
+                }
+            });
+            JButton btnRemoveCuts = new JButton("Remove selected");
+            btnRemoveCuts.addActionListener(new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e)
+                {
+                    removeSelectedManualCuts();
+                }
+            });
+            JPanel pnlButtonsManualCuts = new JPanel(
+                    new FlowLayout(FlowLayout.LEFT));
+            pnlButtonsManualCuts.add(btnAddCuts);
+            pnlButtonsManualCuts.add(btnRemoveCuts);
+
+            JPanel headerManualBlock = new JPanel(new BorderLayout());
+            headerManualBlock.add(rdbManualCuts, BorderLayout.WEST);
+            headerManualBlock.add(pnlButtonsManualCuts, BorderLayout.CENTER);
+
+            manualCutsPanel = new JPanel(new BorderLayout());
+            manualCutsPanel.setToolTipText(toolTipManualCutsSource);
+            manualCutsPanel.add(headerManualBlock, BorderLayout.NORTH);
+            manualCutsPanel.add(manualCutsScrollPane, BorderLayout.CENTER);
+            appendToCentralPanel(manualCutsPanel);
+        }
+
+        // Do it here only to keep the possibility to have manual cuts before
+        appendToCentralPanel(tmplGrphPanel);
+        
         JPanel pnlButtonsDefaultRules = new JPanel(new FlowLayout(FlowLayout.LEFT));
         pnlButtonsDefaultRules.add(btnAddDefaultRule);
         pnlButtonsDefaultRules.add(btnRemoveDefaultRule);
@@ -488,9 +668,12 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         headerDefaultBlock.add(rdbUseDefault, BorderLayout.WEST);
         headerDefaultBlock.add(pnlButtonsDefaultRules, BorderLayout.CENTER);
         
-        JPanel defaultRulesPanel = new JPanel(new BorderLayout());
+        defaultRulesPanel = new JPanel(new BorderLayout());
         defaultRulesPanel.add(headerDefaultBlock, BorderLayout.NORTH);
         defaultRulesPanel.add(defaultRulesScrollPane, BorderLayout.CENTER);
+        defaultRulesPanel.setMinimumSize(new Dimension(320,
+                headerDefaultBlock.getPreferredSize().height
+                        + minDefaultRulesHeight));
         
         
         JPanel pnlButtonsCustomRules = new JPanel(new FlowLayout(FlowLayout.LEFT));
@@ -509,9 +692,10 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         customRulesPanel.add(customRulesScrollPane, BorderLayout.CENTER);
         
         
-        JSplitPane masterPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
+        masterPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT);
         masterPane.setTopComponent(defaultRulesPanel);
         masterPane.setBottomComponent(customRulesPanel);
+        masterPane.setResizeWeight(0.0);
         
         // This is a further level of embedding created so that we can add stuff
         // in addition to what is already in the masterPane
@@ -556,6 +740,10 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
             @Override
             public void actionPerformed(ActionEvent e) 
             {   
+                if (interceptDoneAction())
+                {
+                    return;
+                }
                 if (tmplGrphUse.isSelected()) 
                 {
                     String tmplGrphSource = txtTmplGrphSource.getText();
@@ -686,8 +874,125 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         getRootPane().setDefaultButton(btnDone);
         
         this.btnCanc.setToolTipText("Exit without running fragmentation.");
+
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowOpened(WindowEvent e)
+            {
+                showStartOfDefaultRules();
+                SwingUtilities.invokeLater(() -> {
+                    if (manualCutsTable != null)
+                    {
+                        manualCutsTable.clearSelection();
+                        if (manualCutsTable.isFocusOwner())
+                        {
+                            btnDone.requestFocusInWindow();
+                        }
+                    }
+                    if (optionSelectedOnOpen != null)
+                    {
+                        optionSelectedOnOpen.setSelected(true);
+                    }
+                    manualCutFocusSelectsRadio = true;
+                });
+            }
+        });
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Keeps the dialog on screen and gives the default-rules pane enough
+     * height to show the first rules.
+     */
+    @Override
+    public void pack()
+    {
+        super.pack();
+        Rectangle screen = GraphicsEnvironment.getLocalGraphicsEnvironment()
+                .getMaximumWindowBounds();
+        int width = Math.min(getWidth(), screen.width);
+        int height = Math.min(getHeight(), screen.height);
+        setSize(width, height);
+        int x = getX();
+        int y = getY();
+        if (x + width > screen.x + screen.width)
+        {
+            x = screen.x + screen.width - width;
+        }
+        if (y + height > screen.y + screen.height)
+        {
+            y = screen.y + screen.height - height;
+        }
+        if (x < screen.x)
+        {
+            x = screen.x;
+        }
+        if (y < screen.y)
+        {
+            y = screen.y;
+        }
+        setLocation(x, y);
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Places the divider so the default-rules pane keeps its explicit height,
+     * and scrolls that pane to the first rule.
+     */
+    private void showStartOfDefaultRules()
+    {
+        int divider = defaultRulesPanel.getPreferredSize().height;
+        int available = masterPane.getHeight() - masterPane.getDividerSize();
+        if (available > 0)
+        {
+            int minTop = defaultRulesPanel.getMinimumSize().height;
+            int minBottom = customRulesPanelMinimumHeight();
+            if (minTop + minBottom > available)
+            {
+                divider = Math.max(0, available - minBottom);
+            } else {
+                divider = Math.min(divider, available - minBottom);
+                divider = Math.max(divider, minTop);
+            }
+        }
+        masterPane.setDividerLocation(divider);
+        SwingUtilities.invokeLater(() -> {
+            defaultRulesScrollPane.getViewport().setViewPosition(new Point(0, 0));
+            if (defaultRulesTable.getRowCount() > 0)
+            {
+                defaultRulesTable.scrollRectToVisible(
+                        defaultRulesTable.getCellRect(0, 0, true));
+            }
+        });
+    }
+
+//-----------------------------------------------------------------------------
+
+    private int customRulesPanelMinimumHeight()
+    {
+        if (masterPane.getBottomComponent() == null)
+        {
+            return 0;
+        }
+        return masterPane.getBottomComponent().getMinimumSize().height;
     }
     
+//-----------------------------------------------------------------------------
+
+    /**
+     * Hook for subclasses that add further mutually exclusive choices.
+     * Called when the user confirms the dialog, before template-graph or
+     * cutting-rule handling.
+     * @return {@code true} when the subclass has dealt with the confirmation.
+     * The dialog is then left as the subclass left it, and is not closed here.
+     */
+    protected boolean interceptDoneAction()
+    {
+        return false;
+    }
+
 //-----------------------------------------------------------------------------
 
     protected void saveResults()
@@ -706,9 +1011,261 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
 //-----------------------------------------------------------------------------
 
     /**
-     * Method to append a panel to the bottom of the central panel.
-     * @param panel
+     * Opens the bond-selection dialog for every molecule and appends that
+     * molecule's cuts as one outer-list entry on the settings.
      */
+    private void addManualCuts(JComponent parent)
+    {
+        if (molIterator == null || !molIterator.hasNext())
+        {
+            JOptionPane.showMessageDialog(parent,
+                    "No molecule is available to define cuts on.",
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE,
+                    UIManager.getIcon("OptionPane.errorIcon"));
+            return;
+        }
+        List<List<List<List<IAtom>>>> storedPairs = manualCutPairs();
+        List<List<List<APClass>>> storedClasses = manualCutClasses();
+        while (molIterator.hasNext())
+        {
+            IAtomContainer molecule = molIterator.next();
+            manualCutMolecules.add(molecule);
+            List<List<List<IAtom>>> moleculePairs =
+                    new ArrayList<List<List<IAtom>>>();
+            List<List<APClass>> moleculeClasses = new ArrayList<List<APClass>>();
+            Fragment viewedStructure = null;
+            try
+            {
+                viewedStructure = new Fragment(molecule, BBType.FRAGMENT);
+            } catch (DENOPTIMException e)
+            {
+                JOptionPane.showMessageDialog(parent, String.format(
+                        "<html><body width='%1s'>Could not prepare a molecule "
+                        + "for selecting cuts. Hint: " + e.getMessage()
+                        + "</html>", 400),
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE,
+                        UIManager.getIcon("OptionPane.errorIcon"));
+            }
+            if (viewedStructure != null)
+            {
+                boolean goon = true;
+                while (goon)
+                {
+                    List<List<List<IAtom>>> newPairs =
+                            new ArrayList<List<List<IAtom>>>();
+                    List<List<APClass>> newClasses = new ArrayList<List<APClass>>();
+                    GUIVertexInspector.dialogToDefineBondsToCut(parent,
+                            viewedStructure, newPairs, newClasses);
+                    if (newPairs.isEmpty() || newClasses.size() != newPairs.size())
+                    {
+                        goon = false;
+                        continue;
+                    }
+                    IAtomContainer viewed = viewedStructure.getIAtomContainer();
+                    for (int i = 0; i < newPairs.size(); i++)
+                    {
+                        List<List<IAtom>> mappedPair =
+                                new ArrayList<List<IAtom>>();
+                        for (List<IAtom> side : newPairs.get(i))
+                        {
+                            List<IAtom> mappedSide = new ArrayList<IAtom>();
+                            for (IAtom atom : side)
+                            {
+                                int index = viewed.indexOf(atom);
+                                mappedSide.add(index < 0 ? atom
+                                        : molecule.getAtom(index));
+                            }
+                            mappedPair.add(mappedSide);
+                        }
+                        moleculePairs.add(mappedPair);
+                        moleculeClasses.add(newClasses.get(i));
+                    }
+                }
+            }
+            storedPairs.add(moleculePairs);
+            storedClasses.add(moleculeClasses);
+        }
+        rdbManualCuts.setSelected(true);
+        refreshManualCutsTable();
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Drops the selected table rows and the cuts stored at those positions.
+     * The outer list keeps one entry per molecule.
+     */
+    private void removeSelectedManualCuts()
+    {
+        if (manualCutsTable == null
+                || manualCutsTable.getSelectedRowCount() == 0)
+        {
+            return;
+        }
+        int[] selectedRows = manualCutsTable.getSelectedRows();
+        Arrays.sort(selectedRows);
+        List<List<List<List<IAtom>>>> storedPairs =
+                frgParams.getSelectedConnections();
+        List<List<List<APClass>>> storedClasses =
+                frgParams.getSelectedConnectionsAPClasses();
+        for (int i = selectedRows.length - 1; i >= 0; i--)
+        {
+            int row = selectedRows[i];
+            if (row < 0 || row >= manualCutRowLocation.size())
+            {
+                continue;
+            }
+            int moleculeIndex = manualCutRowLocation.get(row)[0];
+            int cutIndex = manualCutRowLocation.get(row)[1];
+            if (storedPairs != null && moleculeIndex < storedPairs.size()
+                    && cutIndex < storedPairs.get(moleculeIndex).size())
+            {
+                storedPairs.get(moleculeIndex).remove(cutIndex);
+            }
+            if (storedClasses != null && moleculeIndex < storedClasses.size()
+                    && cutIndex < storedClasses.get(moleculeIndex).size())
+            {
+                storedClasses.get(moleculeIndex).remove(cutIndex);
+            }
+        }
+        rdbManualCuts.setSelected(true);
+        refreshManualCutsTable();
+    }
+
+//-----------------------------------------------------------------------------
+
+    private List<List<List<List<IAtom>>>> manualCutPairs()
+    {
+        List<List<List<List<IAtom>>>> pairs = frgParams.getSelectedConnections();
+        if (pairs == null)
+        {
+            pairs = new ArrayList<List<List<List<IAtom>>>>();
+            frgParams.setSelectedConnections(pairs);
+        }
+        return pairs;
+    }
+
+//-----------------------------------------------------------------------------
+
+    private List<List<List<APClass>>> manualCutClasses()
+    {
+        List<List<List<APClass>>> classes =
+                frgParams.getSelectedConnectionsAPClasses();
+        if (classes == null)
+        {
+            classes = new ArrayList<List<List<APClass>>>();
+            frgParams.setSelectedConnectionsAPClasses(classes);
+        }
+        return classes;
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Rebuilds the manual-cuts table from the cuts stored in the settings.
+     * Atom columns show atom indexes. An empty settings list leaves one blank
+     * row.
+     */
+    private void refreshManualCutsTable()
+    {
+        if (manualCutsTabModel == null)
+        {
+            return;
+        }
+        while (manualCutsTabModel.getRowCount() > 0)
+        {
+            manualCutsTabModel.removeRow(0);
+        }
+        manualCutRowLocation.clear();
+        List<List<List<List<IAtom>>>> pairs = frgParams.getSelectedConnections();
+        List<List<List<APClass>>> classes =
+                frgParams.getSelectedConnectionsAPClasses();
+        boolean anyCut = false;
+        if (pairs != null)
+        {
+            for (int moleculeIndex = 0; moleculeIndex < pairs.size();
+                    moleculeIndex++)
+            {
+                List<List<List<IAtom>>> moleculePairs = pairs.get(moleculeIndex);
+                if (moleculePairs == null)
+                {
+                    continue;
+                }
+                IAtomContainer molecule = moleculeIndex < manualCutMolecules.size()
+                        ? manualCutMolecules.get(moleculeIndex) : null;
+                List<List<APClass>> moleculeClasses = null;
+                if (classes != null && moleculeIndex < classes.size())
+                {
+                    moleculeClasses = classes.get(moleculeIndex);
+                }
+                for (int cutIndex = 0; cutIndex < moleculePairs.size();
+                        cutIndex++)
+                {
+                    List<List<IAtom>> pair = moleculePairs.get(cutIndex);
+                    String atomsA = "";
+                    String atomsB = "";
+                    if (pair != null && pair.size() > 0)
+                    {
+                        atomsA = formatAtomIndexes(molecule, pair.get(0));
+                    }
+                    if (pair != null && pair.size() > 1)
+                    {
+                        atomsB = formatAtomIndexes(molecule, pair.get(1));
+                    }
+                    String classA = "";
+                    String classB = "";
+                    if (moleculeClasses != null && cutIndex < moleculeClasses.size()
+                            && moleculeClasses.get(cutIndex) != null)
+                    {
+                        List<APClass> cutClasses = moleculeClasses.get(cutIndex);
+                        if (!cutClasses.isEmpty() && cutClasses.get(0) != null)
+                        {
+                            classA = cutClasses.get(0).toString();
+                        }
+                        if (cutClasses.size() > 1 && cutClasses.get(1) != null)
+                        {
+                            classB = cutClasses.get(1).toString();
+                        }
+                    }
+                    manualCutsTabModel.addRow(new String[] {
+                            String.valueOf(moleculeIndex), atomsA, classA,
+                            atomsB, classB});
+                    manualCutRowLocation.add(
+                            new int[] {moleculeIndex, cutIndex});
+                    anyCut = true;
+                }
+            }
+        }
+        if (!anyCut)
+        {
+            manualCutsTabModel.addRow(new String[] {"", "", "", "", ""});
+        }
+    }
+
+//-----------------------------------------------------------------------------
+
+    private String formatAtomIndexes(IAtomContainer molecule, List<IAtom> atoms)
+    {
+        if (atoms == null || atoms.isEmpty() || molecule == null)
+        {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < atoms.size(); i++)
+        {
+            if (i > 0)
+            {
+                sb.append(", ");
+            }
+            sb.append(molecule.indexOf(atoms.get(i)));
+        }
+        return sb.toString();
+    }
+
+//-----------------------------------------------------------------------------
+
     protected void appendToCentralPanel(JComponent panel)
     {
         panel.setAlignmentX(Component.CENTER_ALIGNMENT);

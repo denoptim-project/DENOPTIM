@@ -36,11 +36,14 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.openscience.cdk.interfaces.IAtom;
+
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
 import denoptim.fragmenter.ScaffoldingPolicy;
+import denoptim.graph.APClass;
 import denoptim.graph.DGraph;
 import denoptim.graph.Template.ContractLevel;
 import denoptim.graph.Vertex;
@@ -1143,6 +1146,30 @@ public class FragmenterParameters extends RunTimeParameters
     private List<DGraph> fragmentationTmpls = new ArrayList<DGraph>();
 
     /**
+     * Atoms to be disconnected to generate Edges. The outer list has one
+     * entry per molecule, in the same order as the molecules. Each of those
+     * entries is the list of connections for that molecule, and each
+     * connection is the atom sets it joins.
+     */
+    // List sevels: Molecules; connections; atom sets; atoms 
+    private List<List<List<List<IAtom>>>> atomPairs = null;
+
+    /**
+     * Attachment-point classes for the APs to be created in lieu of the
+     * connections in {@link #atomPairs}. The outer list matches molecules.
+     * Each inner entry holds the class of the attachment point on the
+     * corresponding atom set.
+     */
+    // List sevels: Molecules; connections; APClasses 
+    private List<List<List<APClass>>> apClasses = null;
+
+    /**
+     * Which molecule's manually defined cuts {@link #getSelectedConnections()}
+     * should apply. The value is an index into the outer lists.
+     */
+    private int selectedConnectionsMoleculeIndex = 0;
+
+    /**
      * Bundled cutting rules, read once from {@code data/cutting_rules}.
      * Each {@link FragmenterParameters} receives its own list of these rules.
      */
@@ -1190,6 +1217,11 @@ public class FragmenterParameters extends RunTimeParameters
         workingIn3D = src.workingIn3D;
         isStandaloneFragmentClustering = src.isStandaloneFragmentClustering;
         fragmentationTmpls = new ArrayList<DGraph>(src.fragmentationTmpls);
+        atomPairs = src.atomPairs == null ? null
+                : new ArrayList<List<List<List<IAtom>>>>(src.atomPairs);
+        apClasses = src.apClasses == null ? null
+                : new ArrayList<List<List<APClass>>>(src.apClasses);
+        selectedConnectionsMoleculeIndex = src.selectedConnectionsMoleculeIndex;
     }
 
 //------------------------------------------------------------------------------
@@ -2352,6 +2384,76 @@ public class FragmenterParameters extends RunTimeParameters
      */
     public void setFragmentationTmpls(List<DGraph> fragmentationTmpls) {
         this.fragmentationTmpls = fragmentationTmpls;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the connections chosen for cutting, one list per molecule, or
+     * {@code null} when none were set.
+     */
+    public List<List<List<List<IAtom>>>> getSelectedConnections()
+    {
+        return atomPairs;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @param atomPairs the connections to cut, one list per molecule.
+     */
+    public void setSelectedConnections(
+            List<List<List<List<IAtom>>>> atomPairs)
+    {
+        this.atomPairs = atomPairs;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the attachment-point classes for {@link #getSelectedConnections()},
+     * one list per molecule, or {@code null} when none were set. Each entry
+     * holds the class on each atom set of the corresponding bond.
+     */
+    public List<List<List<APClass>>> getSelectedConnectionsAPClasses()
+    {
+        return apClasses;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @param apClasses the attachment-point classes for {@link #getAtomPairs()}.
+     * Each entry holds the class on each atom set of the corresponding bond.
+     * {@code null} clears a previous choice.
+     */
+    public void setSelectedConnectionsAPClasses(
+            List<List<List<APClass>>> apClasses)
+    {
+        this.apClasses = apClasses;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the index of the molecule whose manual cuts are applied.
+     */
+    public int getSelectedConnectionsMoleculeIndex()
+    {
+        return selectedConnectionsMoleculeIndex;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Chooses which molecule's manual cuts are applied. The index matches the
+     * outer lists returned by {@link #getSelectedConnections()}.
+     * @param selectedConnectionsMoleculeIndex molecule index, starting at 0.
+     */
+    public void setSelectedConnectionsMoleculeIndex(
+            int selectedConnectionsMoleculeIndex)
+    {
+        this.selectedConnectionsMoleculeIndex = selectedConnectionsMoleculeIndex;
     }
     
 //------------------------------------------------------------------------------    
