@@ -419,7 +419,7 @@ public class ConformerExtractorTask extends Task
             } catch (DENOPTIMException e)
             {
                 if (logger !=null)
-                    logger.log(Level.WARNING, "Skipping fragment " + fragId) 
+                    logger.log(Level.WARNING, "Skipping fragment " + fragId 
                         + " because no "
                         + "isomorphism could be found with the first "
                         + "fragment in the sample.");

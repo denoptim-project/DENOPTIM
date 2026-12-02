@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "molecules": [
+    {
+      "SMILES": "CN=C(N)Nc1c(CC(=NO)c2ccc3ccccc3c2)nc(Nc2ncnc(CN(C)CCNC)c2C)nc1Nc1ccc(Cl)c(OC)c1",
+      "SMILES_state": 1,
+      "Scaffold": "COc1cc([*])ccc1Cl",
+      "R-groups": "N(c1c(N*)nc(Nc2c(C)c(CN(CCNC)C)ncn2)nc1CC(=NO)c1ccc2c(cccc2)c1)C(N)=NC",
+      "NLL": 54.85
+    }
+  ]
+}

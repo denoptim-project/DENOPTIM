@@ -1,0 +1,19 @@
+#
+# This is the parameter file for test t35-6 (request for add Link mutated to extend)
+#
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-6.sdf
+GENOPS-outFile=graph_mut-6.sdf
+# WARNING: Reinvent can only create linkers between two warheads!
+GENOPS-MutationTarget=2
+GENOPS-APIdxOnTargetVertex=0
+GENOPS-MutationType=ADDLINK
+# Use this to generate a precomputed response file, although to ensure
+# reproducibility you want to edit such file to make it contain
+# repetitions of the same item instead of N different items.
+#GENOPS-RECORDREINVENTANSWERSTOFILE=reinvent_answer.json
+GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-6.json
+
+# Interface with Reinvent
+GA-UseReinventForLinkers=true
+GA-UseReinventForGrowth=true

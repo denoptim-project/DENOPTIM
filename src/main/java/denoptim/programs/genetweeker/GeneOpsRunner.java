@@ -34,6 +34,7 @@ import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
 import denoptim.ga.GraphOperations;
 import denoptim.ga.XoverSite;
+import denoptim.graph.AttachmentPoint;
 import denoptim.graph.DGraph;
 import denoptim.graph.Template;
 import denoptim.graph.Vertex;
@@ -178,6 +179,35 @@ public class GeneOpsRunner extends ProgramTask
             if (mt==MutationType.ADDLINK)
             {
                 apIdx = settings.idxTargetAP;
+
+                // One may specify to edit a link before a vertex
+                // (i.e., vertex's AP is trg in the edge to edit)
+                // or after a vertex (i.e., vertex's AP is src in the edge to
+                // edit), but from this point we consistently identify the
+                // edge from the vertex using its AP as src.
+                if (apIdx >= 0)
+                {
+                    AttachmentPoint ap = v.getAP(apIdx);
+                    if (ap == null)
+                    {
+                        logger.log(Level.WARNING, "Attachment point " + apIdx 
+                            + " not found on vertex " + v);
+                        return;
+                    }
+                    if (!ap.isSrcInUserThroughout()) //ap is trg
+                    {
+                        AttachmentPoint vParAp = ap.getEdgeUserThroughout().getSrcAP();
+                        Vertex vPar = vParAp.getOwner();
+                        int vParApIdx = vParAp.getIndexInOwner();
+                        logger.log(Level.WARNING, "Request to alter edge arriving "
+                            + "at vertex " + v.getVertexId() + " AP #" + apIdx 
+                            + " is translated into altering edge departing from "
+                            + "vertex " + vPar.getVertexId() + " AP #" + vParApIdx 
+                            + ".");
+                        v = vPar;
+                        apIdx = vParApIdx;
+                    }
+                }
             }
             
             v.setProperty(DENOPTIMConstants.STOREDVID, v.getVertexId());

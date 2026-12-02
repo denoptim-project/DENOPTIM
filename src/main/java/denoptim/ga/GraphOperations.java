@@ -988,7 +988,7 @@ public class GraphOperations
      * the one vertex holding the "source" end of the edge, and the index
      * of the attachment point used by that edge. Effectively, this method
      * asks to replace an edge with two edges with a new vertex in between.
-     * @param vertex holding the "source" end of the edge to
+     * @param vertex holding the "source" end of the edge to replace.
      * @param chosenAPIdx the index of the AP on the vertex.
      * @param chosenNewVrtxIdx the index of the new building block to 
      * insert in the library.
@@ -1050,6 +1050,26 @@ public class GraphOperations
     {
         if (settings.useReinventForLinkers())
         {
+            // If the trg end of the existing link is too small (e.g., H)
+            // it is more efficient to threat this as a graph extension
+            // because matching the trg end in an hypothetical molecule
+            // from Reinvent will generate a large number of hits, hence
+            // slow down the process.
+            Vertex trgVrt = edge.getTrgAP().getOwner();
+            if (settings.useReinventForGrowth()
+                && trgVrt.getAttachmentPoints().size() <= 1)
+            {
+                IAtomContainer iac = trgVrt.getIAtomContainer();
+                if (iac.getAtomCount() <= 1 
+                    && MoleculeUtils.getSymbolOrLabel(
+                        iac.getAtom(0)).equals("H"))
+                {
+                    Vertex srcVrt = edge.getSrcAP().getOwner();
+                    DGraph graph = trgVrt.getGraphOwner();
+                    graph.removeVertex(trgVrt);
+                    return extendGraphWithReinvent(srcVrt, settings);
+                }
+            }
             return extendLinkUsingReinvent(edge, mnt, settings);
         } else {
             return extendLinkUsingFragmentSpace(edge, chosenBBIdx, mnt, fragSpace);
@@ -1933,8 +1953,7 @@ public class GraphOperations
 //------------------------------------------------------------------------------
 
     private static boolean extendGraphWithReinvent(Vertex curVrtx, 
-        GAParameters settings) 
-                       throws DENOPTIMException
+        GAParameters settings) throws DENOPTIMException
     {
         FragmentSpaceParameters fsParams = settings.getParameters(
                 ParametersType.FS_PARAMS);
