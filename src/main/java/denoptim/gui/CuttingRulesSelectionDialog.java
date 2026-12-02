@@ -140,7 +140,7 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
     private DefaultTableModel manualCutsTabModel;
 
     /**
-     * Molecules the user can pick cuts on. Consumed when cuts are added.
+     * Molecules the user can pick cuts on.
      */
     private Iterator<IAtomContainer> molIterator;
 
@@ -744,6 +744,10 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                 {
                     return;
                 }
+
+                frgParams.setLinearAngleLimit(
+                    Double.parseDouble(txtLinearity.getText()));
+                    
                 if (tmplGrphUse.isSelected()) 
                 {
                     String tmplGrphSource = txtTmplGrphSource.getText();
@@ -776,8 +780,8 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                     }
                     result = new ArrayList<CuttingRule>();
                     frgParams.setFragmentationTmpls(tmplGraphs);
-                    frgParams.setLinearAngleLimit(
-                        Double.parseDouble(txtLinearity.getText()));
+                } else if (rdbManualCuts.isSelected()) {
+                    result = new ArrayList<CuttingRule>();
                 } else { 
                     DefaultTableModel chosenTab = defaultRulesTabModel;
                     if (rdbUseCustom.isSelected())
@@ -867,7 +871,6 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                     
                     saveResults();
                 }
-
                 close();
             }
         });
@@ -1013,6 +1016,7 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
     /**
      * Opens the bond-selection dialog for every molecule and appends that
      * molecule's cuts as one outer-list entry on the settings.
+     * The molecule iterator is left at its start.
      */
     private void addManualCuts(JComponent parent)
     {
@@ -1025,70 +1029,85 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                     UIManager.getIcon("OptionPane.errorIcon"));
             return;
         }
-        List<List<List<List<IAtom>>>> storedPairs = manualCutPairs();
-        List<List<List<APClass>>> storedClasses = manualCutClasses();
+        List<IAtomContainer> molecules = new ArrayList<IAtomContainer>();
         while (molIterator.hasNext())
         {
-            IAtomContainer molecule = molIterator.next();
-            manualCutMolecules.add(molecule);
-            List<List<List<IAtom>>> moleculePairs =
-                    new ArrayList<List<List<IAtom>>>();
-            List<List<APClass>> moleculeClasses = new ArrayList<List<APClass>>();
-            Fragment viewedStructure = null;
-            try
+            molecules.add(molIterator.next());
+        }
+        try
+        {
+            List<List<List<List<IAtom>>>> storedPairs = manualCutPairs();
+            List<List<List<APClass>>> storedClasses = manualCutClasses();
+            for (IAtomContainer molecule : molecules)
             {
-                viewedStructure = new Fragment(molecule, BBType.FRAGMENT);
-            } catch (DENOPTIMException e)
-            {
-                JOptionPane.showMessageDialog(parent, String.format(
-                        "<html><body width='%1s'>Could not prepare a molecule "
-                        + "for selecting cuts. Hint: " + e.getMessage()
-                        + "</html>", 400),
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE,
-                        UIManager.getIcon("OptionPane.errorIcon"));
-            }
-            if (viewedStructure != null)
-            {
-                boolean goon = true;
-                while (goon)
+                manualCutMolecules.add(molecule);
+                List<List<List<IAtom>>> moleculePairs =
+                        new ArrayList<List<List<IAtom>>>();
+                List<List<APClass>> moleculeClasses =
+                        new ArrayList<List<APClass>>();
+                Fragment viewedStructure = null;
+                try
                 {
-                    List<List<List<IAtom>>> newPairs =
-                            new ArrayList<List<List<IAtom>>>();
-                    List<List<APClass>> newClasses = new ArrayList<List<APClass>>();
-                    GUIVertexInspector.dialogToDefineBondsToCut(parent,
-                            viewedStructure, newPairs, newClasses);
-                    if (newPairs.isEmpty() || newClasses.size() != newPairs.size())
+                    viewedStructure = new Fragment(molecule, BBType.FRAGMENT);
+                } catch (DENOPTIMException e)
+                {
+                    JOptionPane.showMessageDialog(parent, String.format(
+                            "<html><body width='%1s'>Could not prepare a molecule "
+                            + "for selecting cuts. Hint: " + e.getMessage()
+                            + "</html>", 400),
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE,
+                            UIManager.getIcon("OptionPane.errorIcon"));
+                }
+                if (viewedStructure != null)
+                {
+                    boolean goon = true;
+                    while (goon)
                     {
-                        goon = false;
-                        continue;
-                    }
-                    IAtomContainer viewed = viewedStructure.getIAtomContainer();
-                    for (int i = 0; i < newPairs.size(); i++)
-                    {
-                        List<List<IAtom>> mappedPair =
-                                new ArrayList<List<IAtom>>();
-                        for (List<IAtom> side : newPairs.get(i))
+                        List<List<List<IAtom>>> newPairs =
+                                new ArrayList<List<List<IAtom>>>();
+                        List<List<APClass>> newClasses =
+                                new ArrayList<List<APClass>>();
+                        GUIVertexInspector.dialogToDefineBondsToCut(parent,
+                                viewedStructure, newPairs, newClasses);
+                        if (newPairs.isEmpty()
+                                || newClasses.size() != newPairs.size())
                         {
-                            List<IAtom> mappedSide = new ArrayList<IAtom>();
-                            for (IAtom atom : side)
-                            {
-                                int index = viewed.indexOf(atom);
-                                mappedSide.add(index < 0 ? atom
-                                        : molecule.getAtom(index));
-                            }
-                            mappedPair.add(mappedSide);
+                            goon = false;
+                            continue;
                         }
-                        moleculePairs.add(mappedPair);
-                        moleculeClasses.add(newClasses.get(i));
+                        IAtomContainer viewed =
+                                viewedStructure.getIAtomContainer();
+                        for (int i = 0; i < newPairs.size(); i++)
+                        {
+                            List<List<IAtom>> mappedPair =
+                                    new ArrayList<List<IAtom>>();
+                            for (List<IAtom> side : newPairs.get(i))
+                            {
+                                List<IAtom> mappedSide = new ArrayList<IAtom>();
+                                for (IAtom atom : side)
+                                {
+                                    int index = viewed.indexOf(atom);
+                                    mappedSide.add(index < 0 ? atom
+                                            : molecule.getAtom(index));
+                                }
+                                mappedPair.add(mappedSide);
+                            }
+                            moleculePairs.add(mappedPair);
+                            moleculeClasses.add(newClasses.get(i));
+                        }
                     }
                 }
+                storedPairs.add(moleculePairs);
+                storedClasses.add(moleculeClasses);
             }
-            storedPairs.add(moleculePairs);
-            storedClasses.add(moleculeClasses);
+            rdbManualCuts.setSelected(true);
+            refreshManualCutsTable();
         }
-        rdbManualCuts.setSelected(true);
-        refreshManualCutsTable();
+        finally
+        {
+            molIterator = molecules.iterator();
+        }
     }
 
 //-----------------------------------------------------------------------------

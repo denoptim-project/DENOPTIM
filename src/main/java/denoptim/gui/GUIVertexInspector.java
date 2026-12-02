@@ -31,6 +31,7 @@ import java.beans.PropertyChangeListener;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
@@ -1127,34 +1128,10 @@ public class GUIVertexInspector extends GUICardPanel
 
         if (firstSelAtoms.size() == secondSelAtoms.size())
         {
-            // Assume 2-center bonds
-            for (int i = 0; i < firstSelAtoms.size(); i++)
+            // Assume 2-center bonds: find bonded pairs
+            if (!pairBondedAtoms(firstSelAtoms, secondSelAtoms, atomPairs, vertex, parent))
             {
-                if (firstSelAtoms.get(i).getBond(secondSelAtoms.get(i)) == null)
-                {
-                    String[] options = new String[]{"Ignore bonds", "Cancel"};
-                    String txt =  "<html>Atom " 
-                        + MoleculeUtils.getAtomRef(
-                            firstSelAtoms.get(i), vertex.getIAtomContainer()) 
-                        + " is not bound to "
-                        + MoleculeUtils.getAtomRef(
-                            secondSelAtoms.get(i), vertex.getIAtomContainer()) 
-                        + ". Proceed the creation of AP pairs irrespective of the bonds?</html>";
-                    int answer = JOptionPane.showOptionDialog(parent,
-                            String.format(txt,200),
-                            "Ignore bonds?",
-                            JOptionPane.DEFAULT_OPTION,
-                            JOptionPane.QUESTION_MESSAGE,
-                            UIManager.getIcon("OptionPane.warningIcon"),
-                            options,
-                            options[1]);
-                    if (answer == 1) 
-                    {
-                        return;
-                    }
-                }
-                atomPairs.add(Arrays.asList(Arrays.asList(firstSelAtoms.get(i)), 
-                Arrays.asList(secondSelAtoms.get(i))));
+                return;
             }
         } else {
             String[] options = new String[]{"Multihaptic bond", 
@@ -1305,6 +1282,116 @@ public class GUIVertexInspector extends GUICardPanel
             apClasses.add(Arrays.asList(apc0, apc1));
         }
     } 
+
+//-----------------------------------------------------------------------------
+    
+    /**
+     * Pairs bonded atoms. Assumes 2-center bonds, and that both lists have
+     * the same size. Aborts when an atom is already bound to another atom in 
+     * the second set. Returns <code>false</code> if the user cancels the operation.
+     * @param firstAtoms the first set of atoms
+     * @param secondAtoms the second set of atoms
+     * @param atomPairs the list of atom pairs
+     * @param vertex the vertex
+     * @param parent the parent component
+     * @return <code>true</code> if the operation was successful, <code>false</code> otherwise
+     */
+    public static boolean pairBondedAtoms(List<IAtom> firstAtoms, 
+        List<IAtom> secondAtoms, List<List<List<IAtom>>> atomPairs,
+        Vertex vertex,
+        JComponent parent)
+    {
+        if (firstAtoms.size() != secondAtoms.size())
+        {
+            throw new IllegalArgumentException("Lists must have the same size");
+        }
+
+        List<Boolean> bondedFirstAtoms = new ArrayList<>(Collections.nCopies(firstAtoms.size(), false));
+        List<Boolean> bondedSecondAtoms = new ArrayList<>(Collections.nCopies(secondAtoms.size(), false));
+        for (int i = 0; i < firstAtoms.size(); i++)
+        {
+            for (int j = 0; j < secondAtoms.size(); j++)
+            {
+                if (firstAtoms.get(i).getBond(secondAtoms.get(j)) != null)
+                {
+                    if (bondedFirstAtoms.get(i) || bondedSecondAtoms.get(j))
+                    {
+                        JOptionPane.showMessageDialog(parent,
+                            "<html>Atom " + MoleculeUtils.getAtomRef(firstAtoms.get(i), 
+                                vertex.getIAtomContainer()) 
+                            + " is already bound to another atom in the second set. "
+                            + "Aborting.</html>",
+                            "Error",
+                            JOptionPane.ERROR_MESSAGE,
+                            UIManager.getIcon("OptionPane.errorIcon"));
+                        return false;
+                    }
+                    bondedFirstAtoms.set(i, true);
+                    bondedSecondAtoms.set(j, true);
+                    atomPairs.add(Arrays.asList(Arrays.asList(firstAtoms.get(i)), 
+                        Arrays.asList(secondAtoms.get(j))));
+                }
+            }
+        }
+
+        List<IAtom> nonBondedFirstAtoms = new ArrayList<>();
+        for (int i = 0; i < firstAtoms.size(); i++)
+        {
+            if (!bondedFirstAtoms.get(i))
+            {
+                nonBondedFirstAtoms.add(firstAtoms.get(i));
+            }
+        }
+        List<IAtom> nonBondedSecondAtoms = new ArrayList<>();
+        for (int i = 0; i < secondAtoms.size(); i++)
+        {
+            if (!bondedSecondAtoms.get(i))
+            {
+                nonBondedSecondAtoms.add(secondAtoms.get(i));
+            }
+        }
+        // NB: the sise of the non bonded aatoms must be equal because of the 
+        // assumtpion that the lists have the same size.
+        if (nonBondedFirstAtoms.size() > 0 || nonBondedSecondAtoms.size() > 0)
+        {
+            StringBuilder pairsStringBuilder = new StringBuilder();
+            for (int i = 0; i < nonBondedFirstAtoms.size(); i++)
+            {
+                pairsStringBuilder.append("[");
+                pairsStringBuilder.append(MoleculeUtils.getAtomRef(nonBondedFirstAtoms.get(i), vertex.getIAtomContainer()));
+                pairsStringBuilder.append(",");
+                pairsStringBuilder.append(MoleculeUtils.getAtomRef(nonBondedSecondAtoms.get(i), vertex.getIAtomContainer()));
+                pairsStringBuilder.append("]");
+                if (nonBondedFirstAtoms.size()>0 && i < nonBondedFirstAtoms.size() - 1)
+                {
+                    pairsStringBuilder.append(", ");
+                }
+            }
+            String[] options = new String[]{"Ignore bonds", "Cancel"};
+            String txt =  "<html>Pairs " 
+                + pairsStringBuilder.toString()
+                + " are not bonded to each other. "
+                + "Proceed the creation of AP pairs irrespective of the bonds?</html>";
+            int answer = JOptionPane.showOptionDialog(parent, txt, 
+                "Ignore bonds?", 
+                JOptionPane.DEFAULT_OPTION, 
+                JOptionPane.QUESTION_MESSAGE, 
+                UIManager.getIcon("OptionPane.warningIcon"), 
+                options, 
+                options[1]);
+            if (answer == 0)
+            {
+                for (int i = 0; i < nonBondedFirstAtoms.size(); i++)
+                {
+                    atomPairs.add(Arrays.asList(Arrays.asList(nonBondedFirstAtoms.get(i)), 
+                        Arrays.asList(nonBondedSecondAtoms.get(i))));
+                }
+            } else {
+                return false;
+            }
+        }
+        return true;
+    }
 
 //-----------------------------------------------------------------------------
     
