@@ -73,7 +73,7 @@ public abstract class Vertex implements Cloneable
      * Index of this building block in the library of building blocks, or
      * negative if this vertex is not part of a library.
      */
-    protected int buildingBlockId = -99;
+    protected int buildingBlockIdx = -99;
     
     /**
      * The type of building block. This is used to easily distinguish among
@@ -206,16 +206,16 @@ public abstract class Vertex implements Cloneable
 
     /**
      * Builds a new molecular fragment kind of vertex.
-     * @param bbId 0-based index of building block in the library
+     * @param bbIdx 0-based index of building block in the library
      * @param bbt the type of building block 0:scaffold, 1:fragment, 
      * 2:capping group
      * @throws DENOPTIMException 
      */
-    public static Vertex newVertexFromLibrary(int bbId, 
+    public static Vertex newVertexFromLibrary(int bbIdx, 
             Vertex.BBType bbt, FragmentSpace fragSpace) 
                     throws DENOPTIMException
     {
-        return newVertexFromLibrary(GraphUtils.getUniqueVertexIndex(), bbId, bbt,
+        return newVertexFromLibrary(GraphUtils.getUniqueVertexIndex(), bbIdx, bbt,
                 fragSpace);
     }
     
@@ -224,18 +224,18 @@ public abstract class Vertex implements Cloneable
     /**
      * Make a new vertex that is a copy of a vertex in the fragment space.
      * @param vertexId unique identified of the vertex
-     * @param bbId 0-based index of building block in the library
+     * @param bbIdx 0-based index of building block in the library
      * @param bbt the type of building block
      * @throws DENOPTIMException when index is not within the range.
      */
-    public static Vertex newVertexFromLibrary(long vertexId, int bbId, 
+    public static Vertex newVertexFromLibrary(long vertexId, int bbIdx, 
             Vertex.BBType bbt, FragmentSpace fragSpace) 
                     throws DENOPTIMException
     {   
         // The actual type of vertex
         // returned by this method depends on the what we get from the
         // FragmentSpace.getVertexFromLibrary call
-        Vertex v = fragSpace.getVertexFromLibrary(bbt,bbId);
+        Vertex v = fragSpace.getVertexFromLibrary(bbt,bbIdx);
         v.setVertexId(vertexId);
         
         v.setAsRCV(v.getNumberOfAPs() == 1
@@ -307,16 +307,16 @@ public abstract class Vertex implements Cloneable
      * @return the presumed index of this building block in the library of 
      * building blocks
      */
-    public int getBuildingBlockId()
+    public int getBuildingBlockIdx()
     {
-        return buildingBlockId;
+        return buildingBlockIdx;
     }
 
 //------------------------------------------------------------------------------
 
-    public void setBuildingBlockId(int buildingBlockId)
+    public void setBuildingBlockIdx(int buildingBlockIdx)
     {
-        this.buildingBlockId = buildingBlockId;
+        this.buildingBlockIdx = buildingBlockIdx;
     }
 
 //------------------------------------------------------------------------------
@@ -636,7 +636,7 @@ public abstract class Vertex implements Cloneable
     @Override
     public String toString()
     {
-        return vertexId  + "_" + (buildingBlockId + 1) + "_" 
+        return vertexId  + "_" + (buildingBlockIdx + 1) + "_" 
                 + buildingBlockType.toOldInt();
     }
 
@@ -729,10 +729,10 @@ public abstract class Vertex implements Cloneable
             return false;
         }
         
-        if (this.getBuildingBlockId() != other.getBuildingBlockId())
+        if (this.getBuildingBlockIdx() != other.getBuildingBlockIdx())
         {
-            reason.append("Different molID ("+this.getBuildingBlockId()+":"
-                    + other.getBuildingBlockId()+"); ");
+            reason.append("Different molIdx ("+this.getBuildingBlockIdx()+":"
+                    + other.getBuildingBlockIdx()+"); ");
             return false;
         }
         
@@ -1459,19 +1459,19 @@ public abstract class Vertex implements Cloneable
     public String[] getPathIDs(AttachmentPoint apA,
             AttachmentPoint apB)
     {
-        String apAId = "noap";
-        String apBId = "noap";
+        String apAIdx = "noap";
+        String apBIdx = "noap";
         if (apA != null) {
-            apAId = "ap"+getIndexOfAP(apA);
+            apAIdx = "ap"+getIndexOfAP(apA);
         }
         if (apB != null) {
-            apBId = "ap"+getIndexOfAP(apB);
+            apBIdx = "ap"+getIndexOfAP(apB);
         }
 
-        String a2b = this.getBuildingBlockId() + "/" 
-                + this.getBuildingBlockType() + "/" + apAId + "/" + apBId + "_";
-        String b2a = this.getBuildingBlockId() + "/" 
-                + this.getBuildingBlockType() + "/" + apBId + "/" + apAId + "_";
+        String a2b = this.getBuildingBlockIdx() + "/" 
+                + this.getBuildingBlockType() + "/" + apAIdx + "/" + apBIdx + "_";
+        String b2a = this.getBuildingBlockIdx() + "/" 
+                + this.getBuildingBlockType() + "/" + apBIdx + "/" + apAIdx + "_";
         String[] pair = {a2b,b2a};
         return pair;
     }

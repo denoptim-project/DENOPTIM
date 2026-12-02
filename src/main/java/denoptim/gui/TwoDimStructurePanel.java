@@ -451,14 +451,14 @@ MouseListener, MouseMotionListener
         {
             extendedMol = MoleculeUtils.makeSameAs(vertex.getIAtomContainer());
             stampAtomsIn3DView(extendedMol, vertex.getIAtomContainer());
-            int apId = 0;
+            int apIdx = 0;
             int numAtoms = extendedMol.getAtomCount();
             for (AttachmentPoint ap : vertex.getAttachmentPoints())
             {
-                extendedMol.addAtom(new PseudoAtom(""+(apId+1)));
+                extendedMol.addAtom(new PseudoAtom(""+(apIdx+1)));
                 extendedMol.addBond(ap.getAtomPositionNumber(), 
-                        apId+numAtoms, IBond.Order.SINGLE);
-                apId++;
+                        apIdx+numAtoms, IBond.Order.SINGLE);
+                apIdx++;
             }
         }  catch (Exception e)
         {

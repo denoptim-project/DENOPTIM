@@ -945,7 +945,7 @@ public class GraphOperations
         
         DGraph graph = vertex.getGraphOwner();
         boolean done = graph.replaceVertex(vertex,
-                glf.getChosenAlternativeLink().getBuildingBlockId(),
+                glf.getChosenAlternativeLink().getBuildingBlockIdx(),
                 glf.getChosenAlternativeLink().getBuildingBlockType(),
                 glf.getChosenAPMapping().toIntMappig(),
                 fragSpace);
@@ -960,11 +960,11 @@ public class GraphOperations
     
     /**
      * Inserts a vertex in between two connected vertexes that are identified by
-     * the one vertex holding the "source" end of the edge, and the identifier
+     * the one vertex holding the "source" end of the edge, and the index
      * of the attachment point used by that edge. Effectively, this method
      * asks to replace an edge with two edges with a new vertex in between.
      * @param vertex holding the "source" end of the edge to
-     * @param chosenAPId the identifier of the AP on the vertex.
+     * @param chosenAPIdx the index of the AP on the vertex.
      * @param mnt the monitor keeping track of what happens in EA operations.
      * This does not affect the mutation. It only measures how many attempts and
      * failures occur.
@@ -974,24 +974,24 @@ public class GraphOperations
      * does not exist on the given vertex.
      */
     public static boolean extendLink(Vertex vertex,
-            int chosenAPId, Monitor mnt, FragmentSpace fragSpace,
+            int chosenAPIdx, Monitor mnt, FragmentSpace fragSpace,
             GAParameters settings) 
                     throws DENOPTIMException
     {
-        return extendLink(vertex, chosenAPId, -1 , mnt, fragSpace, settings);
+        return extendLink(vertex, chosenAPIdx, -1 , mnt, fragSpace, settings);
     }
     
 //------------------------------------------------------------------------------
     
     /**
      * Inserts a vertex in between two connected vertexes that are identified by
-     * the one vertex holding the "source" end of the edge, and the identifier
+     * the one vertex holding the "source" end of the edge, and the index
      * of the attachment point used by that edge. Effectively, this method
      * asks to replace an edge with two edges with a new vertex in between.
      * @param vertex holding the "source" end of the edge to
-     * @param chosenAPId the identifier of the AP on the vertex.
-     * @param chosenNewVrtxId the identifier of the new building block to 
-     * insert in the list.
+     * @param chosenAPIdx the index of the AP on the vertex.
+     * @param chosenNewVrtxIdx the index of the new building block to 
+     * insert in the library.
      * @param mnt the monitor keeping track of what happens in EA operations.
      * This does not affect the mutation. It only measures how many attempts and
      * failures occur.
@@ -1000,34 +1000,34 @@ public class GraphOperations
      * vertex is not the source of an edge at the given AP, or because such AP 
      * does not exist on the given vertex.
      */
-    public static boolean extendLink(Vertex vertex, int chosenAPId, 
-            int chosenNewVrtxId, Monitor mnt, FragmentSpace fragSpace,
+    public static boolean extendLink(Vertex vertex, int chosenAPIdx, 
+            int chosenNewVrtxIdx, Monitor mnt, FragmentSpace fragSpace,
             GAParameters settings) 
                     throws DENOPTIMException
     {
-        AttachmentPoint ap = vertex.getAP(chosenAPId);
+        AttachmentPoint ap = vertex.getAP(chosenAPIdx);
         if (ap == null)
         {
-            throw new DENOPTIMException("No AP "+chosenAPId+" in vertex "
+            throw new DENOPTIMException("No AP "+chosenAPIdx+" in vertex "
                     +vertex+".");
         }
         Edge e = ap.getEdgeUserThroughout();
         
         if (e == null)
         {
-            throw new DENOPTIMException("AP "+chosenAPId+" in vertex "
+            throw new DENOPTIMException("AP "+chosenAPIdx+" in vertex "
                     +vertex+" has no edge user.");
         }
         if (e.getSrcAP().getOwner() != vertex)
         {
             settings.getLogger().log(Level.WARNING, 
                 "Request to extend a link from a child "
-                + "vertex (AP "+chosenAPId+" of vertex "+vertex+"). "
+                + "vertex (AP "+chosenAPIdx+" of vertex "+vertex+"). "
                 + "Link will be added between vertices "
                 + e.getSrcAP().getOwner() + " and " 
                 + e.getTrgAP().getOwner()+".");
         }
-        return extendLink(e, chosenNewVrtxId, mnt, fragSpace, settings);
+        return extendLink(e, chosenNewVrtxIdx, mnt, fragSpace, settings);
     }
 
 //------------------------------------------------------------------------------
@@ -1037,7 +1037,7 @@ public class GraphOperations
      * inserting a subgraph between two directly connected vertexes, which will
      * no longer be directly connected.
      * @param vertex holding the "source" end of the edge to
-     * @param chosenBBIdx the identifier of the building block to insert.
+     * @param chosenBBIdx the index of the building block to insert.
      * @param mnt the monitor keeping track of what happens in EA operations.
      * This does not affect the mutation. It only measures how many attempts and
      * failures occur.
@@ -1174,7 +1174,7 @@ public class GraphOperations
      * inserting a vertex in between two directly connected vertexes, which will
      * no longer be directly connected.
      * @param vertex holding the "source" end of the edge to
-     * @param chosenBBIdx the identifier of the building block to insert.
+     * @param chosenBBIdx the index of the building block to insert.
      * @param mnt the monitor keeping track of what happens in EA operations.
      * This does not affect the mutation. It only measures how many attempts and
      * failures occur.
@@ -1214,7 +1214,7 @@ public class GraphOperations
         
         DGraph graph = edge.getSrcAP().getOwner().getGraphOwner();
         boolean done = graph.insertVertex(edge,
-                glf.getChosenAlternativeLink().getBuildingBlockId(),
+                glf.getChosenAlternativeLink().getBuildingBlockIdx(),
                 glf.getChosenAlternativeLink().getBuildingBlockType(),
                 apMap, fragSpace);
         if (!done)
@@ -1240,7 +1240,7 @@ public class GraphOperations
      * @param chosenVrtxIdx if greater than or equals to zero, 
      * sets the choice of the vertex to the 
      * given index.
-     * @param chosenApId if greater than or equals to zero, 
+     * @param chosenApIdx if greater than or equals to zero, 
      * sets the choice of the AP to the 
      * given index.
      * @param maxHeavyAtoms maximum number of heavy atoms.
@@ -1249,7 +1249,7 @@ public class GraphOperations
      */
 
     protected static boolean rebuildBranch(Vertex vertex,
-            boolean force, int chosenVrtxIdx, int chosenApId, 
+            boolean force, int chosenVrtxIdx, int chosenApIdx, 
             GAParameters settings) throws DENOPTIMException
     {
         DGraph g = vertex.getGraphOwner();
@@ -1276,7 +1276,7 @@ public class GraphOperations
 
         // extend the graph at this vertex but without recursion
         return extendGraph(parentVrt,false,symmetry,force,chosenVrtxIdx,
-                chosenApId, settings);
+                chosenApIdx, settings);
     }
 
 //------------------------------------------------------------------------------
@@ -1795,7 +1795,7 @@ public class GraphOperations
                 rng.randomlyChooseOne(szBiasedUsableBridges);
         
         // Decide which aps on the bridge are used as head/tail
-        int[] idApOnBridge = new int[2];
+        int[] idxApOnBridge = new int[2];
         if (newRingIsAromatic)
         {
             // Need a temporary view of APs on the library vertex (no clone yet)
@@ -1805,18 +1805,18 @@ public class GraphOperations
                     elInIncomingFrag));
             if (rng.nextBoolean())
             {
-                idApOnBridge[0] = apsInFusion.get(0).getIndexInOwner();
-                idApOnBridge[1] = apsInFusion.get(1).getIndexInOwner();
+                idxApOnBridge[0] = apsInFusion.get(0).getIndexInOwner();
+                idxApOnBridge[1] = apsInFusion.get(1).getIndexInOwner();
             } else {
-                idApOnBridge[0] = apsInFusion.get(1).getIndexInOwner();
-                idApOnBridge[1] = apsInFusion.get(0).getIndexInOwner();
+                idxApOnBridge[0] = apsInFusion.get(1).getIndexInOwner();
+                idxApOnBridge[1] = apsInFusion.get(0).getIndexInOwner();
             }
         } else {
-            idApOnBridge[0] = chosenBridge.getEndA();
-            idApOnBridge[1] = chosenBridge.getEndB();
+            idxApOnBridge[0] = chosenBridge.getEndA();
+            idxApOnBridge[1] = chosenBridge.getEndB();
         }
         
-        if (idApOnBridge[0] == idApOnBridge[1])
+        if (idxApOnBridge[0] == idxApOnBridge[1])
         {
             mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDFUSEDRING_NOBRIDGE);
             return false;
@@ -1837,10 +1837,10 @@ public class GraphOperations
             Vertex bridgeClone = chosenBridge.makeConfiguredClone();
             bridgeClone.setVertexId(graph.getMaxVertexId()+1);
             
-            graph.appendVertexOnAP(apHead, bridgeClone.getAP(idApOnBridge[0]));
+            graph.appendVertexOnAP(apHead, bridgeClone.getAP(idxApOnBridge[0]));
             
             Vertex rcvBridge = fragSpace.getPolarizedRCV(true);
-            graph.appendVertexOnAP(bridgeClone.getAP(idApOnBridge[1]),
+            graph.appendVertexOnAP(bridgeClone.getAP(idxApOnBridge[1]),
                     rcvBridge.getAP(0));
             
             Vertex rcvTail = fragSpace.getPolarizedRCV(false);
@@ -1898,7 +1898,7 @@ public class GraphOperations
      * sets the choice of the vertex to the 
      * given index. This selection applies only to the first extension, not to
      * further recursions.
-     * @param chosenApId if greater than or equals to zero, sets the choice
+     * @param chosenApIdx if greater than or equals to zero, sets the choice
      *                   of the AP to the given index. This selection applies
      *                   only to the first extension, not to further recursions.
      * @param maxHeavyAtoms maximum number of heavy atoms.
@@ -1911,7 +1911,7 @@ public class GraphOperations
                                          boolean symmetryOnAps,
                                          boolean force,
                                          int chosenVrtxIdx,
-                                         int chosenApId,
+                                         int chosenApIdx,
                                          GAParameters settings) 
                                                         throws DENOPTIMException
     { 
@@ -1926,7 +1926,7 @@ public class GraphOperations
             return extendGraphWithReinvent(curVrtx, settings);
         } else {
             return extendGraphWithFragSpace(curVrtx, extend, symmetryOnAps, force, 
-                chosenVrtxIdx, chosenApId, settings);
+                chosenVrtxIdx, chosenApIdx, settings);
         }
     }
 
@@ -2052,11 +2052,11 @@ public class GraphOperations
         boolean symmetryOnAps,
         boolean force,
         int chosenVrtxIdx,
-        int chosenApId,
+        int chosenApIdx,
         GAParameters settings) 
                        throws DENOPTIMException
     {
-        // get settings //TODO: this should happen inside RunTimeParameters
+        // get settings
         RingClosureParameters rcParams = settings.getParameters(
                 ParametersType.RC_PARAMS);
         FragmentSpaceParameters fsParams = settings.getParameters(
@@ -2080,7 +2080,7 @@ public class GraphOperations
             AttachmentPoint ap = settings.getRandomizer().randomlyChooseOne(
                     toDoAPs);
             toDoAPs.remove(ap);
-            int apId = ap.getIndexInOwner();
+            int apIdx = ap.getIndexInOwner();
             
             // is it possible to extend on this AP?
             if (!ap.isAvailable())
@@ -2126,7 +2126,7 @@ public class GraphOperations
                     && rcParams.selectFragmentsFromClosableChains())
             {
                 boolean successful = attachFragmentInClosableChain(curVrtx,
-                        apId, molGraph, addedVertices, settings);
+                        apIdx, molGraph, addedVertices, settings);
                 if (successful)
                 {
                     continue;
@@ -2141,21 +2141,21 @@ public class GraphOperations
                 // not generate a default RCV on-the-fly. So if no RCV is found
                 // we'll get a pointer to nothing, which is what we check in the 
                 // next IF-block.
-                chosenFrgAndAp = getRCVForSrcAp(curVrtx, apId, 
+                chosenFrgAndAp = getRCVForSrcAp(curVrtx, apIdx, 
                         fsParams.getFragmentSpace());
             } else {
                 chosenFrgAndAp = getFrgApForSrcAp(curVrtx, 
-                    apId, chosenVrtxIdx, chosenApId, fsParams.getFragmentSpace());
+                    apIdx, chosenVrtxIdx, chosenApIdx, fsParams.getFragmentSpace());
             }
-            int fid = chosenFrgAndAp.getVertexMolId();
-            if (fid == -1)
+            int fIdx = chosenFrgAndAp.getVertexMolIdx();
+            if (fIdx == -1)
             {
                 continue;
             }
             
             // Get the vertex that we'll add to the graph
             Vertex incomingVertex = Vertex.newVertexFromLibrary(-1, 
-                            chosenFrgAndAp.getVertexMolId(), 
+                            chosenFrgAndAp.getVertexMolIdx(), 
                             BBType.FRAGMENT, 
                             fsParams.getFragmentSpace());
             
@@ -2287,11 +2287,11 @@ public class GraphOperations
                 // Finally add the fragment on a symmetric AP
                 long newVrtId = GraphUtils.getUniqueVertexIndex();
                 Vertex fragVertex = Vertex.newVertexFromLibrary(newVrtId, 
-                                chosenFrgAndAp.getVertexMolId(), 
+                                chosenFrgAndAp.getVertexMolIdx(), 
                                 BBType.FRAGMENT,
                                 fsParams.getFragmentSpace());
                 AttachmentPoint trgAP = fragVertex.getAP(
-                        chosenFrgAndAp.getApId());
+                        chosenFrgAndAp.getApIdx());
                 
                 molGraph.appendVertexOnAP(symAP, trgAP);
                 
@@ -2331,7 +2331,7 @@ public class GraphOperations
      * Compatibility can either be class based or based on the free connections
      * @param curVertex the source graph vertex
      * @param dapidx the attachment point index on the src vertex
-     * @return the vector of indexes identifying the molId (fragment index) 
+     * @return the vector of indexes identifying the molIdx (fragment index) 
      * of a fragment with a compatible attachment point, and the index of such 
      * attachment point.
      * @throws DENOPTIMException
@@ -2353,17 +2353,17 @@ public class GraphOperations
      * @param chosenVrtxIdx if greater than or equals to zero, 
      * sets the choice of the incoming vertex to the 
      * given index.
-     * @param chosenApId if greater than or equals to zero, 
+     * @param chosenApIdx if greater than or equals to zero, 
      * sets the choice of the AP (of the incoming vertex) to the 
      * given index.
-     * @return the vector of indeces identifying the molId (fragment index) 
+     * @return the vector of indexes identifying the molIdx (fragment index) 
      * of a fragment with a compatible attachment point, and the index of such 
      * attachment point.
      * @throws DENOPTIMException
      */
 
     protected static IdFragmentAndAP getFrgApForSrcAp(Vertex curVertex, 
-            int dapidx, int chosenVrtxIdx, int chosenApId, 
+            int dapidx, int chosenVrtxIdx, int chosenApIdx, 
             FragmentSpace fragSpace) throws DENOPTIMException
     {
         List<AttachmentPoint> lstDaps = curVertex.getAttachmentPoints();
@@ -2374,9 +2374,9 @@ public class GraphOperations
                 -1, -1);
         if (!fragSpace.useAPclassBasedApproach())
         {
-            int fid = fragSpace.getRandomizer().nextInt(
+            int fIdx = fragSpace.getRandomizer().nextInt(
                     fragSpace.getFragmentLibrary().size());
-            res = new IdFragmentAndAP(-1,fid,BBType.FRAGMENT,-1,-1,-1);
+            res = new IdFragmentAndAP(-1,fIdx,BBType.FRAGMENT,-1,-1,-1);
         }
         else
         {
@@ -2385,11 +2385,11 @@ public class GraphOperations
                     curDap.getAPClass());
             if (candidates.size() > 0)
             {
-                if (chosenVrtxIdx>-1 && chosenApId>-1)
+                if (chosenVrtxIdx>-1 && chosenApIdx>-1)
                 {
                     // We have asked to force the selection
                     res = new IdFragmentAndAP(-1,chosenVrtxIdx,BBType.FRAGMENT,
-                            chosenApId,-1,-1);
+                            chosenApIdx,-1,-1);
                 } else {
                     res = fragSpace.getRandomizer().randomlyChooseOne(candidates);
                 }
@@ -2405,7 +2405,7 @@ public class GraphOperations
      * @param curVertex the source graph vertex
      * @param dapidx the attachment point index on the src vertex
      * @param fragSpace the space of building blocks with all the settings.
-     * @return the vector of indeces identifying the molId (fragment index) 
+     * @return the vector of indexes identifying the molIdx (fragment index) 
      * of a fragment with a compatible attachment point, and the index of such 
      * attachment point.
      * @throws DENOPTIMException
@@ -2433,7 +2433,7 @@ public class GraphOperations
         
         IdFragmentAndAP pointer = new IdFragmentAndAP();
         if (chosen!=null)
-            pointer = new IdFragmentAndAP(-1, chosen.getBuildingBlockId(),
+            pointer = new IdFragmentAndAP(-1, chosen.getBuildingBlockIdx(),
                 chosen.getBuildingBlockType(), 0, -1, -1);
         return pointer;
     }
@@ -2456,7 +2456,7 @@ public class GraphOperations
         // Here we can get:
         // 1) a selection of fragments that allow to close rings
         // 2) an empty list because no fragments allow to close rings
-        // 3) "-1" as molID that means there are closable chains that
+        // 3) "-1" as molecule index that means there are closable chains that
         //    terminate at the current level, so we let the standard 
         //    routine proceeds selecting an extension of the chain
         //    or cap this end.
@@ -2465,17 +2465,17 @@ public class GraphOperations
         int numCands = lscFfCc.size();
         if (numCands > 0)
         {
-            int chosenId = settings.getRandomizer().nextInt(numCands);
-            FragForClosabChains chosenFfCc = lscFfCc.get(chosenId);
-            List<Integer> newFragIds = chosenFfCc.getFragIDs();
-            int molIdNewFrag = newFragIds.get(0);
-            BBType typeNewFrag = BBType.parseInt(newFragIds.get(1));
-            int dapNewFrag = newFragIds.get(2);
-            if (molIdNewFrag != -1)
+            int chosenIdx = settings.getRandomizer().nextInt(numCands);
+            FragForClosabChains chosenFfCc = lscFfCc.get(chosenIdx);
+            List<Integer> newFragIdxs = chosenFfCc.getFragIdxs();
+            int molIdxNewFrag = newFragIdxs.get(0);
+            BBType typeNewFrag = BBType.parseInt(newFragIdxs.get(1));
+            int dapNewFrag = newFragIdxs.get(2);
+            if (molIdxNewFrag != -1)
             {
                 long newvid = GraphUtils.getUniqueVertexIndex();
                 Vertex newVrtx = Vertex.newVertexFromLibrary(
-                        newvid, molIdNewFrag, typeNewFrag, 
+                        newvid, molIdxNewFrag, typeNewFrag, 
                         fsParams.getFragmentSpace());
                 
                 molGraph.appendVertexOnAP(curVertex.getAP(dapidx), 
@@ -2519,17 +2519,17 @@ public class GraphOperations
     {
         private List<ClosableChain> compatChains;
         private List<ClosableChain> incompatChains;
-        private List<Integer> fragIds;
+        private List<Integer> fragIdxs;
 
         //----------------------------------------------------------------------
 
         public FragForClosabChains(List<ClosableChain> compatChains,
                                    List<ClosableChain> incompatChains,
-                                   List<Integer> fragIds)
+                                   List<Integer> fragIdxs)
         {
             this.compatChains = compatChains;
             this.incompatChains = incompatChains;
-            this.fragIds = fragIds;
+            this.fragIdxs = fragIdxs;
         }
 
         //----------------------------------------------------------------------
@@ -2555,9 +2555,9 @@ public class GraphOperations
 
         //----------------------------------------------------------------------
 
-        public List<Integer> getFragIDs()
+        public List<Integer> getFragIdxs()
         {
-            return fragIds;
+            return fragIdxs;
         }
 
         //----------------------------------------------------------------------
@@ -2591,26 +2591,26 @@ public class GraphOperations
             {
                 int posInCc = cc.involvesVertex(curVertex);
                 ChainLink cLink = cc.getLink(posInCc);
-                int nfid = -1;
+                int nfIdx = -1;
                 BBType nfty = BBType.UNDEFINED;
                 int nfap = -1;
 
-                if (cLink.getApIdToLeft() != dapidx && 
-                    cLink.getApIdToRight() != dapidx)
+                if (cLink.getApIdxToLeft() != dapidx && 
+                    cLink.getApIdxToRight() != dapidx)
                 {
                     // Chain does not involve AP dapidx
                     continue;
                 }
 
-                if (cLink.getApIdToRight() == dapidx)
+                if (cLink.getApIdxToRight() == dapidx)
                 {
                     if (cc.getSize() > (posInCc+1))
                     {
                         // cLink is NOT the rightmost chain link
                         ChainLink nextChainLink = cc.getLink(posInCc+1);
-                        nfid = nextChainLink.getIdx();
+                        nfIdx = nextChainLink.getIdx();
                         nfty = nextChainLink.getFragType();
-                        nfap = nextChainLink.getApIdToLeft();
+                        nfap = nextChainLink.getApIdxToLeft();
                     }
                     else
                     {
@@ -2618,15 +2618,15 @@ public class GraphOperations
                         // closability bias suggest NO fragment
                     }
                 }
-                else if (cLink.getApIdToLeft() == dapidx)
+                else if (cLink.getApIdxToLeft() == dapidx)
                 {
                     if ((posInCc-1) >= 0)
                     {
                         // cLink is NOT the leftmost chain link
                         ChainLink nextChainLink = cc.getLink(posInCc-1);
-                        nfid = nextChainLink.getIdx();
+                        nfIdx = nextChainLink.getIdx();
                         nfty = nextChainLink.getFragType();
-                        nfap = nextChainLink.getApIdToRight();
+                        nfap = nextChainLink.getApIdxToRight();
                     }
                     else
                     {
@@ -2635,17 +2635,17 @@ public class GraphOperations
                     }
                 }
 
-                List<Integer> eligibleFrgId = new ArrayList<Integer>();
-                eligibleFrgId.add(nfid);
-                eligibleFrgId.add(nfty.toOldInt());
-                eligibleFrgId.add(nfap);
+                List<Integer> eligibleFrgIdx = new ArrayList<Integer>();
+                eligibleFrgIdx.add(nfIdx);
+                eligibleFrgIdx.add(nfty.toOldInt());
+                eligibleFrgIdx.add(nfap);
                 boolean found = false;
                 for (FragForClosabChains ffcc : lstChosenFfCc)
                 {
-                    int fidA = ffcc.getFragIDs().get(0);
-                    BBType ftyA = BBType.parseInt(ffcc.getFragIDs().get(1));
-                    int fapA = ffcc.getFragIDs().get(2);
-                    if (nfid==fidA && nfty==ftyA && nfap==fapA)
+                    int fIdxA = ffcc.getFragIdxs().get(0);
+                    BBType ftyA = BBType.parseInt(ffcc.getFragIdxs().get(1));
+                    int fapA = ffcc.getFragIdxs().get(2);
+                    if (nfIdx==fIdxA && nfty==ftyA && nfap==fapA)
                     {
                         found = true;
                         ffcc.getCompatibleCC().add(cc);
@@ -2668,7 +2668,7 @@ public class GraphOperations
                     FragForClosabChains newChosenCc = new FragForClosabChains(
                                                                 compatChains,
                                                                 incompatChains,
-                                                                eligibleFrgId);
+                                                                eligibleFrgIdx);
 
                     newChosenCc.addCompatibleCC(cc);
                     lstChosenFfCc.add(newChosenCc);
@@ -2680,13 +2680,13 @@ public class GraphOperations
             Vertex parent = molGraph.getParent(curVertex);
             Edge edge = molGraph.getEdgeWithParent(
                     curVertex.getVertexId());
-            int prntId = parent.getBuildingBlockId();
+            int prntIdx = parent.getBuildingBlockIdx();
             BBType prntTyp = parent.getBuildingBlockType();
-            int prntAp = edge.getSrcAPID();
-            int chidAp = edge.getTrgAPID();
+            int prntAp = edge.getSrcAPIdx();
+            int chApIdx = edge.getTrgAPIdx();
             for (ClosableChain cc : molGraph.getClosableChains())
             {
-                int posInCc = cc.involvesVertexAndAP(curVertex, dapidx, chidAp);
+                int posInCc = cc.involvesVertexAndAP(curVertex, dapidx, chApIdx);
 
                 if (posInCc == -1)
                 {
@@ -2696,7 +2696,7 @@ public class GraphOperations
                 }
 
                 ChainLink cLink = cc.getLink(posInCc);
-                int nfid = -1;
+                int nfIdx = -1;
                 BBType nfty = BBType.UNDEFINED;
                 int nfap = -1;
 
@@ -2706,29 +2706,29 @@ public class GraphOperations
                 for (int altDir : altertnativeDirections)
                 {
                     ChainLink parentLink = cc.getLink(posInCc + altDir);
-                    int pLnkId = parentLink.getIdx();
+                    int pLnkIdx = parentLink.getIdx();
                     BBType pLnkTyp = parentLink.getFragType();
                     
                     int pLnkAp = -1;
-                    int cApId = -1;
+                    int cApIdx = -1;
                     if (altDir>0)
                     {
-                        pLnkAp = parentLink.getApIdToRight();
-                        cApId = cLink.getApIdToLeft();
+                        pLnkAp = parentLink.getApIdxToRight();
+                        cApIdx = cLink.getApIdxToLeft();
                     } else {
-                        pLnkAp = parentLink.getApIdToLeft();
-                        cApId = cLink.getApIdToRight();
+                        pLnkAp = parentLink.getApIdxToLeft();
+                        cApIdx = cLink.getApIdxToRight();
                     }
-                    if (pLnkId==prntId && pLnkTyp==prntTyp && pLnkAp == prntAp  &&
-                            cApId == chidAp)
+                    if (pLnkIdx==prntIdx && pLnkTyp==prntTyp && pLnkAp == prntAp  &&
+                            cApIdx == chApIdx)
                     {
                         if (cc.getSize() > (posInCc+altDir)
                                 && (posInCc+altDir) >= 0)
                         {
                             ChainLink nextChainLink = cc.getLink(posInCc + altDir);
-                            nfid = nextChainLink.getIdx();
+                            nfIdx = nextChainLink.getIdx();
                             nfty = nextChainLink.getFragType();
-                            nfap = nextChainLink.getApIdToLeft();
+                            nfap = nextChainLink.getApIdxToLeft();
                         }
                         else
                         {
@@ -2743,17 +2743,17 @@ public class GraphOperations
                     }
                 }
 
-                List<Integer> eligibleFrgId = new ArrayList<Integer>();
-                eligibleFrgId.add(nfid);
-                eligibleFrgId.add(nfty.toOldInt());
-                eligibleFrgId.add(nfap);
+                List<Integer> eligibleFrgIdx = new ArrayList<Integer>();
+                eligibleFrgIdx.add(nfIdx);
+                eligibleFrgIdx.add(nfty.toOldInt());
+                eligibleFrgIdx.add(nfap);
                 boolean found = false;
                 for (FragForClosabChains ffcc : lstChosenFfCc)
                 {
-                    int fidA = ffcc.getFragIDs().get(0);
-                    BBType ftyA = BBType.parseInt(ffcc.getFragIDs().get(1));
-                    int fapA = ffcc.getFragIDs().get(2);
-                    if (nfid==fidA && nfty==ftyA && nfap==fapA)
+                    int fIdxA = ffcc.getFragIdxs().get(0);
+                    BBType ftyA = BBType.parseInt(ffcc.getFragIdxs().get(1));
+                    int fapA = ffcc.getFragIdxs().get(2);
+                    if (nfIdx==fIdxA && nfty==ftyA && nfap==fapA)
                     {
                         found = true;
                         ffcc.getCompatibleCC().add(cc);
@@ -2776,7 +2776,7 @@ public class GraphOperations
                     FragForClosabChains newChosenCc = new FragForClosabChains(
                                                                 compatChains,
                                                                 incompatChains,
-                                                                eligibleFrgId);
+                                                                eligibleFrgIdx);
                     newChosenCc.addCompatibleCC(cc);
                     lstChosenFfCc.add(newChosenCc);
                 }
@@ -3103,7 +3103,7 @@ public class GraphOperations
      * sets the choice of the incoming vertex to the 
      * given index. This parameter is ignored for mutation types that do not
      * define an incoming vertex (i.e., {@link MutationType#DELETE}).
-     * @param chosenApId if greater than or equals to zero, 
+     * @param chosenApIdx if greater than or equals to zero, 
      * sets the choice of the AP to the 
      * given index. 
      * Depending on the type of mutation,
@@ -3117,7 +3117,7 @@ public class GraphOperations
      */
     public static boolean performMutation(Vertex vertex, 
             MutationType mType, boolean force, int chosenVrtxIdx, 
-            int chosenApId, Monitor mnt, GAParameters settings) 
+            int chosenApIdx, Monitor mnt, GAParameters settings) 
                     throws DENOPTIMException
     {   
         DGraph graph = vertex.getGraphOwner();
@@ -3158,7 +3158,7 @@ public class GraphOperations
         switch (mType) 
         {
             case CHANGEBRANCH:
-                done = rebuildBranch(vertex, force, chosenVrtxIdx, chosenApId, 
+                done = rebuildBranch(vertex, force, chosenVrtxIdx, chosenApIdx, 
                         settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOCHANGEBRANCH);
@@ -3172,7 +3172,7 @@ public class GraphOperations
                 break;
                 
             case DELETELINK:
-                done = deleteLink(vertex, chosenApId, mnt, 
+                done = deleteLink(vertex, chosenApIdx, mnt, 
                         settings.getFragmentSpace());
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOCHANGELINK);
@@ -3185,7 +3185,7 @@ public class GraphOperations
                 break;
                 
             case ADDLINK:
-                if (chosenApId < 0)
+                if (chosenApIdx < 0)
                 {
                     List<Integer> candidates = new ArrayList<Integer>();
                     for (AttachmentPoint ap : vertex.getAttachmentPoints())
@@ -3200,10 +3200,10 @@ public class GraphOperations
                         mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDLINK);
                         break;
                     }   
-                    chosenApId = settings.getRandomizer().randomlyChooseOne(
+                    chosenApIdx = settings.getRandomizer().randomlyChooseOne(
                             candidates);
                 }
-                done = extendLink(vertex, chosenApId, chosenVrtxIdx, mnt,
+                done = extendLink(vertex, chosenApIdx, chosenVrtxIdx, mnt,
                         settings.getFragmentSpace(), settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOADDLINK);
@@ -3226,7 +3226,7 @@ public class GraphOperations
             case EXTEND:
                 vertex.getGraphOwner().removeCappingGroupsOn(vertex);
                 done = extendGraph(vertex, false, false, force, chosenVrtxIdx, 
-                        chosenApId, settings);
+                        chosenApIdx, settings);
                 if (!done)
                     mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOEXTEND);
                 break;

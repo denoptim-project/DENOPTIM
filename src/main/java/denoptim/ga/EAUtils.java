@@ -1722,8 +1722,8 @@ public class EAUtils
 // fragments that lead to known closable chains operate also when fragments are
 // the "turning point".
         RingClosuresArchive rca = rcParams.getRingClosuresArchive();
-        graph.setCandidateClosableChains(rca.getCCFromTurningPointId(
-                scafVertex.getBuildingBlockId()));
+        graph.setCandidateClosableChains(rca.getCCFromTurningPointIdx(
+                scafVertex.getBuildingBlockIdx()));
 
         if (scafVertex.hasFreeAP())
         {
@@ -1857,8 +1857,8 @@ public class EAUtils
                 }
                 else
                 {
-                    int selId = settings.getRandomizer().nextInt(sz);
-                    selected = allCombsOfRings.get(selId);
+                    int selIdx = settings.getRandomizer().nextInt(sz);
+                    selected = allCombsOfRings.get(selIdx);
                 }
 
                 // append new rings to existing list of rings in graph
@@ -2264,7 +2264,7 @@ public class EAUtils
                     {
                         String msg = "Forbidden free AP for Vertex: "
                             + vtx.getVertexId()
-                            + " MolId: " + (vtx.getBuildingBlockId() + 1)
+                            + " MolId: " + (vtx.getBuildingBlockIdx() + 1)
                             + " Ftype: " + vtx.getBuildingBlockType()
                             + "\n"+ molGraph+" \n "
                             + " AP class: " + apClass;
@@ -2677,7 +2677,7 @@ public class EAUtils
                 }
                 Vertex headVertexOnGraph = graph.getVertexAtPosition(
                         tmpGraph.indexOf(pairOnTmpGraph.apA.getOwner()));
-                int apHeadID = pairOnTmpGraph.apA.getIndexInOwner();
+                int apHeadIdx = pairOnTmpGraph.apA.getIndexInOwner();
                 List<Vertex> symHeadVrts = graph.getSymVerticesForVertex(
                         headVertexOnGraph);
                 if (symHeadVrts.size()==0)
@@ -2685,7 +2685,7 @@ public class EAUtils
                 
                 Vertex tailVertexOnGraph = graph.getVertexAtPosition(
                         tmpGraph.indexOf(pairOnTmpGraph.apB.getOwner()));
-                int apTailID = pairOnTmpGraph.apB.getIndexInOwner();
+                int apTailIdx = pairOnTmpGraph.apB.getIndexInOwner();
                 List<Vertex> symTailVrts = graph.getSymVerticesForVertex(
                         tailVertexOnGraph);
                 if (symTailVrts.size()==0)
@@ -2694,8 +2694,8 @@ public class EAUtils
                 int numPairs = Math.min(symHeadVrts.size(), symTailVrts.size());
                 for (int iPair=0; iPair<numPairs; iPair++)
                 {
-                    AttachmentPoint apH = symHeadVrts.get(iPair).getAP(apHeadID);
-                    AttachmentPoint apT = symTailVrts.get(iPair).getAP(apTailID);
+                    AttachmentPoint apH = symHeadVrts.get(iPair).getAP(apHeadIdx);
+                    AttachmentPoint apT = symTailVrts.get(iPair).getAP(apTailIdx);
                     if (apH == apT)
                     {
                         // This should never happen, but we keep it as safeguard

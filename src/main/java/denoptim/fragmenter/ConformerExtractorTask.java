@@ -391,8 +391,8 @@ public class ConformerExtractorTask extends Task
      * which case, we just add the fragment into this list.
      * @param frag the fragment that we try to add to the sample.
      * @param logger where any log should be posted.
-     * @param fragId a string identifying the fragment. Typically the index in 
-     * a list of fragments.
+     * @param fragId a label for the fragment in log messages. Callers pass
+     * either the index in a list of fragments or a molecule id and name.
      * @return <code>true</code> if the fragment has been added to the sample
      * of <code>false</code> if no isomorphism could be found and, therefore,
      * the fragment is not added to the sample.
@@ -419,7 +419,7 @@ public class ConformerExtractorTask extends Task
             } catch (DENOPTIMException e)
             {
                 if (logger !=null)
-                    logger.log(Level.WARNING, "Skipping fragment " + fragId 
+                    logger.log(Level.WARNING, "Skipping fragment " + fragId) 
                         + " because no "
                         + "isomorphism could be found with the first "
                         + "fragment in the sample.");

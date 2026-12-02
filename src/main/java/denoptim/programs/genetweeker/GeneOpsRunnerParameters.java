@@ -120,20 +120,20 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
     }
 
     /**
-     * Target attachment point ID for mutation (AP belonging already to the 
+     * Target attachment point index for mutation (AP belonging already to the 
      * graph). Zero-based index.
      */
-    protected int idTargetAP = -1;
+    protected int idxTargetAP = -1;
 
     /**
      * Attachment point already on the mutation target. Zero-based.
      */
-    public static final ParameterKey<Integer> AP_ID_ON_TARGET_VERTEX =
+    public static final ParameterKey<Integer> AP_IDX_ON_TARGET_VERTEX =
             ParameterKey.replace(ParametersType.GO_PARAMS,
-                    "APIDONTARGETVERTEX=", Integer.valueOf(-1),
+                    "APIDXONTARGETVERTEX=", Integer.valueOf(-1),
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
-                    ((GeneOpsRunnerParameters) owner).idTargetAP =
+                    ((GeneOpsRunnerParameters) owner).idxTargetAP =
                             value.intValue());
 
     /**
@@ -153,38 +153,38 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
 
     /**
      * The given vertex index. Zero-based index.
-     * Used whenever a vertex id has to be given. For
+     * Used whenever a vertex index has to be given. For
      * example, when specifying how to mutate a graph. 
      */
-    protected int idNewVrt = -1;
+    protected int idxNewVrt = -1;
 
     /**
-     * Vertex id supplied to the mutation. Zero-based.
+     * Vertex index supplied to the mutation. Zero-based.
      */
-    public static final ParameterKey<Integer> NEW_VERTEX_MOL_ID =
-            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWVERTEXMOLID=",
+    public static final ParameterKey<Integer> NEW_VERTEX_MOL_IDX =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWVERTEXMOLIDX=",
                     Integer.valueOf(-1),
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
-                    ((GeneOpsRunnerParameters) owner).idNewVrt =
+                    ((GeneOpsRunnerParameters) owner).idxNewVrt =
                             value.intValue());
 
     /**
      * The given attachment point index. 
-     * Used whenever an AP id has to be given. 
+     * Used whenever an AP index has to be given. 
      * For example, when specifying how to mutate a graph. Zero-based index.
      */
-    protected int idNewAP = -1;
+    protected int idxNewAP = -1;
 
     /**
-     * Attachment-point id supplied to the mutation. Zero-based.
+     * Attachment-point index supplied to the mutation. Zero-based.
      */
-    public static final ParameterKey<Integer> NEW_AP_ID =
-            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWAPID=",
+    public static final ParameterKey<Integer> NEW_AP_IDX =
+            ParameterKey.replace(ParametersType.GO_PARAMS, "NEWAPIDX=",
                     Integer.valueOf(-1),
                     (owner, current, value) -> Integer.valueOf(value))
             .mirroredBy((owner, value) ->
-                    ((GeneOpsRunnerParameters) owner).idNewAP =
+                    ((GeneOpsRunnerParameters) owner).idxNewAP =
                             value.intValue());
 
     /**
@@ -287,21 +287,6 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                             value);
 
     /**
-     * Male AP index on which perform xover
-     */
-    protected int mapid;
-
-    /**
-     * Male attachment-point index for crossover.
-     */
-    public static final ParameterKey<Integer> AP_MALE =
-            ParameterKey.replace(ParametersType.GO_PARAMS, "APMALE=",
-                    Integer.valueOf(0),
-                    (owner, current, value) -> Integer.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((GeneOpsRunnerParameters) owner).mapid = value.intValue());
-
-    /**
      * Type of crossover to perform
      */
     protected CrossoverType xoverType = CrossoverType.BRANCH;
@@ -340,21 +325,6 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     "VERTEXFEMALE=", null, GeneOpsRunnerParameters::parseIdPath)
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner).xoverSrcFemale = value);
-
-    /**
-     * Female AP index on which perform xover
-     */
-    protected int fapid;
-
-    /**
-     * Female attachment-point index for crossover.
-     */
-    public static final ParameterKey<Integer> AP_FEMALE =
-            ParameterKey.replace(ParametersType.GO_PARAMS, "APFEMALE=",
-                    Integer.valueOf(0),
-                    (owner, current, value) -> Integer.valueOf(value))
-            .mirroredBy((owner, value) ->
-                    ((GeneOpsRunnerParameters) owner).fapid = value.intValue());
 
     /**
      * Male output file. Alias of {@link #OUTPUT_FILE}.
@@ -505,12 +475,12 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
 
         if (mutationType == MutationType.ADDLINK)
         {
-            if (idTargetAP<0)
+            if (idxTargetAP<0)
             {
-                msg = "ID of target AP is negative. "
+                msg = "Index of target AP is negative. "
                     + "For mutation " + mutationType + " you should specify also "
                     + "the index of the AP on the mutation target as "
-                    + "GENOPS-APIDONTARGETVERTEX.";
+                    + "GENOPS-APIdxOnTargetVertex.";
                 throw new DENOPTIMException(msg);
             }
         }

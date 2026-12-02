@@ -100,16 +100,16 @@ public class RandomCombOfRingsIterator implements Iterator<List<Ring>>
             if (combOfRings.size() >= maxRingClosures)
                 break;
             
-            int vIdI = settings.getRandomizer().nextInt(wLstVrtI.size());
-            Vertex vI = wLstVrtI.get(vIdI);
+            int vIdxI = settings.getRandomizer().nextInt(wLstVrtI.size());
+            Vertex vI = wLstVrtI.get(vIdxI);
             wLstVrtI.removeAll(Collections.singleton(vI));
 
             // Create vector of possible choices for second RCV
             List<Vertex> wLstVrtJ = rsm.getRSBiasedListOfCandidates(vI); 
             while (wLstVrtJ.size() > 0)
             {
-                int vIdJ = settings.getRandomizer().nextInt(wLstVrtJ.size());
-                Vertex vJ = wLstVrtJ.get(vIdJ);
+                int vIdxJ = settings.getRandomizer().nextInt(wLstVrtJ.size());
+                Vertex vJ = wLstVrtJ.get(vIdxJ);
                 wLstVrtJ.removeAll(Collections.singleton(vJ));
 
                 PathSubGraph path = null;

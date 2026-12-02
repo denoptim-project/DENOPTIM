@@ -228,14 +228,14 @@ public class GUIVertexSelector extends GUIModalDialog
 	 * Load the list of vertexes to choose from.
 	 * @param fragments the list of vertexes among which the usel will be allowed 
 	 * to chose.
-	 * @param initialId the index of the one vertex that should be displayed 
+	 * @param initialIdx the index of the one vertex that should be displayed 
 	 * when showing the dialog.
 	 */
-	public void load(List<Vertex> fragments, int initialId) 
+	public void load(List<Vertex> fragments, int initialIdx) 
 	{
 //        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
         vertexLibrary = fragments;
-        currVrtxIdx = initialId;
+        currVrtxIdx = initialIdx;
         loadCurrentVrtxIdxToViewer();
         updateVrtxListSpinner();
   //      this.setCursor(Cursor.getPredefinedCursor(Cursor.DEFAULT_CURSOR));
@@ -244,7 +244,7 @@ public class GUIVertexSelector extends GUIModalDialog
 //-----------------------------------------------------------------------------
 	
     @SuppressWarnings("unchecked")
-    private void appendToResult(int vrtxId, int apId)
+    private void appendToResult(int vrtxIdx, int apIdx)
     {
         if (result == null)
         {
@@ -254,8 +254,8 @@ public class GUIVertexSelector extends GUIModalDialog
         for (List<Integer> p : 
             ((List<List<Integer>>)result))
         {
-            if ((p.get(0) == vrtxId) 
-                    && (p.get(1) == apId))
+            if ((p.get(0) == vrtxIdx) 
+                    && (p.get(1) == apIdx))
             {
                 alreadySelected = true;
                 break;
@@ -264,8 +264,8 @@ public class GUIVertexSelector extends GUIModalDialog
         if (!alreadySelected)
         {
             List<Integer> pair = new ArrayList<Integer>();
-            pair.add(vrtxId);
-            pair.add(apId);
+            pair.add(vrtxIdx);
+            pair.add(apIdx);
             ((List<List<Integer>>)result).add(pair);
         }
     }

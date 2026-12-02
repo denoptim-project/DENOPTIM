@@ -89,7 +89,7 @@ public class GraphViewerPanel extends JPanel
 	VisualizationViewer<JVertex, JEdge>  viewer;
 	private DefaultModalGraphMouse<JVertex, JEdge> gm;
 	
-	public enum LabelType {APC, BT, BBID, APID};
+	public enum LabelType {APC, BT, BBIdx, APIdx, APId};
 	
     public enum JVertexType {SCAF, FRAG, CAP, RCV, AP, NONE};
     
@@ -134,9 +134,9 @@ public class GraphViewerPanel extends JPanel
         String idStr = "NA";
         
         /**
-         * Flag requiring to display building block ID
+         * Flag requiring to display the building block index.
          */
-        boolean displayBBID = false;
+        boolean displayBBIdx = false;
         
         /**
          * Flag enabling opening vertex inner view (i.e., expand templates)
@@ -225,17 +225,31 @@ public class GraphViewerPanel extends JPanel
         
         /**
          * String representing the index of the source AP in the list of APs
-         * of the vertex owning the source AP. This property allies only to
-         * directed edges
+         * of the vertex owning the source AP. This property applies only to
+         * directed edges.
          */
-        String srcAPID = "";
+        String srcAPIdx = "";
 
         /**
          * String representing the index of the target AP in the list of APs
-         * of the vertex owning the source AP. This property allies only to
-         * directed edges
+         * of the vertex owning the target AP. This property applies only to
+         * directed edges.
          */
-        String trgAPID = "";
+        String trgAPIdx = "";
+
+        /**
+         * String representing the identifier of the source AP, from
+         * {@link AttachmentPoint#getID()}. This property applies only to
+         * directed edges.
+         */
+        String srcAPId = "";
+
+        /**
+         * String representing the identifier of the target AP, from
+         * {@link AttachmentPoint#getID()}. This property applies only to
+         * directed edges.
+         */
+        String trgAPId = "";
         
         /**
          * The bond type for edges that correspond to connections between 
@@ -256,9 +270,14 @@ public class GraphViewerPanel extends JPanel
         boolean displayAPCs = false;
         
         /**
-         * Flag requiring to display APClasses
+         * Flag requiring to display attachment point indexes.
          */
-        boolean displayAPIDs = false;
+        boolean displayAPIdx = false;
+
+        /**
+         * Flag requiring to display attachment point identifiers.
+         */
+        boolean displayAPId = false;
         
         /**
          * Flag requiring to display Bond type
@@ -307,8 +326,10 @@ public class GraphViewerPanel extends JPanel
             else
                 this.trgAPC = "null";
             //NB: in GUI as well as in SDF files APs have 1-based index!
-            this.srcAPID = "AP" + (srcAP.getIndexInOwner()+1);
-            this.trgAPID = "AP" + (trgAP.getIndexInOwner()+1);
+            this.srcAPIdx = "AP#" + (srcAP.getIndexInOwner()+1);
+            this.trgAPIdx = "AP#" + (trgAP.getIndexInOwner()+1);
+            this.srcAPId = "APid" + srcAP.getID();
+            this.trgAPId = "APid" + trgAP.getID();
             this.bt = bt;
         }
     }
@@ -958,25 +979,49 @@ public class GraphViewerPanel extends JPanel
             
             this.add(new JSeparator());
             
-            JMenuItem mnuShowAPID = new JMenuItem("Show AP IDs");
-            mnuShowAPID.setToolTipText(String.format("<html><body width='%1s'>"
+            JMenuItem mnuShowAPIdx = new JMenuItem("Show AP Idx");
+            mnuShowAPIdx.setToolTipText(String.format("<html><body width='%1s'>"
                     + "Add labels declaring which attachment points are used "
-                    + "to form an edge. Acts on any edge related to the "
-                    + "selected nodes.</html>", 300));
-            mnuShowAPID.addActionListener(new ActionListener() {
+                    + "to form an edge, by their index in the owner vertex. "
+                    + "Acts on any edge related to the selected nodes.</html>",
+                    300));
+            mnuShowAPIdx.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                    alterLabels(LabelType.APID, true);
+                    alterLabels(LabelType.APIdx, true);
                 }});
-            this.add(mnuShowAPID);
-            JMenuItem mnuHideAPID = new JMenuItem("Hide AP IDs");
-            mnuHideAPID.setToolTipText(String.format("<html><body width='%1s'>"
-                    + "Remove labales attachment point identifiers from the "
-                    + "edges related to the selecgted nodes.</html>", 300));
-            mnuHideAPID.addActionListener(new ActionListener() {
+            this.add(mnuShowAPIdx);
+            JMenuItem mnuHideAPIdx = new JMenuItem("Hide AP Idx");
+            mnuHideAPIdx.setToolTipText(String.format("<html><body width='%1s'>"
+                    + "Remove attachment point index labels from the "
+                    + "edges related to the selected nodes.</html>", 300));
+            mnuHideAPIdx.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                    alterLabels(LabelType.APID, false);
+                    alterLabels(LabelType.APIdx, false);
                 }});
-            this.add(mnuHideAPID);
+            this.add(mnuHideAPIdx);
+
+            this.add(new JSeparator());
+
+            JMenuItem mnuShowAPId = new JMenuItem("Show AP Id");
+            mnuShowAPId.setToolTipText(String.format("<html><body width='%1s'>"
+                    + "Add labels declaring which attachment points are used "
+                    + "to form an edge, by their attachment point identifier. "
+                    + "Acts on any edge related to the selected nodes.</html>",
+                    300));
+            mnuShowAPId.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    alterLabels(LabelType.APId, true);
+                }});
+            this.add(mnuShowAPId);
+            JMenuItem mnuHideAPId = new JMenuItem("Hide AP Id");
+            mnuHideAPId.setToolTipText(String.format("<html><body width='%1s'>"
+                    + "Remove attachment point identifier labels from the "
+                    + "edges related to the selected nodes.</html>", 300));
+            mnuHideAPId.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent e) {
+                    alterLabels(LabelType.APId, false);
+                }});
+            this.add(mnuHideAPId);
             
 	        this.add(new JSeparator());
 	        
@@ -1002,24 +1047,25 @@ public class GraphViewerPanel extends JPanel
 	        
 	        this.add(new JSeparator());
 	        
-            JMenuItem mnuShowBBID = new JMenuItem("Show Building Block IDs");
-            mnuShowBBID.setToolTipText(String.format("<html><body width='%1s'>"
+            JMenuItem mnuShowBBIdx = new JMenuItem("Show BB Idx");
+            mnuShowBBIdx.setToolTipText(String.format("<html><body width='%1s'>"
                     + "Add labels with "
-                    + "building block IDs to the selected nodes.</html>", 300));
-            mnuShowBBID.addActionListener(new ActionListener() {
+                    + "building block indexes to the selected nodes.</html>",
+                    300));
+            mnuShowBBIdx.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                    alterLabels(LabelType.BBID, true);
+                    alterLabels(LabelType.BBIdx, true);
                 }});
-            this.add(mnuShowBBID);
-            JMenuItem mnuHideBBID = new JMenuItem("Hide Building Block IDs");
-            mnuHideBBID.setToolTipText(String.format("<html><body width='%1s'>"
-                    + "Hide building block IDs in the selected nodes."
+            this.add(mnuShowBBIdx);
+            JMenuItem mnuHideBBIdx = new JMenuItem("Hide BB Idx");
+            mnuHideBBIdx.setToolTipText(String.format("<html><body width='%1s'>"
+                    + "Hide building block indexes in the selected nodes."
                     + "</html>", 300));
-            mnuHideBBID.addActionListener(new ActionListener() {
+            mnuHideBBIdx.addActionListener(new ActionListener() {
                 public void actionPerformed(ActionEvent e) {
-                    alterLabels(LabelType.BBID, false);
+                    alterLabels(LabelType.BBIdx, false);
                 }});
-            this.add(mnuHideBBID);
+            this.add(mnuHideBBIdx);
             
             this.add(new JSeparator());
             
@@ -1050,20 +1096,22 @@ public class GraphViewerPanel extends JPanel
     {
 	    // Set labels on vertexes
 	    List<String> lst = prevStatus.getVertexeIDsWithLabel(
-	            LabelType.BBID);
+	            LabelType.BBIdx);
         for(JVertex jv : loadedGraph.getVertices())
         {
             if (lst.contains(jv.idStr))
             {
-                jv.displayBBID = true;
+                jv.displayBBIdx = true;
             }
         }
         
         // Set labels on edges
         List<String> lstBT = prevStatus.getEdgeIDsWithLabel(LabelType.BT);
         List<String> lstAPC = prevStatus.getEdgeIDsWithLabel(LabelType.APC);
-        List<String> lstAPID = prevStatus.getEdgeIDsWithLabel(
-                LabelType.APID);
+        List<String> lstAPIdx = prevStatus.getEdgeIDsWithLabel(
+                LabelType.APIdx);
+        List<String> lstAPId = prevStatus.getEdgeIDsWithLabel(
+                LabelType.APId);
         for(JEdge je : loadedGraph.getEdges())
         {
             if (lstBT.contains(je.id))
@@ -1074,9 +1122,13 @@ public class GraphViewerPanel extends JPanel
             {
                 je.displayAPCs = true;
             }
-            if (lstAPID.contains(je.id))
+            if (lstAPIdx.contains(je.id))
             {
-                je.displayAPIDs = true;
+                je.displayAPIdx = true;
+            }
+            if (lstAPId.contains(je.id))
+            {
+                je.displayAPId = true;
             }
         }
         
@@ -1096,10 +1148,10 @@ public class GraphViewerPanel extends JPanel
                 label = "             AP" + v.label;
             } else {
                 label = v.label;
-                if (v.displayBBID)
+                if (v.displayBBIdx)
                 {
                     label = "<html><body style='text-align: center'>" 
-                            + label + "<br>" + v.dnpVertex.getBuildingBlockId()
+                            + label + "<br>" + v.dnpVertex.getBuildingBlockIdx()
                             + "</body></html>";
                 }
             }
@@ -1198,7 +1250,8 @@ public class GraphViewerPanel extends JPanel
     {
         @Override
         public String apply(JEdge e) {
-            if (!e.displayAPCs && !e.displayBndTyp && !e.displayAPIDs)
+            if (!e.displayAPCs && !e.displayBndTyp && !e.displayAPIdx
+                    && !e.displayAPId)
             {
                 return null;
             }
@@ -1219,10 +1272,15 @@ public class GraphViewerPanel extends JPanel
                     if (!label.isEmpty()) label = label + "<br>";
                     label = label + e.srcAPC + "<br>" + e.trgAPC;
                 }
-                if (e.displayAPIDs)
+                if (e.displayAPIdx)
                 {
                     if (!label.isEmpty()) label = label + "<br>";
-                    label = label + e.srcAPID + ":" + e.trgAPID;
+                    label = label + e.srcAPIdx + ":" + e.trgAPIdx;
+                }
+                if (e.displayAPId)
+                {
+                    if (!label.isEmpty()) label = label + "<br>";
+                    label = label + e.srcAPId + ":" + e.trgAPId;
                 }
             }
             
@@ -1267,12 +1325,22 @@ public class GraphViewerPanel extends JPanel
 		        }
 				break;
 				
-			case APID:
+			case APIdx:
                 for (JVertex v : getSelectedNodes())
                 {
                     for (JEdge e : loadedGraph.getIncidentEdges(v))
                     {
-                        e.displayAPIDs = show;
+                        e.displayAPIdx = show;
+                    }
+                }
+                break;
+
+            case APId:
+                for (JVertex v : getSelectedNodes())
+                {
+                    for (JEdge e : loadedGraph.getIncidentEdges(v))
+                    {
+                        e.displayAPId = show;
                     }
                 }
                 break;
@@ -1287,10 +1355,10 @@ public class GraphViewerPanel extends JPanel
                 }
 				break;
 				
-			case BBID:
+			case BBIdx:
 				for (JVertex v : getSelectedNodes())
 				{
-					v.displayBBID = show;
+					v.displayBBIdx = show;
 				}
 				break;
 		}

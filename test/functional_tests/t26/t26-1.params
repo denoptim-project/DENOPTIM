@@ -6,8 +6,8 @@ GENOPS-inpFile=graph-1.sdf
 GENOPS-outFile=graph_mut-1.sdf
 GENOPS-MutationTarget=1
 GENOPS-MutationType=EXTEND
-GENOPS-NewVertexMolID=2
-GENOPS-NewApID=0
+GENOPS-NewVertexMolIdx=2
+GENOPS-NewAPIdx=0
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=OTF_WDIR/lib_scaff.sdf

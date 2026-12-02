@@ -169,9 +169,9 @@ public class Template extends Vertex
     public String[] getPathIDs(AttachmentPoint apA,
             AttachmentPoint apB)
     {
-        String a2b = this.getBuildingBlockId() + "/" + this.getBuildingBlockType() + "/ap"
+        String a2b = this.getBuildingBlockIdx() + "/" + this.getBuildingBlockType() + "/ap"
                 + getIndexOfAP(apA) + "ap" + getIndexOfAP(apB) + "_";
-        String b2a = this.getBuildingBlockId() + "/" + this.getBuildingBlockType() + "/ap"
+        String b2a = this.getBuildingBlockIdx() + "/" + this.getBuildingBlockType() + "/ap"
                 + getIndexOfAP(apB) + "ap" + getIndexOfAP(apA) + "_";
 
         return new String[]{a2b,b2a};
@@ -260,7 +260,7 @@ public class Template extends Vertex
         Template c = new Template(this.getBuildingBlockType());
         
         c.setVertexId(this.getVertexId());
-        c.setBuildingBlockId(this.getBuildingBlockId());
+        c.setBuildingBlockIdx(this.getBuildingBlockIdx());
         c.contractLevel = this.contractLevel;
         c.setMutationTypes(this.getUnfilteredMutationTypes());
 
@@ -1122,8 +1122,8 @@ public class Template extends Vertex
         if (this.contractLevel != other.contractLevel)
         {
             reason.append("Different contract level (" 
-                    + this.getBuildingBlockId()+":"
-                    + other.getBuildingBlockId()+"); ");
+                    + this.getBuildingBlockIdx()+":"
+                    + other.getBuildingBlockIdx()+"); ");
             return false;
         }
 

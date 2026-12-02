@@ -117,7 +117,7 @@ public class ConformationalSearchPSSROT
      * The object is modified directly, no cloning.
      * @param chemObj the object to perform conformational search on.
      * @param atmTypeMap map of elemental symbol to atom types.
-     * @param idm index to distinguish molecules with same name (e.g., multiple
+     * @param molIdx index to distinguish molecules with same name (e.g., multiple
      * models starting from the same {@link ChemicalObjectModel}.
      * @param runLabel a string to identify the type of run in log messages (
      * e.g., "cs" for conformational search, "rc" for ring closing 
@@ -144,14 +144,14 @@ public class ConformationalSearchPSSROT
 
     public static void performPSSROT(ChemicalObjectModel chemObj, 
             Map<String, Integer> atmTypeMap,
-            int idm, String runLabel, 
+            int molIdx, String runLabel, 
             String ffFilePathName, List<String> keyFileLines, 
             List<String> subParamsInit, List<String> subParamsRest,
             String pssrotPathName, String xyzintPathName, String workDir, 
             int taskId, Logger logger)
 						throws DENOPTIMException, TinkerException
     {
-        logger.log(Level.INFO, "Start conformational search on mol: " + idm);
+        logger.log(Level.INFO, "Start conformational search on mol: " + molIdx);
 
         // Is there any rotatable bond?
         int sz = chemObj.getNumberRotatableBonds();
@@ -168,12 +168,12 @@ public class ConformationalSearchPSSROT
         String molName = chemObj.getName();
 
         // Prepare Tinker INT file (Internal coordinates)
-        String csIntFile = workDir + FSEP + molName + "_"+runLabel + idm 
+        String csIntFile = workDir + FSEP + molName + "_"+runLabel + molIdx 
                 + ".int";
         TinkerUtils.writeTinkerINT(csIntFile, zmat);
 
         //Prepare Tinker KEY file (keywords, definition of potential)
-        String csKeyFile = workDir + FSEP + molName + "_"+runLabel + idm 
+        String csKeyFile = workDir + FSEP + molName + "_"+runLabel + molIdx 
                 + ".key";
         StringBuilder csSbKey = new StringBuilder(512);
         // Molecule-independent keywords
@@ -187,7 +187,7 @@ public class ConformationalSearchPSSROT
         DenoptimIO.writeData(csKeyFile, csSbKey.toString(), false);
 
         // Prepare Tinker Submit file (PSSROT parameters)
-        String csSubFile = workDir + FSEP + molName + "_"+runLabel + idm 
+        String csSubFile = workDir + FSEP + molName + "_"+runLabel + molIdx 
                 + ".sub";
         StringBuilder csSbSub = new StringBuilder(512);
         csSbSub.append(csIntFile).append(NL);
@@ -240,7 +240,7 @@ public class ConformationalSearchPSSROT
         logger.log(Level.INFO, "Submitting PSSTOR Conformational Search");
 
         // Perform Ring Search with Tinker's PSSROT
-        String csLogFile = workDir + FSEP + molName + "_" + runLabel + idm 
+        String csLogFile = workDir + FSEP + molName + "_" + runLabel + molIdx 
                 + ".log";
         String csCmdStr = pssrotPathName + " < " + csSubFile + " > " +csLogFile;
         String csID = "" + taskId;
@@ -263,7 +263,7 @@ public class ConformationalSearchPSSROT
         
         //We check for the first output file, i.e., .000 but there could be many
         TinkerUtils.ensureOutputExistsOrRelayError(workDir + FSEP + molName 
-                + "_" + runLabel + idm + ".000", csLogFile, 
+                + "_" + runLabel + molIdx + ".000", csLogFile, 
                 runLabel + "PSSROT job");
 
         // Convert XYZ output of Tinker to INT with same z.matrix
@@ -271,13 +271,13 @@ public class ConformationalSearchPSSROT
         // (was used it as input the PSSTOR step) and that file works as
         // template of the z-matrix
         String ocsIntfile = TinkerUtils.getNameLastCycleFile(workDir,
-                molName + "_"+ runLabel + idm, csLogFile,
+                molName + "_"+ runLabel + molIdx, csLogFile,
                 " Final Function Value and Deformation");
 
     	// But before that, need to handle case where Tinker splits line in two
     	fixLongeLinesInXYZ(ocsIntfile);
 
-    	String newTnkICLog = workDir + FSEP + molName + "_"+runLabel + idm 
+    	String newTnkICLog = workDir + FSEP + molName + "_"+runLabel + molIdx 
     	        + ".log2";
         String ocsID = "" + taskId;
         String ocsCmd = xyzintPathName + " " + ocsIntfile + " "
@@ -302,7 +302,7 @@ public class ConformationalSearchPSSROT
         // Conversion can fail if system is beyond the capabilities of Tinker.
         // Such capabilities can be expanded by altering Tinker's parameters 
         // such as maxval and maxtors (and others?)
-        String newTnkIC = workDir + FSEP + molName + "_" + runLabel + idm 
+        String newTnkIC = workDir + FSEP + molName + "_" + runLabel + molIdx 
                 + ".int_2";
         TinkerUtils.ensureOutputExistsOrRelayError(newTnkIC, newTnkICLog, 
                 "convert xyz to int for " + runLabel + "job");
@@ -321,7 +321,7 @@ public class ConformationalSearchPSSROT
         chemObj.updateXYZFromINT();
 
         // Cleanup
-        FileUtils.deleteFilesContaining(workDir,molName + "_" + runLabel + idm);
+        FileUtils.deleteFilesContaining(workDir,molName + "_" + runLabel + molIdx);
     }
 
 //------------------------------------------------------------------------------    

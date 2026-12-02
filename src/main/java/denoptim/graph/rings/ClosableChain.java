@@ -73,12 +73,12 @@ public class ClosableChain implements Cloneable
     	{
     	    String clStr = parts[i];
             String[] clParts = clStr.trim().split("/");
-            int molID = Integer.parseInt(clParts[0]);
+            int molIdx = Integer.parseInt(clParts[0]);
             BBType bbt = BBType.valueOf(clParts[1]);
             String[] partsAps = clParts[2].split("ap");
             int apLeft = Integer.parseInt(partsAps[1]);
     	    int apRight = Integer.parseInt(partsAps[2]);
-    	    ChainLink cl = new ChainLink(molID, bbt, apLeft, apRight);
+    	    ChainLink cl = new ChainLink(molIdx, bbt, apLeft, apRight);
     	    links.add(cl);
     	}
         tuningPoint = Integer.parseInt(words[1]);
@@ -145,10 +145,10 @@ public class ClosableChain implements Cloneable
 //-----------------------------------------------------------------------------
 
     /**
-     * Get the vertex ID of the turning point.Note that since the chain is a 
+     * Get the library index of the turning-point fragment. Since the chain is a 
      * path in a graph the relative direction of the
      * edges spanned can display an inversion point (i.e., the turning point).
-     * @return the ID of the <code>DENOPTIMVertex</code> corresponding to the
+     * @return the building-block index of the fragment corresponding to the
      * turning point.
      */
 
@@ -171,7 +171,7 @@ public class ClosableChain implements Cloneable
         int result = -1;
         if (vert instanceof Fragment)
         {
-            int vertIdx = ((Fragment)vert).getBuildingBlockId();
+            int vertIdx = ((Fragment)vert).getBuildingBlockIdx();
             Vertex.BBType vertFrgTyp = ((Fragment)vert).getBuildingBlockType();
             for (int i=0; i<links.size(); i++)
             {
@@ -190,31 +190,31 @@ public class ClosableChain implements Cloneable
 //-----------------------------------------------------------------------------
 
     /**
-     * Check whether a combination of vertex and attachment points ID
+     * Check whether a combination of vertex and attachment point indexes
      * is involved in this chain.
      * @param vert the candidate vertex
-     * @param apIDA the index of the <code>DENOPTIMAttachmentPoint</code> on
-     * the left/rigth hand side of the vertex
-     * @param apIDB the index of the <code>DENOPTIMAttachmentPoint</code> on
+     * @param apIdxA the index of the attachment point on
+     * the left/right hand side of the vertex
+     * @param apIdxB the index of the attachment point on
      * the right/left hand side of the vertex
-     * @return the poisiton of the related chain link or -1 if the vertex is
+     * @return the position of the related chain link or -1 if the vertex is
      * not part of this chain.
      */
 
-    public int involvesVertexAndAP(Vertex vert, int apIDA, int apIDB)
+    public int involvesVertexAndAP(Vertex vert, int apIdxA, int apIdxB)
     {
     	int result = -1;
         if (vert instanceof Fragment)
         {
-            int vertMolID = ((Fragment)vert).getBuildingBlockId();
+            int vertMolIdx = ((Fragment)vert).getBuildingBlockIdx();
             Vertex.BBType vertFrgTyp = ((Fragment)vert).getBuildingBlockType();
         	for (int i=0; i<links.size(); i++)
         	{
         	    ChainLink cl = links.get(i);
-        	    if (cl.getIdx() == vertMolID && 
+        	    if (cl.getIdx() == vertMolIdx && 
         		cl.getFragType() == vertFrgTyp &&
-        		((cl.getApIdToLeft()==apIDA && cl.getApIdToRight()==apIDB) || 
-        		 (cl.getApIdToLeft()==apIDB && cl.getApIdToRight()==apIDA)))
+        		((cl.getApIdxToLeft()==apIdxA && cl.getApIdxToRight()==apIdxB) || 
+        		 (cl.getApIdxToLeft()==apIdxB && cl.getApIdxToRight()==apIdxA)))
         	    {
         		result = i;
         		break;

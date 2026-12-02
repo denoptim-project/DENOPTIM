@@ -322,7 +322,7 @@ public class ParallelFragmentationAlgorithm extends ParallelAsynchronousTaskExec
                 + "formulae...");
         }
         int index = -1;
-        int batchId = 0;
+        int batchIdx = 0;
         int buffersSize = 0;
         boolean relyingOnListSize = false;
         List<List<IAtomContainer>> batches = 
@@ -350,12 +350,12 @@ public class ParallelFragmentationAlgorithm extends ParallelAsynchronousTaskExec
                     getFormulaForMol(mol, index, formulae);
                 }
                 
-                batches.get(batchId).add(mol);
+                batches.get(batchIdx).add(mol);
                 
-                // Update batch ID for next mol
-                batchId++;
-                if (batchId >= numBatches)
-                    batchId = 0;
+                // Update batch index for next mol
+                batchIdx++;
+                if (batchIdx >= numBatches)
+                    batchIdx = 0;
                 
                 // If max buffer size is reached, then bump to file
                 if (buffersSize >= maxBuffersSize)

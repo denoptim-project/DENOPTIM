@@ -87,7 +87,7 @@ public class ChemicalObjectModel
     /**
      * Relation between {@link RingClosingAttractor} and index in the ZMatrix
      */
-    private Map<RingClosingAttractor,Integer> attToAtmID;
+    private Map<RingClosingAttractor,Integer> attToAtmIdx;
 
     /**
      * List of combinations of {@link RingClosingAttractor} (i.e., possible
@@ -134,7 +134,7 @@ public class ChemicalObjectModel
      * @param rotatableBnds the list of rotatable bonds (as pairs of atom 
      * indexes)
      * @param attractors all the ring closing attractors (RCA)
-     * @param attToAtmID the correspondence between RCA and atom index in the 
+     * @param attToAtmIdx the correspondence between RCA and atom index in the 
      * ZMatrix
      * @param allRCACombs all combinations of compatible pairs of RCAs
      * @param ringClosures the list of closed multi-fragment rings
@@ -147,7 +147,7 @@ public class ChemicalObjectModel
             String molName, 
             List<ObjectPair> rotatableBnds,
             List<RingClosingAttractor> attractors,
-            Map<RingClosingAttractor,Integer> attToAtmID,
+            Map<RingClosingAttractor,Integer> attToAtmIdx,
             List<Set<ObjectPair>> allRCACombs,
             List<RingClosure> ringClosures,
             List<Integer> oldToNewOrder,
@@ -159,7 +159,7 @@ public class ChemicalObjectModel
         this.fmol = fmol;
         this.zmat = zmat;
         this.attractors = attractors;
-        this.attToAtmID = attToAtmID;
+        this.attToAtmIdx = attToAtmIdx;
         this.allRCACombs = allRCACombs;
         this.rotatableBnds = rotatableBnds;
         this.molName = molName;
@@ -213,7 +213,7 @@ public class ChemicalObjectModel
         this.rotatableBnds = rotatableBnds;
         this.molName = molName;
         this.attractors = new ArrayList<RingClosingAttractor>();
-        this.attToAtmID = new HashMap<RingClosingAttractor,Integer>();
+        this.attToAtmIdx = new HashMap<RingClosingAttractor,Integer>();
         findAttractors();
         this.allRCACombs = new ArrayList<Set<ObjectPair>>();
         if (this.attractors.size() != 0)
@@ -256,7 +256,7 @@ public class ChemicalObjectModel
             if (rca.isAttractor())
             {
                 attractors.add(rca);
-                attToAtmID.put(rca, fmol.indexOf(atm));
+                attToAtmIdx.put(rca, fmol.indexOf(atm));
             }
         }
     }
@@ -552,7 +552,7 @@ public class ChemicalObjectModel
 
     public int getZMatIdxOfRCA(RingClosingAttractor rca)
     {
-        return attToAtmID.get(rca);
+        return attToAtmIdx.get(rca);
     }
 
 //------------------------------------------------------------------------------
@@ -808,7 +808,7 @@ public class ChemicalObjectModel
         for (int iorca=0; iorca<attractors.size(); iorca++)
         {
             RingClosingAttractor oRca = attractors.get(iorca);
-            int ioatm = this.attToAtmID.get(oRca);
+            int ioatm = this.attToAtmIdx.get(oRca);
             IAtom atm = nFMol.getAtom(ioatm);
             RingClosingAttractor nRca = new RingClosingAttractor(atm,nFMol);
             nAttractors.add(nRca);

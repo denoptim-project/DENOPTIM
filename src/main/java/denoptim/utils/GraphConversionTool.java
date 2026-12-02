@@ -138,8 +138,8 @@ public class GraphConversionTool
 
             // vertex id
             int vid = Integer.parseInt(s3[0]);
-            // molid
-            int molid = Integer.parseInt(s3[1]) - 1;
+            // molIdx
+            int molIdx = Integer.parseInt(s3[1]) - 1;
             // fragment/scaffold
             Vertex.BBType fragtype = Vertex.BBType.parseInt(
                     Integer.parseInt(s3[2]));
@@ -150,7 +150,7 @@ public class GraphConversionTool
                 && fragSpace.getScaffoldLibrary() != null
                 && !fragSpace.getScaffoldLibrary().isEmpty())
             {
-                dv = Vertex.newVertexFromLibrary(vid, molid, fragtype,
+                dv = Vertex.newVertexFromLibrary(vid, molIdx, fragtype,
                         fragSpace);
             } else {
                 // WARNING: in this case we cannot know the exact number of
@@ -172,11 +172,11 @@ public class GraphConversionTool
                 String[] s4 = s2[i].split("_");
                 int srcVrtxID = Integer.parseInt(s4[0]);
     
-                int srcAPID = Integer.parseInt(s4[1]);
+                int srcAPIdx = Integer.parseInt(s4[1]);
     
                 int trgVrtxID = Integer.parseInt(s4[2]);
     
-                int trgAPID = Integer.parseInt(s4[3]);
+                int trgAPIdx = Integer.parseInt(s4[3]);
     
                 BondType btype = BondType.parseStr(s4[4]);
 
@@ -198,7 +198,7 @@ public class GraphConversionTool
                             // needed to allow formation of the edge.
                             // Currently we cannot know the index of the src
                             // atom, so we simply put this index to 0.
-                            for (int k = vertex.getNumberOfAPs(); k<(srcAPID+1);
+                            for (int k = vertex.getNumberOfAPs(); k<(srcAPIdx+1);
                                  k++)
                             {
                                 if (vertex instanceof EmptyVertex)
@@ -207,7 +207,7 @@ public class GraphConversionTool
                                     ((Fragment)vertex).addAP(0);
                             }
 
-                            srcAP = vertex.getAP(srcAPID);
+                            srcAP = vertex.getAP(srcAPIdx);
                             if (s4.length > 5) {
                                 srcAP.setAPClass(s4[5]);
                             }
@@ -220,7 +220,7 @@ public class GraphConversionTool
                             // needed to allow formation of the edge.
                             // Currently we cannot know the index of the src
                             // atom, so we simply put this index to 0.
-                            for (int k = vertex.getNumberOfAPs(); k<(trgAPID+1);
+                            for (int k = vertex.getNumberOfAPs(); k<(trgAPIdx+1);
                                  k++)
                             {
                                 if (vertex instanceof EmptyVertex)
@@ -229,7 +229,7 @@ public class GraphConversionTool
                                     ((Fragment)vertex).addAP(0);
                             }
 
-                            trgAP = vertex.getAP(trgAPID);
+                            trgAP = vertex.getAP(trgAPIdx);
                             if (s4.length > 5) {
                                 trgAP.setAPClass(s4[6]);
                             }
@@ -238,10 +238,10 @@ public class GraphConversionTool
                     }
                 } catch (IndexOutOfBoundsException e) {
                     throw new IllegalStateException("Searching for srcVrtxID:"
-                            + srcVrtxID + ", srcAPID:"
-                            + srcAPID + ", trgVrtxID:"
-                            + trgVrtxID + ", trgAPID:"
-                            + trgAPID + ", but source or target " +
+                            + srcVrtxID + ", srcAPIdx:"
+                            + srcAPIdx + ", trgVrtxID:"
+                            + trgVrtxID + ", trgAPIdx:"
+                            + trgAPIdx + ", but source or target " +
                             "attachment point not present on source or target" +
                             " vertex. "+strGraph, e);
                 }

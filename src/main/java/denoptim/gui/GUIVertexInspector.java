@@ -1977,7 +1977,7 @@ public class GUIVertexInspector extends GUICardPanel
 	  		// Import changes from AP table into molecular representation
 	        for (int i=0; i<tabModel.getRowCount(); i++) 
 	        {	        	
-	        	int apId = ((Integer) tabModel.getValueAt(i, 0)).intValue();
+	        	int apIdx = ((Integer) tabModel.getValueAt(i, 0)).intValue();
 	        	String currApClass = tabModel.getValueAt(i, 1).toString();
 	        	
 	        	// Make sure the new class has a proper syntax
@@ -1997,13 +1997,13 @@ public class GUIVertexInspector extends GUICardPanel
 	        	Map<Integer, AttachmentPoint> mapAPs = 
 	        	        vertexViewer.getActiveMapAPs();
 	        	
-	        	if (mapAPs.containsKey(apId))
+	        	if (mapAPs.containsKey(apIdx))
 	        	{
-	        		String origApClass = mapAPs.get(apId).getAPClass().toString();
+	        		String origApClass = mapAPs.get(apIdx).getAPClass().toString();
 	        		if (!origApClass.equals(currApClass))
 	        		{
 	        			try {
-	        			    mapAPs.get(apId).setAPClass(currApClass);
+	        			    mapAPs.get(apIdx).setAPClass(currApClass);
 						} catch (DENOPTIMException e) {
 							// We made sure the class is valid, so this
 							// should never happen, though one never knows

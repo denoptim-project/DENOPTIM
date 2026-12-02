@@ -12,7 +12,7 @@ if data.getGraphId()!=2 or data.getVertexCount()!=11 or data.getEdgeCount()!=10 
     print("Failing rule 1")
     sys.exit(1)
 v2 = data.getVertexAtPosition(2)
-if v2.getBuildingBlockId()!=4 or v2.getAttachmentPoints().size()!=3:
+if v2.getBuildingBlockIdx()!=4 or v2.getAttachmentPoints().size()!=3:
     print("Failing rule 2")
     sys.exit(1)
 ap = v2.getAP(1)

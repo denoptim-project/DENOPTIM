@@ -482,7 +482,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
                         BBType.CAP);
                 for (int i=0; i<cappLib.size(); i++)
                 {
-                    cappLib.get(i).setBuildingBlockId(i);
+                    cappLib.get(i).setBuildingBlockIdx(i);
                 }
             } catch (IllegalArgumentException | UndetectedFileFormatException
                     | IOException | DENOPTIMException e)
@@ -501,7 +501,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
                         BBType.FRAGMENT);
                 for (int i=0; i<fragLib.size(); i++)
                 {
-                    fragLib.get(i).setBuildingBlockId(i);
+                    fragLib.get(i).setBuildingBlockIdx(i);
                 }
             } catch (IllegalArgumentException | UndetectedFileFormatException
                     | IOException | DENOPTIMException e)
@@ -520,7 +520,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
                         BBType.SCAFFOLD);
                 for (int i=0; i<scaffLib.size(); i++)
                 {
-                    scaffLib.get(i).setBuildingBlockId(i);
+                    scaffLib.get(i).setBuildingBlockIdx(i);
                 }
             } catch (IllegalArgumentException | UndetectedFileFormatException
                     | IOException | DENOPTIMException e)

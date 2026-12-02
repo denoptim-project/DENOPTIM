@@ -653,11 +653,11 @@ public class GUIInspectFSERun extends GUICardPanel
 			{
 				if (e.getEntity() instanceof XYItemEntity)
 				{
-					int serId = ((XYItemEntity)e.getEntity()).getSeriesIndex();
-					if (serId == 0)
+					int serIdx = ((XYItemEntity)e.getEntity()).getSeriesIndex();
+					if (serIdx == 0)
 					{
-						int itemId = ((XYItemEntity) e.getEntity()).getItem();
-						CandidateLW item = mapItemsInByLevel.get(itemId);
+						int itemIdx = ((XYItemEntity) e.getEntity()).getItem();
+						CandidateLW item = mapItemsInByLevel.get(itemIdx);
                         
                         // The even can carry only one item, but there could be 
                         // many items overlapping each other.
@@ -726,11 +726,11 @@ public class GUIInspectFSERun extends GUICardPanel
 			{
 				if (e.getEntity() instanceof XYItemEntity)
 				{
-					int serId = ((XYItemEntity)e.getEntity()).getSeriesIndex();
-					if (serId == 0)
+					int serIdx = ((XYItemEntity)e.getEntity()).getSeriesIndex();
+					if (serIdx == 0)
 					{
-						int itemId = ((XYItemEntity) e.getEntity()).getItem();
-						CandidateLW item = sorted.get(itemId);
+						int itemIdx = ((XYItemEntity) e.getEntity()).getItem();
+						CandidateLW item = sorted.get(itemIdx);
 						renderViewWithSelectedItem(item);
 					}
 				}

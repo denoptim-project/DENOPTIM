@@ -1201,11 +1201,11 @@ public class GUIInspectGARun extends GUICardPanel
 						return;
 					}
 					
-					int serId = ((XYItemEntity)e.getEntity()).getSeriesIndex();
-					if (serId == SOLE_SERIES)
+					int serIdx = ((XYItemEntity)e.getEntity()).getSeriesIndex();
+					if (serIdx == SOLE_SERIES)
 					{
-						int itemId = ((XYItemEntity) e.getEntity()).getItem();
-						CandidateLW item = candsWithFitnessMap.get(itemId);
+						int itemIdx = ((XYItemEntity) e.getEntity()).getItem();
+						CandidateLW item = candsWithFitnessMap.get(itemIdx);
 						
 						// The even can carry only one item, but there could be 
 						// many items overlapping each other.

@@ -1626,7 +1626,7 @@ public class DGraphTest
         for (Vertex v : g.gVertices)
         {
             if (v.getBuildingBlockType() == choosenBBTyp 
-                    && v.getBuildingBlockId() == chosenBBId)
+                    && v.getBuildingBlockIdx() == chosenBBId)
             {
                 numVertexesWithGoodBBId++;
                 
@@ -1639,7 +1639,7 @@ public class DGraphTest
                         {
                             numEdgesWithS++;
                         } else {
-                            switch (nextVrtx.getBuildingBlockId())
+                            switch (nextVrtx.getBuildingBlockIdx())
                             {
                                 case 2:
                                     numEdgesWith2++;
@@ -1691,7 +1691,7 @@ public class DGraphTest
         for (Vertex v : g2.gVertices)
         {
             if (v.getBuildingBlockType() == choosenBBTyp2 
-                    && v.getBuildingBlockId() == chosenBBId2)
+                    && v.getBuildingBlockIdx() == chosenBBId2)
             {
                 numVertexesWithGoodBBId2++;
                 
@@ -1700,7 +1700,7 @@ public class DGraphTest
                     if (!ap.isAvailable())
                     {
                         Vertex nextVrtx = ap.getLinkedAP().getOwner();
-                        if (nextVrtx.getBuildingBlockId() == 1)
+                        if (nextVrtx.getBuildingBlockIdx() == 1)
                             numEdgesWith1++;
                     }
                 }
@@ -3179,26 +3179,26 @@ public class DGraphTest
             v1.addAP(0, APClass.make(b,1));
             v1.addAP(0, APClass.make(b,1));
             v1.addAP(1, APClass.make(a,0));
-            v1.setBuildingBlockId(0);
+            v1.setBuildingBlockIdx(0);
         
             IAtomContainer iac2 = builder.newAtomContainer();
             iac2.addAtom(new Atom("O"));
             Fragment v2 = new Fragment(2, iac2, BBType.FRAGMENT);
             v2.addAP(0, APClass.make(b,1));
             v2.addAP(0, APClass.make(b,1));
-            v2.setBuildingBlockId(1);
+            v2.setBuildingBlockIdx(1);
         
             IAtomContainer iac3 = builder.newAtomContainer();
             iac3.addAtom(new Atom("H"));
             Fragment v3 = new Fragment(3, iac3, BBType.CAP);
             v3.addAP(0, APClass.make(c,1));
-            v3.setBuildingBlockId(2);
+            v3.setBuildingBlockIdx(2);
         
             IAtomContainer iac4 = builder.newAtomContainer();
             iac4.addAtom(new Atom("H"));
             Fragment v4 = new Fragment(4, iac4, BBType.CAP);
             v4.addAP(0, APClass.make(c,1));
-            v4.setBuildingBlockId(3);
+            v4.setBuildingBlockIdx(3);
             
             EmptyVertex ev1 = new EmptyVertex();
             ev1.addAP(APClass.make(d,0));
@@ -3697,7 +3697,7 @@ public class DGraphTest
         assertFalse(graph.getEdgeList().contains(edge));
 
         Vertex inserted = source.getAP(0).getLinkedAP().getOwner();
-        assertEquals(1, inserted.getBuildingBlockId());
+        assertEquals(1, inserted.getBuildingBlockIdx());
         assertEquals(BBType.FRAGMENT, inserted.getBuildingBlockType());
         assertEquals(source, inserted.getAP(0).getLinkedAP().getOwner());
         assertEquals(target, inserted.getAP(2).getLinkedAP().getOwner());

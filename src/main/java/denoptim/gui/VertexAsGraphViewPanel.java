@@ -241,12 +241,12 @@ public class VertexAsGraphViewPanel extends JSplitPane implements IVertexAPSelec
         }
         
         activateTabEditsListener(false);
-        int arrId = 0;
+        int arrIdx = 0;
 	    for (AttachmentPoint ap : lstAPs)
 	    {
-	    	arrId++;
-	    	apTabModel.addRow(new Object[]{arrId, ap.getAPClass()});
-	    	mapAPs.put(arrId,ap);
+	    	arrIdx++;
+	    	apTabModel.addRow(new Object[]{arrIdx, ap.getAPClass()});
+	    	mapAPs.put(arrIdx,ap);
 	    }
 	    activateTabEditsListener(true);
 	}
@@ -269,8 +269,8 @@ public class VertexAsGraphViewPanel extends JSplitPane implements IVertexAPSelec
 		activateTabEditsListener(false);
 		for (int i=0; i<parts.length; i++)
 		{
-			int apId = Integer.parseInt(parts[i]); //0-based
-			apTable.getSelectionModel().addSelectionInterval(apId, apId);
+			int apIdx = Integer.parseInt(parts[i]); //0-based
+			apTable.getSelectionModel().addSelectionInterval(apIdx, apIdx);
 		}
 		activateTabEditsListener(true);
 	}

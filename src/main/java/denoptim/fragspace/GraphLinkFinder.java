@@ -95,7 +95,7 @@ public class GraphLinkFinder
      * Constructor that specifies which vertex has to be replaced. The search 
      * for an alternative building block takes place within this constructor.
      * @param originalLink the vertex to replace.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace, Vertex originalLink) 
@@ -108,19 +108,19 @@ public class GraphLinkFinder
 
     /**
      * Constructor that specifies which vertex has to be replaced and which
-     * building block ID to use as replacement.
+     * building block index to use as replacement.
      * @param originalLink the vertex to replace.
-     * @param newBuildingBlockID the index specifying which building block to 
+     * @param newBuildingBlockIdx the index specifying which building block to 
      * use as replacement. This can be -1, in which case, this method will
      * search suitable building block candidates and choose randomly.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace,
-            Vertex originalLink, int newBuildingBlockID) 
+            Vertex originalLink, int newBuildingBlockIdx) 
             throws DENOPTIMException
     {  
-        this(fragSpace, originalLink, newBuildingBlockID, false);
+        this(fragSpace, originalLink, newBuildingBlockIdx, false);
     }
     
 //------------------------------------------------------------------------------
@@ -129,23 +129,23 @@ public class GraphLinkFinder
      * Constructor that specifies which vertex has to be replaced. The search 
      * for an alternative building block takes place within this constructor.
      * @param originalLink the vertex to replace.
-     * @param newBuildingBlockID the index specifying which building block to 
+     * @param newBuildingBlockIdx the index specifying which building block to 
      * use as replacement. This can be -1, in which case, this method will
      * search suitable building block candidates and choose randomly.
      * @param screenAll use <code>true</code> to NOT stop at the first 
      * compatible
      * vertex, but screen all the library of building blocks.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace,
-            Vertex originalLink, int newBuildingBlockID,
+            Vertex originalLink, int newBuildingBlockIdx,
             boolean screenAll) throws DENOPTIMException 
     {   
         this.fragmentSpace = fragSpace;
         
         List<Vertex> candidates = getCandidateBBs(
-                originalLink.getBuildingBlockType(), newBuildingBlockID);
+                originalLink.getBuildingBlockType(), newBuildingBlockIdx);
         
         int candidatesOrigSize = candidates.size();
         for (int i=0; i<candidatesOrigSize; i++)
@@ -160,7 +160,7 @@ public class GraphLinkFinder
             {
                 chosenNewLink = fragmentSpace.getVertexFromLibrary(
                         originalBB.getBuildingBlockType(), 
-                        originalBB.getBuildingBlockId());
+                        originalBB.getBuildingBlockIdx());
             } catch (DENOPTIMException e)
             {
                 e.printStackTrace();
@@ -168,8 +168,8 @@ public class GraphLinkFinder
             }
             
             // NB: the new link cannot be the same building block as the old one
-            if (chosenNewLink.getBuildingBlockId() == 
-                    originalLink.getBuildingBlockId())
+            if (chosenNewLink.getBuildingBlockIdx() == 
+                    originalLink.getBuildingBlockIdx())
             {
                 continue;
             }
@@ -203,11 +203,11 @@ public class GraphLinkFinder
     
 //------------------------------------------------------------------------------
     
-    private List<Vertex> getCandidateBBs(BBType bbt, int bbId) 
+    private List<Vertex> getCandidateBBs(BBType bbt, int bbIdx) 
             throws DENOPTIMException 
     {
         List<Vertex> candidates = new ArrayList<Vertex>();
-        if (bbId<0)
+        if (bbIdx<0)
         {
             switch (bbt)
             {
@@ -222,7 +222,7 @@ public class GraphLinkFinder
                     break;
             }
         } else {
-            Vertex chosenOne =  fragmentSpace.getVertexFromLibrary(bbt, bbId);
+            Vertex chosenOne =  fragmentSpace.getVertexFromLibrary(bbt, bbIdx);
             candidates.add(chosenOne);
         }
         return candidates;
@@ -235,11 +235,11 @@ public class GraphLinkFinder
      * and two edges. The search 
      * for an alternative building block takes place within this constructor.
      * @param originalEdge the vertex to replace.
-     * @param newBuildingBlockID the index specifying which building block to 
+     * @param newBuildingBlockIdx the index specifying which building block to 
      * use for the linking vertex. This can be -1, in which case, 
      * this method will
      * search suitable building block candidates and choose randomly.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace, Edge originalEdge) 
@@ -255,17 +255,17 @@ public class GraphLinkFinder
      * and two edges. The search 
      * for an alternative building block takes place within this constructor.
      * @param originalEdge the vertex to replace.
-     * @param newBuildingBlockID the index specifying which building block to 
+     * @param newBuildingBlockIdx the index specifying which building block to 
      * use for the linking vertex. This can be -1, in which case, 
      * this method will
      * search suitable building block candidates and choose randomly.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace, Edge originalEdge, 
-            int newBuildingBlockID) throws DENOPTIMException
+            int newBuildingBlockIdx) throws DENOPTIMException
     {  
-        this(fragSpace, originalEdge,newBuildingBlockID,false);
+        this(fragSpace, originalEdge,newBuildingBlockIdx,false);
     }
     
 //------------------------------------------------------------------------------
@@ -275,24 +275,24 @@ public class GraphLinkFinder
      * and two edges. The search 
      * for an alternative building block takes place within this constructor.
      * @param originalEdge the vertex to replace.
-     * @param newBuildingBlockID the index specifying which building block to 
+     * @param newBuildingBlockIdx the index specifying which building block to 
      * use for the linking vertex. This can be -1, in which case, 
      * this method will
      * search suitable building block candidates and choose randomly.
      * @param screenAll use <code>true</code> to NOT stop at the first 
      * compatible
      * vertex, but screen all the library of building blocks.
-     * @throws DENOPTIMException if the required new building block ID cannot
+     * @throws DENOPTIMException if the required new building block index cannot
      * be used.
      */
     public GraphLinkFinder(FragmentSpace fragSpace,
-            Edge originalEdge, int newBuildingBlockID,
+            Edge originalEdge, int newBuildingBlockIdx,
             boolean screenAll) throws DENOPTIMException 
     {
         this.fragmentSpace = fragSpace;
         List<Vertex> candidates = getCandidateBBs(
                 originalEdge.getTrgAP().getOwner().getBuildingBlockType(), 
-                newBuildingBlockID);
+                newBuildingBlockIdx);
 
         int candidatesOrigSize = candidates.size();
         for (int i=0; i<candidatesOrigSize; i++)
@@ -307,7 +307,7 @@ public class GraphLinkFinder
             {
                 chosenNewLink = fragmentSpace.getVertexFromLibrary(
                         originalBB.getBuildingBlockType(), 
-                        originalBB.getBuildingBlockId());
+                        originalBB.getBuildingBlockIdx());
             } catch (DENOPTIMException e)
             {
                 e.printStackTrace();

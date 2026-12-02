@@ -181,13 +181,13 @@ public class CEBLUtils
      * @param graph the graph to store
      * @param level the level of modification from which the graph is generated
      * @param rootId the ID of the root graph used to build the graph
-     * @param nextIds the set of indexes used to generate the next combination
+     * @param nextIdxs the set of indexes used to generate the next combination
      * of fragment. 
      */
 
     protected static void storeGraphOfLevel(CEBLParameters settings, 
             DGraph graph, int level, int rootId, 
-            List<Integer> nextIds) throws DENOPTIMException
+            List<Integer> nextIdxs) throws DENOPTIMException
     {
         String outDir = getNameOfStorageDir(settings, level);
         if (!denoptim.files.FileUtils.checkExists(outDir))
@@ -207,7 +207,7 @@ public class CEBLUtils
                 graph.getGraphId());
         String indexFile = getNameOfStorageIndexFile(settings, level);
         String indexLine = graph.toString() + " => " + graph.getGraphId() + " " 
-                           + rootId + " " + nextIds;
+                           + rootId + " " + nextIdxs;
         
         SingletonFileAccess.getInstance().writeData(fileSer, graph.toJson(),
                 false);

@@ -174,17 +174,17 @@ public class GeneOpsRunner extends ProgramTask
                         + "for mutation '" + mt + "': " + v);
             }
              
-            int apID = settings.idNewAP;
+            int apIdx = settings.idxNewAP;
             if (mt==MutationType.ADDLINK)
             {
-                apID = settings.idTargetAP;
+                apIdx = settings.idxTargetAP;
             }
             
             v.setProperty(DENOPTIMConstants.STOREDVID, v.getVertexId());
             
             // NB: last boolean asks to ignore the growth probability
             done = GraphOperations.performMutation(v, mt, true,
-                    settings.idNewVrt, apID, new Monitor(), gaParams);
+                    settings.idxNewVrt, apIdx, new Monitor(), gaParams);
         } else {
             logger.log(Level.INFO, "Attempting mutation a random mutation on a "
                     + "random vertex");

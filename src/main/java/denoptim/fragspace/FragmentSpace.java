@@ -333,18 +333,18 @@ public class FragmentSpace
     /**
      * Search for a specific AP on a specific fragment and finds out its class.
      * 
-     * @param apId the identified of a specific attachment point.
+     * @param apIdx the fragment and attachment-point index to look up.
      * @return the AP class or null
      */
 
-    public APClass getAPClassForFragment(IdFragmentAndAP apId)
+    public APClass getAPClassForFragment(IdFragmentAndAP apIdx)
     {
         APClass cls = null;
         try
         {
             Vertex frg = this.getVertexFromLibrary(
-                    apId.getVertexMolType(), apId.getVertexMolId());
-            cls = frg.getAttachmentPoints().get(apId.getApId()).getAPClass();
+                    apIdx.getVertexMolType(), apIdx.getVertexMolIdx());
+            cls = frg.getAttachmentPoints().get(apIdx.getApIdx()).getAPClass();
         } catch (Throwable t)
         {
             cls = null;
@@ -485,12 +485,12 @@ public class FragmentSpace
         
         clone.setVertexId(GraphUtils.getUniqueVertexIndex());
 
-        clone.setBuildingBlockId(bbIdx);
-        if (originalVrtx.getBuildingBlockId() != bbIdx)
+        clone.setBuildingBlockIdx(bbIdx);
+        if (originalVrtx.getBuildingBlockIdx() != bbIdx)
         {
             settings.getLogger().log(Level.WARNING, "Mismatch between building "
-                    + "block ID ("
-                    + originalVrtx.getBuildingBlockId() + ") and position in "
+                    + "block index ("
+                    + originalVrtx.getBuildingBlockIdx() + ") and position in "
                     + "the list of building blocks (" + bbIdx + ") for type "
                     + bbType + ".");
         }
@@ -873,15 +873,15 @@ public class FragmentSpace
     /**
      * Returns the APclasses associated with a given fragment.
      * 
-     * @param fragId the index of the fragment in the library
+     * @param fragIdx the index of the fragment in the library
      * @return the list of APclasses found of the fragment
      */
 
-    public List<APClass> getAPClassesPerFragment(int fragId)
+    public List<APClass> getAPClassesPerFragment(int fragIdx)
     {
         synchronized (LOCK)
         {
-            return apClassesPerFrag.get(fragId);
+            return apClassesPerFrag.get(fragIdx);
         }
     }
 
@@ -907,12 +907,12 @@ public class FragmentSpace
             {
                 for (List<Integer> idxs : fragsApsPerApClass.get(apc))
                 {
-                    IdFragmentAndAP apId = new IdFragmentAndAP(-1, // vertexId
+                    IdFragmentAndAP apIdx = new IdFragmentAndAP(-1, // vertexId
                             idxs.get(0), // MolId,
                             BBType.FRAGMENT, idxs.get(1), // ApId
                             -1, // noVSym
                             -1);// noAPSym
-                    lst.add(apId);
+                    lst.add(apIdx);
                 }
             }
         }
@@ -1062,22 +1062,22 @@ public class FragmentSpace
         List<IdFragmentAndAP> compatFragAps = 
                 getFragAPsCompatibleWithTheseAPs(srcAPs);
 
-        // then keep unique fragment identifiers, and store unique
-        Set<Integer> compatFragIds = new HashSet<Integer>();
-        for (IdFragmentAndAP apId : compatFragAps)
+        // then keep unique fragment indexes, and store unique
+        Set<Integer> compatFragIdxs = new HashSet<Integer>();
+        for (IdFragmentAndAP apIdx : compatFragAps)
         {
-            compatFragIds.add(apId.getVertexMolId());
+            compatFragIdxs.add(apIdx.getVertexMolIdx());
         }
 
         // Then we pack-up the selected list of fragments
         List<Vertex> compatFrags = new ArrayList<Vertex>();
-        for (Integer fid : compatFragIds)
+        for (Integer fIdx : compatFragIdxs)
         {
             try {
-                compatFrags.add(getVertexFromLibrary(BBType.FRAGMENT, fid));
+                compatFrags.add(getVertexFromLibrary(BBType.FRAGMENT, fIdx));
             } catch (DENOPTIMException e) {
                 settings.getLogger().log(Level.WARNING, "Exception while trying "
-                        + "to get fragment '" + fid + "'!");
+                        + "to get fragment '" + fIdx + "'!");
                 e.printStackTrace();
             }
         }
@@ -1106,7 +1106,7 @@ public class FragmentSpace
                 try
                 {
                     copyOfRCV = getVertexFromLibrary(rcv.getBuildingBlockType(),
-                            rcv.getBuildingBlockId());
+                            rcv.getBuildingBlockIdx());
                     chosenRCVs.add(copyOfRCV);
                 } catch (DENOPTIMException e)
                 {
@@ -1146,7 +1146,7 @@ public class FragmentSpace
                 try
                 {
                     copyOfRCV = getVertexFromLibrary(rcv.getBuildingBlockType(),
-                            rcv.getBuildingBlockId());
+                            rcv.getBuildingBlockIdx());
                     chosenRCVs.add(copyOfRCV);
                 } catch (DENOPTIMException e)
                 {
@@ -1225,9 +1225,9 @@ public class FragmentSpace
     {
         List<IdFragmentAndAP> compFrAps = new ArrayList<IdFragmentAndAP>();
         boolean first = true;
-        for (IdFragmentAndAP apId : srcAPs)
+        for (IdFragmentAndAP apIdx : srcAPs)
         {
-            APClass srcApCls = getAPClassForFragment(apId);
+            APClass srcApCls = getAPClassForFragment(apIdx);
             List<IdFragmentAndAP> compForOne = 
                     getFragAPsCompatibleWithClass(srcApCls);
 
@@ -1470,7 +1470,7 @@ public class FragmentSpace
     public void appendVertexToLibrary(Vertex v, 
             Vertex.BBType bbt, List<Vertex> library)
     {
-        v.setBuildingBlockId(library.size());
+        v.setBuildingBlockIdx(library.size());
         v.setBuildingBlockType(bbt);
         library.add(v);
         if (bbt == BBType.FRAGMENT)
@@ -1825,11 +1825,11 @@ public class FragmentSpace
      * Classify a fragment in terms of the number of APs and possibly their 
      * type (AP-Class).
      * @param frg the building block to classify
-     * @param id the index of the fragment in the library
+     * @param idx the index of the fragment in the library
      * @throws DENOPTIMException
      */
     
-    private void classifyFragment(Vertex frg, int fragId)
+    private void classifyFragment(Vertex frg, int idx)
     {   
     	// Classify according to number of APs
         int nAps = frg.getFreeAPCount();
@@ -1837,12 +1837,12 @@ public class FragmentSpace
     	{
             if (getMapOfFragsPerNumAps().containsKey(nAps))
             {
-                getFragsWithNumAps(nAps).add(fragId);
+                getFragsWithNumAps(nAps).add(idx);
             }
             else
             {
                 List<Integer> lst = new ArrayList<>();
-                lst.add(fragId);
+                lst.add(idx);
                 getMapOfFragsPerNumAps().put(nAps,lst);
             }
     	}
@@ -1853,7 +1853,7 @@ public class FragmentSpace
     	    List<APClass> lstAPC = frg.getAllAPClasses();
     	    synchronized (LOCK)
             {
-    	        apClassesPerFrag.put(fragId,lstAPC);
+    	        apClassesPerFrag.put(idx,lstAPC);
             }
             
     	    // Classify according to AP-Classes
@@ -1862,9 +1862,9 @@ public class FragmentSpace
     	    for (int j=0; j<lstAPs.size(); j++)
     	    {
     	        AttachmentPoint ap = lstAPs.get(j);
-    			List<Integer> apId = new ArrayList<Integer>();
-    			apId.add(fragId);
-    			apId.add(j);
+    			List<Integer> fragApIdxs = new ArrayList<Integer>();
+    			fragApIdxs.add(idx);
+    			fragApIdxs.add(j);
     			APClass cls = ap.getAPClass();
     			
     			if (!ap.isAvailable())
@@ -1876,11 +1876,11 @@ public class FragmentSpace
                 {
         		    if (fragsApsPerApClass.containsKey(cls))
         			{
-        		        fragsApsPerApClass.get(cls).add(apId);
+        		        fragsApsPerApClass.get(cls).add(fragApIdxs);
         			} else {
         			    List<List<Integer>> outLst = 
         						    new ArrayList<List<Integer>>();
-        			    outLst.add(apId);
+        			    outLst.add(fragApIdxs);
         			    fragsApsPerApClass.put(cls,outLst);
         			}
         	    }

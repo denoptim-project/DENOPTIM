@@ -264,7 +264,7 @@ public class EmptyVertex extends Vertex
     {
         EmptyVertex c = new EmptyVertex(getVertexId());
 
-        c.setBuildingBlockId(this.getBuildingBlockId());
+        c.setBuildingBlockIdx(this.getBuildingBlockIdx());
         c.setBuildingBlockType(this.getBuildingBlockType());
         
         c.setMutationTypes(this.getUnfilteredMutationTypes());

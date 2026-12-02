@@ -92,11 +92,11 @@ public class UndirectedEdge
         Vertex tvB = apB.getOwner();
         
         String invariantTA = tvA.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,tvA.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,tvA.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,apA.getIndexInOwner());
         
         String invariantTB = tvB.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,tvB.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,tvB.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,apB.getIndexInOwner());
                 
         String tmp = invariantTA + invariantTB;

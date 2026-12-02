@@ -155,8 +155,8 @@ public class RotationalSpaceUtils
         		//clone of mol but has no RCAs, so we take the atm index in the
                 // oridinal mol fro mthe atm property
                         
-                        int idAtmA = (int) locMol.getAtom(singleMatch[0]).getProperty(PROPERTY_RSU_ATMID);
-                        int idAtmB = (int) locMol.getAtom(singleMatch[1]).getProperty(PROPERTY_RSU_ATMID);
+                        int idxAtmA = (int) locMol.getAtom(singleMatch[0]).getProperty(PROPERTY_RSU_ATMID);
+                        int idxAtmB = (int) locMol.getAtom(singleMatch[1]).getProperty(PROPERTY_RSU_ATMID);
         
                         // Compare with bonds already in the list
                         boolean alreadyThere = false;
@@ -164,8 +164,8 @@ public class RotationalSpaceUtils
                         {
                             int a1 = ((Integer)op.getFirst()).intValue();
                             int a2 = ((Integer)op.getSecond()).intValue();
-                            if (((a1 == idAtmA) && (a2 == idAtmB)) ||
-                                ((a2 == idAtmA) && (a1 == idAtmB)))
+                            if (((a1 == idxAtmA) && (a2 == idxAtmB)) ||
+                                ((a2 == idxAtmA) && (a1 == idxAtmB)))
                             {
                                 alreadyThere = true;
                                 break;
@@ -174,8 +174,8 @@ public class RotationalSpaceUtils
                         if (!alreadyThere)
                         {
                             ObjectPair newRotBnd = new ObjectPair(
-                                    Integer.valueOf(idAtmA),
-                                    Integer.valueOf(idAtmB));
+                                    Integer.valueOf(idxAtmA),
+                                    Integer.valueOf(idxAtmB));
                             rotatableBonds.add(newRotBnd);
                         }
                     }
@@ -258,15 +258,15 @@ public class RotationalSpaceUtils
                     (mol.getConnectedBondsCount(atmB) != 1))
                 {
                     ObjectPair newRotBnd = new ObjectPair();
-                    int idAtmA = mol.indexOf(atmA);
-                    int idAtmB = mol.indexOf(atmB);
-                    if (idAtmA < idAtmB)
+                    int idxAtmA = mol.indexOf(atmA);
+                    int idxAtmB = mol.indexOf(atmB);
+                    if (idxAtmA < idxAtmB)
                     {
-                        newRotBnd = new ObjectPair(Integer.valueOf(idAtmA),
-                                Integer.valueOf(idAtmB));
+                        newRotBnd = new ObjectPair(Integer.valueOf(idxAtmA),
+                                Integer.valueOf(idxAtmB));
                     } else {
-                        newRotBnd = new ObjectPair(Integer.valueOf(idAtmB),
-                                Integer.valueOf(idAtmA));
+                        newRotBnd = new ObjectPair(Integer.valueOf(idxAtmB),
+                                Integer.valueOf(idxAtmA));
                     }
                     interfragBonds.add(newRotBnd);
                 }
@@ -453,10 +453,10 @@ public class RotationalSpaceUtils
                     //clone of mol but has no RCAs, so we take the atm index in the
                     // original mol from the atm property
                             
-                    int idAtmA = (int) locMol.getAtom(singleMatch[0]).getProperty(PROPERTY_RSU_ATMID);
-                    int idAtmB = (int) locMol.getAtom(singleMatch[1]).getProperty(PROPERTY_RSU_ATMID);
-                    int idAtmC = (int) locMol.getAtom(singleMatch[2]).getProperty(PROPERTY_RSU_ATMID);
-                    int idAtmD = (int) locMol.getAtom(singleMatch[3]).getProperty(PROPERTY_RSU_ATMID);
+                    int idxAtmA = (int) locMol.getAtom(singleMatch[0]).getProperty(PROPERTY_RSU_ATMID);
+                    int idxAtmB = (int) locMol.getAtom(singleMatch[1]).getProperty(PROPERTY_RSU_ATMID);
+                    int idxAtmC = (int) locMol.getAtom(singleMatch[2]).getProperty(PROPERTY_RSU_ATMID);
+                    int idxAtmD = (int) locMol.getAtom(singleMatch[3]).getProperty(PROPERTY_RSU_ATMID);
                     
 
                     // Compare with bonds already in the list
@@ -466,8 +466,8 @@ public class RotationalSpaceUtils
                         // this check also ensures that one and only one constraint is applied to any matched bond
                         int a1 = ((Integer)op.getFirst()).intValue();
                         int a2 = ((Integer)op.getSecond()).intValue();
-                        if (((a1 == idAtmB) && (a2 == idAtmC)) ||
-                            ((a2 == idAtmB) && (a1 == idAtmC)))
+                        if (((a1 == idxAtmB) && (a2 == idxAtmC)) ||
+                            ((a2 == idxAtmB) && (a1 == idxAtmC)))
                         {
                             opToRemove = op;
                             break;
@@ -476,17 +476,17 @@ public class RotationalSpaceUtils
                     if (opToRemove!=null)
                     {
                         rotatableBonds.remove(opToRemove);
-                        IBond bnd = mol.getBond(mol.getAtom(idAtmB), mol.getAtom(idAtmC));
+                        IBond bnd = mol.getBond(mol.getAtom(idxAtmB), mol.getAtom(idxAtmC));
                         bnd.setProperty(PROPERTY_ROTDBDCSTR_DEF, new IAtom[]{
-                            mol.getAtom(idAtmA), mol.getAtom(idAtmB), 
-                            mol.getAtom(idAtmC), mol.getAtom(idAtmD)});
+                            mol.getAtom(idxAtmA), mol.getAtom(idxAtmB), 
+                            mol.getAtom(idxAtmC), mol.getAtom(idxAtmD)});
                         bnd.setProperty(PROPERTY_ROTDBDCSTR_VALUE, 
                             mapOfConstraints.get(name).getValue());
                         bnd.setProperty(DENOPTIMConstants.BONDPROPROTATABLE, "false");
                         logger.log(Level.INFO, "Constraining dihedral along bond " 
-                                + MoleculeUtils.getAtomRef(mol.getAtom(idAtmB), mol)
+                                + MoleculeUtils.getAtomRef(mol.getAtom(idxAtmB), mol)
                                 + "-" 
-                                + MoleculeUtils.getAtomRef(mol.getAtom(idAtmC), mol)
+                                + MoleculeUtils.getAtomRef(mol.getAtom(idxAtmC), mol)
                                 + " (rotatable bond constrain: '" + name + "')");
                     }
                 }

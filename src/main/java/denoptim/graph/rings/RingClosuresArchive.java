@@ -51,13 +51,13 @@ public class RingClosuresArchive
     /**
      * Index of the next entry to be added to the archive
      */
-    private int nextRccId = 0;
+    private int nextRccIdx = 0;
 
     /**
      * Data structure containing the main information about the
      * <code>RingClosingConformation</code>s (values) per each 
      * <code>ClosableChain</code> (keys). Each value identifies
-     * (i) a unique Id that permits to retrieve the list ring-closing 
+     * (i) a unique index that permits to retrieve the list ring-closing 
      * conformations from the archive of serialized objects, and 
      * (ii) the closability of the chain.
      */
@@ -70,7 +70,7 @@ public class RingClosuresArchive
      * a turning point fragment (TP; i.e., the
      * fragments involved in the ring that has lower level in the
      * <code>DENOPTIMGraph</code>). The possible TPs are  
-     * identified by the molecular fragment Id in the proper library of
+     * identified by the molecular fragment index in the proper library of
      * fragments.
      */
     private HashMap<Integer,List<ClosableChain>> libCCxTPIdx =
@@ -122,15 +122,15 @@ public class RingClosuresArchive
 
                 String[] parts = line.trim().split("\\s+");
                 String chainIdStr = parts[0];
-                String rccIdNum = parts[1];
+                String rccIdxNum = parts[1];
                 String closability = parts[2];
 
-                if (Integer.parseInt(rccIdNum) != nextRccId)
+                if (Integer.parseInt(rccIdxNum) != nextRccIdx)
                 {
-                    String msg = "Expecting RCC Ids to be ordered (i.e., "
+                    String msg = "Expecting RCC indexes to be ordered (i.e., "
                                  + "1,2,3,...,n), but inconsistent number "
                                  + "is found in " + filename + " - Found" 
-                                 + rccIdNum + " instead of " + nextRccId;
+                                 + rccIdxNum + " instead of " + nextRccIdx;
                     throw new DENOPTIMException(msg);
                 }
 
@@ -140,7 +140,7 @@ public class RingClosuresArchive
                         throw new DENOPTIMException(msg);
                 }
 
-                addRecord(chainIdStr,rccIdNum,closability);
+                addRecord(chainIdStr,rccIdxNum,closability);
             }
         }
         catch (NumberFormatException | IOException nfe)
@@ -171,39 +171,39 @@ public class RingClosuresArchive
 
 //----------------------------------------------------------------------------
 
-    private void addRecord(String chainId, String rccIdNum,
+    private void addRecord(String chainId, String rccIdxNum,
             String closability) throws DENOPTIMException
     {
         // Create record for RCC
         List<String> record = new ArrayList<String>();
-        record.add(rccIdNum);
+        record.add(rccIdxNum);
         record.add(closability);
 
         // Store (closability,rccIndex)-x-chainID
         rccsPerChainId.put(chainId,record);
 
-        // Store (closable chain)-x-vertexMolId
+        // Store (closable chain)-x-vertexMolIdx
         if (closability.equals("T"))
         {
 //TODO per each fragment with more than 3 APs store the link to a ClosableChain
 // not a new one. Might need to store the number of APs as a property of
 // the ChainLinks, that is, change to format of the chainId string to include also that info
             ClosableChain cc = new ClosableChain(chainId);
-            int tpId = cc.getTurningPointIdx();
-            if (libCCxTPIdx.containsKey(tpId))
+            int tpIdx = cc.getTurningPointIdx();
+            if (libCCxTPIdx.containsKey(tpIdx))
             {
-                libCCxTPIdx.get(tpId).add(cc);
+                libCCxTPIdx.get(tpIdx).add(cc);
             }
             else
             {
                 List<ClosableChain> lstCC = new ArrayList<ClosableChain>();
                 lstCC.add(cc);
-                libCCxTPIdx.put(tpId,lstCC);
+                libCCxTPIdx.put(tpIdx,lstCC);
             }
         }
 
         // Increment counter
-        nextRccId++;
+        nextRccIdx++;
     }
 
 //----------------------------------------------------------------------------
@@ -262,19 +262,19 @@ public class RingClosuresArchive
             }
 
             // Add record in maps (objects kept in memory)
-            String rccId = Integer.toString(nextRccId);
-            addRecord(chainId,rccId,closability);
+            String rccIdx = Integer.toString(nextRccIdx);
+            addRecord(chainId,rccIdx,closability);
 
             // Update RCC index file
             if (closable)
             {
                 rafile.seek(fileLength);
-                rafile.writeBytes(chainId + " " + rccId + " " + "T" +"\n");
+                rafile.writeBytes(chainId + " " + rccIdx + " " + "T" +"\n");
                 channel.force(true);
         		if (settings.serializeRCCs())
         		{
                     String rccFileName = settings.getRCCLibraryFolder()
-                            + "/" + rccId + ".ser";
+                            + "/" + rccIdx + ".ser";
                     FileOutputStream fos = null;
                     ObjectOutputStream oos = null;
                     try
@@ -301,7 +301,7 @@ public class RingClosuresArchive
             else 
             {
                 rafile.seek(fileLength);
-                rafile.writeBytes(chainId + " " + rccId + " " + "F" +"\n");
+                rafile.writeBytes(chainId + " " + rccIdx + " " + "F" +"\n");
                 channel.force(true);
             }
         }
@@ -337,14 +337,14 @@ public class RingClosuresArchive
      * Returns the library of closable chains having the given turning point
      * (i.e., the
      * fragments involved in the ring that  has lower level).
-     * @param tpId the turning point molecule Id in the libraries.
+     * @param tpIdx the turning point molecule index in the libraries.
      */
 
-    public List<ClosableChain> getCCFromTurningPointId(int tpId)
+    public List<ClosableChain> getCCFromTurningPointIdx(int tpIdx)
     {
-        if (libCCxTPIdx.containsKey(tpId))
+        if (libCCxTPIdx.containsKey(tpIdx))
         {
-            return libCCxTPIdx.get(tpId);
+            return libCCxTPIdx.get(tpIdx);
         }
         return new ArrayList<ClosableChain>();
     }
@@ -395,13 +395,13 @@ public class RingClosuresArchive
     public RingClosingConformations getRCCsOfChain(String chainId)
     {
         List<String> rccRecord = rccsPerChainId.get(chainId);
-        int rccId = Integer.parseInt(rccRecord.get(0));
+        int rccIdx = Integer.parseInt(rccRecord.get(0));
         String closability = rccRecord.get(1);
 
         RingClosingConformations rcc = new RingClosingConformations();
         if (closability.equals("T"))
         {
-            rcc = getRCCsFromArchive(rccId);
+            rcc = getRCCsFromArchive(rccIdx);
             if (settings.getVerbosity() > 1)
             {
                 settings.getLogger().log(Level.FINE, 
@@ -423,16 +423,16 @@ public class RingClosuresArchive
 
     /**
      * Get serialized <code>RingClosingConformations</code> from archive
-     * @param rccId the index identifying the 
+     * @param rccIdx the index identifying the 
      * <code>RingClosingConformations</code> in the archive 
      */
 
-    public RingClosingConformations getRCCsFromArchive(int rccId)
+    public RingClosingConformations getRCCsFromArchive(int rccIdx)
     {
         RingClosingConformations rcc = new RingClosingConformations();
         
         String rccFileName1 = settings.getRCCLibraryFolder() + 
-                System.getProperty("file.separator") + rccId + ".ser";
+                System.getProperty("file.separator") + rccIdx + ".ser";
         FileInputStream fis = null;
         ObjectInputStream ois = null;
         boolean recoveringDone = false;

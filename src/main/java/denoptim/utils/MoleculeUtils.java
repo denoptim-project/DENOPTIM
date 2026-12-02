@@ -325,29 +325,29 @@ public class MoleculeUtils
 	    }
         
         // Adapt atom indexes in APs to the upcoming change of atom list
-        List<Integer> removedIds = new ArrayList<Integer>();
+        List<Integer> removedIdxs = new ArrayList<Integer>();
         for (IAtom a : atmsToRemove)
         {
-            removedIds.add(mol.indexOf(a));
+            removedIdxs.add(mol.indexOf(a));
         }
-        Collections.sort(removedIds);
+        Collections.sort(removedIdxs);
         for (Vertex v : graph.getVertexList())
         {
             for (AttachmentPoint ap : v.getAttachmentPoints())
             {
-                int apSrcId = ap.getAtomPositionNumberInMol();
+                int apSrcIdx = ap.getAtomPositionNumberInMol();
                 int countOfAtmsBEforeSrc = 0;
-                for (Integer removingId : removedIds)
+                for (Integer removingIdx : removedIdxs)
                 {
-                    if (removingId < apSrcId)
+                    if (removingIdx < apSrcIdx)
                     {
                         countOfAtmsBEforeSrc++; 
-                    } else if (removingId > apSrcId)
+                    } else if (removingIdx > apSrcIdx)
                     {
                         break;
                     }
                 }
-                ap.setAtomPositionNumberInMol(apSrcId-countOfAtmsBEforeSrc);
+                ap.setAtomPositionNumberInMol(apSrcIdx-countOfAtmsBEforeSrc);
             }
         }
 
@@ -677,15 +677,15 @@ public class MoleculeUtils
             if (vertIDs.contains(vID))
             {
                 Vertex v = vertLst.get(vertIDs.indexOf(vID));
-                int atmID = mol.indexOf(atm);
+                int atmIdx = mol.indexOf(atm);
                 if (map.containsKey(v))
                 {
-                    map.get(v).add(atmID);
+                    map.get(v).add(atmIdx);
                 }
                 else
                 {
                     List<Integer> atmLst = new ArrayList<>();
-                    atmLst.add(atmID);
+                    atmLst.add(atmIdx);
                     map.put(v, atmLst);
                 }
             }

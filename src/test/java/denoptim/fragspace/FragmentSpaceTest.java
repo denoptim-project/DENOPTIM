@@ -322,8 +322,8 @@ public class FragmentSpaceTest
     	{
     	    i++;
     	    Vertex v = Vertex.newVertexFromLibrary(-1,
-    	            id.getVertexMolId(), id.getVertexMolType(), fs);
-    	    assertEquals(APC2, v.getAP(id.getApId()).getAPClass(),
+    	            id.getVertexMolIdx(), id.getVertexMolType(), fs);
+    	    assertEquals(APC2, v.getAP(id.getApIdx()).getAPClass(),
     	            "APClass of "+i);
     	}
     }
@@ -476,8 +476,8 @@ public class FragmentSpaceTest
         {
             i++;
             Vertex v = Vertex.newVertexFromLibrary(-1,
-                    id.getVertexMolId(), id.getVertexMolType(), fs);
-            AttachmentPoint ap = v.getAP(id.getApId());
+                    id.getVertexMolIdx(), id.getVertexMolType(), fs);
+            AttachmentPoint ap = v.getAP(id.getApIdx());
             assertTrue(APC1.isCPMapCompatibleWith(ap.getAPClass(), fs), 
                     "Incompatible choice at "+i);
         }
@@ -495,11 +495,11 @@ public class FragmentSpaceTest
     	srcAPs.add(src1);
     	srcAPs.add(src2);
     	Vertex src1V = Vertex.newVertexFromLibrary(-1,
-    	        src1.getVertexMolId(), src1.getVertexMolType(), fs);
-    	APClass src1APC = src1V.getAP(src1.getApId()).getAPClass();
+    	        src1.getVertexMolIdx(), src1.getVertexMolType(), fs);
+    	APClass src1APC = src1V.getAP(src1.getApIdx()).getAPClass();
         Vertex src2V = Vertex.newVertexFromLibrary(-1,
-                src2.getVertexMolId(), src2.getVertexMolType(), fs);
-        APClass src2APC = src2V.getAP(src2.getApId()).getAPClass();
+                src2.getVertexMolIdx(), src2.getVertexMolType(), fs);
+        APClass src2APC = src2V.getAP(src2.getApIdx()).getAPClass();
     	
     	
     	/*
@@ -523,8 +523,8 @@ public class FragmentSpaceTest
         {
             i++;
             Vertex v = Vertex.newVertexFromLibrary(-1,
-                    id.getVertexMolId(), id.getVertexMolType(), fs);
-            AttachmentPoint ap = v.getAP(id.getApId());
+                    id.getVertexMolIdx(), id.getVertexMolType(), fs);
+            AttachmentPoint ap = v.getAP(id.getApIdx());
             assertTrue(src1APC.isCPMapCompatibleWith(ap.getAPClass(), fs)
                     || src2APC.isCPMapCompatibleWith(ap.getAPClass(), fs), 
                     "Incompatible choice at "+i);
@@ -883,7 +883,7 @@ public class FragmentSpaceTest
 
         Template t = new Template(BBType.FRAGMENT);
         t.setInnerGraph(innerGraph);
-        t.setBuildingBlockId(0);
+        t.setBuildingBlockIdx(0);
         return t;
     }
 

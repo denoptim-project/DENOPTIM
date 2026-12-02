@@ -20,6 +20,8 @@ package denoptim.graph;
 
 import java.util.List;
 
+import com.google.gson.annotations.SerializedName;
+
 import denoptim.graph.Vertex.BBType;
 import denoptim.graph.Vertex.VertexType;
 
@@ -35,9 +37,11 @@ public class VertexQuery
     private Long vertexId = null;
     
     /**
-     * Query on building block in the library of building blocks, or null.
+     * Query on the building-block index in the library, or null.
+     * JSON may still use the former name {@code buildingBlockId}.
      */
-    private Integer buildingBlockId = null;
+    @SerializedName(value = "buildingBlockIdx", alternate = {"buildingBlockId"})
+    private Integer buildingBlockIdx = null;
     
     /**
      * Query on building block type or null.
@@ -86,7 +90,7 @@ public class VertexQuery
      * @param vType the query on vertex's type (i.e., {@link EmptyVertex}, 
      * {@link Fragment}, or {@link Template}), or null.
      * @param bbType the query on vertex's building block type, or null,
-     * @param bbID  the query on vertex's building block ID in the library of 
+     * @param bbIdx the query on vertex's building block index in the library of 
      * hit type, or null.
      * @param level the level of the vertices to match, or null. Remember level
      * is an integer that starts from -1.
@@ -100,14 +104,14 @@ public class VertexQuery
      */
 
     public VertexQuery(Long vID, VertexType vType, BBType bbType, 
-            Integer bbID, Integer level, 
+            Integer bbIdx, Integer level, 
             List<AttachmentPointQuery> apQueries,
             EdgeQuery eIn, EdgeQuery eOut)
     {
         this.vertexId = vID;
         this.vertexType = vType;
         this.buildingBlockType = bbType;
-        this.buildingBlockId = bbID;
+        this.buildingBlockIdx = bbIdx;
         this.level = level;
         this.apQueries = apQueries;
         this.incomingEdgeQuery = eIn;
@@ -139,7 +143,7 @@ public class VertexQuery
             return false;
         }
 
-        if (buildingBlockId != null && v.getBuildingBlockId() != buildingBlockId)
+        if (buildingBlockIdx != null && v.getBuildingBlockIdx() != buildingBlockIdx)
         {
             return false;
         }

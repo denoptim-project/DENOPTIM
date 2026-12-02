@@ -87,7 +87,7 @@ public class GraphBuildingTask extends FitnessTask
      * Vector of indexes identifying the next combination of fragments.
      * This is used only to store info needed to make checkpoint files.
      */
-    private List<Integer> nextIds;
+    private List<Integer> nextIdxs;
     
     /**
      * Tool for generating 3D models assembling 3D building blocks.
@@ -160,9 +160,9 @@ public class GraphBuildingTask extends FitnessTask
      * the (next) combination of fragment in the space of combinations.
      */
 
-    public List<Integer> getNextIds()
+    public List<Integer> getNextIdxs()
     {
-        return nextIds;
+        return nextIdxs;
     }
 
 //------------------------------------------------------------------------------
@@ -195,11 +195,11 @@ public class GraphBuildingTask extends FitnessTask
      * the (next) combination of fragment in the space of combinations.
      */
 
-    public void setNextIds(List<Integer> nextIds) throws DENOPTIMException
+    public void setNextIdxs(List<Integer> nextIdxs) throws DENOPTIMException
     {
-        this.nextIds = new ArrayList<Integer>();
-        for (Integer i : nextIds)
-            this.nextIds.add(i);
+        this.nextIdxs = new ArrayList<Integer>();
+        for (Integer i : nextIdxs)
+            this.nextIdxs.add(i);
     }
 
 //------------------------------------------------------------------------------
@@ -214,7 +214,7 @@ public class GraphBuildingTask extends FitnessTask
         try
         {
             String msg = "Call GraphBuildingTask " + id 
-                    + " (Lev:" + level + ", comb:" + nextIds + ")"
+                    + " (Lev:" + level + ", comb:" + nextIdxs + ")"
                     + DENOPTIMConstants.EOL + " - Fragsments to add: ";
             for (IdFragmentAndAP src : fragsToAdd.keySet())
             {
@@ -238,14 +238,14 @@ public class GraphBuildingTask extends FitnessTask
             for (IdFragmentAndAP srcAp : fragsToAdd.keySet())
             {
                 long sVId = srcAp.getVertexId();
-                int sApId = srcAp.getApId();
+                int sApIdx = srcAp.getApIdx();
                 Vertex srcVrtx = dGraph.getVertexWithId(sVId);
     
                 IdFragmentAndAP trgAp = fragsToAdd.get(srcAp);
                 long tVId = trgAp.getVertexId();
-                int tFId = trgAp.getVertexMolId();
+                int tFIdx = trgAp.getVertexMolIdx();
                 Vertex.BBType tFTyp = trgAp.getVertexMolType(); 
-                int tApId = trgAp.getApId();
+                int tApIdx = trgAp.getApIdx();
         
                 // type "NONE" is used to represent unused AP
                 if (tFTyp == Vertex.BBType.NONE 
@@ -255,21 +255,21 @@ public class GraphBuildingTask extends FitnessTask
                 }
     
                 Vertex trgVrtx = Vertex.newVertexFromLibrary(
-                        tVId, tFId, tFTyp, fragSpace);
+                        tVId, tFIdx, tFTyp, fragSpace);
                 
                 // record symmetric relations between vertices
-                int tSymSetID = trgAp.getVrtSymSetId();
-                if (newSymSets.containsKey(tSymSetID))
+                int tSymSetIdx = trgAp.getVrtSymSetIdx();
+                if (newSymSets.containsKey(tSymSetIdx))
                 {
-                    newSymSets.get(tSymSetID).add(trgVrtx);
+                    newSymSets.get(tSymSetIdx).add(trgVrtx);
                 } else {
                     SymmetricVertexes ss = new SymmetricVertexes();
                     ss.add(trgVrtx);
-                    newSymSets.put(tSymSetID, ss);
+                    newSymSets.put(tSymSetIdx, ss);
                 }
                 
-                dGraph.appendVertexOnAP(srcVrtx.getAP(sApId), 
-                        trgVrtx.getAP(tApId));
+                dGraph.appendVertexOnAP(srcVrtx.getAP(sApIdx), 
+                        trgVrtx.getAP(tApIdx));
             }
 
             // Append new symmetric sets
@@ -287,7 +287,7 @@ public class GraphBuildingTask extends FitnessTask
             {
                 nSubTasks = 1;
                 CEBLUtils.storeGraphOfLevel(ceblSettings, dGraph.clone(), level,
-                        rootId, nextIds);
+                        rootId, nextIdxs);
             }
             else
             {
@@ -392,7 +392,7 @@ public class GraphBuildingTask extends FitnessTask
                             
                             // Store graph
                             CEBLUtils.storeGraphOfLevel(ceblSettings, g.clone(), 
-                                    level, rootId, nextIds);
+                                    level, rootId, nextIdxs);
                             graphId = gId;
     
                             // Optionally perform external task
@@ -419,7 +419,7 @@ public class GraphBuildingTask extends FitnessTask
                     // Store graph
                     DGraph gClone = dGraph.clone();
                     CEBLUtils.storeGraphOfLevel(ceblSettings, gClone, level, rootId, 
-                            nextIds);
+                            nextIdxs);
                     
                     // Optionally improve the molecular representation, which
                     // is otherwise only given by the collection of building

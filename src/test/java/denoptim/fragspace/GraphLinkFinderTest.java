@@ -318,7 +318,7 @@ public class GraphLinkFinderTest
         Set<Vertex> keys = allAltLinks.keySet();
         for (Vertex k : keys)
         {
-            int bbId = k.getBuildingBlockId();          
+            int bbId = k.getBuildingBlockIdx();          
             assertTrue(expected.containsKey(bbId), "Vertex with building block "
                     + "ID '" + bbId + "' should not be among the results.");
             assertEquals(expected.get(bbId), allAltLinks.get(k).size(),
@@ -429,7 +429,7 @@ public class GraphLinkFinderTest
         
         for (Vertex k : actual.keySet())
         {
-            int bbId = k.getBuildingBlockId();
+            int bbId = k.getBuildingBlockIdx();
             
             if (debug)
             {

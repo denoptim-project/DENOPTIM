@@ -114,7 +114,7 @@ public class StringConverter
                     System.out.println(" -> "
                             +v.getVertexId()+" "+v.getClass().getName()
                             +" BBType:"+v.getBuildingBlockType()
-                            +" MolID:"+v.getBuildingBlockId());
+                            +" MolID:"+v.getBuildingBlockIdx());
                     if (v instanceof DENOPTIMTemplate)
                     {
                         for (DENOPTIMVertex inner : ((DENOPTIMTemplate) v)
@@ -123,7 +123,7 @@ public class StringConverter
                             System.out.println("    -> " + inner.getVertexId()
                             +" "+inner.getClass().getName()
                             +" BBType:"+inner.getBuildingBlockType()
-                            +" MolID:"+inner.getBuildingBlockId());
+                            +" MolID:"+inner.getBuildingBlockIdx());
                             if (inner instanceof DENOPTIMTemplate)
                             {
                                 for (DENOPTIMVertex innerinner : 
@@ -136,7 +136,7 @@ public class StringConverter
                                             + " BBType:" 
                                             + innerinner.getBuildingBlockType() 
                                             + " MolID:" 
-                                            + innerinner.getBuildingBlockId());
+                                            + innerinner.getBuildingBlockIdx());
                                 }
                             }
                         }

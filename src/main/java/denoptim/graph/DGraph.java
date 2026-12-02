@@ -2723,21 +2723,22 @@ public class DGraph implements Cloneable
      * change of vertex on all symmetric sites.
      * @param vertex the vertex currently belonging to this graph and to be 
      * replaced.
-     * @param bbId the building block Id of the building blocks that will 
+     * @param bbIdx the index of the building block in the library that will 
      * replace the original vertex.
      * @param bbt the type of building block to be used to replace the 
      * original vertex.
-     * @param apMap the mapping of attachment points needed to install the new
-     * vertex in the slot of the old one and recreate the edges to the rest of
-     * the graph.
+     * @param apIdxMap the mapping of attachment-point indexes needed to install
+     * the new vertex in the slot of the old one and recreate the edges to the
+     * rest of the graph. Keys and values are positions in the attachment-point
+     * lists.
      * @return <code>true</code> if the substitution is successful.
      * @throws DENOPTIMException
      */
-    public boolean replaceVertex(Vertex vertex, int bbId, BBType bbt,
-            LinkedHashMap<Integer, Integer> apIdMap, FragmentSpace fragSpace)
+    public boolean replaceVertex(Vertex vertex, int bbIdx, BBType bbt,
+            LinkedHashMap<Integer, Integer> apIdxMap, FragmentSpace fragSpace)
                     throws DENOPTIMException
     {
-        return replaceVertex(vertex, bbId, bbt, apIdMap, true, fragSpace);
+        return replaceVertex(vertex, bbIdx, bbt, apIdxMap, true, fragSpace);
     }
     
 //------------------------------------------------------------------------------
@@ -2747,18 +2748,19 @@ public class DGraph implements Cloneable
      * generated specifically for this purpose. 
      * @param vertex the vertex currently belonging to this graph and to be 
      * replaced.
-     * @param bbId the building block Id of the building blocks that will 
+     * @param bbIdx the index of the building block in the library that will 
      * replace the original vertex.
      * @param bbt the type of building block to be used to replace the 
      * original vertex.
-     * @param apMap the mapping of attachment points needed to install the new
-     * vertex in the slot of the old one and recreate the edges to the rest of
-     * the graph.
+     * @param apIdxMap the mapping of attachment-point indexes needed to install
+     * the new vertex in the slot of the old one and recreate the edges to the
+     * rest of the graph. Keys and values are positions in the attachment-point
+     * lists.
      * @return <code>true</code> if the substitution is successful.
      * @throws DENOPTIMException
      */
-    public boolean replaceVertex(Vertex vertex, int bbId, BBType bbt,
-            LinkedHashMap<Integer, Integer> apIdMap, boolean symmetry,
+    public boolean replaceVertex(Vertex vertex, int bbIdx, BBType bbt,
+            LinkedHashMap<Integer, Integer> apIdxMap, boolean symmetry,
             FragmentSpace fragSpace)
                     throws DENOPTIMException
     {
@@ -2779,7 +2781,7 @@ public class DGraph implements Cloneable
         
         GraphUtils.ensureVertexIDConsistency(this.getMaxVertexId());
         Vertex newLink = Vertex.newVertexFromLibrary(
-                GraphUtils.getUniqueVertexIndex(), bbId, bbt, fragSpace);
+                GraphUtils.getUniqueVertexIndex(), bbIdx, bbt, fragSpace);
         DGraph incomingGraph = new DGraph();
         incomingGraph.addVertex(newLink);
         incomingGraph.reassignSymmetricLabels();
@@ -2794,7 +2796,7 @@ public class DGraph implements Cloneable
             List<Vertex> oldVertex = new ArrayList<Vertex>();
             oldVertex.add(oldLink);
             APMapping apMap = new APMapping();
-            for (Map.Entry<Integer,Integer> e : apIdMap.entrySet())
+            for (Map.Entry<Integer,Integer> e : apIdxMap.entrySet())
             {
                 apMap.put(oldLink.getAP(e.getKey()), 
                         graphAdded.getVertexAtPosition(0).getAP(e.getValue()));
@@ -2816,7 +2818,7 @@ public class DGraph implements Cloneable
      * edge. This method reproduces the 
      * change of vertex on all symmetric sites.
      * @param edge the edge where to insert the new vertex.
-     * @param bbId the building block Id of the building blocks that will 
+     * @param bbIdx the 0-based library index of the building blocks that will 
      * be inserted.
      * @param bbt the type of building block to be inserted.
      * @param apMap the mapping of attachment points needed to install the new
@@ -2834,13 +2836,13 @@ public class DGraph implements Cloneable
     
     //NB: LinkedHashMap is used to retain reproducibility between runs.
     
-    public boolean insertVertex(Edge edge, int bbId, BBType bbt,
+    public boolean insertVertex(Edge edge, int bbIdx, BBType bbt,
             LinkedHashMap<AttachmentPoint,Integer> apMap, 
             FragmentSpace fragSpace) 
                     throws DENOPTIMException
     {
         Vertex newLink = Vertex.newVertexFromLibrary(
-            GraphUtils.getUniqueVertexIndex(), bbId, bbt, fragSpace);
+            GraphUtils.getUniqueVertexIndex(), bbIdx, bbt, fragSpace);
         DGraph incomingGraph = new DGraph();
         incomingGraph.addVertex(newLink);
         return insertSubgraph(edge, newLink.getAP(apMap.get(edge.getSrcAP())), 
@@ -2848,7 +2850,6 @@ public class DGraph implements Cloneable
     }
     
 //------------------------------------------------------------------------------
-    
     
     /**
      * Inserts the graph that contains the given attachment points in place of
@@ -3252,12 +3253,12 @@ public class DGraph implements Cloneable
             long v1_id = edge.getSrcVertex();
             long v2_id = edge.getTrgVertex();
 
-            int dap_idx_v1 = edge.getSrcAPID();
+            int dap_idx_v1 = edge.getSrcAPIdx();
 
             if (srcVert.getVertexId() == v1_id && v2_id == dstVert.getVertexId()
                                 && dap_idx_v1 == dapidx)
             {
-                return edge.getTrgAPID();
+                return edge.getTrgAPIdx();
             }
         }
 
@@ -3718,17 +3719,17 @@ public class DGraph implements Cloneable
         for (Edge e : gEdges)
         {
             long srcVrtxId = e.getSrcVertex();
-            int srcApId = this.getVertexWithId(srcVrtxId).getIndexOfAP(
+            int srcApIdx = this.getVertexWithId(srcVrtxId).getIndexOfAP(
                     e.getSrcAP());
 
             long trgVrtxId = e.getTrgVertex();
-            int trgApId = this.getVertexWithId(trgVrtxId).getIndexOfAP(
+            int trgApIdx = this.getVertexWithId(trgVrtxId).getIndexOfAP(
                     e.getTrgAP());
 
             AttachmentPoint srcAPClone = vidsInClone.get(
-                    srcVrtxId).getAP(srcApId);
+                    srcVrtxId).getAP(srcApIdx);
             AttachmentPoint trgAPClone = vidsInClone.get(
-                    trgVrtxId).getAP(trgApId);
+                    trgVrtxId).getAP(trgApIdx);
 
             cListEdges.add(new Edge(srcAPClone, trgAPClone,
                     e.getBondType()));
@@ -4013,8 +4014,8 @@ public class DGraph implements Cloneable
             if (areSame) {
                 return 0;
             } else {
-                return Integer.compare(v1.getBuildingBlockId(),
-                        v2.getBuildingBlockId());
+                return Integer.compare(v1.getBuildingBlockIdx(),
+                        v2.getBuildingBlockIdx());
             }
         };
         */
@@ -4055,16 +4056,16 @@ public class DGraph implements Cloneable
                     return 0;
                 } else {
                     // We must return something different than zero
-                    if (Integer.compare(v1.getBuildingBlockId(),
-                            v2.getBuildingBlockId())!=0)
-                        return Integer.compare(v1.getBuildingBlockId(),
-                                v2.getBuildingBlockId());
+                    if (Integer.compare(v1.getBuildingBlockIdx(),
+                            v2.getBuildingBlockIdx())!=0)
+                        return Integer.compare(v1.getBuildingBlockIdx(),
+                                v2.getBuildingBlockIdx());
                     if (Integer.compare(v1.hashCode(),
                             v2.hashCode())!=0)
                         return Integer.compare(v1.hashCode(),
                                 v2.hashCode());
-                    return Integer.compare(v1.getBuildingBlockId()+v1.hashCode(),
-                            v2.getBuildingBlockId()+v2.hashCode());
+                    return Integer.compare(v1.getBuildingBlockIdx()+v1.hashCode(),
+                            v2.getBuildingBlockIdx()+v2.hashCode());
                 }
             }
         };
@@ -4090,8 +4091,8 @@ public class DGraph implements Cloneable
             return Integer.compare(e1.hashCode(),e2.hashCode());
         };
         Comparator<DENOPTIMVertex> vCompDummy = (v1, v2) -> {
-            return Integer.compare(v1.getBuildingBlockId(),
-                        v2.getBuildingBlockId());
+            return Integer.compare(v1.getBuildingBlockIdx(),
+                        v2.getBuildingBlockIdx());
         };
         */
         
@@ -4755,13 +4756,13 @@ public class DGraph implements Cloneable
                             curDap.getAPClass());
                     if (apcCap != null)
                     {
-                        int bbIdCap = fragSpace.getCappingFragment(apcCap);
+                        int bbIdxCap = fragSpace.getCappingFragment(apcCap);
 
-                        if (bbIdCap != -1)
+                        if (bbIdxCap != -1)
                         {
                             Vertex capVrtx = Vertex.newVertexFromLibrary(
                                         GraphUtils.getUniqueVertexIndex(), 
-                                        bbIdCap, BBType.CAP, fragSpace);
+                                        bbIdxCap, BBType.CAP, fragSpace);
                             DGraph molGraph = curDap.getOwner()
                                     .getGraphOwner();
                             if (molGraph == null)
@@ -5223,13 +5224,13 @@ public class DGraph implements Cloneable
             
             Vertex srcOrig = e.getSrcAP().getOwner();
             Vertex trgOrig = e.getTrgAP().getOwner();
-            int srcApId = srcOrig.getIndexOfAP(e.getSrcAP());
-            int trgApId = trgOrig.getIndexOfAP(e.getTrgAP());
+            int srcApIdx = srcOrig.getIndexOfAP(e.getSrcAP());
+            int trgApIdx = trgOrig.getIndexOfAP(e.getTrgAP());
             
             AttachmentPoint srcAPClone = vidsInSub.get(e.getSrcVertex())
-                    .getAP(srcApId);
+                    .getAP(srcApIdx);
             AttachmentPoint trgAPClone = vidsInSub.get(e.getTrgVertex())
-                    .getAP(trgApId);
+                    .getAP(trgApIdx);
             cListEdges.add(new Edge(srcAPClone, trgAPClone, e.getBondType()));
         }
         
@@ -5647,9 +5648,9 @@ public class DGraph implements Cloneable
         }
         
         // Identify the end points of chain that gets removed, i.e., the chain
-        // containing V and is between branchingDownstreamId and 
-        // branchingUpstreamId gets removed.
-        int branchingDownstreamId = -1;
+        // containing V and is between branchingDownstreamIdx and 
+        // branchingUpstreamIdx gets removed.
+        int branchingDownstreamIdx = -1;
         for (int i=0; i<frame.getSize(); i++)
         {
             int iTranslated = i + posOfFocusVrtInRing;
@@ -5657,11 +5658,11 @@ public class DGraph implements Cloneable
                 iTranslated = iTranslated - frame.getSize();
             if (branchingPositions.contains(iTranslated))
             {
-                branchingDownstreamId = iTranslated;
+                branchingDownstreamIdx = iTranslated;
                 break;
             }
         }
-        int branchingUpstreamId = -1;
+        int branchingUpstreamIdx = -1;
         for (int i=(frame.getSize()-1); i>-1; i--)
         {
             int iTranslated = i + posOfFocusVrtInRing;
@@ -5669,7 +5670,7 @@ public class DGraph implements Cloneable
                 iTranslated = iTranslated - frame.getSize();
             if (branchingPositions.contains(iTranslated))
             {
-                branchingUpstreamId = iTranslated;
+                branchingUpstreamIdx = iTranslated;
                 break;
             }
         }
@@ -5680,11 +5681,11 @@ public class DGraph implements Cloneable
         List<Vertex> remainingChain = new ArrayList<Vertex>();
         for (int i=0; i<frame.getSize(); i++)
         {
-            int iTranslated = i + branchingDownstreamId;
+            int iTranslated = i + branchingDownstreamIdx;
             if (iTranslated >= frame.getSize())
                 iTranslated = iTranslated - frame.getSize();
             remainingChain.add(frame.getVertexAtPosition(iTranslated));
-            if (iTranslated == branchingUpstreamId)
+            if (iTranslated == branchingUpstreamIdx)
             {
                 break;
             }
@@ -5692,11 +5693,11 @@ public class DGraph implements Cloneable
         List<Vertex> toRemoveChain = new ArrayList<Vertex>();
         for (int i=0; i<frame.getSize(); i++)
         {
-            int iTranslated = i + branchingUpstreamId + 1; //exclude branch point
+            int iTranslated = i + branchingUpstreamIdx + 1; //exclude branch point
             if (iTranslated >= frame.getSize())
                 iTranslated = iTranslated - frame.getSize();
             toRemoveChain.add(frame.getVertexAtPosition(iTranslated));
-            if (iTranslated == (branchingDownstreamId - 1)) //exclude branch point
+            if (iTranslated == (branchingDownstreamIdx - 1)) //exclude branch point
             {
                 break;
             }
@@ -7039,7 +7040,7 @@ public class DGraph implements Cloneable
                         }
                     }
                     VertexQuery query = edit.getVertexQuery();
-                    int idAPOnInGraph = -1; // Initialization to invalid value
+                    int idxAPOnInGraph = -1; // Initialization to invalid value
                     Vertex rootOfInGraph = null;
                     if (edit.getIncomingAPId() != null)
                     {
@@ -7061,7 +7062,7 @@ public class DGraph implements Cloneable
                                     + "'idAPOnIncomingGraph'.";
                             logger.log(Level.WARNING, msg);
                         }
-                        idAPOnInGraph = ap.getIndexInOwner();
+                        idxAPOnInGraph = ap.getIndexInOwner();
                         rootOfInGraph = ap.getOwner();
                     } else {
                         List<AttachmentPoint> freeAPs = 
@@ -7069,7 +7070,7 @@ public class DGraph implements Cloneable
                         if (freeAPs.size()==1)
                         {
                             AttachmentPoint ap = freeAPs.get(0);
-                            idAPOnInGraph = ap.getIndexInOwner();
+                            idxAPOnInGraph = ap.getIndexInOwner();
                             rootOfInGraph = ap.getOwner();
                         } else {
                             String geClsName = GraphEdit.class.getSimpleName();
@@ -7100,14 +7101,14 @@ public class DGraph implements Cloneable
                             continue;
                         }
                         Vertex parent = vertexToReplace.getParent();
-                        int srcApId = edgeToParent.getSrcAPID();
+                        int srcApIdx = edgeToParent.getSrcAPIdx();
                         
                         BondType bondType = edgeToParent.getBondType();
                         
                         modGraph.removeBranchStartingAt(vertexToReplace,symmetry);
                         
-                        modGraph.appendGraphOnGraph(parent, srcApId, inGraph,
-                                rootOfInGraph, idAPOnInGraph, bondType, 
+                        modGraph.appendGraphOnGraph(parent, srcApIdx, inGraph,
+                                rootOfInGraph, idxAPOnInGraph, bondType, 
                                 new HashMap<Vertex, SymmetricVertexes>(), symmetry);
                     }
                     break;
@@ -7115,7 +7116,7 @@ public class DGraph implements Cloneable
                 case CHANGEVERTEX:
                 {   
                     // One of the ways to provide the incoming vertex/subgraph
-                    if (edit.getIncomingBBId() > -1 
+                    if (edit.getIncomingBBIdx() > -1
                             && edit.getIncomingBBType() != null
                             && edit.getIncomingGraph() == null)
                     {
@@ -7127,7 +7128,7 @@ public class DGraph implements Cloneable
                             {
                                 DGraph graph = vertexToChange.getGraphOwner();
                                 graph.replaceVertex(vertexToChange,
-                                        edit.getIncomingBBId(),
+                                        edit.getIncomingBBIdx(),
                                         edit.getIncomingBBType(),
                                         edit.getAPMappig(),
                                         symmetry,
@@ -7482,6 +7483,9 @@ public class DGraph implements Cloneable
         public DGraph deserialize(JsonElement json, Type typeOfT,
                 JsonDeserializationContext context) throws JsonParseException
         {
+            // buildingBlockIdx used to be written as buildingBlockId.
+            acceptLegacyBuildingBlockId(json);
+
             JsonObject jsonObject = json.getAsJsonObject();
 
             // First, build a graph with a graph ID and a list of vertices
@@ -7567,6 +7571,45 @@ public class DGraph implements Cloneable
             }
 
             return graph;
+        }
+
+        /**
+         * Copies a legacy {@code buildingBlockId} value onto
+         * {@code buildingBlockIdx} wherever the current name is absent.
+         * Existing graph files keep the old name.
+         */
+        private static void acceptLegacyBuildingBlockId(JsonElement element)
+        {
+            if (element == null || element.isJsonNull())
+            {
+                return;
+            }
+            if (element.isJsonArray())
+            {
+                for (JsonElement child : element.getAsJsonArray())
+                {
+                    acceptLegacyBuildingBlockId(child);
+                }
+                return;
+            }
+            if (!element.isJsonObject())
+            {
+                return;
+            }
+            JsonObject obj = element.getAsJsonObject();
+            List<JsonElement> children = new ArrayList<JsonElement>();
+            for (Entry<String, JsonElement> entry : obj.entrySet())
+            {
+                children.add(entry.getValue());
+            }
+            for (JsonElement child : children)
+            {
+                acceptLegacyBuildingBlockId(child);
+            }
+            if (obj.has("buildingBlockId") && !obj.has("buildingBlockIdx"))
+            {
+                obj.add("buildingBlockIdx", obj.get("buildingBlockId"));
+            }
         }
     }
 
@@ -7743,13 +7786,13 @@ public class DGraph implements Cloneable
         {
             if (r.contains(v2))
             {
-                int lstId = r.getSize()-1;
-                // Position 0 and lstId are where the RCVs sit
-                if (r.getPositionOf(v1)==1 && r.getPositionOf(v2)==lstId)
+                int lstIdx = r.getSize()-1;
+                // Position 0 and lstIdx are where the RCVs sit
+                if (r.getPositionOf(v1)==1 && r.getPositionOf(v2)==lstIdx)
                 {
                     return r.getHeadVertex().getEdgeToParent().getSrcAP();
                 }
-                if (r.getPositionOf(v1)==lstId && r.getPositionOf(v2)==1)
+                if (r.getPositionOf(v1)==lstIdx && r.getPositionOf(v2)==1)
                 {
                     return r.getTailVertex().getEdgeToParent().getSrcAP();
                 }

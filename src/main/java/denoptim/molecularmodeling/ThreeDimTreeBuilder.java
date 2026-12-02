@@ -402,8 +402,8 @@ public class ThreeDimTreeBuilder
                 new LinkedHashMap<>();
         for (IAtom a : apsPerAtom.keySet())
         {
-            int atmID = mol.indexOf(a);
-            if (atmID<0)
+            int atmIdx = mol.indexOf(a);
+            if (atmIdx<0)
             {
                 // source atom is not anymore there: probably it was RCA and has
                 // been removed
@@ -415,14 +415,14 @@ public class ThreeDimTreeBuilder
             {
                 if (ap.isAvailableThroughout())
                 {
-                    if (freeAPPerAtm.containsKey(atmID))
+                    if (freeAPPerAtm.containsKey(atmIdx))
                     {
-                        freeAPPerAtm.get(atmID).add(ap);
+                        freeAPPerAtm.get(atmIdx).add(ap);
                     } else {
                         List<AttachmentPoint> lst = 
                                 new ArrayList<AttachmentPoint>();
                         lst.add(ap);
-                        freeAPPerAtm.put(atmID,lst);
+                        freeAPPerAtm.put(atmIdx,lst);
                     }
                 }
             }
@@ -589,7 +589,7 @@ public class ThreeDimTreeBuilder
      * vertexes that contain no atoms are not expected to have more than one
      * incident edge (i.e., the edge to their parent vertex).
      * @param mol the container of atoms that is being built.
-     * @param idSrcAtmA the index of the atom holding the AP on the growing
+     * @param idxSrcAtmA the index of the atom holding the AP on the growing
      * molecules, or a negative number if no such bond exists and, thus, we do
      * not add any chemical bond between atoms of the growing molecule and the
      * incoming building block.
@@ -624,7 +624,7 @@ public class ThreeDimTreeBuilder
      */
 
     private void append3DFragmentsViaEdges(IAtomContainer mol, DGraph graph,
-            int idSrcAtmA, Point3d srcApA, Point3d trgApA, Edge edge,
+            int idxSrcAtmA, Point3d srcApA, Point3d trgApA, Edge edge,
             AttachmentPoint placedAp,
             boolean removeUsedRCAs, boolean rebuild, boolean embedJson,
             Map<Long, List<AttachmentPoint>> apsPerVertexId,
@@ -663,7 +663,7 @@ public class ThreeDimTreeBuilder
                         + "to containg atoms, but returning a null atom "
                         + "container. "
                         + "Problematic building block is bbID=" 
-                        + inVtx.getBuildingBlockId() + " bbType="
+                        + inVtx.getBuildingBlockIdx() + " bbType="
                         + inVtx.getBuildingBlockType();
                 throw new IllegalArgumentException(msg);
             }
@@ -875,10 +875,10 @@ public class ThreeDimTreeBuilder
         // implementation IBond that includes all denoptim's bond types, so
         // that we can deal with cases where bndTyp.hasCDKAnalogue() is false .
         BondType bndTyp = edge.getBondType();
-        if (bndTyp.hasCDKAnalogue() && idSrcAtmA>-1 && inVtx.containsAtoms())
+        if (bndTyp.hasCDKAnalogue() && idxSrcAtmA>-1 && inVtx.containsAtoms())
         {
             IAtom atmToBind = inFrag.getAtom(apB.getAtomPositionNumber());
-            IBond bnd = new Bond(mol.getAtom(idSrcAtmA), atmToBind, 
+            IBond bnd = new Bond(mol.getAtom(idxSrcAtmA), atmToBind, 
                     bndTyp.getCDKOrder());
             mol.addBond(bnd);
             

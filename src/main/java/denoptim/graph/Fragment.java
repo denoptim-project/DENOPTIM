@@ -395,7 +395,7 @@ public class Fragment extends Vertex
 
     /**
      * Add an attachment point to the specifies atom
-     * @param srcAtmId the index of the source atom in the atom list of this 
+     * @param srcAtmIdx the index of the source atom in the atom list of this 
      * chemical representation. Index must be 0-based.
      * @param apc the attachment point class, or null, if class should not 
      * be defines.
@@ -405,9 +405,9 @@ public class Fragment extends Vertex
      * @param valence the valences used by this AP.
      */
 
-    public void addAP(int srcAtmId, APClass apc, Point3d vector) 
+    public void addAP(int srcAtmIdx, APClass apc, Point3d vector) 
     {
-        IAtom srcAtm = mol.getAtom(srcAtmId);
+        IAtom srcAtm = mol.getAtom(srcAtmIdx);
         addAPOnAtom(srcAtm, apc, vector);
     }
     
@@ -428,8 +428,8 @@ public class Fragment extends Vertex
     public AttachmentPoint addAPOnAtom(IAtom srcAtm, APClass apc, 
             Point3d vector)
     {
-        int atmId = mol.indexOf(srcAtm);
-        return this.addAP(atmId, new Point3d(vector.x, vector.y, vector.z), apc);
+        int atmIdx = mol.indexOf(srcAtm);
+        return this.addAP(atmIdx, new Point3d(vector.x, vector.y, vector.z), apc);
     }
     
 //-----------------------------------------------------------------------------
@@ -471,14 +471,14 @@ public class Fragment extends Vertex
 
     /**
      * Returns the number of APs currently defined on a specific atom source.
-     * @param srcAtmId the index of the atom
+     * @param srcAtmIdx the index of the atom
      * @return the number of APs
      * @throws DENOPTIMException 
      */
     
-    public int getAPCountOnAtom(int srcAtmId)
+    public int getAPCountOnAtom(int srcAtmIdx)
     {
-        IAtom srcAtm = mol.getAtom(srcAtmId);
+        IAtom srcAtm = mol.getAtom(srcAtmIdx);
         return getAPCountOnAtom(srcAtm);
     }
 
@@ -514,16 +514,16 @@ public class Fragment extends Vertex
     
     public void updateAPs()
     {
-        for (int atmId = 0; atmId<mol.getAtomCount(); atmId++)
+        for (int atmIdx = 0; atmIdx<mol.getAtomCount(); atmIdx++)
         {
-            IAtom srcAtm = mol.getAtom(atmId);
+            IAtom srcAtm = mol.getAtom(atmIdx);
             if (srcAtm.getProperty(DENOPTIMConstants.ATMPROPAPS) != null)
             {
             	List<AttachmentPoint> apsOnAtm = getAPsFromAtom(srcAtm);
 	            for (int i = 0; i < apsOnAtm.size(); i++)
 	            {
 	                AttachmentPoint ap = apsOnAtm.get(i);
-	                ap.setAtomPositionNumber(atmId);
+	                ap.setAtomPositionNumber(atmIdx);
 	            }
             }
         }
@@ -623,15 +623,15 @@ public class Fragment extends Vertex
 			    
 			    AttachmentPoint ap = new AttachmentPoint(this, moreAPonThisAtm[0]);
 			    
-			    int atmID = ap.getAtomPositionNumber();
-			    //WARNING the atmID is already 0-based
+			    int atmIdx = ap.getAtomPositionNumber();
+			    //WARNING the atmIdx is already 0-based
 			    lstAPs.add(ap);
 			    for (int j = 1; j<moreAPonThisAtm.length; j++ )
 			    {
 			    	//WARNING here we have to switch to 1-based enumeration
 			    	// because we import from SDF string
 					AttachmentPoint apMany = 
-							new AttachmentPoint(this, atmID+1
+							new AttachmentPoint(this, atmIdx+1
 									+ DENOPTIMConstants.SEPARATORAPPROPAAP
 									+ moreAPonThisAtm[j]);
 					lstAPs.add(apMany);
@@ -664,9 +664,9 @@ public class Fragment extends Vertex
         for (int i = 0; i < lstAPs.size(); i++)
         {
             AttachmentPoint ap = lstAPs.get(i);
-            int atmID = ap.getAtomPositionNumber();
+            int atmIdx = ap.getAtomPositionNumber();
             
-            IAtom atm = mol.getAtom(atmID);
+            IAtom atm = mol.getAtom(atmIdx);
             if (atm.getProperty(DENOPTIMConstants.ATMPROPAPS) != null)
             {
                 List<AttachmentPoint> oldAPs = 
@@ -702,19 +702,19 @@ public class Fragment extends Vertex
             {
                 continue;
             }
-            int atmID = mol.indexOf(atm);
+            int atmIdx = mol.indexOf(atm);
             List<AttachmentPoint> apsOnAtm = 
                     getAPsFromAtom(atm);
             for (AttachmentPoint ap : apsOnAtm)
             {
-                if (apsPerAtom.containsKey(atmID))
+                if (apsPerAtom.containsKey(atmIdx))
                 {
-                    apsPerAtom.get(atmID).add(ap);
+                    apsPerAtom.get(atmIdx).add(ap);
                 } else {
                     List<AttachmentPoint> lst = 
                             new ArrayList<AttachmentPoint>();
                     lst.add(ap);
-                    apsPerAtom.put(atmID,lst);
+                    apsPerAtom.put(atmIdx,lst);
                 }
             }
         }
@@ -767,7 +767,7 @@ public class Fragment extends Vertex
         
         clone.projectListAPToAtomProperties();
         
-		clone.setBuildingBlockId(this.getBuildingBlockId());
+		clone.setBuildingBlockIdx(this.getBuildingBlockIdx());
 		clone.setBuildingBlockType(this.getBuildingBlockType());
 
         clone.setMutationTypes(this.getUnfilteredMutationTypes());
@@ -922,16 +922,16 @@ public class Fragment extends Vertex
         
         lstAPs.clear();
         
-        for (int atmId = 0; atmId<mol.getAtomCount(); atmId++)
+        for (int atmIdx = 0; atmIdx<mol.getAtomCount(); atmIdx++)
         {
-            IAtom srcAtm = mol.getAtom(atmId);
+            IAtom srcAtm = mol.getAtom(atmIdx);
             if (srcAtm.getProperty(DENOPTIMConstants.ATMPROPAPS) != null)
             {
                 List<AttachmentPoint> apsOnAtm = getAPsFromAtom(srcAtm);
                 for (int i = 0; i < apsOnAtm.size(); i++)
                 {
                     AttachmentPoint ap = apsOnAtm.get(i);
-                    ap.setAtomPositionNumber(atmId);
+                    ap.setAtomPositionNumber(atmIdx);
                 }
                 lstAPs.addAll(apsOnAtm);
             }
@@ -1136,7 +1136,7 @@ public class Fragment extends Vertex
     @Override
     public String toString()
     {
-        return getVertexId() + "_" + (getBuildingBlockId() + 1) + "_" +
+        return getVertexId() + "_" + (getBuildingBlockIdx() + 1) + "_" +
                 getBuildingBlockType().toOldInt();
     }
     

@@ -267,11 +267,11 @@ public class ClusterableFragment implements Clusterable
         {
             if (node.isAtm())
             {
-                int atmId = frag.indexOf((IAtom) node.getOriginal());
-                copy.getAtom(atmId).setPoint3d(newCoords[j]);
+                int atmIdx = frag.indexOf((IAtom) node.getOriginal());
+                copy.getAtom(atmIdx).setPoint3d(newCoords[j]);
             } else {
-                int apId = frag.getIndexOfAP((AttachmentPoint) node.getOriginal());
-                copy.getAP(apId).setDirectionVector(newCoords[j]);
+                int apIdx = frag.getIndexOfAP((AttachmentPoint) node.getOriginal());
+                copy.getAP(apIdx).setDirectionVector(newCoords[j]);
             }
             j++;
         }

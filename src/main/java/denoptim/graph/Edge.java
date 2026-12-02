@@ -126,16 +126,20 @@ public class Edge
     
 //------------------------------------------------------------------------------
 
-//TODO. this returns an Index not the ID
-    public int getSrcAPID()
+    /**
+     * @return the index of the source attachment point in its owner vertex.
+     */
+    public int getSrcAPIdx()
     {
         return srcAP.getOwner().getIndexOfAP(srcAP);
     }
     
 //------------------------------------------------------------------------------
 
-//TODO. this returns an Index not the ID
-    public int getTrgAPID()
+    /**
+     * @return the index of the target attachment point in its owner vertex.
+     */
+    public int getTrgAPIdx()
     {
         return trgAP.getOwner().getIndexOfAP(trgAP);
     }        
@@ -209,7 +213,7 @@ public class Edge
      * the following information:
      * <ol>
      * <li>type of the building block reached,</li>
-     * <li>the ID of the building block,</li>
+     * <li>the index of the building block,</li>
      * <li>the index of the attachment point.</li>
      * </ol>
      * Only for edges that link equivalent building blocks via the corresponding
@@ -228,19 +232,19 @@ public class Edge
         Vertex ovB = other.trgAP.getOwner();
         
         String invariantTA = tvA.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,tvA.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,tvA.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,srcAP.getIndexInOwner());
         
         String invariantTB = tvB.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,tvB.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,tvB.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,trgAP.getIndexInOwner());
         
         String invariantOA = ovA.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,ovA.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,ovA.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,other.srcAP.getIndexInOwner());
         
         String invariantOB = ovB.getBuildingBlockType().toOldInt() +
-                GeneralUtils.getPaddedString(6,ovB.getBuildingBlockId()) +
+                GeneralUtils.getPaddedString(6,ovB.getBuildingBlockIdx()) +
                 GeneralUtils.getPaddedString(4,other.trgAP.getIndexInOwner());
                 
         String invariantThis = invariantTA + invariantTB;
@@ -267,15 +271,15 @@ public class Edge
     public String toString()
     {
         Vertex srcVertex = srcAP.getOwner();
-        int srcAPID = this.getSrcAPID();
+        int srcAPIdx = this.getSrcAPIdx();
         Vertex trgVertex = trgAP.getOwner();
-        int trgAPID = this.getTrgAPID();
+        int trgAPIdx = this.getTrgAPIdx();
         
         StringBuilder sb = new StringBuilder(64);
         sb.append(srcVertex.getVertexId()).append("_")
-                .append(srcAPID).append("_").
+                .append(srcAPIdx).append("_").
                 append(trgVertex.getVertexId()).append("_")
-                .append(trgAPID).append("_").
+                .append(trgAPIdx).append("_").
                 append(bondType.toString());
         if (srcAP.getAPClass()!=null && trgAP.getAPClass()!=null)
         {

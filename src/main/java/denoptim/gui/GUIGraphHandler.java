@@ -911,11 +911,11 @@ public class GUIGraphHandler extends GUICardPanel
         btnLabBT.setEnabled(false);
         btnLabBT.setToolTipText("Show/Hide bond type labels.");
         
-        btnLabBB = new JButton("BBID");
+        btnLabBB = new JButton("BBIdx");
         btnLabBB.addActionListener(new showHideLabelsListener(btnLabBB,
-                LabelType.BBID));
+                LabelType.BBIdx));
         btnLabBB.setEnabled(false);
-        btnLabBB.setToolTipText("Show/Hide building block ID labels.");
+        btnLabBB.setToolTipText("Show/Hide building block index labels.");
 		
         GroupLayout lyoShowAttr = new GroupLayout(pnlShowLabels);
         pnlShowLabels.setLayout(lyoShowAttr);
@@ -1263,9 +1263,9 @@ public class GUIGraphHandler extends GUICardPanel
         }
         
         @SuppressWarnings("unchecked")
-        List<Integer> trgFragApId = 
+        List<Integer> trgFragApIdx = 
             ((List<List<Integer>>)selected).get(0);
-        int incomingAPId = trgFragApId.get(1);
+        int incomingAPIdx = trgFragApIdx.get(1);
                       
         if (selAps.size() == 0)
         {
@@ -1285,7 +1285,7 @@ public class GUIGraphHandler extends GUICardPanel
                 return;
             }
         } else {
-            extendCurrentGraph(ev.getAP(incomingAPId), selAps);
+            extendCurrentGraph(ev.getAP(incomingAPIdx), selAps);
         }
         
         // Update viewer
@@ -1393,9 +1393,9 @@ public class GUIGraphHandler extends GUICardPanel
 		}
 		
 		@SuppressWarnings("unchecked")
-        List<Integer> trgFragApId = ((List<List<Integer>>)selected)
+        List<Integer> trgFragApIdx = ((List<List<Integer>>)selected)
                 .get(0);
-        int scaffFragId = trgFragApId.get(0);
+        int scaffFragIdx = trgFragApIdx.get(0);
 		
 		// Create the new graph
 		currGrphIdx = dnGraphLibrary.size();
@@ -1407,7 +1407,7 @@ public class GUIGraphHandler extends GUICardPanel
         try
         {
             firstVertex = Vertex.newVertexFromLibrary(
-                    firstBBId, scaffFragId, rootType, fragSpace);
+                    firstBBId, scaffFragIdx, rootType, fragSpace);
         } catch (DENOPTIMException e)
         {
             JOptionPane.showMessageDialog(this,"Could not retrieve the "
@@ -1559,11 +1559,11 @@ public class GUIGraphHandler extends GUICardPanel
 			return;
 		}
 		@SuppressWarnings("unchecked")
-        List<Integer> trgFragApId = 
+        List<Integer> trgFragApIdx = 
 		        ((List<List<Integer>>)selected).get(0);
-		Vertex chosenVrtx = vertxLib.get(trgFragApId.get(0));
+		Vertex chosenVrtx = vertxLib.get(trgFragApIdx.get(0));
 		
-		extendCurrentGraph(chosenVrtx.getAP(trgFragApId.get(1)),selAps);
+		extendCurrentGraph(chosenVrtx.getAP(trgFragApIdx.get(1)),selAps);
 	}
 	
 //-----------------------------------------------------------------------------
@@ -1575,14 +1575,14 @@ public class GUIGraphHandler extends GUICardPanel
         if (chosenVrtx == null)
             return;
         
-        int apIdOnIncVrtx = apOnIncomingVrtx.getIndexInOwner();
+        int apIdxOnIncVrtx = apOnIncomingVrtx.getIndexInOwner();
        
         for (int i=0; i<selAps.size(); i++)
         {
             AttachmentPoint srcAp = selAps.get(i);
             Vertex trgVertex = chosenVrtx.clone();
             trgVertex.setVertexId(dnGraph.getMaxVertexId()+1);
-            AttachmentPoint trgAp = trgVertex.getAP(apIdOnIncVrtx);
+            AttachmentPoint trgAp = trgVertex.getAP(apIdxOnIncVrtx);
             try
             {
                 dnGraph.appendVertexOnAP(srcAp, trgAp);
@@ -1623,17 +1623,17 @@ public class GUIGraphHandler extends GUICardPanel
 		for (AttachmentPoint ap : compatAps)
 		{
 		    int vId = ap.getOwner().hashCode();
-			int apId = ap.getOwner().getIndexOfAP(ap);
+			int apIdx = ap.getOwner().getIndexOfAP(ap);
 			if (genToLocIDMap.keySet().contains(vId))
 			{
 				Vertex vrtx = compatVrtxs.get(genToLocIDMap.get(vId));
 				String prop = vrtx.getProperty(PRESELPROP).toString();
-				vrtx.setProperty(PRESELPROP,prop+PRESELPROPSEP+apId);
+				vrtx.setProperty(PRESELPROP,prop+PRESELPROPSEP+apIdx);
 			}
 			else
 			{
 			    Vertex bb = ap.getOwner().clone();
-				bb.setProperty(PRESELPROP,apId);
+				bb.setProperty(PRESELPROP,apIdx);
 				genToLocIDMap.put(vId,compatVrtxs.size());
 				compatVrtxs.add(bb);
 			}

@@ -8,7 +8,7 @@ GENOPS-MutationTarget=13
 #GENOPS-MutationType=EXPAND
 #GENOPS-MutationType=CONTRACT
 GENOPS-MutationType=CHANGELINK
-GENOPS-NewVertexMolID=9
+GENOPS-NewVertexMolIdx=9
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=OTF_WDIR/lib_scaff.sdf

@@ -777,25 +777,25 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
      * Only DENOPTIM's format is currently supported and we assume three 
      * coordinates are used to define the direction vector.
      * @param isFirst use <code>true</code> if this is the first AP among those
-     * on the same source atom. When you give <code>false</code> the atom ID and
+     * on the same source atom. When you give <code>false</code> the atom index and
      * the first separator are omitted.
-     * @param srcAtmID the index to use to identify the source atom. Use this to
+     * @param srcAtmIdx the index to use to identify the source atom. Use this to
      *  write something different from what reported in 
      *  {@Link DENOPTIMAttachmentPoint#atomPositionNumber}, or use negative
      *  value to ignore this argument.
      * @returns a string with APClass and coordinated of the AP direction vector
      **/
 
-    public String getSingleAPStringSDF(boolean isFirst, int srcAtmID)
+    public String getSingleAPStringSDF(boolean isFirst, int srcAtmIdx)
     {
         StringBuilder sb = new StringBuilder();
         if (isFirst)
         {
             //WARNING! In the mol.property we use 1-to-n+1 instead of 0-to-n
             int atmIdx = atomPositionNumber + 1;
-            if (srcAtmID>0)
+            if (srcAtmIdx>0)
             {
-                atmIdx = srcAtmID;
+                atmIdx = srcAtmIdx;
             }
            
             sb.append(atmIdx);
@@ -821,7 +821,7 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
      * Only DENOPTIM's format is currently supported and we assume three 
      * coordinates are used to define the direction vector.
      * @param isFirst set <code>true</code> is this is the first AP among those
-     * on the same source atom. When you give <code>false</code> the atom ID and
+     * on the same source atom. When you give <code>false</code> the atom index and
      * the first separator are omitted.
      * @returns a string with APClass and coordinated of the AP direction vector
      **/
@@ -1256,8 +1256,8 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
         for (Integer ii : apsPerIndex.keySet())
         {
             //WARNING: here is the 1-based criterion implemented also for
-            // fake atom IDs!
-            int atmID = ii+1;
+            // fake atom indexes!
+            int atmIdx = ii+1;
     
             List<AttachmentPoint> apsOnAtm = apsPerIndex.get(ii);
             
@@ -1271,10 +1271,10 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
                 if (firstCL)
                 {
                     firstCL = false;
-                    stingAPP = ap.getSingleAPStringSDF(true,atmID);
+                    stingAPP = ap.getSingleAPStringSDF(true,atmIdx);
                 } else {
                     stingAPP = DENOPTIMConstants.SEPARATORAPPROPAPS 
-                            + ap.getSingleAPStringSDF(false,atmID);
+                            + ap.getSingleAPStringSDF(false,atmIdx);
                 }
                 s = s + stingAPP;
             }

@@ -11,7 +11,7 @@
         }
       }
     },
-    "incomingBBId": 0,
+    "incomingBBIdx": 0,
     "incomingBBTyp": "FRAGMENT",
     "incomingAPMap": {
       "0": 0

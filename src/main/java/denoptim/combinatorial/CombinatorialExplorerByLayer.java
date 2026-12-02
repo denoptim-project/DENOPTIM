@@ -289,7 +289,7 @@ public class CombinatorialExplorerByLayer
                 CheckPoint chk = settings.getCheckPoint();
                 chk.setSafelyCompletedGraphId(tsk.getGraphId());
                 chk.setRootId(tsk.getRootId());
-                chk.setNextIds(tsk.getNextIds());
+                chk.setNextIdxs(tsk.getNextIdxs());
                 chk.setLevel(tsk.getLevel());
                 chk.setUnqVrtId(GraphUtils.getUniqueVertexIndex());
                 chk.setUnqGraphId(GraphUtils.getUniqueGraphIndex());
@@ -662,7 +662,7 @@ public class CombinatorialExplorerByLayer
             {
                 firstAfterRestart = false;
                 fcf.setStartingPoint(settings.getCheckPoint()
-                		.getNextIds());
+                		.getNextIdxs());
             }
 
             // Print summary
@@ -717,8 +717,8 @@ public class CombinatorialExplorerByLayer
                     		settings.getWorkDirectory(),
                     		settings.getVerbosity());
 
-                    List<Integer> nextIds = fcf.getNextIds();
-                    task.setNextIds(nextIds);
+                    List<Integer> nextIdxs = fcf.getNextIdxs();
+                    task.setNextIdxs(nextIdxs);
 
                     submittedAndFutures.put(task, tpe.submit(task));
                     submitted.add(task);
@@ -747,10 +747,10 @@ public class CombinatorialExplorerByLayer
                                  + " for checkpoint file to mature");
                             int iWait=0;
                             int nEqual = 0;
-                            List<Integer> oldIds =new ArrayList<Integer>();
-                            List<Integer> nowIds =new ArrayList<Integer>();
+                            List<Integer> oldIdxs =new ArrayList<Integer>();
+                            List<Integer> nowIdxs =new ArrayList<Integer>();
                             makeCheckPoint();
-                            oldIds.addAll(settings.getCheckPoint().getNextIds());
+                            oldIdxs.addAll(settings.getCheckPoint().getNextIdxs());
                             while (true)
                             {
                                 iWait++;
@@ -763,21 +763,21 @@ public class CombinatorialExplorerByLayer
                                     		+ "converge.");
                                 }
                                 makeCheckPoint();
-                                nowIds.clear();
-                                nowIds.addAll(
-                                    settings.getCheckPoint().getNextIds());
-                                System.out.println(oldIds + " " + nowIds 
+                                nowIdxs.clear();
+                                nowIdxs.addAll(
+                                    settings.getCheckPoint().getNextIdxs());
+                                System.out.println(oldIdxs + " " + nowIdxs 
                                                    + " nEqualChecks:" + nEqual);
                                 boolean converged = true;
-                                if (nowIds.size() != oldIds.size())
+                                if (nowIdxs.size() != oldIdxs.size())
                                 {
                                     converged = false;
                                 }
                                 else
                                 {
-                                    for (int iId=0; iId<nowIds.size(); iId++)
+                                    for (int iIdx=0; iIdx<nowIdxs.size(); iIdx++)
                                     {
-                                        if (nowIds.get(iId) != oldIds.get(iId))
+                                        if (nowIdxs.get(iIdx) != oldIdxs.get(iIdx))
                                         {
                                             nEqual = 0;
                                             converged = false;
@@ -787,8 +787,8 @@ public class CombinatorialExplorerByLayer
                                 }
                                 if (!converged)
                                 {
-                                    oldIds.clear();
-                                    oldIds.addAll(nowIds);
+                                    oldIdxs.clear();
+                                    oldIdxs.addAll(nowIdxs);
                                     continue;
                                 }
                                 nEqual++;
@@ -798,7 +798,7 @@ public class CombinatorialExplorerByLayer
                                 }
                             }
                             System.out.println("Stopped with converged "
-                                                 + "checkpoint IDs: " + nowIds);
+                                                 + "checkpoint indexes: " + nowIdxs);
                             throw new DENOPTIMException("Stopping due to "
                             		+ "request of generating checkpoint data "
                             		+ "for testing purposes");
@@ -840,7 +840,7 @@ public class CombinatorialExplorerByLayer
             {
                 makeCheckPoint();
                 System.out.println("Ctrl-Z once converged: " +
-                                    settings.getCheckPoint().getNextIds());
+                                    settings.getCheckPoint().getNextIdxs());
                 GenUtils.pause();
             }
         }
@@ -852,9 +852,9 @@ public class CombinatorialExplorerByLayer
 //------------------------------------------------------------------------------
 
     /**
-     * @param scafIdx the molID (i.e., the index of the molecule in the library
-     * of scaffolds)
-     * @return a graph containing only the scaffold of which the molID is given
+     * @param scafIdx the index of the molecule in the library
+     * of scaffolds
+     * @return a graph containing only the scaffold of which the index is given
      */
     private DGraph startNewGraphFromScaffold(int scafIdx) 
                                                         throws DENOPTIMException

@@ -23,8 +23,8 @@ import denoptim.graph.Vertex;
 /**
  * ChainLink represents a vertex in a closable chain.
  * This data structure stores information as to the corresponding
- * molecule ID in the library of fragments, the type of fragment 
- * and the identify of the AP linking to the chain link before and after
+ * molecule index in the library of fragments, the type of fragment 
+ * and the index of the AP linking to the chain link before and after
  *
  * @author Marco Foscato 
  */
@@ -32,7 +32,7 @@ import denoptim.graph.Vertex;
 public class ChainLink implements Cloneable
 {
     /**
-     * Fragment ID in library
+     * Fragment index in the library
      */
     private int idx; 
 
@@ -68,9 +68,9 @@ public class ChainLink implements Cloneable
      *  Constructs a ChainLink from the involved points
      */
 
-    public ChainLink(int molID, Vertex.BBType ftype, int apLeft, int apRight)
+    public ChainLink(int molIdx, Vertex.BBType ftype, int apLeft, int apRight)
     {
-        this.idx = molID;
+        this.idx = molIdx;
         this.ftype = ftype;
         this.apLeft = apLeft;
         this.apRight = apRight;
@@ -105,7 +105,7 @@ public class ChainLink implements Cloneable
      * of the chain from this link
      */
     
-    public int getApIdToLeft()
+    public int getApIdxToLeft()
     {
         return apLeft;
     }
@@ -117,7 +117,7 @@ public class ChainLink implements Cloneable
      * of the chain from this link
      */
 
-    public int getApIdToRight()
+    public int getApIdxToRight()
     {
         return apRight;
     }
@@ -142,7 +142,7 @@ public class ChainLink implements Cloneable
 
     public String toString()
     {
-        String str = " ChainLink[molID: " + idx + ", ftype: " + ftype
+        String str = " ChainLink[molIdx: " + idx + ", ftype: " + ftype
 		      + ", apLeft: " + apLeft + ", apRight: " + apRight + "]";
         return str;
     }

@@ -120,7 +120,7 @@ public class DENOPTIMgsonTest
     public void testTemplateSerialization() throws Exception
     {
         Template tmpl = TemplateTest.getTestAmideTemplate();
-        tmpl.setBuildingBlockId(-206); //just any number
+        tmpl.setBuildingBlockIdx(-206); //just any number
         tmpl.setBuildingBlockType(BBType.CAP); //just a type easy to spot
         tmpl.removeMutationType(MutationType.CHANGEBRANCH);
         tmpl.removeMutationType(MutationType.CHANGELINK);
@@ -148,8 +148,8 @@ public class DENOPTIMgsonTest
                 "RCV flag");
         assertNotEquals(tmpl.hashCode(), tmplFromJSON.hashCode(), 
                 "Hash code");
-        assertEquals(tmpl.getBuildingBlockId(),
-                tmplFromJSON.getBuildingBlockId(), 
+        assertEquals(tmpl.getBuildingBlockIdx(),
+                tmplFromJSON.getBuildingBlockIdx(), 
                 "Building block ID");
         assertEquals(tmpl.getBuildingBlockType(),
                 tmplFromJSON.getBuildingBlockType(), 
@@ -188,7 +188,7 @@ public class DENOPTIMgsonTest
     public void testMolecularFragmentSerialization() throws Exception
     {
         Fragment frag = FragmentTest.makeFragment();
-        frag.setBuildingBlockId(-206); //just any number
+        frag.setBuildingBlockIdx(-206); //just any number
         frag.setBuildingBlockType(BBType.CAP); //just a type easy to spot
         frag.removeMutationType(MutationType.CHANGEBRANCH);
         frag.removeMutationType(MutationType.CHANGELINK);
@@ -225,8 +225,8 @@ public class DENOPTIMgsonTest
                 "RCV flag");
         assertNotEquals(frag.hashCode(), fragFromJSON.hashCode(), 
                 "Hash code");
-        assertEquals(frag.getBuildingBlockId(),
-                fragFromJSON.getBuildingBlockId(), 
+        assertEquals(frag.getBuildingBlockIdx(),
+                fragFromJSON.getBuildingBlockIdx(), 
                 "Building block ID");
         assertEquals(frag.getBuildingBlockType(),
                 fragFromJSON.getBuildingBlockType(), 

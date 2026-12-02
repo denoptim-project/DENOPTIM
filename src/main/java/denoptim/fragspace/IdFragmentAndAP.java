@@ -39,7 +39,7 @@ public class IdFragmentAndAP
     /**
      * the index of the fragment in that library. 
      */
-    private int molId = -1;
+    private int molIdx = -1;
 
     /**
      * the type of library containing the fragment. 
@@ -49,17 +49,17 @@ public class IdFragmentAndAP
     /**
      * the index of a specific attachment point.
      */
-    private int apId = -1;
+    private int apIdx = -1;
 
     /**
      * the index of the symmetric set the vertex belongs to.
      */
-    private int vSymSetId = -1;
+    private int vSymSetIdx = -1;
 
     /**
      * the index of the symmetric set the AP belongs to.
      */
-    private int apSymSetId = -1;
+    private int apSymSetIdx = -1;
 
 //------------------------------------------------------------------------------
 
@@ -69,15 +69,15 @@ public class IdFragmentAndAP
 
 //------------------------------------------------------------------------------
 
-    public IdFragmentAndAP(long vIdx, int molId, BBType molTyp, int apId,
-            int vSymSetId, int apSymSetId)
+    public IdFragmentAndAP(long vIdx, int molIdx, BBType molTyp, int apIdx,
+            int vSymSetIdx, int apSymSetIdx)
     {
         this.vId = vIdx;
-        this.molId = molId;
+        this.molIdx = molIdx;
         this.molTyp = molTyp;
-        this.apId = apId;
-    	this.vSymSetId = vSymSetId;
-    	this.apSymSetId = apSymSetId;
+        this.apIdx = apIdx;
+    	this.vSymSetIdx = vSymSetIdx;
+    	this.apSymSetIdx = apSymSetIdx;
     }
 
 //------------------------------------------------------------------------------
@@ -89,9 +89,9 @@ public class IdFragmentAndAP
 
 //------------------------------------------------------------------------------
 
-    public int getVertexMolId()
+    public int getVertexMolIdx()
     {
-        return molId;
+        return molIdx;
     }
 
 //------------------------------------------------------------------------------
@@ -103,46 +103,46 @@ public class IdFragmentAndAP
 
 //------------------------------------------------------------------------------
 
-    public int getApId()
+    public int getApIdx()
     {
-        return apId;
+        return apIdx;
     }
 
 //------------------------------------------------------------------------------
 
-    public int getVrtSymSetId()
+    public int getVrtSymSetIdx()
     {
-        return vSymSetId;
+        return vSymSetIdx;
     }
 
 //------------------------------------------------------------------------------
 
-    public int getApSymSetId()
+    public int getApSymSetIdx()
     {
-        return apSymSetId;
+        return apSymSetIdx;
     }
 
 //------------------------------------------------------------------------------
 
-    public void setVrtSymSetId(int vSymSetId)
+    public void setVrtSymSetIdx(int vSymSetIdx)
     {
-        this.vSymSetId = vSymSetId;
+        this.vSymSetIdx = vSymSetIdx;
     }
     
 //------------------------------------------------------------------------------
     
     /**
-     * Compares this and another identifier considering solely the fragment ID
-     * in the type-specific fragment library, and the attachment point ID in that
-     * fragment.
-     * @param other the other identified to be compared with this.
-     * @return <code>true</code> if this and the other identify the same fragment 
-     * and AP ID.
+     * Compares this and another identifier considering solely the fragment index
+     * in the type-specific fragment library, and the attachment point index in
+     * that fragment.
+     * @param other the other identifier to be compared with this.
+     * @return <code>true</code> if this and the other identify the same fragment
+     * and AP index.
      */
     public boolean sameFragAndAp(IdFragmentAndAP other)
     {
-    	if (this.getApId()==other.getApId() 
-    			&& this.getVertexMolId()==other.getVertexMolId()
+    	if (this.getApIdx()==other.getApIdx() 
+    			&& this.getVertexMolIdx()==other.getVertexMolIdx()
     			&& this.getVertexMolType()==other.getVertexMolType())
     	{
     		return true;
@@ -157,11 +157,11 @@ public class IdFragmentAndAP
     {
         StringBuilder sb = new StringBuilder();
         sb.append("IdFragmentAndAP [vId=").append(vId);
-    	sb.append(", molId=").append(molId);
+    	sb.append(", molIdx=").append(molIdx);
     	sb.append(", molTyp=").append(molTyp);
-    	sb.append(", apId=").append(apId);
-    	sb.append(", vSymSetId=").append(vSymSetId);
-    	sb.append(", aSymSetId=").append(apSymSetId).append("]");
+    	sb.append(", apIdx=").append(apIdx);
+    	sb.append(", vSymSetIdx=").append(vSymSetIdx);
+    	sb.append(", aSymSetIdx=").append(apSymSetIdx).append("]");
     	return sb.toString();
     }
 

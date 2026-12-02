@@ -802,18 +802,16 @@ Default settings apply to the fragmentation process and the management of fragme
 |`GENOPS-OutFileMale`| Pathname where the male offspring is written.|
 |`GENOPS-OutFileFemale`| Pathname where the female offspring is written.|
 |`GENOPS-MutationType`| Mutation to apply. Acceptable values are the same names accepted by `GA-ExcludeMutationType`.|
-|`GENOPS-MutationTarget`| Comma-separated integer ids that locate the vertex to mutate.|
-|`GENOPS-APIdOnTargetVertex`| Attachment-point id on the mutation target. Default is -1.|
-|`GENOPS-NewVertexMolId`| Zero-based id of the vertex supplied to the mutation. Default is -1.|
-|`GENOPS-NewAPId`| Zero-based id of the attachment point supplied to the mutation. Default is -1.|
+|`GENOPS-MutationTarget`| Comma-separated integer IDs that locate the vertex to mutate.|
+|`GENOPS-APIdxOnTargetVertex`| Zero-based index of the attachment point on the mutation target. Default is -1.|
+|`GENOPS-NewVertexMolIdx`| Zero-based index of the vertex supplied to the mutation. Default is -1.|
+|`GENOPS-NewAPIdx`| Zero-based index of the attachment point supplied to the mutation. Default is -1.|
 |`GENOPS-XoverType`| Crossover to apply. Acceptable values are `BRANCH` (default) and `SUBGRAPH`.|
 |`GENOPS-CrossoverType`| Alias of `GENOPS-XoverType`.|
 |`GENOPS-VertexMale`| Comma-separated integer ids of the male vertex where crossover starts.|
 |`GENOPS-VertexFemale`| Comma-separated integer ids of the female vertex where crossover starts.|
 |`GENOPS-SubGraphEndMale`| Comma-separated integer ids of one male subgraph end point. Repeat the keyword to add further end points.|
 |`GENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
-|`GENOPS-APMale`| Attachment-point id on the male crossover vertex.|
-|`GENOPS-APFemale`| Attachment-point id on the female crossover vertex.|
 |`GENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests. When this keyword is set, the `GA-Reinvent*Server` keywords may be omitted, because no request is sent to a Reinvent server. The `GA-Reinvent*ConfigFile` keywords are optional in every run.|
 |`GENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
 
@@ -1100,7 +1098,7 @@ To following JSON syntax allows to define queries that identify graph elements t
     ```
     {
         "vertexId": 1,
-        "buildingBlockId": 4,
+        "buildingBlockIdx": 4,
         "buildingBlockType": "FRAGMENT",
         "vertexType": "Template",
         "level": 2,
@@ -1186,7 +1184,7 @@ The currently available graph editing tasks are:
     * `apQueriesOnIncomingGraph`: defines a list of attachment point queries needed to identify the attachment points in the incoming graph.
     * `incomingGraph`/`incomingGraphPathname`: defines the incoming graph either directly in JSON format or by reading the given pathname.
 *   "CHANGEVERTEX": Changes any vertex matching the vertex query with the vertex given as input and using the given AP mapping mask. Requires the definition of these alternative set of additional fields:
-    *   `incomingBBId`, `incomingBBTyp`, and `incomingAPMap`, which are respectively the index (0-based) of the building block to use to replace any matched vertex, its type, and the mapping of attachment points (by 0-based index) to use when connecting the incoming vertex to the existing graph. Use of this functionality requires the definition of a space of building blocks. The space needed to perform the graph editing tasks may be different from that used to create the graph to edit, but is defined using the usual keywords defining the [Space of Graphs Building Blocks](#BBSpace) in the primary input file (NB: not in the graph editing task file).
+    *   `incomingBBIdx`, `incomingBBTyp`, and `incomingAPMap`, which are respectively the index (0-based) of the building block to use to replace any matched vertex, its type, and the mapping of attachment points (by 0-based index) to use when connecting the incoming vertex to the existing graph. Use of this functionality requires the definition of a space of building blocks. The space needed to perform the graph editing tasks may be different from that used to create the graph to edit, but is defined using the usual keywords defining the [Space of Graphs Building Blocks](#BBSpace) in the primary input file (NB: not in the graph editing task file).
     *   `incomingGraph`/`incomingGraphPathname` and `incomingAPMap`, which define respectively the incoming subgraph (NB: it may contain a single vertex) either in JSON format or from reading a file, and the mapping of attachment points (by 0-based index) to use when connecting the incoming subgraph to the existing graph.
 *   "DELETEBRANCH": remove any branch starting from any vertex matching the vertex query.
 *   "DELETEVERTEX": remove any vertex matching the vertex query, without removing branches starting from that vertex.

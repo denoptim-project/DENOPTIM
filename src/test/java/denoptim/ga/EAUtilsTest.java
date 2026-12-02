@@ -201,7 +201,7 @@ public class EAUtilsTest
         boolean foundChange = false;
         for (Vertex v : t.getMutationSites())
         {
-            if (v.getBuildingBlockId() != 0)
+            if (v.getBuildingBlockIdx() != 0)
                 foundChange = true;
         }
         assertTrue(foundChange,"The initial inner graph has changed.");
@@ -1961,7 +1961,7 @@ public class EAUtilsTest
         replaceHatomWithAP(frag, 0, apcB);
         replaceHatomWithAP(frag, 1, apcA);
         replaceHatomWithAP(frag, 1, apcD);
-        frag.setBuildingBlockId(0);
+        frag.setBuildingBlockIdx(0);
         libFrags.add(frag);
         
         IAtomContainer mol1 = parser.parseSmiles("CCC");
@@ -1970,7 +1970,7 @@ public class EAUtilsTest
         Fragment frag1 = new Fragment(mol1, BBType.FRAGMENT);
         replaceHatomWithAP(frag1, 0, apcA);
         replaceHatomWithAP(frag1, 2, apcA);
-        frag1.setBuildingBlockId(1);
+        frag1.setBuildingBlockIdx(1);
         libFrags.add(frag1);
         
         IAtomContainer mol2 = parser.parseSmiles("CCCC");
@@ -1979,7 +1979,7 @@ public class EAUtilsTest
         Fragment frag2 = new Fragment(mol2, BBType.FRAGMENT);
         replaceHatomWithAP(frag2, 0, apcA);
         replaceHatomWithAP(frag2, 3, apcA);
-        frag2.setBuildingBlockId(2);
+        frag2.setBuildingBlockIdx(2);
         libFrags.add(frag2);
 
         IAtomContainer mol3 = parser.parseSmiles("CCCCC");
@@ -1989,7 +1989,7 @@ public class EAUtilsTest
         replaceHatomWithAP(frag3, 0, apcA);
         replaceHatomWithAP(frag3, 1, apcA);
         replaceHatomWithAP(frag3, 4, apcA);
-        frag3.setBuildingBlockId(3);
+        frag3.setBuildingBlockIdx(3);
         libFrags.add(frag3);
         
         // Only to trigger class-based approach

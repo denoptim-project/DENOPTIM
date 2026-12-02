@@ -521,25 +521,25 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
 			return;
 		}
 		
-        for (int apId : mapAPs.keySet())
+        for (int apIdx : mapAPs.keySet())
         {
-        	AttachmentPoint ap = mapAPs.get(apId);
-        	int srcAtmId = ap.getAtomPositionNumber();
+        	AttachmentPoint ap = mapAPs.get(apIdx);
+        	int srcAtmIdx = ap.getAtomPositionNumber();
         	
         	//NB here the inequity considers two completely disjoint indexes
         	//but is the only thing that seems valid at the stage were the atoms
         	//contained in the Jmol viewer may vary freely from the APs 
         	//collected in mapAPs
-        	if (srcAtmId > mol.getAtomCount())
+        	if (srcAtmIdx > mol.getAtomCount())
         	{
         		throw new DENOPTIMException("The atom list has changed and is "
         				+ "no longer compatible with the list of attachment "
         				+ "points. Cannot convert the current system to a "
         				+ "valid fragment. "
-        				+ "srcAtmId:" + srcAtmId 
+        				+ "srcAtmIdx:" + srcAtmIdx 
         				+ " #atms:" + mol.getAtomCount());
         	}
-        	mol.addAP(srcAtmId, ap.getAPClass(), 
+        	mol.addAP(srcAtmIdx, ap.getAPClass(), 
         	        new Point3d(ap.getDirectionVector()));
         }
 	}
@@ -656,12 +656,12 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
         }
         
         activateTabEditsListener(false);
-        int arrId = 0;
+        int arrIdx = 0;
 	    for (AttachmentPoint ap : lstAPs)
 	    {
-	    	arrId++;
-	    	apTabModel.addRow(new Object[]{arrId, ap.getAPClass()});
-	    	mapAPs.put(arrId,ap);
+	    	arrIdx++;
+	    	apTabModel.addRow(new Object[]{arrIdx, ap.getAPClass()});
+	    	mapAPs.put(arrIdx,ap);
 	    }
 	    activateTabEditsListener(true);
 	}
@@ -684,8 +684,8 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
 		activateTabEditsListener(false);
 		for (int i=0; i<parts.length; i++)
 		{
-			int apId = Integer.parseInt(parts[i]); //0-based
-			apTable.getSelectionModel().addSelectionInterval(apId, apId);
+			int apIdx = Integer.parseInt(parts[i]); //0-based
+			apTable.getSelectionModel().addSelectionInterval(apIdx, apIdx);
 		}
 		activateTabEditsListener(true);
 	}
@@ -748,12 +748,12 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
 		}
 		
 		StringBuilder sb = new StringBuilder();
-        for (int arrId : mapAPs.keySet())
+        for (int arrIdx : mapAPs.keySet())
         {
-        	AttachmentPoint ap = mapAPs.get(arrId);
-        	int srcAtmId = ap.getAtomPositionNumber();
+        	AttachmentPoint ap = mapAPs.get(arrIdx);
+        	int srcAtmIdx = ap.getAtomPositionNumber();
         	Point3d srcAtmPlace = MoleculeUtils.getPoint3d(
-        			fragment.getAtom(srcAtmId));
+        			fragment.getAtom(srcAtmIdx));
         	double[] startArrow = new double[]{
         			srcAtmPlace.x,
         			srcAtmPlace.y,
@@ -771,14 +771,14 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
         	double[] offSet = MathUtils.scale(
         			MathUtils.subtract(endArrow,startArrow), 0.2);
         	double[] positionLabel = MathUtils.add(endArrow,offSet); 
-        	sb.append("draw arrow").append(arrId).append(" arrow ");
+        	sb.append("draw arrow").append(arrIdx).append(" arrow ");
         	sb.append(getJmolPositionStr(startArrow));
         	sb.append(getJmolPositionStr(endArrow));
         	sb.append(" width 0.1");
         	sb.append(NL);
-        	sb.append("set echo apLab").append(arrId);
+        	sb.append("set echo apLab").append(arrIdx);
         	sb.append(getJmolPositionStr(positionLabel));
-        	sb.append("; echo ").append(arrId);
+        	sb.append("; echo ").append(arrIdx);
         	sb.append("; color echo yellow");
         	sb.append(NL);
         }

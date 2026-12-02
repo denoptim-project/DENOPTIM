@@ -42,7 +42,7 @@ public class RingTest {
         for (int i=0; i<5; i++)
         {
             EmptyVertex v = new EmptyVertex();
-            v.setBuildingBlockId(i);
+            v.setBuildingBlockIdx(i);
             lst.add(v);
         }
         Ring r = new Ring(lst);
@@ -65,7 +65,7 @@ public class RingTest {
         for (int i=0; i<5; i++)
         {
             EmptyVertex v = new EmptyVertex();
-            v.setBuildingBlockId(i);
+            v.setBuildingBlockIdx(i);
             lst.add(v);
         }
         Ring r = new Ring(lst);
@@ -84,7 +84,7 @@ public class RingTest {
         for (int i=0; i<10; i++)
         {
             EmptyVertex v = new EmptyVertex();
-            v.setBuildingBlockId(i);
+            v.setBuildingBlockIdx(i);
             lst.add(v);
         }
         Ring r = new Ring(lst);

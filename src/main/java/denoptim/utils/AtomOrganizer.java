@@ -587,11 +587,11 @@ public class AtomOrganizer
     /**
      * Destroy a vector of flags.
      *
-     * @param flagID the index of the vector to be destroyed
+     * @param flagIdx the index of the vector to be destroyed
      */
-    private void deleteAtomsFlag(int flagID)
+    private void deleteAtomsFlag(int flagIdx)
     {
-        flags.remove(flagID);
+        flags.remove(flagIdx);
     }
 
 //------------------------------------------------------------------------------

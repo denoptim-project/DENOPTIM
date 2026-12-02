@@ -22,6 +22,8 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.google.gson.annotations.SerializedName;
+
 
 /**
  * Object collecting information needed to restart a FragSpaceExplorer job.
@@ -72,14 +74,15 @@ public class CheckPoint
     /**
      * Set of indexes for the next iteration in combination of building blocks.
      */
-    protected List<Integer> nextIds;
+    @SerializedName(value = "nextIdxs", alternate = {"nextIds"})
+    protected List<Integer> nextIdxs;
 
 
 //-----------------------------------------------------------------------------
 
     public CheckPoint()
     {
-        nextIds = new ArrayList<Integer>();
+        nextIdxs = new ArrayList<Integer>();
     }
 
 //-----------------------------------------------------------------------------
@@ -112,9 +115,9 @@ public class CheckPoint
 
 //-----------------------------------------------------------------------------
 
-    public List<Integer> getNextIds()
+    public List<Integer> getNextIdxs()
     {
-        return nextIds;
+        return nextIdxs;
     }
 
 //-----------------------------------------------------------------------------
@@ -159,9 +162,9 @@ public class CheckPoint
      * latest one that has been properly processed.
      */
 
-    public void setNextIds(List<Integer> nextIds)
+    public void setNextIdxs(List<Integer> nextIdxs)
     {
-        this.nextIds = nextIds;
+        this.nextIdxs = nextIdxs;
     }
 
 //-----------------------------------------------------------------------------
@@ -243,7 +246,7 @@ public class CheckPoint
     	sb.append(", unqMolId=").append(unqMolId);
     	sb.append(", graphId=").append(graphId);
     	sb.append(", rootId=").append(rootId);
-    	sb.append(", nextIds=").append(nextIds);
+    	sb.append(", nextIdxs=").append(nextIdxs);
     	return sb.toString();
     }
 

@@ -383,13 +383,13 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                 {
                     if (defaultRulesTable.getSelectedRowCount() > 0) 
                     {
-                        int selectedRowIds[] = 
+                        int selectedRowIdxs[] = 
                                 defaultRulesTable.getSelectedRows();
-                        Arrays.sort(selectedRowIds);
-                        for (int i=(selectedRowIds.length-1); i>-1; i--) 
+                        Arrays.sort(selectedRowIdxs);
+                        for (int i=(selectedRowIdxs.length-1); i>-1; i--) 
                         {
                             defaultRulesTabModel.removeRow(
-                                    selectedRowIds[i]);
+                                    selectedRowIdxs[i]);
                         }
                     }
                 }
@@ -449,13 +449,13 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                 {
                     if (customRulesTable.getSelectedRowCount() > 0) 
                     {
-                        int selectedRowIds[] = 
+                        int selectedRowIdxs[] = 
                                 customRulesTable.getSelectedRows();
-                        Arrays.sort(selectedRowIds);
-                        for (int i=(selectedRowIds.length-1); i>-1; i--) 
+                        Arrays.sort(selectedRowIdxs);
+                        for (int i=(selectedRowIdxs.length-1); i>-1; i--) 
                         {
                             customRulesTabModel.removeRow(
-                                    selectedRowIds[i]);
+                                    selectedRowIdxs[i]);
                         }
                     }
                 }
@@ -1320,23 +1320,23 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
                     masterPanel.setLayout(new BoxLayout(masterPanel, 
                             BoxLayout.PAGE_AXIS));
 
-                    int selectedRowIds[] = table.getSelectedRows();
-                    Arrays.sort(selectedRowIds);
-                    for (int i=0; i<selectedRowIds.length; i++) 
+                    int selectedRowIdxs[] = table.getSelectedRows();
+                    Arrays.sort(selectedRowIdxs);
+                    for (int i=0; i<selectedRowIdxs.length; i++) 
                     {
                         String smarts = tabModel.getValueAt(
-                                        selectedRowIds[i],2).toString()
+                                        selectedRowIdxs[i],2).toString()
                                 + tabModel.getValueAt(
-                                        selectedRowIds[i],3).toString()
+                                        selectedRowIdxs[i],3).toString()
                                 + tabModel.getValueAt(
-                                        selectedRowIds[i],4).toString();
+                                        selectedRowIdxs[i],4).toString();
 
                         smarts = escapeCharactersForSMARTSViewer(smarts);
                         String url = templateURL.replace("SMARTS", smarts);
 
                         JPanel header = new JPanel(new FlowLayout(FlowLayout.LEFT));
                         header.add(new JLabel(tabModel.getValueAt(
-                                selectedRowIds[i],0).toString() + " - "));
+                                selectedRowIdxs[i],0).toString() + " - "));
                         
                         JLabel link = new JLabel("Download SVG");
                         link.setForeground(Color.BLUE.darker());

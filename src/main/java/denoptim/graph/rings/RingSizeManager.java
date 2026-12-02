@@ -318,18 +318,18 @@ class RingSizeManager
 
         // Get details on the first vertex (head)
         Edge edgeI = vI.getEdgeToParent();
-        int srcApIdI = edgeI.getSrcAPID();
+        int srcApIdxI = edgeI.getSrcAPIdx();
         Vertex pvI = vI.getParent();
-        AttachmentPoint srcApI = pvI.getAttachmentPoints().get(srcApIdI);
-        int srcAtmIdI = srcApI.getAtomPositionNumber();
+        AttachmentPoint srcApI = pvI.getAttachmentPoints().get(srcApIdxI);
+        int srcAtmIdxI = srcApI.getAtomPositionNumber();
         APClass parentAPClsI = edgeI.getSrcAPClass();
 
         // Get details on the second vertex (tail)
         Edge edgeJ = vJ.getEdgeToParent();
-        int srcApIdJ = edgeJ.getSrcAPID();
+        int srcApIdxJ = edgeJ.getSrcAPIdx();
         Vertex pvJ = vJ.getParent();
-        AttachmentPoint srcApJ =pvJ.getAttachmentPoints().get(srcApIdJ);
-        int srcAtmIdJ = srcApJ.getAtomPositionNumber();
+        AttachmentPoint srcApJ =pvJ.getAttachmentPoints().get(srcApIdxJ);
+        int srcAtmIdxJ = srcApJ.getAtomPositionNumber();
         APClass parentAPClsJ = edgeJ.getSrcAPClass();
         
         // exclude if no entry in RC-Compatibility map
@@ -370,10 +370,10 @@ class RingSizeManager
         }
 
         // exclude pairs of RCA-vertices having same src atom
-        if (pvI == pvJ && srcAtmIdI == srcAtmIdJ)
+        if (pvI == pvJ && srcAtmIdxI == srcAtmIdxJ)
         {
             logger.log(Level.FINE, s + "Same src: " + pvI + " " + pvJ
-                                  + " " + srcAtmIdI + " " + srcAtmIdJ);
+                                  + " " + srcAtmIdxI + " " + srcAtmIdxJ);
             return false;
         }
 

@@ -38,7 +38,7 @@ public class UndirectedEdgeRelationTest {
     @Test
     public void testUndirectedComparison() throws Exception {
         EmptyVertex vA = new EmptyVertex();
-        vA.setBuildingBlockId(1);
+        vA.setBuildingBlockIdx(1);
         vA.setBuildingBlockType(BBType.FRAGMENT);
         vA.addAP();
         vA.addAP();
@@ -46,7 +46,7 @@ public class UndirectedEdgeRelationTest {
         AttachmentPoint apA2 = vA.getAP(1);
         
         EmptyVertex vB = new EmptyVertex();
-        vB.setBuildingBlockId(2);
+        vB.setBuildingBlockIdx(2);
         vB.setBuildingBlockType(BBType.FRAGMENT);
         vB.addAP();
         vB.addAP();
@@ -55,14 +55,14 @@ public class UndirectedEdgeRelationTest {
         AttachmentPoint apB2 = vB.getAP(2);
         
         EmptyVertex vS = new EmptyVertex();
-        vS.setBuildingBlockId(0);
+        vS.setBuildingBlockIdx(0);
         vS.setBuildingBlockType(BBType.SCAFFOLD);
         vS.addAP();
         vS.addAP();
         AttachmentPoint apS = vS.getAP(0);
         
         EmptyVertex vC = new EmptyVertex();
-        vC.setBuildingBlockId(0);
+        vC.setBuildingBlockIdx(0);
         vC.setBuildingBlockType(BBType.CAP);
         vC.addAP();
         vC.addAP();

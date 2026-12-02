@@ -415,7 +415,7 @@ public class PathSubGraph
             if (i==1)
             {
                 // Syntax from vertex.getPathIDs() is used:
-                String str = vertBack.getBuildingBlockId() + "/" 
+                String str = vertBack.getBuildingBlockIdx() + "/" 
                     + vertBack.getBuildingBlockType() + "/" + 
                     + vertBack.getIndexOfAP(apBackToHere);
                 chainID = str + "_";
@@ -426,7 +426,7 @@ public class PathSubGraph
             revChainID = ids[1] + revChainID;
             if (i==vertPathVAVB.size()-2)
             {
-                String str = vertFrnt.getBuildingBlockId() + "/" 
+                String str = vertFrnt.getBuildingBlockIdx() + "/" 
                     + vertFrnt.getBuildingBlockType() + "/" + 
                     + vertFrnt.getIndexOfAP(apFrntToHere);
                 chainID = chainID + "_" + str;
@@ -820,20 +820,20 @@ public class PathSubGraph
                 // Choose the atom connected to a1 that has the lowest index
                 // in the IAtomContainer and is not a2
                 List<IAtom> nbrsOfA1 = iacPathVAVB.getConnectedAtomsList(a1);
-                int lowIDs = 10000000;
+                int lowIdx = 10000000;
                 for (IAtom nbrOfA1 : nbrsOfA1)
                 {
                     if (nbrOfA1 == a2)
                     {
                         continue;
                     }
-                    int atmID = iacPathVAVB.indexOf(nbrOfA1);
-                    if (atmID < lowIDs)
+                    int atmIdx = iacPathVAVB.indexOf(nbrOfA1);
+                    if (atmIdx < lowIdx)
                     {
-                        lowIDs = atmID;
+                        lowIdx = atmIdx;
                     }
                 }
-                p0 = new Point3d(iacPathVAVB.getAtom(lowIDs).getPoint3d());
+                p0 = new Point3d(iacPathVAVB.getAtom(lowIdx).getPoint3d());
             }
 
             // choose point 3 (as done for point 0)
@@ -860,20 +860,20 @@ public class PathSubGraph
                 // Choose the atom connected to a2 that has the lowest index
                 // in the IAtomContainer and is not a1.
                 List<IAtom> nbrsOfA2 = iacPathVAVB.getConnectedAtomsList(a2);
-                int lowIDs = 10000000;
+                int lowIdx = 10000000;
                 for (IAtom nbrOfA2 : nbrsOfA2)
                 {
                     if (nbrOfA2 == a1)
                     {
                         continue;
                     }
-                    int atmID = iacPathVAVB.indexOf(nbrOfA2);
-                    if (atmID < lowIDs)
+                    int atmIdx = iacPathVAVB.indexOf(nbrOfA2);
+                    if (atmIdx < lowIdx)
                     {
-                        lowIDs = atmID;
+                        lowIdx = atmIdx;
                     }
                 }
-                p3 = new Point3d(iacPathVAVB.getAtom(lowIDs).getPoint3d());
+                p3 = new Point3d(iacPathVAVB.getAtom(lowIdx).getPoint3d());
             }
 
             fourPoints.add(p0);

@@ -75,12 +75,28 @@ public class JUNGGraphSnapshot
                 processEdge(je,LabelType.BT);
             }   
         }
+
+        for (JEdge je : graph.getEdges())
+        {
+            if (je.displayAPIdx)
+            {
+                processEdge(je,LabelType.APIdx);
+            }
+        }
+
+        for (JEdge je : graph.getEdges())
+        {
+            if (je.displayAPId)
+            {
+                processEdge(je,LabelType.APId);
+            }
+        }
         
         for (JVertex jv : graph.getVertices())
         {
-            if (jv.displayBBID)
+            if (jv.displayBBIdx)
             {
-                processVertex(jv,LabelType.BBID);
+                processVertex(jv,LabelType.BBIdx);
             }
             try
             {

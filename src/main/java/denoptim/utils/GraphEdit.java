@@ -101,7 +101,7 @@ public class GraphEdit
      * building blocks in a {@link FragmentSpace} that is expected to be 
      * unambiguously identifiable (there should be only one available).
      */
-    private int incomingBBId = -1;
+    private int incomingBBIdx = -1;
 
     /**
      * The type of the building block to use as incoming vertex when performing
@@ -254,9 +254,9 @@ public class GraphEdit
     
 //------------------------------------------------------------------------------
 
-    public int getIncomingBBId()
+    public int getIncomingBBIdx()
     {
-        return incomingBBId;
+        return incomingBBIdx;
     }
 
 //------------------------------------------------------------------------------

@@ -4,7 +4,7 @@
     "vertexQuery": {
        "level": -1
     },
-    "incomingBBId": 0,
+    "incomingBBIdx": 0,
     "incomingBBTyp": "SCAFFOLD",
     "incomingAPMap": {
       "0": 0,

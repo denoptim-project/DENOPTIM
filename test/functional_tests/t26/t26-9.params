@@ -6,7 +6,7 @@ GENOPS-inpFile=graph-9.sdf
 GENOPS-outFile=graph_mut-9.sdf
 GENOPS-MutationTarget=1,1,1,1
 GENOPS-MutationType=CHANGELINK
-GENOPS-NewVertexMolID=20
+GENOPS-NewVertexMolIdx=20
 
 # Definition of the Fragment Space
 FS-scaffoldLibFile=lib_scaff.sdf
