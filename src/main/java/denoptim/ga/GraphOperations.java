@@ -1118,8 +1118,6 @@ public class GraphOperations
         AttachmentPoint childSubgraphApToLinker = linkerApToChild.getLinkedAP();
         DGraph childSubgraph = graph.extractSubgraph(childSubgraphApToLinker.getOwner());
 
-        //TODO-ai: check what happens with a ring involgins both warheads
-
         // Configure Reinvent microservice
         ReinventServerClient reinventClient = ReinventServerClient.getInstance(
             ReinventServerClient.ServiceType.LINK, settings);

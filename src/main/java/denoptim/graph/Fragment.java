@@ -180,7 +180,7 @@ public class Fragment extends Vertex
     public Fragment(IAtomContainer mol, BBType bbt)
             throws DENOPTIMException
     {    	
-    	this(-1,mol,bbt);
+    	this(-1, mol, bbt);
     }
     
 //------------------------------------------------------------------------------

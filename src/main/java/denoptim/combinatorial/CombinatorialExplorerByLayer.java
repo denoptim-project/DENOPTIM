@@ -744,7 +744,7 @@ public class CombinatorialExplorerByLayer
                             (total+fcf.getNumGeneratedCombs()>=maxI))
                         {
                             System.out.println("Execution stopped: now waiting "
-                                 + " for checkpoint file to mature");
+                                 + "for checkpoint file to mature");
                             int iWait=0;
                             int nEqual = 0;
                             List<Integer> oldIdxs =new ArrayList<Integer>();

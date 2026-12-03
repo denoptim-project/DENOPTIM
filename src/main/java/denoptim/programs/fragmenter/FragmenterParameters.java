@@ -52,6 +52,7 @@ import denoptim.io.DenoptimIO;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.utils.FormulaUtils;
+import denoptim.utils.ObjectPair;
 
 
 /**
@@ -1174,6 +1175,49 @@ public class FragmenterParameters extends RunTimeParameters
      * Each {@link FragmenterParameters} receives its own list of these rules.
      */
     private static volatile List<CuttingRule> cachedBundledCuttingRules;
+
+
+    /**
+     * Flag controlling if multiple matches of a fragmentation template on a 
+     * molecule are allowed.
+     */
+    private boolean allowMultipleMatches = true;
+
+    /**
+     * Parameter key for the flag controlling if multiple matches of a 
+     * fragmentation template on a molecule are allowed.
+     */
+    public static final ParameterKey<Boolean> ALLOW_MULTIPLE_MATCHES =
+    ParameterKey.replace(ParametersType.FRG_PARAMS,
+            "ALLOWMULTIPLEFRAGTEMPLATEMATCHES=", Boolean.FALSE,
+            (owner, current, value) -> Boolean.valueOf(
+                    readYesNoTrueFalse(value)))
+    .mirroredBy((owner, value) ->
+            ((FragmenterParameters) owner).allowMultipleMatches = value);
+
+    /**
+     * Criteria for selecting the best match of a fragmentation template when
+     * multiple matches are found.
+     */
+    public static enum MultiMatchSelectionCriterion {
+        NUMBER_ISOMORPHICS,
+        LARGEST_PLACEHOLDERS,
+    }
+
+    /**
+     * Criteria for selecting the best match of a fragmentation template when
+     * multiple matches are found. The key is the name of the criterion, and the
+     * value is the object to be used to score the matches. By default,
+     * the number of isomorfic fragments is used as first criterion. The
+     * criteria are evaluated in order: the first one is applied first, the next
+     * is applied only when the first cannot distinguish between the matches,
+     * and so on.
+     */
+    public List<ObjectPair> multiMatchSelectionCriteria = new ArrayList<>();
+    {
+        multiMatchSelectionCriteria.add(new ObjectPair(
+            MultiMatchSelectionCriterion.NUMBER_ISOMORPHICS, null));
+    }
     
 //------------------------------------------------------------------------------
     
@@ -1876,6 +1920,28 @@ public class FragmenterParameters extends RunTimeParameters
     public List<DGraph> getFragmentationTmpls()
     {
         return fragmentationTmpls;
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * @param allowMultipleMatches the flag that enables multiple matches of a 
+     * fragmentation template on a molecule.
+     */
+    public void setAllowMultipleMatches(boolean allowMultipleMatches)
+    {
+        set(ALLOW_MULTIPLE_MATCHES, Boolean.valueOf(allowMultipleMatches));
+    }
+    
+//-----------------------------------------------------------------------------
+
+    /**
+     * @return the flag that enables multiple matches of a fragmentation template 
+     * on a molecule.
+     */
+    public boolean allowMultipleMatches()
+    {
+        return allowMultipleMatches;
     }
 
 //------------------------------------------------------------------------------

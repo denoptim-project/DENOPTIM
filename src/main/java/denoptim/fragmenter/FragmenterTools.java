@@ -42,6 +42,7 @@ import denoptim.fragspace.FragmentSpace;
 import denoptim.fragspace.FragmentSpaceParameters;
 import denoptim.graph.APClass;
 import denoptim.graph.AttachmentPoint;
+import denoptim.graph.AttachmentPointQuery;
 import denoptim.graph.DGraph;
 import denoptim.graph.Edge;
 import denoptim.graph.Edge.BondType;
@@ -59,6 +60,7 @@ import denoptim.molecularmodeling.ThreeDimTreeBuilder;
 import denoptim.programs.RunTimeParameters.ParametersType;
 import denoptim.programs.fragmenter.CuttingRule;
 import denoptim.programs.fragmenter.FragmenterParameters;
+import denoptim.programs.fragmenter.FragmenterParameters.MultiMatchSelectionCriterion;
 import denoptim.programs.fragmenter.MatchedBond;
 import denoptim.utils.CartesianSpaceUtils;
 import denoptim.utils.DummyAtomHandler;
@@ -568,10 +570,11 @@ public class FragmenterTools
             FragmentSpace fragSpace) 
             throws DENOPTIMException
     { 
-        // The best set of fragments is the one with as many fragments that are isomorfic 
-        // with the template
+        // The best set of fragments is the one preferred by the ordered
+        // multi-match selection criteria. The first criterion is the number
+        // of fragments isomorphic to the template.
         List<Vertex> fragments = new ArrayList<Vertex>();
-        int maxNumIsomorfFrgs = -1;
+        List<Integer> bestScores = null;
         DGraph usedTemplate = null;
         for (DGraph templateGraph : templates)
         {
@@ -597,11 +600,10 @@ public class FragmenterTools
             // Keep full templateMol for exploreDGraphForMappings
             TopoTemplateProducer ttp = new TopoTemplateProducer(templateMol);
             
-            // The best set of fragments from this template may not be perfect, so we
-            // consider a score that consists of how many vertexes are isomorphic
-            // to the template graph vertexes.
+            // The best set of fragments from this template may not be perfect.
+            // Candidates are compared by the ordered selection criteria.
             List<Vertex> fragsFromThisTemplate = new ArrayList<>();
-            int maxNumIsomorfFrgsFromThisTmpl = -1;
+            List<Integer> bestScoresFromThisTmpl = null;
 
             // Define the maximum theoretical score considering that the template may
             // be matched multiple times in the molecule
@@ -670,10 +672,20 @@ public class FragmenterTools
                 }
             }
 
-            List<List<Map<IAtom,IAtom>>> redTmpltoMolMappings = 
-                MoleculeUtils.maximumDisjointPlacementPacks(redTmplToMolPlacements);
+            // Decide how to handle multiple matches: keep only one, or group them.
+            boolean singlePlacements = !frgParams.allowMultipleMatches();
 
-            // Convert mappings from reducedTemplateMol:mol to templateMol:mol using stored indices
+            // Identify the actual matches of atoms which will later break bonds
+            List<List<Map<IAtom,IAtom>>> redTmpltoMolMappings = 
+                MoleculeUtils.maximumDisjointPlacementPacks(
+                    redTmplToMolPlacements, singlePlacements);
+
+            // Convert mappings from reducedTemplateMol:mol to templateMol:mol using 
+            // stored indices.
+            // Levels in tmplToMolMappings are:
+            // 1. (outermost) list of combinations of matches of template graph
+            // 2. (intermediate) combination of matches of template graph
+            // 3. (innermost) single match of template graph
             List<List<Map<IAtom,IAtom>>> tmplToMolMappings = new ArrayList<>();
             for (List<Map<IAtom,IAtom>> redMapping : redTmpltoMolMappings)
             {
@@ -710,9 +722,16 @@ public class FragmenterTools
                 }
             }
             
-            // Try to apply each mapping independently
+            // Try to apply each mapping independently, and score them to choose 
+            // the best one according to how well the resulting fragments match 
+            // the template
             for (List<Map<IAtom,IAtom>> atomMappings : tmplToMolMappings)
             {
+                // Here we consider one of the potentially many combinations 
+                // of potentially multiple matches of the template graph onto
+                // the molecule.
+
+                // Data structures collecting fragmented system
                 Fragment masterFrag = new Fragment(mol, BBType.UNDEFINED);
                 IAtomContainer masterFragIAC = masterFrag.getIAtomContainer();
 
@@ -771,37 +790,25 @@ public class FragmenterTools
                         locfragments.add(cloneOfMaster);
                 }
             
-                int localScore = 0;
-                for (Vertex frag : locfragments)
-                {
-                    if (!(frag instanceof Fragment))
-                    {
-                        continue;
-                    }
-                    for (Vertex templateVertex : templateGraph.getVertexList())
-                    {
-                        if (((Fragment) frag).isIsomorphicTo(templateVertex))
-                        {
-                            localScore++;
-                        }
-                    }
-                }
+                List<Integer> localScores = scoreCandidateFragments(locfragments,
+                        templateGraph, frgParams.multiMatchSelectionCriteria);
 
-                if (localScore > maxNumIsomorfFrgsFromThisTmpl)
+                if (compareCandidateScores(localScores, bestScoresFromThisTmpl) > 0)
                 {
-                    maxNumIsomorfFrgsFromThisTmpl = localScore;
+                    bestScoresFromThisTmpl = localScores;
                     fragsFromThisTemplate = locfragments;
-                    if (maxNumIsomorfFrgsFromThisTmpl == 
-                        maxTheoreticalScorePerMapping*atomMappings.size())
+                    if (reachedMaximumIsomorphismScore(localScores,
+                            frgParams.multiMatchSelectionCriteria,
+                            maxTheoreticalScorePerMapping, atomMappings.size()))
                     {
                         break;
                     }
                 }
             }
 
-            if (maxNumIsomorfFrgsFromThisTmpl > maxNumIsomorfFrgs)
+            if (compareCandidateScores(bestScoresFromThisTmpl, bestScores) > 0)
             {
-                maxNumIsomorfFrgs = maxNumIsomorfFrgsFromThisTmpl;
+                bestScores = bestScoresFromThisTmpl;
                 fragments = fragsFromThisTemplate;
                 usedTemplate = templateGraph;
             }
@@ -822,11 +829,17 @@ public class FragmenterTools
                     if (originalAPObj != null)
                     {
                         AttachmentPoint originalAP = (AttachmentPoint) originalAPObj;
+                        // RCVs are matched by aything, so ignore them
+                        if (originalAP.getOwner().isRCV())
+                        {
+                            continue;
+                        }
                         if (matchedVrtx!=null)
                         {
                             if (matchedVrtx != originalAP.getOwner())
                             {
-                                frgParams.getLogger().log(Level.WARNING, "Multiple matched vertices found for the same fragment. "
+                                frgParams.getLogger().log(Level.WARNING, 
+                                    "Multiple matched vertices found for the same fragment. "
                                     + "This is not allowed.");
                                 return new ArrayList<>();
                             }
@@ -920,6 +933,175 @@ public class FragmenterTools
         }
 
         return fragments;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Scores one fragmentation candidate with every configured criterion.
+     * The returned list follows {@code criteria}: earlier entries outrank
+     * later ones in {@link #compareCandidateScores(List, List)}.
+     * @param fragments fragments produced by one template placement
+     * @param templateGraph template those fragments are matched against
+     * @param criteria selection criteria, in evaluation order. A missing list
+     * uses only {@link MultiMatchSelectionCriterion#NUMBER_ISOMORPHICS}.
+     * @return one score per criterion. Higher is better.
+     */
+    static List<Integer> scoreCandidateFragments(List<Vertex> fragments,
+            DGraph templateGraph, List<ObjectPair> criteria)
+    {
+        List<Integer> scores = new ArrayList<Integer>();
+        if (criteria == null || criteria.isEmpty())
+        {
+            scores.add(scoreByCriterion(
+                    MultiMatchSelectionCriterion.NUMBER_ISOMORPHICS, null,
+                    fragments, templateGraph));
+            return scores;
+        }
+        for (ObjectPair criterion : criteria)
+        {
+            MultiMatchSelectionCriterion kind =
+                    (MultiMatchSelectionCriterion) criterion.getFirst();
+            scores.add(scoreByCriterion(kind, criterion.getSecond(),
+                    fragments, templateGraph));
+        }
+        return scores;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Compares score lists from {@link #scoreCandidateFragments}. The first
+     * entry decides. A later entry is used only when every earlier entry is
+     * equal. Higher is better.
+     * @param candidate scores of the candidate being considered
+     * @param incumbent scores of the candidate kept so far, or {@code null}
+     * when none has been kept
+     * @return a positive value when {@code candidate} is better, a negative
+     * value when {@code incumbent} is better, and zero when they are tied
+     */
+    static int compareCandidateScores(List<Integer> candidate,
+            List<Integer> incumbent)
+    {
+        if (candidate == null)
+        {
+            return incumbent == null ? 0 : -1;
+        }
+        if (incumbent == null)
+        {
+            return 1;
+        }
+        int shared = Math.min(candidate.size(), incumbent.size());
+        for (int i = 0; i < shared; i++)
+        {
+            int comparison = Integer.compare(candidate.get(i), incumbent.get(i));
+            if (comparison != 0)
+            {
+                return comparison;
+            }
+        }
+        return 0;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return {@code true} when the isomorphism count has reached the largest
+     * value this mapping can produce and no later criterion remains to break
+     * a tie.
+     */
+    private static boolean reachedMaximumIsomorphismScore(List<Integer> scores,
+            List<ObjectPair> criteria, int maxTheoreticalScorePerMapping,
+            int mappingCount)
+    {
+        if (scores == null || scores.isEmpty()
+                || criteria == null || criteria.size() != 1)
+        {
+            return false;
+        }
+        if (criteria.get(0).getFirst()
+                != MultiMatchSelectionCriterion.NUMBER_ISOMORPHICS)
+        {
+            return false;
+        }
+        return scores.get(0) == maxTheoreticalScorePerMapping * mappingCount;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static int scoreByCriterion(MultiMatchSelectionCriterion kind,
+            Object setting, List<Vertex> fragments, DGraph templateGraph)
+    {
+        switch (kind)
+        {
+            case NUMBER_ISOMORPHICS:
+                return numberOfIsomorphicFragments(fragments, templateGraph);
+            case LARGEST_PLACEHOLDERS:
+                if (!(setting instanceof AttachmentPointQuery))
+                {
+                    throw new IllegalArgumentException(
+                            kind + " criterion requires an " 
+                            + AttachmentPointQuery.class.getName() + " setting");
+                }
+                return largestPlaceholders(fragments, (AttachmentPointQuery) setting);
+            default:
+                throw new IllegalArgumentException(
+                        "Unsupported multi-match selection criterion: " + kind);
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Counts fragment/template-vertex pairs that are isomorphic. A fragment
+     * can contribute once for every template vertex it matches.
+     */
+    private static int numberOfIsomorphicFragments(List<Vertex> fragments,
+            DGraph templateGraph)
+    {
+        int score = 0;
+        for (Vertex frag : fragments)
+        {
+            if (!(frag instanceof Fragment))
+            {
+                continue;
+            }
+            for (Vertex templateVertex : templateGraph.getVertexList())
+            {
+                if (((Fragment) frag).isIsomorphicTo(templateVertex))
+                {
+                    score++;
+                }
+            }
+        }
+        return score;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Measures the size of the fragments identified by the given
+     * attachment points query. The score is the sum of the sizes of the fragments.
+     */
+    private static int largestPlaceholders(List<Vertex> fragments, 
+        AttachmentPointQuery apQuery)
+    {
+        int score = 0;
+        for (Vertex frag : fragments)
+        {
+            if (!(frag instanceof Fragment))
+            {
+                continue;
+            }
+            for (AttachmentPoint ap : frag.getAttachmentPoints())
+            {
+                if (apQuery.matches(ap))
+                {
+                    score += ((Fragment) frag).getAtomCount();
+                }
+            }
+        }
+        return score;
     }
 
 //------------------------------------------------------------------------------
@@ -2317,7 +2499,7 @@ public class FragmenterTools
     }
     
 //------------------------------------------------------------------------------
- 
+    
     /**
      * Converts a molecule into a {@link DGraph} by fragmentation and 
      * re-assembling of the fragments.
@@ -2330,9 +2512,11 @@ public class FragmenterTools
      * @return the graph.
      * @throws DENOPTIMException 
      */
+
     public static DGraph makeGraphFromFragmentationOfMol(IAtomContainer mol,
         FragmenterParameters frgParams, FragmentSpace fragSpace,
-        boolean cleanupAPProperties) throws DENOPTIMException
+        boolean cleanupAPProperties) 
+            throws DENOPTIMException
     {
         double linearAngleLimit = frgParams.getLinearAngleLimit();
         boolean embedRingsInTemplates = frgParams.embedRingsInTemplate();

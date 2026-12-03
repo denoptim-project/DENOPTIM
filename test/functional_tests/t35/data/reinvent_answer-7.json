@@ -1,0 +1,12 @@
+{
+  "status": "success",
+  "molecules": [
+    {
+      "SMILES": "O=C(O)CCCC(=S)Oc1ccc(C#CC#CCCC(=O)OC(=O)CCCC(=S)Oc2ccccc2)cc1",
+      "SMILES_state": 1,
+      "Warheads": "c1cccc(OC(CCCC(=O)O*)=S)c1|O(C(=S)CCCC(O)=O)c1ccc(*)cc1",
+      "Linker": "O=C([*])CCC#CC#C[*]",
+      "NLL": 10.04
+    }
+  ]
+}

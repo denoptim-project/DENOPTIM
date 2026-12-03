@@ -43,6 +43,7 @@ import denoptim.graph.Template;
 import denoptim.graph.Template.ContractLevel;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
+import denoptim.utils.ObjectPair;
 import denoptim.io.DenoptimIO;
 import denoptim.programs.denovo.GAParameters;
 import denoptim.programs.fragmenter.CuttingRule;
@@ -1308,6 +1309,54 @@ public class FragmenterToolsTest
             matchedAPs.add(matchedAP);
         }
         assertEquals(matchedAPs.size(), graph.getAttachmentPoints().size()); 
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testCandidateScoresUseEarlierCriteriaBeforeLaterOnes()
+    {
+        assertTrue(FragmenterTools.compareCandidateScores(
+                Arrays.asList(2, 0), Arrays.asList(1, 100)) > 0);
+        assertTrue(FragmenterTools.compareCandidateScores(
+                Arrays.asList(2, 1), Arrays.asList(2, 0)) > 0);
+        assertEquals(0, FragmenterTools.compareCandidateScores(
+                Arrays.asList(2, 1), Arrays.asList(2, 1)));
+        assertTrue(FragmenterTools.compareCandidateScores(
+                Arrays.asList(1), null) > 0);
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testNumberOfIsomorphicFragmentsIsTheFirstScore() throws Exception
+    {
+        IChemObjectBuilder builder = SilentChemObjectBuilder.getInstance();
+        IAtomContainer mol = builder.newAtomContainer();
+        IAtom carbon = new Atom("C", new Point3d(0.0, 0.0, 0.0));
+        mol.addAtom(carbon);
+        Fragment matched = new Fragment(mol, BBType.FRAGMENT);
+        Fragment other = new Fragment(builder.newAtomContainer(), BBType.FRAGMENT);
+        other.addAtom(new Atom("O", new Point3d(1.0, 0.0, 0.0)));
+
+        DGraph template = new DGraph();
+        template.addVertex(matched.clone());
+
+        List<Vertex> fragments = new ArrayList<Vertex>();
+        fragments.add(matched);
+        fragments.add(other);
+
+        List<ObjectPair> criteria = new ArrayList<ObjectPair>();
+        criteria.add(new ObjectPair(
+                FragmenterParameters.MultiMatchSelectionCriterion.NUMBER_ISOMORPHICS,
+                null));
+        criteria.add(new ObjectPair(
+                FragmenterParameters.MultiMatchSelectionCriterion.NUMBER_ISOMORPHICS,
+                null));
+
+        List<Integer> scores = FragmenterTools.scoreCandidateFragments(
+                fragments, template, criteria);
+        assertEquals(Arrays.asList(1, 1), scores);
     }
         
 //------------------------------------------------------------------------------

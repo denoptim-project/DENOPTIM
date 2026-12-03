@@ -825,6 +825,29 @@ public class MoleculeUtilsTest
 //------------------------------------------------------------------------------
 
     @Test
+    public void testMaximumDisjointPlacementPacksCanKeepEachPlacementAlone()
+    {
+        // A overlaps neither B nor C. B and C share an atom, so packing yields
+        // (A, B) and (A, C). Single-placement groups keep A, B, and C apart.
+        IAtom[] t = targetAtoms(5);
+        List<Map<IAtom,IAtom>> placements = new ArrayList<>();
+        placements.add(placement(t[0], t[1]));
+        placements.add(placement(t[2], t[3]));
+        placements.add(placement(t[2], t[4]));
+
+        List<List<Map<IAtom,IAtom>>> overall =
+                MoleculeUtils.maximumDisjointPlacementPacks(placements, true);
+
+        Set<Set<Set<Integer>>> expected = new HashSet<>();
+        expected.add(packOf(new int[] {0, 1}));
+        expected.add(packOf(new int[] {2, 3}));
+        expected.add(packOf(new int[] {2, 4}));
+        assertEquals(expected, imagesOfPacks(overall));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
     public void testMaximumDisjointPlacementPacksOfNoPlacementsIsEmpty()
     {
         List<List<Map<IAtom,IAtom>>> overall = MoleculeUtils.maximumDisjointPlacementPacks(

@@ -34,7 +34,7 @@ exec 2>&1
 "$javaDENOPTIM" -jar "$denoptimJar" -r FSE "$paramFile"
 exec 1>&6 6>&- 
 
-refMsg="Stopped with converged checkpoint IDs:"
+refMsg="Stopped with converged checkpoint indexes:"
 if ! grep -q "$refMsg" "$logFile"
 then
     echo " "

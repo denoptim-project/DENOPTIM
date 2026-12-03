@@ -1758,15 +1758,33 @@ public class MoleculeUtils
 //------------------------------------------------------------------------------
 
     /**
-     * Groups placements into maximum disjoint packs. Two placements conflict
-     * when their target atoms intersect. Each connected component of that
-     * conflict graph is solved on its own, and the packs are the Cartesian
-     * product of the maximum independent sets of the components.
+     * Groups placements into maximum disjoint packs. Equivalent to
+     * {@link #maximumDisjointPlacementPacks(List, boolean)} with the second
+     * argument {@code false}.
      * @param uniqueMappings one placement per distinct target-atom set
      * @return one inner list per pack, reusing the input maps
      */
     public static List<List<Map<IAtom,IAtom>>> maximumDisjointPlacementPacks(
             List<Map<IAtom,IAtom>> uniqueMappings)
+    {
+        return maximumDisjointPlacementPacks(uniqueMappings, false);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Groups placements into maximum disjoint packs. Two placements conflict
+     * when their target atoms intersect. Each connected component of that
+     * conflict graph is solved on its own, and the packs are the Cartesian
+     * product of the maximum independent sets of the components.
+     * @param uniqueMappings one placement per distinct target-atom set
+     * @param singlePlacements when {@code true}, each placement is returned in
+     * its own group instead of being packed with placements it does not
+     * conflict with
+     * @return one inner list per group, reusing the input maps
+     */
+    public static List<List<Map<IAtom,IAtom>>> maximumDisjointPlacementPacks(
+            List<Map<IAtom,IAtom>> uniqueMappings, boolean singlePlacements)
     {
         if (uniqueMappings.isEmpty())
         {
@@ -1776,6 +1794,18 @@ public class MoleculeUtils
         List<Map<IAtom,IAtom>> ordered = new ArrayList<>(uniqueMappings);
         Collections.sort(ordered, (left, right) ->
                 targetAtomKey(left).compareTo(targetAtomKey(right)));
+
+        if (singlePlacements)
+        {
+            List<List<Map<IAtom,IAtom>>> result = new ArrayList<>();
+            for (Map<IAtom,IAtom> placement : ordered)
+            {
+                List<Map<IAtom,IAtom>> group = new ArrayList<>();
+                group.add(placement);
+                result.add(group);
+            }
+            return result;
+        }
 
         int n = ordered.size();
         List<Set<Integer>> neighbors = new ArrayList<>();

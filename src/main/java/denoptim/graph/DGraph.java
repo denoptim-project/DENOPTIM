@@ -1519,6 +1519,18 @@ public class DGraph implements Cloneable
             removeVertex(v);
         }
     }
+
+//------------------------------------------------------------------------------
+    
+    /**
+     * Removes free ring-closing vertices.
+     */
+    public void removeFreeRCVertices()
+    {
+        List<Vertex> freeRCVertices = getFreeRCVertices();
+        for (Vertex v : freeRCVertices)
+            removeVertex(v);
+    }
     
 //------------------------------------------------------------------------------
     

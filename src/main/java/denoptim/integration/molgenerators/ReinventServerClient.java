@@ -75,6 +75,7 @@ import denoptim.programs.fragmenter.FragmenterParameters;
 import denoptim.programs.genetweeker.GeneOpsRunnerParameters;
 import denoptim.utils.GraphUtils;
 import denoptim.utils.MoleculeUtils;
+import denoptim.utils.ObjectPair;
 import denoptim.utils.Randomizer;
 
 
@@ -653,7 +654,6 @@ public class ReinventServerClient
         }
 
         FragmentSpace fragSpace = gaSettings.getFragmentSpace();
-        
         FragmenterParameters frgParams = gaSettings.getParameters(
                 ParametersType.FRG_PARAMS);
 
@@ -1089,6 +1089,18 @@ public class ReinventServerClient
         FragmenterParameters frgParams = settingsCopy.getParameters(
                 ParametersType.FRG_PARAMS);
         frgParams.setFragmentationTmpls(Arrays.asList(scaffoldGraph));
+
+        // We need to make the matching of the temolate unique to avoid
+        // ambiguity in deciding which match is the one to use.
+        frgParams.setAllowMultipleMatches(false);
+        frgParams.multiMatchSelectionCriteria.add(new ObjectPair(
+                FragmenterParameters.MultiMatchSelectionCriterion.LARGEST_PLACEHOLDERS,
+                new AttachmentPointQuery(null, null, 
+                    new APClassQuery(null, 
+                        PLACEHOLDERAPCLASSNAME, 
+                        null,
+                        null),
+                    null, null, null)));
 
         // NB: we want to retain the AP properties because they give up the
         // mapping between APs in the template graph and APs in the resulting graph.

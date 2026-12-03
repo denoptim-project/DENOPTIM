@@ -1,0 +1,19 @@
+#
+# This is the parameter file for test t35-7 (request for add Link on macrocycle)
+#
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-7.json
+GENOPS-outFile=graph_mut-7.sdf
+# WARNING: Reinvent can only create linkers between two warheads!
+GENOPS-MutationTarget=4
+GENOPS-APIdxOnTargetVertex=1
+GENOPS-MutationType=ADDLINK
+# Use this to generate a precomputed response file, although to ensure
+# reproducibility you want to edit such file to make it contain
+# repetitions of the same item instead of N different items.
+#GENOPS-RECORDREINVENTANSWERSTOFILE=reinvent_answer.json
+GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-7.json
+
+# Interface with Reinvent
+GA-UseReinventForLinkers=true
+GA-UseReinventForGrowth=true

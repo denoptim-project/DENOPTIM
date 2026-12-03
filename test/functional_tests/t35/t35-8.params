@@ -1,0 +1,18 @@
+#
+# This is the parameter file for test t35-7 (mutation breaks macrocycle)
+#
+GENOPS-OP=MUTATION
+GENOPS-inpFile=graph-8.json
+GENOPS-outFile=graph_mut-8.sdf
+# WARNING: Reinvent can only create linkers between two warheads!
+GENOPS-MutationTarget=4
+GENOPS-APIdxOnTargetVertex=0
+GENOPS-MutationType=CHANGEBRANCH
+# Use this to generate a precomputed response file, although to ensure
+# reproducibility you want to edit such file to make it contain
+# repetitions of the same item instead of N different items.
+#GENOPS-RECORDREINVENTANSWERSTOFILE=reinvent_answer.json
+GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-8.json
+
+# Interface with Reinvent
+GA-UseReinventForGrowth=true
