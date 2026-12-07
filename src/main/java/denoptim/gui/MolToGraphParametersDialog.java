@@ -72,7 +72,7 @@ public class MolToGraphParametersDialog extends CuttingRulesSelectionDialog
             stringArr[i]=policies[i].toString();
         cmbScaffoldingPolicy = new JComboBox<String>(stringArr);
         cmbScaffoldingPolicy.setToolTipText(toolTipScaffoldingPolicy);
-        cmbScaffoldingPolicy.setSelectedItem(ScaffoldingPolicy.LARGEST_FRAGMENT);
+        cmbScaffoldingPolicy.setSelectedItem(ScaffoldingPolicy.NONE.toString());
         cmbScaffoldingPolicy.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e)
