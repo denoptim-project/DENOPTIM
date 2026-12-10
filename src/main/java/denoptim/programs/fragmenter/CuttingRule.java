@@ -1,18 +1,26 @@
 package denoptim.programs.fragmenter;
 
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import org.openscience.cdk.BondRef;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.interfaces.IBond;
 import org.openscience.cdk.isomorphism.Mappings;
+import org.openscience.cdk.isomorphism.matchers.Expr;
+import org.openscience.cdk.isomorphism.matchers.QueryBond;
+import org.openscience.cdk.silent.SilentChemObjectBuilder;
+import org.openscience.cdk.smarts.Smarts;
 
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.graph.APClass;
+import denoptim.graph.Edge.BondType;
 import denoptim.utils.ManySMARTSQuery;
 import denoptim.utils.MoleculeUtils;
 
@@ -62,6 +70,11 @@ public class CuttingRule
     private String smartsBnd;
 
     /**
+     * Bond type implied by {@link #smartsBnd}.
+     */
+    private BondType bondType;
+
+    /**
      * Priority index of this rule. The lower the value, the earlier this rule
      * is used and the more dominant it is over other rules.
      */
@@ -106,12 +119,12 @@ public class CuttingRule
         this.smartsBnd = smartsBnd;
         this.priority = priority;
         this.opts = opts;
+        this.bondType = bondTypeFromSmarts(smartsBnd);
+
         try
         {
-            apc0 = APClass.make(ruleName + DENOPTIMConstants.SEPARATORAPPROPSCL
-                    + "0");
-            apc1 = APClass.make(ruleName + DENOPTIMConstants.SEPARATORAPPROPSCL 
-                    + "1");
+            apc0 = APClass.make(ruleName, 0, bondType);
+            apc1 = APClass.make(ruleName, 1, bondType);
         } catch (DENOPTIMException e)
         {
             //cannot happen
@@ -273,29 +286,162 @@ public class CuttingRule
 //------------------------------------------------------------------------------
 
     /**
-     * Tries to identify the bond order of the matched bond by searching for the
-     * corresponding, non-negated characters.
+     * Bond order implied by the bond SMARTS. Ring and chain constraints are
+     * ignored. Returns -1 when the expression does not select exactly one
+     * aliphatic order, for example {@code ~} or {@code -,=}.
      */
     public int getBondOrder()
     {
-    	int res = -1;
-    
-    	//Easy case
-    	String s = smartsBnd;
-    	if (s.contains("!@"))
-    	{
-    	    s = s.substring(0,s.indexOf("!@"));
-    	}
-    	if (s.equals("-"))
-    	    res = 1;
-    	else if (s.equals("="))
-    	    res = 2;
-    	else if (s.equals("#"))
-            res = 3;
-        return res;
-    
-    	// well, in general it's not so easy...
-        //TODO make it more general.
+        switch (bondType)
+        {
+            case SINGLE:
+                return 1;
+            case DOUBLE:
+                return 2;
+            case TRIPLE:
+                return 3;
+            case QUADRUPLE:
+                return 4;
+            default:
+                return -1;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Interprets a SMARTS bond expression as a DENOPTIM bond type.
+     * The expression is parsed by {@link Smarts} as the bond in
+     * {@code [*]bond[*]}. Ring, chain, and stereo predicates do not choose
+     * the order. One aliphatic order becomes that bond type. An expression
+     * that allows more than one order, including {@code ~}, becomes
+     * {@link BondType#ANY}.
+     * @param smartsBnd the SMARTS bond expression, for example {@code -!@}.
+     * @return the bond type described by {@code smartsBnd}.
+     * @throws IllegalArgumentException when {@code smartsBnd} is not a
+     * bond expression CDK can parse.
+     */
+    static BondType bondTypeFromSmarts(String smartsBnd)
+    {
+        IAtomContainer query = SilentChemObjectBuilder.getInstance()
+                .newAtomContainer();
+        if (!Smarts.parse(query, "[*]" + smartsBnd + "[*]")
+                || query.getBondCount() != 1)
+        {
+            String detail = Smarts.getLastErrorMesg();
+            throw new IllegalArgumentException("Cannot interpret bond SMARTS '"
+                    + smartsBnd + "'"
+                    + (detail == null || detail.isBlank() ? "."
+                            : ": " + detail));
+        }
+        IBond bond = BondRef.deref(query.getBond(0));
+        if (!(bond instanceof QueryBond))
+        {
+            throw new IllegalArgumentException("Cannot interpret bond SMARTS '"
+                    + smartsBnd + "'.");
+        }
+        return toBondType(orderConstraint(
+                ((QueryBond) bond).getExpression()));
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Aliphatic orders accepted by a parsed SMARTS bond expression.
+     * {@code null} means the expression does not constrain bond order.
+     */
+    private static EnumSet<BondType> orderConstraint(Expr expr)
+    {
+        switch (expr.type())
+        {
+            case ALIPHATIC_ORDER:
+            case ORDER:
+                BondType one = aliphaticOrder(expr.value());
+                if (one == null)
+                    return EnumSet.noneOf(BondType.class);
+                return EnumSet.of(one);
+            case SINGLE_OR_DOUBLE:
+                return EnumSet.of(BondType.SINGLE, BondType.DOUBLE);
+            case SINGLE_OR_AROMATIC:
+                return EnumSet.of(BondType.SINGLE);
+            case DOUBLE_OR_AROMATIC:
+                return EnumSet.of(BondType.DOUBLE);
+            case AND:
+            {
+                EnumSet<BondType> left = orderConstraint(expr.left());
+                EnumSet<BondType> right = orderConstraint(expr.right());
+                if (left == null)
+                    return right;
+                if (right == null)
+                    return left;
+                EnumSet<BondType> both = EnumSet.copyOf(left);
+                both.retainAll(right);
+                return both;
+            }
+            case OR:
+            {
+                EnumSet<BondType> left = orderConstraint(expr.left());
+                EnumSet<BondType> right = orderConstraint(expr.right());
+                if (left == null && right == null)
+                    return null;
+                if (left == null || right == null)
+                    return allAliphaticOrders();
+                EnumSet<BondType> either = EnumSet.copyOf(left);
+                either.addAll(right);
+                return either;
+            }
+            case NOT:
+            {
+                EnumSet<BondType> inner = orderConstraint(expr.left());
+                if (inner == null)
+                    return null;
+                EnumSet<BondType> allowed = allAliphaticOrders();
+                allowed.removeAll(inner);
+                return allowed;
+            }
+            case TRUE:
+                return allAliphaticOrders();
+            default:
+                return null;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static EnumSet<BondType> allAliphaticOrders()
+    {
+        return EnumSet.of(BondType.SINGLE, BondType.DOUBLE, BondType.TRIPLE,
+                BondType.QUADRUPLE);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static BondType aliphaticOrder(int order)
+    {
+        switch (order)
+        {
+            case 1:
+                return BondType.SINGLE;
+            case 2:
+                return BondType.DOUBLE;
+            case 3:
+                return BondType.TRIPLE;
+            case 4:
+                return BondType.QUADRUPLE;
+            default:
+                return null;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static BondType toBondType(EnumSet<BondType> orders)
+    {
+        if (orders == null || orders.size() > 1)
+            return BondType.ANY;
+        if (orders.isEmpty())
+            return BondType.UNDEFINED;
+        return orders.iterator().next();
     }
 
 //------------------------------------------------------------------------------
@@ -312,8 +458,6 @@ public class CuttingRule
     		return true;
     	    }
     	}
-
-        //analyze atom 1
         for (String el : DENOPTIMConstants.ALL_METALS)
         {
             if (smartsAtm1.contains(el))
