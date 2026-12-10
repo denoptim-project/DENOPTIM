@@ -1112,9 +1112,11 @@ public class ReinventServerClient
 
     /**
      * Formulates the request to be sent to the Reinvent socket server.
-     * The object always contains {@code num_smiles}. It contains {@code smiles}
-     * when {@code inputs} is not empty. Members of the optional configuration
-     * file are copied in as well.
+     * The object always contains {@code seed}. {@code num_smiles} is placed
+     * under {@code parameters}, creating that object when the configuration
+     * does not already contain it. When {@code inputs} is not empty,
+     * {@code smiles} is placed in the same {@code parameters} object. Other
+     * members of the optional configuration file are copied in as well.
      * @param inputs SMILES strings with attachment points, or two warheads in
      * the case of linker generation. May be empty.
      * @param n the number of candidates to generate.
@@ -1130,8 +1132,18 @@ public class ReinventServerClient
                 ? new JsonObject()
                 : configurations.deepCopy();
 
-        jsonObj.addProperty("num_smiles", totalNumMols);
         jsonObj.addProperty("seed", randomSeed);
+
+        JsonObject parameters;
+        if (jsonObj.has("parameters")
+                && jsonObj.get("parameters").isJsonObject())
+        {
+            parameters = jsonObj.getAsJsonObject("parameters");
+        } else {
+            parameters = new JsonObject();
+            jsonObj.add("parameters", parameters);
+        }
+        parameters.addProperty("num_smiles", totalNumMols);
 
         if (inputs != null && !inputs.isEmpty())
         {
@@ -1140,7 +1152,7 @@ public class ReinventServerClient
             {
                 smiles.add(oneInput);
             }
-            jsonObj.add("smiles", smiles);
+            parameters.add("smiles", smiles);
         }
         return jsonConverter.toJson(jsonObj);
     }

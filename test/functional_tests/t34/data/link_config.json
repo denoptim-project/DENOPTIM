@@ -1,0 +1,7 @@
+{
+    "run_type": "sampling",
+    "device": "cpu",
+    "parameters": {
+        "model_file": "/tmp/priors/linkinvent.prior"
+    }
+}

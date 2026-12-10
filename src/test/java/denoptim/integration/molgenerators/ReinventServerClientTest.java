@@ -175,19 +175,26 @@ public class ReinventServerClientTest
         JsonObject bare = gson.fromJson(client.formulateRequest(null, 7, randomSeed),
                 JsonObject.class);
         assertEquals(2, bare.size());
-        assertEquals(7, bare.get("num_smiles").getAsInt());
         assertTrue(bare.has("seed"));
+        assertFalse(bare.has("num_smiles"));
         assertFalse(bare.has("smiles"));
+        JsonObject bareParameters = bare.getAsJsonObject("parameters");
+        assertEquals(1, bareParameters.size());
+        assertEquals(7, bareParameters.get("num_smiles").getAsInt());
 
         setField(client, "configurations", new JsonObject());
         JsonObject emptyConfig = gson.fromJson(
                 client.formulateRequest(Arrays.asList("C", "O"), 5, randomSeed),
                 JsonObject.class);
-        assertEquals(3, emptyConfig.size());
-        assertEquals(3, emptyConfig.get("num_smiles").getAsInt());
-        assertEquals("C", emptyConfig.getAsJsonArray("smiles").get(0)
+        assertEquals(2, emptyConfig.size());
+        assertFalse(emptyConfig.has("num_smiles"));
+        assertFalse(emptyConfig.has("smiles"));
+        JsonObject createdParameters = emptyConfig.getAsJsonObject("parameters");
+        assertEquals(2, createdParameters.size());
+        assertEquals(3, createdParameters.get("num_smiles").getAsInt());
+        assertEquals("C", createdParameters.getAsJsonArray("smiles").get(0)
                 .getAsString());
-        assertEquals("O", emptyConfig.getAsJsonArray("smiles").get(1)
+        assertEquals("O", createdParameters.getAsJsonArray("smiles").get(1)
                 .getAsString());
         assertFalse(emptyConfig.has("input_strings"));
 
@@ -198,8 +205,28 @@ public class ReinventServerClientTest
                 client.formulateRequest(new ArrayList<String>(), 4, randomSeed),
                 JsonObject.class);
         assertEquals(0.2, withOverlay.get("temperature").getAsDouble(), 0.0);
-        assertEquals(4, withOverlay.get("num_smiles").getAsInt());
+        assertFalse(withOverlay.has("num_smiles"));
         assertFalse(withOverlay.has("smiles"));
+        JsonObject overlayParameters = withOverlay.getAsJsonObject("parameters");
+        assertEquals(1, overlayParameters.size());
+        assertEquals(4, overlayParameters.get("num_smiles").getAsInt());
+
+        JsonObject configWithParameters = new JsonObject();
+        JsonObject existingParameters = new JsonObject();
+        existingParameters.addProperty("model_file", "model.prior");
+        configWithParameters.add("parameters", existingParameters);
+        setField(client, "configurations", configWithParameters);
+        JsonObject merged = gson.fromJson(
+                client.formulateRequest(Arrays.asList("N"), 2, randomSeed),
+                JsonObject.class);
+        assertFalse(merged.has("num_smiles"));
+        assertFalse(merged.has("smiles"));
+        JsonObject mergedParameters = merged.getAsJsonObject("parameters");
+        assertEquals("model.prior",
+                mergedParameters.get("model_file").getAsString());
+        assertEquals(2, mergedParameters.get("num_smiles").getAsInt());
+        assertEquals("N", mergedParameters.getAsJsonArray("smiles").get(0)
+                .getAsString());
     }
 
 //------------------------------------------------------------------------------
