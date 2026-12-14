@@ -285,52 +285,82 @@ public class GraphViewerPanel extends JPanel
         boolean displayBndTyp = false;
    
         /**
-         * Constructor for a JUNG edge representing a 
-         * {@link AttachmentPoint}.
-         * @param srcAPC the string representation of the {@link APClass} of the
-         * AP.
+         * Constructor for a JUNG edge representing a free
+         * {@link AttachmentPoint}. Target-side fields are not definable
+         * from a single attachment point and are stored as <code>"none"</code>.
+         * @param srcAP the attachment point this edge represents.
          */
         public JEdge(AttachmentPoint srcAP) 
         {
-            this.id = srcAP.getOwner().getVertexId()+"_"+srcAP.getIndexInOwner();
-            if (srcAP.getAPClass() != null)
-                this.srcAPC = srcAP.getAPClass().toString();
-            else
-                this.srcAPC = "null";
-            this.trgAPC = "none";
-            this.bt = "none";
+            this(srcAP.getOwner().getVertexId() + "_"
+                    + srcAP.getIndexInOwner(),
+                    apClassLabel(srcAP),
+                    null,
+                    apIndexLabel(srcAP),
+                    null,
+                    apIdLabel(srcAP),
+                    null,
+                    srcAP.getBondType().toString());
         }
         
         /**
          * Constructor for a JUNG edge representing a {@link Edge} or
          * a chord that closes a {@link Ring}.
-         * @param srcAPC the string representation of the {@link APClass} of the
-         * source AP of directed {@link Edge}s.
-         * @param trgAPC the string representation of the {@link APClass} of the
-         * target AP of directed {@link Edge}s.
+         * @param srcAP the source attachment point of the directed edge.
+         * @param trgAP the target attachment point of the directed edge.
          * @param bt the string representation of the bond type in the 
          * {@link Edge} represented by this JUNG edge.
          */
         public JEdge(AttachmentPoint srcAP, 
                 AttachmentPoint trgAP, String bt) 
         {
-            this.id = srcAP.getOwner().getVertexId() 
-                    + "-" 
-                    + trgAP.getOwner().getVertexId();
-            if (srcAP.getAPClass() != null)
-                this.srcAPC = srcAP.getAPClass().toString();
-            else
-                this.srcAPC = "null";
-            if (trgAP.getAPClass() != null)
-                this.trgAPC = trgAP.getAPClass().toString();
-            else
-                this.trgAPC = "null";
-            //NB: in GUI as well as in SDF files APs have 1-based index!
-            this.srcAPIdx = "AP#" + (srcAP.getIndexInOwner()+1);
-            this.trgAPIdx = "AP#" + (trgAP.getIndexInOwner()+1);
-            this.srcAPId = "APid" + srcAP.getID();
-            this.trgAPId = "APid" + trgAP.getID();
-            this.bt = bt;
+            this(srcAP.getOwner().getVertexId() + "-"
+                    + trgAP.getOwner().getVertexId(),
+                    apClassLabel(srcAP),
+                    apClassLabel(trgAP),
+                    apIndexLabel(srcAP),
+                    apIndexLabel(trgAP),
+                    apIdLabel(srcAP),
+                    apIdLabel(trgAP),
+                    bt);
+        }
+
+        /**
+         * Assigns every label field. A <code>null</code> argument is stored
+         * as <code>"none"</code>.
+         */
+        private JEdge(String id, String srcAPC, String trgAPC, String srcAPIdx,
+                String trgAPIdx, String srcAPId, String trgAPId, String bt)
+        {
+            this.id = id;
+            this.srcAPC = srcAPC == null ? "none" : srcAPC;
+            this.trgAPC = trgAPC == null ? "none" : trgAPC;
+            this.srcAPIdx = srcAPIdx == null ? "none" : srcAPIdx;
+            this.trgAPIdx = trgAPIdx == null ? "none" : trgAPIdx;
+            this.srcAPId = srcAPId == null ? "none" : srcAPId;
+            this.trgAPId = trgAPId == null ? "none" : trgAPId;
+            this.bt = bt == null ? "none" : bt;
+        }
+
+        private static String apClassLabel(AttachmentPoint ap)
+        {
+            if (ap.getAPClass() != null)
+                return ap.getAPClass().toString();
+            return "null";
+        }
+
+        /**
+         * @return the 1-based attachment point index used in the GUI and in
+         * SDF files.
+         */
+        private static String apIndexLabel(AttachmentPoint ap)
+        {
+            return "AP#" + (ap.getIndexInOwner()+1);
+        }
+
+        private static String apIdLabel(AttachmentPoint ap)
+        {
+            return "APid" + ap.getID();
         }
     }
 	
@@ -1256,32 +1286,24 @@ public class GraphViewerPanel extends JPanel
                 return null;
             }
             String label = "";
-            if (e.toAp)
+            if (e.displayBndTyp)
             {
-                if (e.displayAPCs)
-                {
-                    label = e.srcAPC;
-                }
-            } else {
-                if (e.displayBndTyp)
-                {
-                    label = label + e.bt;
-                }
-                if (e.displayAPCs)
-                {
-                    if (!label.isEmpty()) label = label + "<br>";
-                    label = label + e.srcAPC + "<br>" + e.trgAPC;
-                }
-                if (e.displayAPIdx)
-                {
-                    if (!label.isEmpty()) label = label + "<br>";
-                    label = label + e.srcAPIdx + ":" + e.trgAPIdx;
-                }
-                if (e.displayAPId)
-                {
-                    if (!label.isEmpty()) label = label + "<br>";
-                    label = label + e.srcAPId + ":" + e.trgAPId;
-                }
+                label = label + e.bt;
+            }
+            if (e.displayAPCs)
+            {
+                if (!label.isEmpty()) label = label + "<br>";
+                label = label + e.srcAPC + "<br>" + e.trgAPC;
+            }
+            if (e.displayAPIdx)
+            {
+                if (!label.isEmpty()) label = label + "<br>";
+                label = label + e.srcAPIdx + ":" + e.trgAPIdx;
+            }
+            if (e.displayAPId)
+            {
+                if (!label.isEmpty()) label = label + "<br>";
+                label = label + e.srcAPId + ":" + e.trgAPId;
             }
             
             if (!label.isEmpty())
