@@ -1,0 +1,3 @@
+# we want to test fragmentation of macrocycles
+M2G-INPUTFILE=mols-12.sdf
+M2G-OUTPUTGRAPHS=graphs-12.sdf

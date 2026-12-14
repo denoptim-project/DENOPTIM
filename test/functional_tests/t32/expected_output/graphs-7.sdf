@@ -1,0 +1,121 @@
+
+  CDK     12142616183D
+
+  3  2  0  0  0  0  0  0  0  0999 V2000
+   -0.6440    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.4833    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.6440   -0.9812    0.1930 Du  0  0  0  0  0  0  0  0  0  0  0  0
+  2  1  3  0  0  0  0
+  3  1  1  0  0  0  0
+M  END
+> <ATTACHMENT_POINTS>
+1#RuL:1:SINGLE:-2.7852%-0.0000%-0.0001 
+
+> <GCODE>
+0
+
+> <GraphENC>
+0 -1_-98_1,  
+
+> <GraphJson>
+{
+  "graphId": 0,
+  "gVertices": [
+    {
+      "lstAPs": [
+        {
+          "id": 0,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 0,
+          "apClass": {
+            "rule": "RuL",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": -2.7851885950620123,
+            "y": -1.9662269431545057E-5,
+            "z": -9.994879709021886E-5
+          },
+          "properties": {
+            "symmetryKey": 0
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -0.644,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "O",
+            "p3d": {
+              "x": 0.4833,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "Du",
+            "p3d": {
+              "x": -0.644,
+              "y": -0.981194064209433,
+              "z": 0.1930238543812008
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": [
+          {
+            "atomIds": [
+              1,
+              0
+            ],
+            "bo": "TRIPLE"
+          },
+          {
+            "atomIds": [
+              2,
+              0
+            ],
+            "bo": "SINGLE"
+          }
+        ]
+      },
+      "vertexId": -1,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuL:1:SINGLE:-2.7852%-0.0000%-0.0001 ",
+        "symmetryKey": 0
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    }
+  ],
+  "gEdges": [],
+  "gRings": [],
+  "symVertices": []
+}
+
+$$$$

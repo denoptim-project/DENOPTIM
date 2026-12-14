@@ -13,5 +13,7 @@ bin/
 .idea
 *.iml
 *.swp
+*.html
+*.svg
 /target/
 dependency-reduced-pom.xml

@@ -1,0 +1,84 @@
+
+  CDK     12142616183D
+
+  1  0  0  0  0  0  0  0  0  0999 V2000
+    0.7795    1.2606   -0.1939 I   0  0  0  0  0 15  0  0  0  0  0  0
+M  END
+> <ATTACHMENT_POINTS>
+1#RuX:1:SINGLE:3.1294%1.2606%-0.1939 
+
+> <GCODE>
+0
+
+> <GraphENC>
+0 -1_-98_1,  
+
+> <GraphJson>
+{
+  "graphId": 0,
+  "gVertices": [
+    {
+      "lstAPs": [
+        {
+          "id": 0,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 0,
+          "apClass": {
+            "rule": "RuX",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 3.129430254284156,
+            "y": 1.2606,
+            "z": -0.1939
+          },
+          "properties": {
+            "symmetryKey": 0
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "I",
+            "p3d": {
+              "x": 0.7795,
+              "y": 1.2606,
+              "z": -0.1939
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": []
+      },
+      "vertexId": -1,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuX:1:SINGLE:3.1294%1.2606%-0.1939 ",
+        "symmetryKey": 0
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    }
+  ],
+  "gEdges": [],
+  "gRings": [],
+  "symVertices": []
+}
+
+$$$$

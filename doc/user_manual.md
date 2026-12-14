@@ -427,15 +427,33 @@ denoptim -r GI input_parameters_file
 ```
 where `input_parameters_file` is a text parameters file with the [Keywords](#Keywords) providing all input parameters.
 
-## Graph List Comparator
+## Graph List Comparator {#GraphListComparator}
 
-This program compares lists of graphs seeking for "DENOPTIM-isomorphic" graphs (see [here](#GraphIsomorphism) for the definition of "DENOPTIM-isomorphic").
+The Graph List Comparator (run type `CLG`) compares two lists of graphs and reports which members are [DENOPTIM-isomorphic](#GraphIsomorphism). It applies the same isomorphism test as the [Graph Isomorphism Analyzer](#GraphIsomorphism), once for every pair it needs to inspect. The same warning applies: detection of isomorphism can be very slow for pathological cases and for graphs with large symmetric systems, and `CLG` repeats that test across the two lists.
 
 This program can be run with this command:
 ```
-denoptim -r CGL input_parameters_file
+denoptim -r CLG input_parameters_file
 ```
-where `input_parameters_file` is a text parameters file with the [Keywords](#Keywords) providing all input parameters.
+where `input_parameters_file` is a text parameters file with the [Keywords](#Keywords) providing all input parameters. The two list files are required:
+
+```
+GRAPHLISTS-INPUTGRAPHS-A=listA.sdf
+GRAPHLISTS-INPUTGRAPHS-B=listB.sdf
+```
+
+Each file is read, in file order, as a list of DENOPTIM graphs. SDF files that store a graph (including [candidate SDF files](#CandidateChemicalEntityFiles)) and JSON graph files are accepted. The index printed in the log is the zero-based position of the graph in that file.
+
+For each graph in list A, graphs in list B are tested from the start of B until one DENOPTIM-isomorphic graph is found. That pair is a match, and the search for this member of A stops. The next member of A is compared again from the beginning of list B, so one graph in B can be the match of several graphs in A. A later graph in B that is also isomorphic to that same member of A stays unmatched, because the search already stopped on the earlier hit.
+
+The report is printed on the console, after the dump of the parameters in use. These messages are written at the normal log level, so they appear when `GRAPHLISTS-Verbosity` is `0` or higher. Each tested pair is announced as `-> Comparing <i> and <j>`, with `<i>` and `<j>` the zero-based indexes in list A and list B, and is followed by `SAME!` or `Different`. The summary is:
+
+```
+#Matches in list A: <matchedA>/<sizeA>
+#Matches in list B: <matchedB>/<sizeB>
+```
+
+`<matchedA>` counts graphs in A for which a match was found. `<matchedB>` counts distinct graphs in B that were selected as such a first hit. The log then lists every unmatched graph under `===> Un-matches in list A` and `===> Un-matches in list B`. Each entry is introduced by `Entry in original list` and the zero-based index, and is followed by the textual form of the graph.
 
 ## Python Gateway Server
 
@@ -837,17 +855,17 @@ Default settings apply to the fragmentation process and the management of fragme
 |`Isomorphism-inpGraphB`| Pathname to the other of the graph to be considered for the detection of [DENOPTIM-isomorphism](#GraphIsomorphism)|
 
 
-## Stand-alone Graph List Comparator
+## Stand-alone Graph List Comparator (CLG)
 
 
 | Keyword | Description |
 | :------- | :----------- |
-|`GRAPHLISTS-WorkDir`| Pathname of the working directory. Default is the directory from which DENOPTIM is started.|
-|`GRAPHLISTS-InputGraphs-A`| Pathname to the file containing the first list of graphs.|
-|`GRAPHLISTS-InputGraphs-B`| Pathname to the file containing the second list of graphs.|
-|`GRAPHLISTS-OutputGraphs`| Pathname of the file that receives the resulting graphs.|
-|`GRAPHLISTS-OutputGraphsFormat`| Format of `GRAPHLISTS-OutputGraphs`. Acceptable values are `SDF` (default) and `JSON`.|
-|`GRAPHLISTS-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
+|`GRAPHLISTS-WorkDir`| Pathname of the working directory. The directory must already exist. Default is the directory from which DENOPTIM is started.|
+|`GRAPHLISTS-InputGraphs-A`| Pathname of the file containing the first list of graphs (list A). __[REQUIRED]__ See [Graph List Comparator](#GraphListComparator).|
+|`GRAPHLISTS-InputGraphs-B`| Pathname of the file containing the second list of graphs (list B). __[REQUIRED]__|
+|`GRAPHLISTS-OutputGraphs`| Pathname checked before the comparison starts. The file must not already exist. When this keyword is omitted, the pathname is `graphListHandler.output`, and that file must not already exist either. The comparison report is printed on the console.|
+|`GRAPHLISTS-OutputGraphsFormat`| File-format name associated with `GRAPHLISTS-OutputGraphs`. Default is `GRAPHSDF`. Use `GRAPHJSON` for JSON.|
+|`GRAPHLISTS-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0. The comparison report is logged at the normal level, so it is printed when this value is 0 or higher.|
 
 
 * * *

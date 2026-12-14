@@ -1,0 +1,3398 @@
+[
+  {
+    "graphId": 0,
+    "gVertices": [
+      {
+        "lstAPs": [
+          {
+            "id": 7,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L3-L4",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 4.3704,
+              "y": -1.0371,
+              "z": 1.3803
+            },
+            "properties": {
+              "symmetryKey": 0
+            }
+          },
+          {
+            "id": 8,
+            "atomPositionNumber": 1,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L4-L5",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 6.8909,
+              "y": -2.5517,
+              "z": 3.6975
+            },
+            "properties": {
+              "symmetryKey": 1
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 4.8383,
+                "y": -1.7612,
+                "z": 2.5343
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 6.3678,
+                "y": -1.8025,
+                "z": 2.5719
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Os",
+              "p3d": {
+                "x": 4.4084,
+                "y": -2.7703,
+                "z": 2.5506
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Ir",
+              "p3d": {
+                "x": 4.4492,
+                "y": -1.2451,
+                "z": 3.4185
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Ru",
+              "p3d": {
+                "x": 6.7583,
+                "y": -0.7787,
+                "z": 2.6019
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 6.771,
+                "y": -2.2637,
+                "z": 1.665
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                0,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                0,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                5
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": -1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "SCAFFOLD",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 0
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 1,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L1-L3",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 4.3854,
+              "y": -1.7411,
+              "z": 0.2072
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 6,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L3-L4",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 4.8383,
+              "y": -1.7612,
+              "z": 2.5343
+            },
+            "properties": {
+              "symmetryKey": 3
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 4.3704,
+                "y": -1.0371,
+                "z": 1.3803
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": []
+        },
+        "vertexId": 1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 1
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 0,
+            "atomPositionNumber": 1,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L1-L3",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 4.3704,
+              "y": -1.0371,
+              "z": 1.3803
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          },
+          {
+            "id": 5,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L3-L4",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 3.8672,
+              "y": -1.497,
+              "z": -2.1967
+            },
+            "properties": {
+              "symmetryKey": 5
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 3.8673,
+                "y": -0.8605,
+                "z": -0.928
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 4.3854,
+                "y": -1.7411,
+                "z": 0.2072
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 4.7716,
+                "y": -2.8975,
+                "z": 0.1023
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "W",
+              "p3d": {
+                "x": 2.8386,
+                "y": -0.566,
+                "z": -0.6962
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 4.5052,
+                "y": 0.0271,
+                "z": -0.9964
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                0,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                0,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                2
+              ],
+              "bo": "DOUBLE"
+            }
+          ]
+        },
+        "vertexId": 2,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 2
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 4,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L3-L4",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 3.8673,
+              "y": -0.8605,
+              "z": -0.928
+            },
+            "properties": {
+              "symmetryKey": 6
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 3.8672,
+                "y": -1.497,
+                "z": -2.1967
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 3.5229,
+                "y": -0.8604,
+                "z": -2.8434
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 3,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 3,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L1-L5",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 7.0999,
+              "y": -1.9669,
+              "z": 4.9231
+            },
+            "properties": {
+              "symmetryKey": 7
+            }
+          },
+          {
+            "id": 9,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L4-L5",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 6.3678,
+              "y": -1.8025,
+              "z": 2.5719
+            },
+            "properties": {
+              "symmetryKey": 8
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "N",
+              "p3d": {
+                "x": 6.8909,
+                "y": -2.5517,
+                "z": 3.6975
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 7.0685,
+                "y": -3.5404,
+                "z": 3.5722
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 4,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 4
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 2,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "L1-L5",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 6.8909,
+              "y": -2.5517,
+              "z": 3.6975
+            },
+            "properties": {
+              "symmetryKey": 9
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 7.0999,
+                "y": -1.9669,
+                "z": 4.9231
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 6.8372,
+                "y": -0.7933,
+                "z": 5.1651
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 7.6966,
+                "y": -2.8821,
+                "z": 5.9591
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 7.8182,
+                "y": -3.9015,
+                "z": 5.5828
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 7.0399,
+                "y": -2.9102,
+                "z": 6.8326
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 8.6794,
+                "y": -2.4992,
+                "z": 6.2485
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                0,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                5
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 5,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#L3-L4:0:SINGLE:3.8673%-0.8605%-0.9280 2#L3-L4:1:SINGLE:3.8672%-1.4970%-2.1967 3#L1-L3:0:SINGLE:4.3704%-1.0371%1.3803 5#L1-L3:1:SINGLE:4.3854%-1.7411%0.2072,L3-L4:0:SINGLE:4.8383%-1.7612%2.5343 6#L3-L4:1:SINGLE:4.3704%-1.0371%1.3803 7#L4-L5:0:SINGLE:6.8909%-2.5517%3.6975 8#L1-L5:1:SINGLE:7.0999%-1.9669%4.9231,L4-L5:1:SINGLE:6.3678%-1.8025%2.5719 9#L1-L5:0:SINGLE:6.8909%-2.5517%3.6975 ",
+          "symmetryKey": 5
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      }
+    ],
+    "gEdges": [
+      {
+        "srcAPID": 7,
+        "trgAPID": 6,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 1,
+        "trgAPID": 0,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 5,
+        "trgAPID": 4,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 8,
+        "trgAPID": 9,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 3,
+        "trgAPID": 2,
+        "bondType": "SINGLE"
+      }
+    ],
+    "gRings": [],
+    "symVertices": []
+  },
+  {
+    "graphId": 0,
+    "gVertices": [
+      {
+        "lstAPs": [
+          {
+            "id": 1,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCp",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 1.9290800000000001,
+              "y": -1.9999999999997796E-5,
+              "z": -0.026439999999999974
+            },
+            "properties": {
+              "symmetryKey": 0
+            }
+          },
+          {
+            "id": 2,
+            "atomPositionNumber": 18,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MAlkene",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.7643,
+              "y": 2.7741,
+              "z": -3.60565
+            },
+            "properties": {
+              "symmetryKey": 1
+            }
+          },
+          {
+            "id": 3,
+            "atomPositionNumber": 18,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MAlkene",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -3.3862,
+              "y": 0.6732,
+              "z": -5.38545
+            },
+            "properties": {
+              "symmetryKey": 1
+            }
+          },
+          {
+            "id": 4,
+            "atomPositionNumber": 18,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MPhosphine",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.1272,
+              "y": -1.5746,
+              "z": -3.4924
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 5,
+            "atomPositionNumber": 15,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubS",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.1272,
+              "y": -1.5746,
+              "z": -3.4924
+            },
+            "properties": {
+              "symmetryKey": 3
+            }
+          }
+        ],
+        "lstSymAPs": [
+          [
+            2,
+            3
+          ]
+        ],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "Ru",
+              "p3d": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.9004,
+                "y": 1.0941,
+                "z": 0.3516
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.7862,
+                "y": -0.0201,
+                "z": 1.2442
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.6554,
+                "y": -1.3217,
+                "z": 0.6054
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.6586,
+                "y": -1.2062,
+                "z": -0.8127
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "P",
+              "p3d": {
+                "x": -1.8598,
+                "y": 0.4798,
+                "z": -1.3422
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.1128,
+                "y": 2.3229,
+                "z": 0.6296
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.8731,
+                "y": 0.077,
+                "z": 2.7504
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.2738,
+                "y": -0.7101,
+                "z": 3.1931
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.9209,
+                "y": -0.0455,
+                "z": 3.0521
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.5141,
+                "y": 1.0524,
+                "z": 3.0662
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.6132,
+                "y": -2.6116,
+                "z": 1.2919
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.1367,
+                "y": -2.4914,
+                "z": 2.2681
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.039,
+                "y": -3.3283,
+                "z": 0.6955
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.6177,
+                "y": -2.9993,
+                "z": 1.4447
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.6729,
+                "y": -2.291,
+                "z": -1.8349
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.3833,
+                "y": -3.0681,
+                "z": -1.5442
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -0.68,
+                "y": -2.7544,
+                "z": -1.8779
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Rh",
+              "p3d": {
+                "x": -2.4958,
+                "y": 0.7018,
+                "z": -3.4961
+              },
+              "formalCharge": 1
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -3.401635892965107,
+                "y": 0.5557712915229114,
+                "z": -3.0984356298125
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                18,
+                5
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                16,
+                15
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                17,
+                15
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                8,
+                7
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                9,
+                7
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                7
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                11,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                12,
+                11
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                13,
+                11
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                14,
+                11
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                15
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                6
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                19,
+                18
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": -1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "SCAFFOLD",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCp:0:SINGLE:1.9291%-0.0000%-0.0264 16#LPhosphineSubS:1:SINGLE:-2.1272%-1.5746%-3.4924 19#MAlkene:0:SINGLE:-2.7643%2.7741%-3.6056,MAlkene:0:SINGLE:-3.3862%0.6732%-5.3854,MPhosphine:0:SINGLE:-2.1272%-1.5746%-3.4924 ",
+          "symmetryKey": 0
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 6,
+            "atomPositionNumber": 10,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCp",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.9045,
+                "y": 0.9093,
+                "z": 0.7385
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.9288,
+                "y": -0.4083,
+                "z": 1.0818
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.9617,
+                "y": -1.1811,
+                "z": -0.1107
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.9566,
+                "y": -0.3149,
+                "z": -1.1763
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.8938,
+                "y": 0.9949,
+                "z": -0.6655
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 1.9005,
+                "y": 1.7411,
+                "z": 1.4201
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 1.9358,
+                "y": -0.8035,
+                "z": 2.1049
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 1.9804,
+                "y": -2.2685,
+                "z": -0.1813
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 2.0163,
+                "y": -0.5821,
+                "z": -2.2207
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 1.8064,
+                "y": 1.9125,
+                "z": -1.2486
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 1.9290800000000001,
+                "y": -1.9999999999997796E-5,
+                "z": -0.026439999999999974
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.9057365219085679,
+                "y": 0.8643813856780836,
+                "z": 0.7598033546209083
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 2.928799764836616,
+                "y": -0.4089858036988202,
+                "z": 1.0818
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.962200676198895,
+                "y": -1.2096742914375922,
+                "z": -0.0971128152300084
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.9569679710374651,
+                "y": -0.33474828511386134,
+                "z": -1.1947892468825736
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.8953203814697537,
+                "y": 0.9949,
+                "z": -0.6103778503712526
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                1,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                6,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                8,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                9,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                4
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                10,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                11,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                12,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                13,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                14,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                15,
+                4
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "11#MCp:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 1
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 7,
+            "atomPositionNumber": 6,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MAlkene",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.4958,
+              "y": 0.7018,
+              "z": -3.4961
+            },
+            "properties": {
+              "symmetryKey": 5
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -3.3052,
+                "y": 2.7196,
+                "z": -3.1617
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -2.2234,
+                "y": 2.8286,
+                "z": -4.0496
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -4.3217,
+                "y": 2.855,
+                "z": -3.5682
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -3.2104,
+                "y": 3.0307,
+                "z": -2.115
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.4459,
+                "y": 3.1121,
+                "z": -5.0765
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.3679,
+                "y": 3.2369,
+                "z": -3.5032
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -2.7643,
+                "y": 2.7741,
+                "z": -3.60565
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -2.1305265980917314,
+                "y": 2.784463304291776,
+                "z": -2.8322006629663603
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                6,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                6,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                6
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 2,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "7#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 ",
+          "symmetryKey": 2
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 8,
+            "atomPositionNumber": 6,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MAlkene",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.4958,
+              "y": 0.7018,
+              "z": -3.4961
+            },
+            "properties": {
+              "symmetryKey": 5
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -2.7541,
+                "y": 0.5717,
+                "z": -5.6732
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -4.0183,
+                "y": 0.7747,
+                "z": -5.0977
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.2946,
+                "y": 1.4134,
+                "z": -6.2185
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.4618,
+                "y": -0.4102,
+                "z": -6.0626
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -4.5051,
+                "y": 1.73,
+                "z": -5.2841
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -4.5642,
+                "y": -0.1733,
+                "z": -5.1201
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -3.3862,
+                "y": 0.6732,
+                "z": -5.38545
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -3.576768779299387,
+                "y": -0.30573216646096957,
+                "z": -5.458766804515566
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                6,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                6,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                6
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 3,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "7#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 ",
+          "symmetryKey": 2
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 9,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MPhosphine",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.4958,
+              "y": 0.7018,
+              "z": -3.4961
+            },
+            "properties": {
+              "symmetryKey": 6
+            }
+          },
+          {
+            "id": 10,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubAr",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -3.6374,
+              "y": -2.4876,
+              "z": -3.9353
+            },
+            "properties": {
+              "symmetryKey": 7
+            }
+          },
+          {
+            "id": 11,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubAr",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -0.7092,
+              "y": -2.0704,
+              "z": -4.537
+            },
+            "properties": {
+              "symmetryKey": 7
+            }
+          },
+          {
+            "id": 12,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubS",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -1.6729,
+              "y": -2.291,
+              "z": -1.8349
+            },
+            "properties": {
+              "symmetryKey": 8
+            }
+          }
+        ],
+        "lstSymAPs": [
+          [
+            10,
+            11
+          ]
+        ],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "P",
+              "p3d": {
+                "x": -2.1272,
+                "y": -1.5746,
+                "z": -3.4924
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": []
+        },
+        "vertexId": 4,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MPhosphine:1:SINGLE:-2.4958%0.7018%-3.4961,LPhosphineSubAr:0:SINGLE:-3.6374%-2.4876%-3.9353,LPhosphineSubAr:0:SINGLE:-0.7092%-2.0704%-4.5370,LPhosphineSubS:0:SINGLE:-1.6729%-2.2910%-1.8349 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 13,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubAr",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.1272,
+              "y": -1.5746,
+              "z": -3.4924
+            },
+            "properties": {
+              "symmetryKey": 9
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -3.6374,
+                "y": -2.4876,
+                "z": -3.9353
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -4.682,
+                "y": -2.5617,
+                "z": -3.1549
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -3.7029,
+                "y": -3.041,
+                "z": -5.3047
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -5.8451,
+                "y": -3.1318,
+                "z": -3.5371
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -4.6251,
+                "y": -2.1597,
+                "z": -2.1528
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -5.9286,
+                "y": -3.642,
+                "z": -4.8948
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -6.6897,
+                "y": -3.1772,
+                "z": -2.8727
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -4.9104,
+                "y": -3.6202,
+                "z": -5.605
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -6.8835,
+                "y": -4.049,
+                "z": -5.2851
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -4.9846,
+                "y": -4.1413,
+                "z": -6.5621
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -2.8912,
+                "y": -2.9657,
+                "z": -6.0153
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                1
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                6,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                8,
+                5
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                5
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                9,
+                7
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                10,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                2
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 5,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCp:0:SINGLE:1.9291%-0.0000%-0.0264 26#LPhosphineSubS:1:SINGLE:-2.1272%-1.5746%-3.4924 27#MPhosphine:1:SINGLE:-2.4958%0.7018%-3.4961,LPhosphineSubAr:0:SINGLE:-3.6374%-2.4876%-3.9353,LPhosphineSubAr:0:SINGLE:-0.7092%-2.0704%-4.5370,LPhosphineSubS:0:SINGLE:-1.6729%-2.2910%-1.8349 30#MAlkene:0:SINGLE:-2.7643%2.7741%-3.6056,MAlkene:0:SINGLE:-3.3862%0.6732%-5.3854,MPhosphine:0:SINGLE:-2.1272%-1.5746%-3.4924 31#LPhosphineSubAr:1:SINGLE:-2.1272%-1.5746%-3.4924 32#LPhosphineSubAr:1:SINGLE:-2.1272%-1.5746%-3.4924 65#MCp:1:SINGLE:0.0000%0.0000%0.0000 66#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 67#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 ",
+          "symmetryKey": 4
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 14,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "LPhosphineSubAr",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -2.1272,
+              "y": -1.5746,
+              "z": -3.4924
+            },
+            "properties": {
+              "symmetryKey": 9
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -0.7092,
+                "y": -2.0704,
+                "z": -4.537
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 0.1527,
+                "y": -1.2179,
+                "z": -5.0227
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -0.4802,
+                "y": -3.5216,
+                "z": -4.7028
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.2662,
+                "y": -1.5969,
+                "z": -5.6862
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -0.0242,
+                "y": -0.1579,
+                "z": -4.9025
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.5171,
+                "y": -3.0217,
+                "z": -5.818
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 1.9593,
+                "y": -0.8716,
+                "z": -6.0743
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 0.6603,
+                "y": -3.82,
+                "z": -5.4056
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "W",
+              "p3d": {
+                "x": 2.4545,
+                "y": -3.3871,
+                "z": -6.2846
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": 0.8276,
+                "y": -4.8705,
+                "z": -5.6538
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "H",
+              "p3d": {
+                "x": -1.1283,
+                "y": -4.2774,
+                "z": -4.2806
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                4,
+                1
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                3,
+                1
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                6,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                5,
+                3
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                8,
+                5
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                5
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                9,
+                7
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "DOUBLE"
+            },
+            {
+              "atomIds": [
+                10,
+                2
+              ],
+              "bo": "SINGLE"
+            },
+            {
+              "atomIds": [
+                7,
+                2
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 6,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCp:0:SINGLE:1.9291%-0.0000%-0.0264 26#LPhosphineSubS:1:SINGLE:-2.1272%-1.5746%-3.4924 27#MPhosphine:1:SINGLE:-2.4958%0.7018%-3.4961,LPhosphineSubAr:0:SINGLE:-3.6374%-2.4876%-3.9353,LPhosphineSubAr:0:SINGLE:-0.7092%-2.0704%-4.5370,LPhosphineSubS:0:SINGLE:-1.6729%-2.2910%-1.8349 30#MAlkene:0:SINGLE:-2.7643%2.7741%-3.6056,MAlkene:0:SINGLE:-3.3862%0.6732%-5.3854,MPhosphine:0:SINGLE:-2.1272%-1.5746%-3.4924 31#LPhosphineSubAr:1:SINGLE:-2.1272%-1.5746%-3.4924 32#LPhosphineSubAr:1:SINGLE:-2.1272%-1.5746%-3.4924 65#MCp:1:SINGLE:0.0000%0.0000%0.0000 66#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 67#MAlkene:1:SINGLE:-2.4958%0.7018%-3.4961 ",
+          "symmetryKey": 4
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 15,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "ATplus",
+              "subClass": 0,
+              "bndTyp": "ANY"
+            },
+            "dirVec": {
+              "x": -2.1272,
+              "y": -1.5746,
+              "z": -3.4924
+            },
+            "properties": {
+              "symmetryKey": 10
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "ATP",
+              "p3d": {
+                "x": -1.6729,
+                "y": -2.291,
+                "z": -1.8349
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": []
+        },
+        "vertexId": 7,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": true,
+        "properties": {
+          "symmetryKey": 5
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 16,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "ATminus",
+              "subClass": 0,
+              "bndTyp": "ANY"
+            },
+            "dirVec": {
+              "x": -1.6729,
+              "y": -2.291,
+              "z": -1.8349
+            },
+            "properties": {
+              "symmetryKey": 11
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "ATM",
+              "p3d": {
+                "x": -2.1272,
+                "y": -1.5746,
+                "z": -3.4924
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": []
+        },
+        "vertexId": 8,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": true,
+        "properties": {
+          "symmetryKey": 6
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      }
+    ],
+    "gEdges": [
+      {
+        "srcAPID": 1,
+        "trgAPID": 6,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 2,
+        "trgAPID": 7,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 3,
+        "trgAPID": 8,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 4,
+        "trgAPID": 9,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 10,
+        "trgAPID": 13,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 11,
+        "trgAPID": 14,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 12,
+        "trgAPID": 15,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 5,
+        "trgAPID": 16,
+        "bondType": "SINGLE"
+      }
+    ],
+    "gRings": [
+      {
+        "vertices": [
+          7,
+          4,
+          -1,
+          8
+        ],
+        "bndTyp": "SINGLE"
+      }
+    ],
+    "symVertices": [
+      [
+        2,
+        3
+      ],
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  {
+    "graphId": 0,
+    "gVertices": [
+      {
+        "lstAPs": [
+          {
+            "id": 3,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 0
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 1.6287,
+                "y": 0.0,
+                "z": -1.0173
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 2.6181,
+                "y": -0.008,
+                "z": -1.6155
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 1.3964684168423431,
+                "y": -0.898794046299167,
+                "z": -1.389103380997617
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": -1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "SCAFFOLD",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCO:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 0
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 0,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCN",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.9183,
+              "y": -1.6216,
+              "z": 1.3703
+            },
+            "properties": {
+              "symmetryKey": 1
+            }
+          },
+          {
+            "id": 2,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 1.6287,
+              "y": 0.0,
+              "z": -1.0173
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 4,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.703,
+              "y": 1.3423,
+              "z": 1.1819
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 6,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -0.7491,
+              "y": 1.3886,
+              "z": -1.0536
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 8,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -0.7079,
+              "y": -1.3399,
+              "z": -1.193
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          },
+          {
+            "id": 10,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 0,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": -1.5668,
+              "y": -0.1684,
+              "z": 1.1223
+            },
+            "properties": {
+              "symmetryKey": 2
+            }
+          }
+        ],
+        "lstSymAPs": [
+          [
+            2,
+            4,
+            6,
+            8,
+            10
+          ]
+        ],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "W",
+              "p3d": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -0.9305739330028305,
+                "y": 0.009115958699249027,
+                "z": -0.36599051150629225
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 1,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCN:0:SINGLE:0.9183%-1.6216%1.3703,MCO:0:SINGLE:1.6287%0.0000%-1.0173,MCO:0:SINGLE:0.7030%1.3423%1.1819,MCO:0:SINGLE:-0.7491%1.3886%-1.0536,MCO:0:SINGLE:-0.7079%-1.3399%-1.1930,MCO:0:SINGLE:-1.5668%-0.1684%1.1223 ",
+          "symmetryKey": 1
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 1,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCN",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 3
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 0.9183,
+                "y": -1.6216,
+                "z": 1.3703
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "N",
+              "p3d": {
+                "x": 1.3921,
+                "y": -2.4123,
+                "z": 2.0523
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.5327958938442048,
+                "y": -1.1632144147245467,
+                "z": 2.1710928816795896
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                0,
+                1
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 2,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCN:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 2
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 5,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": 0.703,
+                "y": 1.3423,
+                "z": 1.1819
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": 1.1347,
+                "y": 2.1366,
+                "z": 1.9026
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -0.12945417071315957,
+                "y": 1.2923817205577255,
+                "z": 1.7337407551457114
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 3,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCO:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 7,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -0.7491,
+                "y": 1.3886,
+                "z": -1.0536
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": -1.2183,
+                "y": 2.2228,
+                "z": -1.7022
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -0.20250073835671822,
+                "y": 1.0898952199426948,
+                "z": -1.8359072935502623
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 4,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCO:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 9,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -0.7079,
+                "y": -1.3399,
+                "z": -1.193
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": -1.1287,
+                "y": -2.1562,
+                "z": -1.8953
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": 0.17473057960407723,
+                "y": -1.3900735475889856,
+                "z": -1.6603819370387631
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 5,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCO:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      },
+      {
+        "lstAPs": [
+          {
+            "id": 11,
+            "atomPositionNumber": 0,
+            "atomPositionNumberInMol": -1,
+            "apClass": {
+              "rule": "MCO",
+              "subClass": 1,
+              "bndTyp": "SINGLE"
+            },
+            "dirVec": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "properties": {
+              "symmetryKey": 4
+            }
+          }
+        ],
+        "lstSymAPs": [],
+        "mol": {
+          "atoms": [
+            {
+              "elSymbol": "C",
+              "p3d": {
+                "x": -1.5668,
+                "y": -0.1684,
+                "z": 1.1223
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "O",
+              "p3d": {
+                "x": -2.4973,
+                "y": -0.2859,
+                "z": 1.7983
+              },
+              "formalCharge": 0
+            },
+            {
+              "elSymbol": "Du",
+              "p3d": {
+                "x": -1.0488574010884344,
+                "y": 0.1897657499774204,
+                "z": 1.8991222188994374
+              },
+              "formalCharge": 0
+            }
+          ],
+          "bonds": [
+            {
+              "atomIds": [
+                1,
+                0
+              ],
+              "bo": "TRIPLE"
+            },
+            {
+              "atomIds": [
+                2,
+                0
+              ],
+              "bo": "SINGLE"
+            }
+          ]
+        },
+        "vertexId": 6,
+        "buildingBlockIdx": -99,
+        "buildingBlockType": "FRAGMENT",
+        "isRCV": false,
+        "properties": {
+          "ATTACHMENT_POINTS": "1#MCO:1:SINGLE:0.0000%0.0000%0.0000 ",
+          "symmetryKey": 3
+        },
+        "uniquefyingPropertyKeys": [],
+        "allowedMutationTypes": [
+          "DELETE",
+          "EXTEND",
+          "CHANGEBRANCH",
+          "CHANGELINK",
+          "ADDLINK",
+          "ADDRING",
+          "ADDFUSEDRING",
+          "DELETELINK",
+          "DELETECHAIN"
+        ],
+        "vertexType": "MolecularFragment"
+      }
+    ],
+    "gEdges": [
+      {
+        "srcAPID": 3,
+        "trgAPID": 2,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 0,
+        "trgAPID": 1,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 4,
+        "trgAPID": 5,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 6,
+        "trgAPID": 7,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 8,
+        "trgAPID": 9,
+        "bondType": "SINGLE"
+      },
+      {
+        "srcAPID": 10,
+        "trgAPID": 11,
+        "bondType": "SINGLE"
+      }
+    ],
+    "gRings": [],
+    "symVertices": [
+      [
+        3,
+        4,
+        5,
+        6
+      ]
+    ]
+  }
+]

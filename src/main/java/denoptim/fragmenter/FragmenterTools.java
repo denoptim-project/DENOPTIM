@@ -1468,7 +1468,7 @@ public class FragmenterTools
         IAtomContainer fragsMol = masterFrag.getIAtomContainer();
         
         // Identify bonds
-        Map<String, List<MatchedBond>> matchingbonds = 
+        Map<String, List<MatchedBond>> matchingBonds = 
             getMatchingBondsAllInOne(fragsMol, rules, logger);
         
         // Select bonds to cut and what rule to use for cutting them
@@ -1478,10 +1478,10 @@ public class FragmenterTools
             String ruleName = rule.getName();
 
             // Skip unmatched rules
-            if (!matchingbonds.keySet().contains(ruleName))
+            if (!matchingBonds.keySet().contains(ruleName))
                 continue;
 
-            for (MatchedBond tb: matchingbonds.get(ruleName)) 
+            for (MatchedBond tb: matchingBonds.get(ruleName)) 
             {
                 IAtom atmA = tb.getAtmSubClass0();
                 IAtom atmB = tb.getAtmSubClass1();
@@ -1508,7 +1508,7 @@ public class FragmenterTools
                     // Get list of candidates for hapto-system: 
                     // they have same cutting Rule and central metal
                     List<IAtom> candidatesForHapto = new ArrayList<IAtom>();
-                    for (MatchedBond tbForHapto : matchingbonds.get(ruleName))
+                    for (MatchedBond tbForHapto : matchingBonds.get(ruleName))
                     {
                         //Consider only bond involving same central atom
                         if (tbForHapto.getAtmSubClass0() == centralAtm)

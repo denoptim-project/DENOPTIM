@@ -49,129 +49,48 @@ function scaffoldContainsElement() {
     return $(sed '/SCAFFOLD/q' "$file" | grep elSymbol | grep -q "$element")
 }
 
-# First test
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-1.params" > "t32-1.log" 2>&1
-if ! checkLog t32-1.log ; then exit -1 ; fi
+paramFiles=($(ls t*.params))
+nSubTests=${#paramFiles[@]}
+for paramFile in "${paramFiles[@]}"
+do
+    i=${paramFile%.params}
+    testName="$i"
+    i=${testName##*-}
+    "$javaDENOPTIM" -jar "$denoptimJar" -r M2G "$paramFile" > "$testName.log" 2>&1
 
-if ! checkMatchCount graphId graphs-1.json 3 ; then exit -1 ; fi
-if ! checkMatchCount vertexId graphs-1.json 22 ; then exit -1 ; fi
-if ! checkMatchCount '"gRings": \[$' graphs-1.json 1 ; then exit -1 ; fi
-if ! checkMatchCount '"gRings": \[\],$' graphs-1.json 2 ; then exit -1 ; fi
+    checkLog "$testName.log"
 
-if ! chopJsonContent graphs-1.json "  "; then exit -1 ; fi
-if scaffoldContainsElement W graphs-1.json_0 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-1.json_0)"
-  exit -1
-fi
-if scaffoldContainsElement W graphs-1.json_1 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-1.json_1)"
-  exit -1
-fi
-if scaffoldContainsElement W graphs-1.json_2 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-1.json_2)"
-  exit -1
-fi
+    outFile=$(grep -i '^M2G-OUTPUTGRAPHS=' "$paramFile" | head -n 1 | cut -d'=' -f2 | tr -d '[:space:]')
+    if [ -z "$outFile" ]; then
+        echo "Test 't32' NOT PASSED (symptom: M2G-OUTPUTGRAPHS not found in $paramFile)"
+        exit -1
+    fi
 
-# Second
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-2.params" > "t32-2.log" 2>&1
-if ! checkLog t32-2.log ; then exit -1 ; fi
+    if [ ! -f "$outFile" ]; then
+        echo "Test 't32' NOT PASSED (symptom: file $outFile not found)"
+        exit -1
+    fi 
 
-if ! checkMatchCount graphId graphs-2.sdf 3 ; then exit -1 ; fi
-if ! checkMatchCount vertexId graphs-2.sdf 23 ; then exit -1 ; fi
-if ! checkMatchCount '"gRings": \[$' graphs-2.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"gRings": \[\],$' graphs-2.sdf 2 ; then exit -1 ; fi
+    if [ ! -f "expected_output/$outFile" ]; then
+        echo "Test 't32' NOT PASSED (symptom: cannot find file with expected results expected_output/$outFile)"
+        exit -1
+    fi
 
-if ! chopJsonContent graphs-2.sdf "" ; then exit -1 ; fi
-if ! scaffoldContainsElement W graphs-2.sdf_0 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_0)"
-  exit -1
-fi
-if ! scaffoldContainsElement W graphs-2.sdf_1 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_1)"
-  exit -1
-fi
-if ! scaffoldContainsElement W graphs-2.sdf_2 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_2)"
-  exit -1
-fi
+    chkParams="check-$i.params"
+    echo "GRAPHLISTS-INPUTGRAPHS-A=$outFile" > "$chkParams"
+    echo "GRAPHLISTS-INPUTGRAPHS-B=expected_output/$outFile" >> "$chkParams"
+    "$javaDENOPTIM" -jar "$denoptimJar" -r CLG "$chkParams" > "$testName.check.log" 2>&1
 
-# Third
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-3.params" > "t32-3.log" 2>&1
-if ! checkLog t32-3.log ; then exit -1 ; fi
+    if [ ! -f "$testName.check.log" ]; then
+        echo "Test 't32' NOT PASSED (symptom: cannot find file with check results $testName.check.log)"
+        exit -1
+    fi
 
-if ! checkMatchCount '"vertexType": "Template"' graphs-3.json 1 ; then exit -1 ; fi
-if ! checkMatchCount '"isRCV": true,' graphs-3.json 2 ; then exit -1 ; fi
-
-
-if ! chopJsonContent graphs-2.sdf "" ; then exit -1 ; fi
-if ! scaffoldContainsElement W graphs-2.sdf_0 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_0)"
-  exit -1
-fi
-if ! scaffoldContainsElement W graphs-2.sdf_1 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_1)"
-  exit -1
-fi
-if ! scaffoldContainsElement W graphs-2.sdf_2 ; then
-  echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_2)"
-  exit -1
-fi
-
-# 4th: Single-graph vertex with expanded molecule
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-4.params" > "t32-4.log" 2>&1
-if ! checkLog t32-4.log ; then exit -1 ; fi
-if ! checkMatchCount '^ 20 20  0  0  0  0  0  0  0' graphs-4.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-4.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-4.sdf 1 ; then exit -1 ; fi
-
-# 5th: Single-graph vertex, single-atom
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-5.params" > "t32-5.log" 2>&1
-if ! checkLog t32-5.log ; then exit -1 ; fi
-if ! checkMatchCount '^  1  0  0  0  0  0  0  0  0' graphs-5.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-5.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-5.sdf 1 ; then exit -1 ; fi
-
-# 6th: reduced template matches multiple atoms
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-6.params" > "t32-6.log" 2>&1
-if ! checkLog t32-6.log ; then exit -1 ; fi
-if ! checkMatchCount '^ 53 56  0  0  0  0  0  0  0' graphs-6.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-6.sdf 5 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-6.sdf 8 ; then exit -1 ; fi
-
-# 7th: graph with linearity-Du atoms 
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-7.params" > "t32-7.log" 2>&1
-if ! checkLog t32-7.log ; then exit -1 ; fi
-if ! checkMatchCount '^  3  2  0  0  0  0  0  0  0' graphs-7.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-7.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-7.sdf 1 ; then exit -1 ; fi
-
-# 8th: graph with multiple linearity-Du atoms
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-8.params" > "t32-8.log" 2>&1
-if ! checkLog t32-8.log ; then exit -1 ; fi
-if ! checkMatchCount '^ 30 31  0  0  0  0  0  0  0' graphs-8.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-8.sdf 4 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-8.sdf 6 ; then exit -1 ; fi
-
-# 9th: graph with linearity-Du atoms and need for bond buffer > 0
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-9.params" > "t32-9.log" 2>&1
-if ! checkLog t32-9.log ; then exit -1 ; fi
-if ! checkMatchCount '^ 38 40  0  0  0  0  0  0  0' graphs-9.sdf 1 ; then exit -1 ; fi
-if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-9.sdf 5 ; then exit -1 ; fi
-if ! checkMatchCount 'apClass' graphs-9.sdf 8 ; then exit -1 ; fi
-
-# 10th: templae graphs contains Templates (graph nesting) and nested SCAFFOLD 
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-10.params" > "t32-10.log" 2>&1
-if ! checkLog t32-10.log ; then exit -1 ; fi
-#if ! checkMatchCount '^ 38 40  0  0  0  0  0  0  0' graphs-10.sdf 1 ; then exit -1 ; fi
-#if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-10.sdf 5 ; then exit -1 ; fi
-#if ! checkMatchCount 'apClass' graphs-10.sdf 8 ; then exit -1 ; fi
-
-# 11th: templae graphs contains Templates and does nto define SCAFFOLD
-"$javaDENOPTIM" -jar "$denoptimJar" -r M2G "t32-11.params" > "t32-11.log" 2>&1
-if ! checkLog t32-11.log ; then exit -1 ; fi
-#if ! checkMatchCount '^ 38 40  0  0  0  0  0  0  0' graphs-11.sdf 1 ; then exit -1 ; fi
-#if ! checkMatchCount '"vertexType": "MolecularFragment"' graphs-11.sdf 5 ; then exit -1 ; fi
-#if ! checkMatchCount 'apClass' graphs-11.sdf 8 ; then exit -1 ; fi
+    if ! grep -q "Un-matched in list B (0)" "$testName.check.log"; then
+        echo "Test 't32' NOT PASSED (symptom: results differ from expected results)"
+        exit -1
+    fi
+done
 
 echo "Test 't32' PASSED"
 exit 0

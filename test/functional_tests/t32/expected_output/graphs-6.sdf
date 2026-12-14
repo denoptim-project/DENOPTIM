@@ -1,0 +1,1298 @@
+
+  CDK     12142616183D
+
+ 53 56  0  0  0  0  0  0  0  0999 V2000
+    0.5481   -0.1548    0.5022 Ru  0  0  0  0  0  0  0  0  0  0  0  0
+   -2.6854    0.2035   -0.5889 O   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.8675   -0.9529    0.0994 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.0885   -1.3119    0.6638 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.9245   -0.6313    0.6125 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.2513   -2.5209    1.3143 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -5.2070   -2.7628    1.7546 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.1976   -3.4158    1.3925 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.3227   -4.3678    1.8851 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.9818   -3.0808    0.8376 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.1503   -3.7681    0.9076 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7635   -1.8408    0.2146 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4077   -1.5828   -0.2065 C   0  0  0  0  0  3  0  0  0  0  0  0
+    0.0459   -2.4222   -0.7452 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.7880    0.8223   -1.2495 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.5922    0.0831   -1.3699 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.2991    2.0187   -0.4470 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.5091    1.7382    0.5830 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.5520    2.8088   -0.4484 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -5.2095    2.4031   -0.8990 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -3.3057    1.2546   -2.6310 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.9520    0.3930   -3.1901 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.4832    1.9584   -2.5377 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -4.1209    1.7227   -3.1751 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.2553    1.6275    1.7089 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5758    0.6095    1.9157 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7169    2.1280    0.8739 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4835    2.2907    2.5832 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0960    1.7832    3.4596 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1147    3.7291    2.4413 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.4353    4.1241    1.4791 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5890    4.3068    3.2358 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.9622    3.8667    2.5393 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.3413   -0.6247   -0.1470 C   0  0  0  0  0  3  0  0  0  0  0  0
+    3.2727    0.2254    0.2253 N   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0860    0.9920    0.8686 H   0  0  0  0  0  0  0  0  0  0  0  0
+    4.6310   -0.0573   -0.1889 C   0  0  0  0  0  0  0  0  0  0  0  0
+    5.2097   -0.4455    0.6576 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.1157    0.8508   -0.5550 H   0  0  0  0  0  0  0  0  0  0  0  0
+    4.4164   -1.1045   -1.2792 C   0  0  0  0  0  0  0  0  0  0  0  0
+    4.4413   -0.6279   -2.2591 H   0  0  0  0  0  0  0  0  0  0  0  0
+    5.1698   -1.8883   -1.2549 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.9965   -1.6715   -1.0198 C   0  0  0  0  0  0  0  0  0  0  0  0
+    3.0662   -2.9691   -0.2037 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0755   -3.2496    0.1450 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.7015   -2.8369    0.6694 H   0  0  0  0  0  0  0  0  0  0  0  0
+    3.4693   -3.7731   -0.8150 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.2892   -1.8983   -2.3575 C   0  0  0  0  0  0  0  0  0  0  0  0
+    2.0480   -0.9470   -2.8267 H   0  0  0  0  0  0  0  0  0  0  0  0
+    2.9468   -2.4594   -3.0186 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3704   -2.4615   -2.2388 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.6890   -1.0130    2.6476 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    0.4414    1.5388   -1.2355 I   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0  0  0  0
+  1 25  1  0  0  0  0
+  1 28  1  0  0  0  0
+  3  2  1  0  0  0  0
+  3 12  1  0  0  0  0
+  4  3  2  0  0  0  0
+  5  4  1  0  0  0  0
+  6  4  1  0  0  0  0
+  6  8  2  0  0  0  0
+  7  6  1  0  0  0  0
+  8 10  1  0  0  0  0
+  9  8  1  0  0  0  0
+ 10 11  1  0  0  0  0
+ 10 12  2  0  0  0  0
+ 12 13  1  0  0  0  0
+ 13  1  1  0  0  0  0
+ 14 13  1  0  0  0  0
+ 15  2  1  0  0  0  0
+ 15 17  1  0  0  0  0
+ 16 15  1  0  0  0  0
+ 17 18  1  0  0  0  0
+ 17 19  1  0  0  0  0
+ 20 17  1  0  0  0  0
+ 21 15  1  0  0  0  0
+ 21 22  1  0  0  0  0
+ 23 21  1  0  0  0  0
+ 24 21  1  0  0  0  0
+ 25 28  2  0  0  0  0
+ 26 25  1  0  0  0  0
+ 27 25  1  0  0  0  0
+ 28 29  1  0  0  0  0
+ 30 31  1  0  0  0  0
+ 30 32  1  0  0  0  0
+ 30 33  1  0  0  0  0
+ 28 30  1  0  0  0  0
+ 34 35  1  0  0  0  0
+ 36 35  1  0  0  0  0
+ 37 35  1  0  0  0  0
+ 38 37  1  0  0  0  0
+ 39 37  1  0  0  0  0
+ 40 37  1  0  0  0  0
+ 40 43  1  0  0  0  0
+ 41 40  1  0  0  0  0
+ 42 40  1  0  0  0  0
+ 43 34  1  0  0  0  0
+ 44 43  1  0  0  0  0
+ 44 45  1  0  0  0  0
+ 44 46  1  0  0  0  0
+ 47 44  1  0  0  0  0
+ 48 43  1  0  0  0  0
+ 48 49  1  0  0  0  0
+ 48 50  1  0  0  0  0
+ 51 48  1  0  0  0  0
+  1 34  1  0  0  0  0
+  1 52  1  0  0  0  0
+  1 53  1  0  0  0  0
+M  END
+> <ATTACHMENT_POINTS>
+
+
+> <GCODE>
+0
+
+> <GraphENC>
+0 -1_-98_0,1_-98_1,2_-98_1,3_-98_1,4_-98_1, -1_0_1_0_SINGLE_Subs:1_Subs:0,-1_1_2_0_SINGLE_RuL:0_RuL:1,-1_2_3_0_SINGLE_RuXa:0_RuX:1,-1_3_4_0_SINGLE_RuXb:0_RuX:1, 
+
+> <GraphJson>
+{
+  "graphId": 0,
+  "gVertices": [
+    {
+      "lstAPs": [
+        {
+          "id": 0,
+          "atomPositionNumber": 27,
+          "atomPositionNumberInMol": 27,
+          "apClass": {
+            "rule": "Subs",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": -0.1147,
+            "y": 3.7291,
+            "z": 2.4413
+          },
+          "properties": {
+            "symmetryKey": 0
+          }
+        },
+        {
+          "id": 2,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 0,
+          "apClass": {
+            "rule": "RuL",
+            "subClass": 0,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 2.3413,
+            "y": -0.6247,
+            "z": -0.147
+          },
+          "properties": {
+            "symmetryKey": 1
+          }
+        },
+        {
+          "id": 4,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 0,
+          "apClass": {
+            "rule": "RuXa",
+            "subClass": 0,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 0.689,
+            "y": -1.013,
+            "z": 2.6476
+          },
+          "properties": {
+            "symmetryKey": 2
+          }
+        },
+        {
+          "id": 6,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 0,
+          "apClass": {
+            "rule": "RuXb",
+            "subClass": 0,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 0.4414,
+            "y": 1.5388,
+            "z": -1.2355
+          },
+          "properties": {
+            "symmetryKey": 3
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "Ru",
+            "p3d": {
+              "x": 0.5481,
+              "y": -0.1548,
+              "z": 0.5022
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "O",
+            "p3d": {
+              "x": -2.6854,
+              "y": 0.2035,
+              "z": -0.5889
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -2.8675,
+              "y": -0.9529,
+              "z": 0.0994
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -4.0885,
+              "y": -1.3119,
+              "z": 0.6638
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -4.9245,
+              "y": -0.6313,
+              "z": 0.6125
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -4.2513,
+              "y": -2.5209,
+              "z": 1.3143
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -5.207,
+              "y": -2.7628,
+              "z": 1.7546
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -3.1976,
+              "y": -3.4158,
+              "z": 1.3925
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -3.3227,
+              "y": -4.3678,
+              "z": 1.8851
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -1.9818,
+              "y": -3.0808,
+              "z": 0.8376
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -1.1503,
+              "y": -3.7681,
+              "z": 0.9076
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -1.7635,
+              "y": -1.8408,
+              "z": 0.2146
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -0.4077,
+              "y": -1.5828,
+              "z": -0.2065
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 0.0459,
+              "y": -2.4222,
+              "z": -0.7452
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -3.788,
+              "y": 0.8223,
+              "z": -1.2495
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -4.5922,
+              "y": 0.0831,
+              "z": -1.3699
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -4.2991,
+              "y": 2.0187,
+              "z": -0.447
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -4.5091,
+              "y": 1.7382,
+              "z": 0.583
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -3.552,
+              "y": 2.8088,
+              "z": -0.4484
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -5.2095,
+              "y": 2.4031,
+              "z": -0.899
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -3.3057,
+              "y": 1.2546,
+              "z": -2.631
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -2.952,
+              "y": 0.393,
+              "z": -3.1901
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -2.4832,
+              "y": 1.9584,
+              "z": -2.5377
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -4.1209,
+              "y": 1.7227,
+              "z": -3.1751
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -1.2553,
+              "y": 1.6275,
+              "z": 1.7089
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -1.5758,
+              "y": 0.6095,
+              "z": 1.9157
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -1.7169,
+              "y": 2.128,
+              "z": 0.8739
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -0.4835,
+              "y": 2.2907,
+              "z": 2.5832
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -0.096,
+              "y": 1.7832,
+              "z": 3.4596
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": [
+          {
+            "atomIds": [
+              0,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              0,
+              24
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              0,
+              27
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              2,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              2,
+              11
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              3,
+              2
+            ],
+            "bo": "DOUBLE"
+          },
+          {
+            "atomIds": [
+              4,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              5,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              5,
+              7
+            ],
+            "bo": "DOUBLE"
+          },
+          {
+            "atomIds": [
+              6,
+              5
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              7,
+              9
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              8,
+              7
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              9,
+              10
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              9,
+              11
+            ],
+            "bo": "DOUBLE"
+          },
+          {
+            "atomIds": [
+              11,
+              12
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              12,
+              0
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              13,
+              12
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              14,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              14,
+              16
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              15,
+              14
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              16,
+              17
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              16,
+              18
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              19,
+              16
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              20,
+              14
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              20,
+              21
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              22,
+              20
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              23,
+              20
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              24,
+              27
+            ],
+            "bo": "DOUBLE"
+          },
+          {
+            "atomIds": [
+              25,
+              24
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              26,
+              24
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              27,
+              28
+            ],
+            "bo": "SINGLE"
+          }
+        ]
+      },
+      "vertexId": -1,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "SCAFFOLD",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuL:0:SINGLE:2.3413%-0.6247%-0.1470,RuXa:0:SINGLE:0.6890%-1.0130%2.6476,RuXb:0:SINGLE:0.4414%1.5388%-1.2355 28#Subs:1:SINGLE:-0.1147%3.7291%2.4413 ",
+        "symmetryKey": 0
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    },
+    {
+      "lstAPs": [
+        {
+          "id": 1,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 29,
+          "apClass": {
+            "rule": "Subs",
+            "subClass": 0,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": -0.4835,
+            "y": 2.2907,
+            "z": 2.5832
+          },
+          "properties": {
+            "symmetryKey": 4
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": -0.1147,
+              "y": 3.7291,
+              "z": 2.4413
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -0.4353,
+              "y": 4.1241,
+              "z": 1.4791
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": -0.589,
+              "y": 4.3068,
+              "z": 3.2358
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 0.9622,
+              "y": 3.8667,
+              "z": 2.5393
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": [
+          {
+            "atomIds": [
+              0,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              0,
+              2
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              0,
+              3
+            ],
+            "bo": "SINGLE"
+          }
+        ]
+      },
+      "vertexId": 1,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#Subs:0:SINGLE:-0.4835%2.2907%2.5832 ",
+        "symmetryKey": 1
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    },
+    {
+      "lstAPs": [
+        {
+          "id": 3,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 33,
+          "apClass": {
+            "rule": "RuL",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 0.5481,
+            "y": -0.1548,
+            "z": 0.5022
+          },
+          "properties": {
+            "symmetryKey": 5
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 2.3413,
+              "y": -0.6247,
+              "z": -0.147
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "N",
+            "p3d": {
+              "x": 3.2727,
+              "y": 0.2254,
+              "z": 0.2253
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 3.086,
+              "y": 0.992,
+              "z": 0.8686
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 4.631,
+              "y": -0.0573,
+              "z": -0.1889
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 5.2097,
+              "y": -0.4455,
+              "z": 0.6576
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 5.1157,
+              "y": 0.8508,
+              "z": -0.555
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 4.4164,
+              "y": -1.1045,
+              "z": -1.2792
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 4.4413,
+              "y": -0.6279,
+              "z": -2.2591
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 5.1698,
+              "y": -1.8883,
+              "z": -1.2549
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 2.9965,
+              "y": -1.6715,
+              "z": -1.0198
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 3.0662,
+              "y": -2.9691,
+              "z": -0.2037
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 2.0755,
+              "y": -3.2496,
+              "z": 0.145
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 3.7015,
+              "y": -2.8369,
+              "z": 0.6694
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 3.4693,
+              "y": -3.7731,
+              "z": -0.815
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 2.2892,
+              "y": -1.8983,
+              "z": -2.3575
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 2.048,
+              "y": -0.947,
+              "z": -2.8267
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 2.9468,
+              "y": -2.4594,
+              "z": -3.0186
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "H",
+            "p3d": {
+              "x": 1.3704,
+              "y": -2.4615,
+              "z": -2.2388
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": [
+          {
+            "atomIds": [
+              0,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              2,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              3,
+              1
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              4,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              5,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              6,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              6,
+              9
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              7,
+              6
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              8,
+              6
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              9,
+              0
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              10,
+              9
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              10,
+              11
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              10,
+              12
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              13,
+              10
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              14,
+              9
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              14,
+              15
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              14,
+              16
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              17,
+              14
+            ],
+            "bo": "SINGLE"
+          }
+        ]
+      },
+      "vertexId": 2,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuL:1:SINGLE:0.5481%-0.1548%0.5022 ",
+        "symmetryKey": 2
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    },
+    {
+      "lstAPs": [
+        {
+          "id": 5,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 51,
+          "apClass": {
+            "rule": "RuX",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 0.5481,
+            "y": -0.1548,
+            "z": 0.5022
+          },
+          "properties": {
+            "symmetryKey": 6
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "Cl",
+            "p3d": {
+              "x": 0.689,
+              "y": -1.013,
+              "z": 2.6476
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": []
+      },
+      "vertexId": 3,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuX:1:SINGLE:0.5481%-0.1548%0.5022 ",
+        "symmetryKey": 3
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    },
+    {
+      "lstAPs": [
+        {
+          "id": 7,
+          "atomPositionNumber": 0,
+          "atomPositionNumberInMol": 52,
+          "apClass": {
+            "rule": "RuX",
+            "subClass": 1,
+            "bndTyp": "SINGLE"
+          },
+          "dirVec": {
+            "x": 0.5481,
+            "y": -0.1548,
+            "z": 0.5022
+          },
+          "properties": {
+            "symmetryKey": 6
+          }
+        }
+      ],
+      "lstSymAPs": [],
+      "mol": {
+        "atoms": [
+          {
+            "elSymbol": "I",
+            "p3d": {
+              "x": 0.4414,
+              "y": 1.5388,
+              "z": -1.2355
+            },
+            "formalCharge": 0
+          }
+        ],
+        "bonds": []
+      },
+      "vertexId": 4,
+      "buildingBlockIdx": -99,
+      "buildingBlockType": "FRAGMENT",
+      "isRCV": false,
+      "properties": {
+        "ATTACHMENT_POINTS": "1#RuX:1:SINGLE:0.5481%-0.1548%0.5022 ",
+        "symmetryKey": 3
+      },
+      "uniquefyingPropertyKeys": [],
+      "allowedMutationTypes": [
+        "DELETE",
+        "EXTEND",
+        "CHANGEBRANCH",
+        "CHANGELINK",
+        "ADDLINK",
+        "ADDRING",
+        "ADDFUSEDRING",
+        "DELETELINK",
+        "DELETECHAIN"
+      ],
+      "vertexType": "MolecularFragment"
+    }
+  ],
+  "gEdges": [
+    {
+      "srcAPID": 0,
+      "trgAPID": 1,
+      "bondType": "SINGLE"
+    },
+    {
+      "srcAPID": 2,
+      "trgAPID": 3,
+      "bondType": "SINGLE"
+    },
+    {
+      "srcAPID": 4,
+      "trgAPID": 5,
+      "bondType": "SINGLE"
+    },
+    {
+      "srcAPID": 6,
+      "trgAPID": 7,
+      "bondType": "SINGLE"
+    }
+  ],
+  "gRings": [],
+  "symVertices": []
+}
+
+$$$$

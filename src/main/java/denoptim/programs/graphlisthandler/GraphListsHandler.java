@@ -71,54 +71,59 @@ public class GraphListsHandler extends ProgramTask
             for (DGraph gB :  glhParams.inGraphsB)
             {
                 j++;
-                glhParams.getLogger().log(Level.INFO, NL + "-> Comparing " + i 
-                        + " and "+j);
+                StringBuilder localMsg = new StringBuilder();
+                localMsg.append(NL).append("-> Comparing ").append(i).append(" and ").append(j);
                 if (gA.isIsomorphicTo(gB))
                 {
-                    glhParams.getLogger().log(Level.INFO, " SAME!");
+                    localMsg.append(" SAME!");
                     matchedA.add(gA);
                     matchedB.add(gB);
-                    break;
                 } else {
-                    glhParams.getLogger().log(Level.INFO, " Different");
+                    localMsg.append(" Different");
                 }
+                glhParams.getLogger().log(Level.FINE, localMsg.toString());
             }
         }
+
+        StringBuilder msg = new StringBuilder();
+        msg.append(" #Matches in list A: ").append(matchedA.size());
+        msg.append("/").append(glhParams.inGraphsA.size());
+        msg.append(" #Matches in list B: ").append(matchedB.size());
+        msg.append("/").append(glhParams.inGraphsB.size());
         
-        glhParams.getLogger().log(Level.INFO, NL + " #Matches in list A: " 
-                + matchedA.size()+"/"
-                + glhParams.inGraphsA.size());
-        glhParams.getLogger().log(Level.INFO, " #Matches in list B: " 
-                + matchedB.size()+"/"
-                + glhParams.inGraphsB.size());
-        
-        glhParams.getLogger().log(Level.INFO, NL + " ===> Un-matches in list A");
-        int ii = -1;
+        StringBuilder unMatchedA = new StringBuilder();
+        int ii = 0;
         for (DGraph gA : glhParams.inGraphsA)
         {
-            ii++;
             if (matchedA.contains(gA))
             {
                 continue;
             }
-            glhParams.getLogger().log(Level.INFO, NL + "Entry in original list "
-                    + "#" + ii);
-            glhParams.getLogger().log(Level.INFO, gA.toString());
+            unMatchedA.append(NL).append("#").append(ii).append(": ").append(gA.toString());
+            ii++;
         }
-        
-        glhParams.getLogger().log(Level.INFO, NL + " ===> Un-matches in list B");
-        int jj = -1;
+        msg.append(NL).append(
+            String.format(" ===> Un-matched in list A (%d): ", 
+                matchedA.size()-glhParams.inGraphsA.size()))
+            .append(unMatchedA.toString());
+
+        StringBuilder unMatchedB = new StringBuilder();
+        int jj = 0;
         for (DGraph gB : glhParams.inGraphsB)
         {
-            jj++;
             if (matchedB.contains(gB))
             {
                 continue;
             }
-            glhParams.getLogger().log(Level.INFO, NL + "Entry in original list"
-                    + " #" + jj);
-            glhParams.getLogger().log(Level.INFO, gB.toString());
+            unMatchedB.append(NL).append("#").append(jj).append(": ").append(gB.toString());
+            jj++;
         }
+        msg.append(NL).append(
+            String.format(" ===> Un-matched in list B (%d): ", 
+                matchedB.size()-glhParams.inGraphsB.size()))
+            .append(unMatchedB.toString());
+
+        glhParams.getLogger().log(Level.INFO, msg.toString());
     }
     
 //------------------------------------------------------------------------------
