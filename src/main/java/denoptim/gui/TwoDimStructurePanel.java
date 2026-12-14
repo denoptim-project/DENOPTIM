@@ -456,8 +456,13 @@ MouseListener, MouseMotionListener
             for (AttachmentPoint ap : vertex.getAttachmentPoints())
             {
                 extendedMol.addAtom(new PseudoAtom(""+(apIdx+1)));
+                IBond.Order order = ap.getBondType().getCDKOrder();
+                if (order == null)
+                {
+                    order = IBond.Order.SINGLE;
+                }
                 extendedMol.addBond(ap.getAtomPositionNumber(), 
-                        apIdx+numAtoms, IBond.Order.SINGLE);
+                        apIdx+numAtoms, order);
                 apIdx++;
             }
         }  catch (Exception e)
