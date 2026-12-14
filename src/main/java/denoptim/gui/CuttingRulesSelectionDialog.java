@@ -276,9 +276,9 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
         optionSelectedOnOpen = rdbUseDefault.isSelected()
                 ? rdbUseDefault : rdbUseCustom;
 
+        rdbManualCuts = new JRadioButton("Manual definition of cuts.");
         if (molIterator != null)
         {
-            rdbManualCuts = new JRadioButton("Manual definition of cuts.");
             rdbGroup.add(rdbManualCuts);
         }
 
