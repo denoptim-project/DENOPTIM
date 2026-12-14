@@ -688,7 +688,7 @@ public class FragmentSpace
 
     /**
      * Load info from a compatibility matrix file. This method imports
-     * information such as the compatibility matrix, bond order map, and
+     * information such as the compatibility matrix, and
      * forbidden ends from a compatibility matrix file (i.e., a formatted text
      * file using DENOPTIM keyword. This overrides any previous setting of such
      * information in this FragmentSpace.

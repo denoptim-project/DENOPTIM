@@ -27,7 +27,7 @@ function checkMatchCount() {
     return 0
 }
 
-function chopJSONFile() {
+function chopJsonContent() {
   file=$1
   indent="$2"
   startLines=($(grep -n "^$indent{" "$file"  | awk -F':' '{print $1}'))
@@ -58,7 +58,7 @@ if ! checkMatchCount vertexId graphs-1.json 22 ; then exit -1 ; fi
 if ! checkMatchCount '"gRings": \[$' graphs-1.json 1 ; then exit -1 ; fi
 if ! checkMatchCount '"gRings": \[\],$' graphs-1.json 2 ; then exit -1 ; fi
 
-if ! chopJSONFile graphs-1.json "  "; then exit -1 ; fi
+if ! chopJsonContent graphs-1.json "  "; then exit -1 ; fi
 if scaffoldContainsElement W graphs-1.json_0 ; then
   echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-1.json_0)"
   exit -1
@@ -77,11 +77,11 @@ fi
 if ! checkLog t32-2.log ; then exit -1 ; fi
 
 if ! checkMatchCount graphId graphs-2.sdf 3 ; then exit -1 ; fi
-if ! checkMatchCount vertexId graphs-2.sdf 20 ; then exit -1 ; fi
+if ! checkMatchCount vertexId graphs-2.sdf 23 ; then exit -1 ; fi
 if ! checkMatchCount '"gRings": \[$' graphs-2.sdf 1 ; then exit -1 ; fi
 if ! checkMatchCount '"gRings": \[\],$' graphs-2.sdf 2 ; then exit -1 ; fi
 
-if ! chopJSONFile graphs-2.sdf "" ; then exit -1 ; fi
+if ! chopJsonContent graphs-2.sdf "" ; then exit -1 ; fi
 if ! scaffoldContainsElement W graphs-2.sdf_0 ; then
   echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_0)"
   exit -1
@@ -103,7 +103,7 @@ if ! checkMatchCount '"vertexType": "Template"' graphs-3.json 1 ; then exit -1 ;
 if ! checkMatchCount '"isRCV": true,' graphs-3.json 2 ; then exit -1 ; fi
 
 
-if ! chopJSONFile graphs-2.sdf "" ; then exit -1 ; fi
+if ! chopJsonContent graphs-2.sdf "" ; then exit -1 ; fi
 if ! scaffoldContainsElement W graphs-2.sdf_0 ; then
   echo "Test 't32' NOT PASSED (sympton: wrong scaffold in graphs-2.sdf_0)"
   exit -1
