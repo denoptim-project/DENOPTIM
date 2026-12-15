@@ -1289,15 +1289,43 @@ public class DenoptimIO
      * @param forbiddenEndList     container for the definition of forbidden ends
      * @throws DENOPTIMException
      */
-    public static void readCompatibilityMatrix(String fileName, Map<APClass, 
-            List<APClass>> compatMap, 
+    public static void readCompatibilityMatrix(String fileName, Map<APClass,
+            List<APClass>> compatMap,
             Map<APClass, APClass> cappingMap, Set<APClass> forbiddenEndList)
-            throws DENOPTIMException {
+            throws DENOPTIMException
+    {
+        try
+        {
+            readCompatibilityMatrix(new FileReader(fileName), fileName,
+                    compatMap, cappingMap, forbiddenEndList);
+        }
+        catch (FileNotFoundException e)
+        {
+            throw new DENOPTIMException(e);
+        }
+    }
 
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads AP-class compatibility rules, capping rules, and forbidden ends
+     * from {@code reader}, then closes it.
+     * @param reader source of the compatibility-matrix text
+     * @param sourceName name used in error messages
+     * @param compatMap container for the true entries of the compatibility matrix
+     * @param cappingMap container for the capping rules
+     * @param forbiddenEndList container for the definition of forbidden ends
+     * @throws DENOPTIMException
+     */
+    public static void readCompatibilityMatrix(Reader reader, String sourceName,
+            Map<APClass, List<APClass>> compatMap,
+            Map<APClass, APClass> cappingMap, Set<APClass> forbiddenEndList)
+            throws DENOPTIMException
+    {
         BufferedReader br = null;
         String line = null;
         try {
-            br = new BufferedReader(new FileReader(fileName));
+            br = new BufferedReader(reader);
             while ((line = br.readLine()) != null) {
                 if (line.trim().length() == 0) {
                     continue;
@@ -1312,7 +1340,7 @@ public class DenoptimIO
                     if (str.length < 3) {
                         String err = "Incomplete APClass compatibility line '"
                                 + line + "'.";
-                        throw new DENOPTIMException(err + " " + fileName);
+                        throw new DENOPTIMException(err + " " + sourceName);
                     }
 
                     APClass srcAPC = APClass.make(str[1]);
@@ -1328,7 +1356,7 @@ public class DenoptimIO
                         if (str.length != 3) {
                             String err = "Incomplete capping line '"
                                     + line +"'.";
-                            throw new DENOPTIMException(err + " "+fileName);
+                            throw new DENOPTIMException(err + " "+sourceName);
                         }
                         APClass srcAPC = APClass.make(str[1]);
                         APClass trgAPC = APClass.make(str[2]);
@@ -1363,7 +1391,7 @@ public class DenoptimIO
 
         if (compatMap.isEmpty()) {
             String err = "No reaction compatibility data found in file: ";
-            throw new DENOPTIMException(err + " " + fileName);
+            throw new DENOPTIMException(err + " " + sourceName);
         }
     }
 

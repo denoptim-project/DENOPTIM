@@ -329,16 +329,15 @@ public class APMapFinderTest
         gA.appendVertexOnAP(v0.getAP(0), v1.getAP(0));
         gA.appendVertexOnAP(v0.getAP(1), v2.getAP(0));
         
-
-        /*
-         * No APClass compatibility: all is compatible with all!
-         */
         HashMap<APClass,APClass> capMap = new HashMap<APClass,APClass>();
         HashSet<APClass> forbEnds = new HashSet<APClass>();
         HashMap<APClass,List<APClass>> cpMap = 
                 new HashMap<APClass,List<APClass>>();
         
-        FragmentSpaceParameters fsp = new FragmentSpaceParameters();
+        /*
+         * Without APClass compatibility: all is compatible with all!
+         */
+        FragmentSpaceParameters fsp = new FragmentSpaceParameters(false);
         FragmentSpace fs = fsp.getFragmentSpace();
         
         LinkedHashMap<AttachmentPoint,List<AttachmentPoint>> apCompatilities =
@@ -402,6 +401,7 @@ public class APMapFinderTest
          */
 
         fs.setAPclassBasedApproach(true);
+        fs.setCompatibilityMatrix(new HashMap<APClass,List<APClass>>());
         
         apCompatilities = APMapFinder.findMappingCompatibileAPs(
                         v0.getAttachmentPoints(), 

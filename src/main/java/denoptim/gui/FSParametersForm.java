@@ -428,7 +428,11 @@ public class FSParametersForm extends ParametersForm
         linePar3.add(btnPar3);
         localBlock2.add(linePar3);
 
-        String toolTipCPMat = "<html>Pathname of the compatibility matrix file.<br>Note that this file contains the compatibility matrix, map of AP-Class to bond order, the capping rules, and the list of forbidden ends.</html>";
+        String toolTipCPMat = "<html>Pathname of the compatibility matrix file."
+                + "<br>The file contains the compatibility matrix, the capping "
+                + "rules, and the list of forbidden ends."
+                + "<br>Leave this empty to use the matrix bundled with "
+                + "DENOPTIM.</html>";
         lineCPMat = new JPanel(new FlowLayout(FlowLayout.LEFT));
         lblCPMat = new JLabel("Compatibility matrix file:", SwingConstants.LEFT);
         lblCPMat.setPreferredSize(fileLabelSize);

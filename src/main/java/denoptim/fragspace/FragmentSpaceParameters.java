@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.logging.Level;
 
 import denoptim.exception.DENOPTIMException;
@@ -89,7 +90,10 @@ public class FragmentSpaceParameters extends RunTimeParameters
                     "CAPPINGFRAGMENTLIBFILE=", "", ParameterKey.stringAlways());
 
     /**
-     * Pathname of the compatibility matrix.
+     * Pathname of the compatibility matrix. An empty value keeps the rules
+     * already installed on the fragment space. Those rules are the ones
+     * bundled in {@code data/compatibility_matrix}, unless the space was
+     * created empty for manual construction.
      */
     public static final ParameterKey<String> COMP_MATRIX_FILE =
             ParameterKey.replace(ParametersType.FS_PARAMS, "COMPMATRIXFILE=",
@@ -218,57 +222,85 @@ public class FragmentSpaceParameters extends RunTimeParameters
      */
     private static volatile List<Vertex> cachedBundledCappingGroups;
 
+    /**
+     * Bundled compatibility rules, read once from
+     * {@code data/compatibility_matrix}. Stored so the maps cannot be edited.
+     * Each caller of {@link #getDefaultCompatibilityRules(ClassLoader)}
+     * receives its own copies.
+     */
+    private static volatile CompatibilityRules cachedBundledCompatibilityRules;
+
 //------------------------------------------------------------------------------
 
     /**
      * Constructor
      */
     private FragmentSpaceParameters(ParametersType paramType,
-            boolean installDefaultCappingGroups)
+            boolean installBundledDefaults)
     {
         super(paramType);
         buildingBlocksSpace = new FragmentSpace(this);
-        if (installDefaultCappingGroups)
+        if (installBundledDefaults)
         {
             try
             {
-                buildingBlocksSpace.setCappingLibrary(getDefaultCappingGroups(
-                        this.getClass().getClassLoader()));
+                ClassLoader classLoader = this.getClass().getClassLoader();
+                buildingBlocksSpace.setCappingLibrary(
+                        getDefaultCappingGroups(classLoader));
+                CompatibilityRules rules =
+                        getDefaultCompatibilityRules(classLoader);
+                buildingBlocksSpace.setCompatibilityMatrix(
+                        rules.getCompatibilityMatrix());
+                buildingBlocksSpace.setCappingMap(rules.getCappingRules());
+                buildingBlocksSpace.setForbiddenEndList(
+                        rules.getForbiddenEnds());
             }
             catch (Exception e)
             {
-                throw new IllegalStateException("Cannot load default library "
-                        + "of capping groups.", e);
+                throw new IllegalStateException("Cannot load default fragment "
+                        + "space data.", e);
             }
+        }
+        else
+        {
+            // An empty map, not null, so processing parameters keeps this
+            // space empty instead of installing the bundled rules.
+            buildingBlocksSpace.setCompatibilityMatrix(
+                    new HashMap<APClass, List<APClass>>());
         }
     }
 
 //------------------------------------------------------------------------------
 
     /**
-     * Constructor
+     * Constructor. The capping-group library is the one bundled in
+     * {@code data/capping_groups.sdf}, and the compatibility, capping, and
+     * forbidden-end rules are those bundled in {@code data/compatibility_matrix}.
      */
-    private FragmentSpaceParameters(ParametersType paramType)
+    public FragmentSpaceParameters()
     {
-        this(paramType, true);
+        this(ParametersType.FS_PARAMS, true);
     }
 
 //------------------------------------------------------------------------------
 
     /**
-     * Constructor. The capping-group library is the one bundled in
-     * {@code data/capping_groups.sdf}.
+     * Constructor. Optionally, the bundled capping-group library and compatibility
+     * matrix are not installed.
+     * @param installBundledDefaults whether to install the bundled defaults
+     * @return a fragment space ready to be filled
      */
-    public FragmentSpaceParameters()
+    public FragmentSpaceParameters(boolean installBundledDefaults)
     {
-        this(ParametersType.FS_PARAMS);
+        this(ParametersType.FS_PARAMS, installBundledDefaults);
     }
 
 //------------------------------------------------------------------------------
 
     /**
      * Parameters whose libraries and maps start empty, so the GUI can fill
-     * them by hand. The bundled capping-group library is not installed.
+     * them by hand. The bundled capping-group library and compatibility
+     * matrix are not installed.
      * @return an empty fragment space ready to be filled
      */
     public static FragmentSpaceParameters createEmptyForManualConstruction()
@@ -504,14 +536,51 @@ public class FragmentSpaceParameters extends RunTimeParameters
         String scaffoldLibFile = get(SCAFFOLD_LIB_FILE);
         Map<APClass, Double> symmConstraintsMap = get(SYMMETRY_CONSTRAINTS);
 
-        HashMap<APClass, List<APClass>> cpMap =
-                new HashMap<APClass, List<APClass>>();
-        HashMap<APClass, APClass> capMap = new HashMap<APClass, APClass>();
-        HashSet<APClass> forbEnds = new HashSet<APClass>();
+        Map<APClass, List<APClass>> cpMap;
+        Map<APClass, APClass> capMap;
+        Set<APClass> forbEnds;
         if (compMatrixFile.length() > 0)
         {
+            cpMap = new HashMap<APClass, List<APClass>>();
+            capMap = new HashMap<APClass, APClass>();
+            forbEnds = new HashSet<APClass>();
             DenoptimIO.readCompatibilityMatrix(compMatrixFile, cpMap, capMap,
                     forbEnds);
+        }
+        else
+        {
+            // Keep the rules installed at construction: the bundled default,
+            // or the empty maps prepared for manual construction.
+            cpMap = buildingBlocksSpace.getCompatibilityMatrix();
+            capMap = buildingBlocksSpace.getCappingMap();
+            forbEnds = buildingBlocksSpace.getForbiddenEndList();
+            if (cpMap == null)
+            {
+                try
+                {
+                    CompatibilityRules rules = getDefaultCompatibilityRules(
+                            this.getClass().getClassLoader());
+                    cpMap = rules.getCompatibilityMatrix();
+                    capMap = rules.getCappingRules();
+                    forbEnds = rules.getForbiddenEnds();
+                }
+                catch (IOException e)
+                {
+                    throw new DENOPTIMException("Cannot load default "
+                            + "compatibility matrix.", e);
+                }
+            }
+            else
+            {
+                if (capMap == null)
+                {
+                    capMap = new HashMap<APClass, APClass>();
+                }
+                if (forbEnds == null)
+                {
+                    forbEnds = new HashSet<APClass>();
+                }
+            }
         }
 
         HashMap<APClass, List<APClass>> rcCpMap =
@@ -676,6 +745,158 @@ public class FragmentSpaceParameters extends RunTimeParameters
         // readDENOPTIMVertexesFromSDF closes the reader.
         return DenoptimIO.readDENOPTIMVertexesFromSDF(new InputStreamReader(in),
                 "bundled jar", BBType.CAP);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Default compatibility, capping, and forbidden-end rules bundled in
+     * {@code data/compatibility_matrix}. The file is read once for this
+     * class's own class loader. A different loader still reads its own
+     * resource. The returned rules are copies, so callers can edit the maps
+     * without affecting the cache or other parameter objects.
+     * @param classLoader used to find the bundled resource
+     * @return mutable copies of the default rules
+     */
+    public CompatibilityRules getDefaultCompatibilityRules(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
+    {
+        return sharedBundledCompatibilityRules(classLoader).copy();
+    }
+
+//------------------------------------------------------------------------------
+
+    private static CompatibilityRules sharedBundledCompatibilityRules(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
+    {
+        ClassLoader owner = FragmentSpaceParameters.class.getClassLoader();
+        if (classLoader != owner)
+        {
+            return readBundledCompatibilityRules(classLoader).freeze();
+        }
+        CompatibilityRules loaded = cachedBundledCompatibilityRules;
+        if (loaded == null)
+        {
+            synchronized (FragmentSpaceParameters.class)
+            {
+                loaded = cachedBundledCompatibilityRules;
+                if (loaded == null)
+                {
+                    loaded = readBundledCompatibilityRules(owner).freeze();
+                    cachedBundledCompatibilityRules = loaded;
+                }
+            }
+        }
+        return loaded;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static CompatibilityRules readBundledCompatibilityRules(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
+    {
+        InputStream in = classLoader.getResourceAsStream(
+                "data/compatibility_matrix");
+        if (in == null)
+        {
+            throw new IOException("Cannot find bundled compatibility matrix "
+                    + "data/compatibility_matrix");
+        }
+        Map<APClass, List<APClass>> compatMap =
+                new HashMap<APClass, List<APClass>>();
+        Map<APClass, APClass> cappingMap = new HashMap<APClass, APClass>();
+        Set<APClass> forbiddenEnds = new HashSet<APClass>();
+        // readCompatibilityMatrix closes the reader.
+        DenoptimIO.readCompatibilityMatrix(new InputStreamReader(in),
+                "bundled jar", compatMap, cappingMap, forbiddenEnds);
+        return new CompatibilityRules(compatMap, cappingMap, forbiddenEnds);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * AP-class compatibility rules, capping rules, and forbidden ends read
+     * from one compatibility-matrix source.
+     */
+    public static final class CompatibilityRules
+    {
+        private final Map<APClass, List<APClass>> compatibilityMatrix;
+        private final Map<APClass, APClass> cappingRules;
+        private final Set<APClass> forbiddenEnds;
+
+        private CompatibilityRules(Map<APClass, List<APClass>> compatibilityMatrix,
+                Map<APClass, APClass> cappingRules, Set<APClass> forbiddenEnds)
+        {
+            this.compatibilityMatrix = compatibilityMatrix;
+            this.cappingRules = cappingRules;
+            this.forbiddenEnds = forbiddenEnds;
+        }
+
+        /**
+         * @return the AP-class compatibility matrix. Callers may edit this map.
+         */
+        public Map<APClass, List<APClass>> getCompatibilityMatrix()
+        {
+            return compatibilityMatrix;
+        }
+
+        /**
+         * @return the capping rules. Callers may edit this map.
+         */
+        public Map<APClass, APClass> getCappingRules()
+        {
+            return cappingRules;
+        }
+
+        /**
+         * @return the forbidden ends. Callers may edit this set.
+         */
+        public Set<APClass> getForbiddenEnds()
+        {
+            return forbiddenEnds;
+        }
+
+        private CompatibilityRules copy()
+        {
+            Map<APClass, List<APClass>> compatCopy =
+                    new HashMap<APClass, List<APClass>>();
+            for (Map.Entry<APClass, List<APClass>> entry
+                    : compatibilityMatrix.entrySet())
+            {
+                List<APClass> values = entry.getValue() == null
+                        ? null : new ArrayList<APClass>(entry.getValue());
+                compatCopy.put(entry.getKey(), values);
+            }
+            return new CompatibilityRules(compatCopy,
+                    new HashMap<APClass, APClass>(cappingRules),
+                    new HashSet<APClass>(forbiddenEnds));
+        }
+
+        /**
+         * @return these rules with maps and lists that cannot be edited.
+         * The cached bundle is stored in this form. {@link #copy()} still
+         * returns editable maps.
+         */
+        private CompatibilityRules freeze()
+        {
+            Map<APClass, List<APClass>> compat =
+                    new HashMap<APClass, List<APClass>>();
+            for (Map.Entry<APClass, List<APClass>> entry
+                    : compatibilityMatrix.entrySet())
+            {
+                List<APClass> values = entry.getValue() == null
+                        ? null
+                        : Collections.unmodifiableList(
+                                new ArrayList<APClass>(entry.getValue()));
+                compat.put(entry.getKey(), values);
+            }
+            return new CompatibilityRules(
+                    Collections.unmodifiableMap(compat),
+                    Collections.unmodifiableMap(
+                            new HashMap<APClass, APClass>(cappingRules)),
+                    Collections.unmodifiableSet(
+                            new HashSet<APClass>(forbiddenEnds)));
+        }
     }
 
 //------------------------------------------------------------------------------
