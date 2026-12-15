@@ -20,6 +20,8 @@ package denoptim.fragspace;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -77,7 +79,10 @@ public class FragmentSpaceParameters extends RunTimeParameters
                     "", ParameterKey.stringAlways());
 
     /**
-     * Pathname of the capping-group library.
+     * Pathname of the capping-group library. An empty value keeps the library
+     * already installed on the fragment space. That library is the one bundled
+     * in {@code data/capping_groups.sdf}, unless the space was created empty
+     * for manual construction.
      */
     public static final ParameterKey<String> CAPPING_LIB_FILE =
             ParameterKey.replace(ParametersType.FS_PARAMS,
@@ -207,15 +212,35 @@ public class FragmentSpaceParameters extends RunTimeParameters
      */
     private FragmentSpace buildingBlocksSpace = null;
 
+    /**
+     * Bundled capping groups, read once from {@code data/capping_groups.sdf}.
+     * Each caller receives its own clones of these vertices.
+     */
+    private static volatile List<Vertex> cachedBundledCappingGroups;
+
 //------------------------------------------------------------------------------
 
     /**
      * Constructor
      */
-    private FragmentSpaceParameters(ParametersType paramType)
+    private FragmentSpaceParameters(ParametersType paramType,
+            boolean installDefaultCappingGroups)
     {
         super(paramType);
         buildingBlocksSpace = new FragmentSpace(this);
+        if (installDefaultCappingGroups)
+        {
+            try
+            {
+                buildingBlocksSpace.setCappingLibrary(getDefaultCappingGroups(
+                        this.getClass().getClassLoader()));
+            }
+            catch (Exception e)
+            {
+                throw new IllegalStateException("Cannot load default library "
+                        + "of capping groups.", e);
+            }
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -223,9 +248,32 @@ public class FragmentSpaceParameters extends RunTimeParameters
     /**
      * Constructor
      */
+    private FragmentSpaceParameters(ParametersType paramType)
+    {
+        this(paramType, true);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Constructor. The capping-group library is the one bundled in
+     * {@code data/capping_groups.sdf}.
+     */
     public FragmentSpaceParameters()
     {
         this(ParametersType.FS_PARAMS);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Parameters whose libraries and maps start empty, so the GUI can fill
+     * them by hand. The bundled capping-group library is not installed.
+     * @return an empty fragment space ready to be filled
+     */
+    public static FragmentSpaceParameters createEmptyForManualConstruction()
+    {
+        return new FragmentSpaceParameters(ParametersType.FS_PARAMS, false);
     }
 
 //------------------------------------------------------------------------------
@@ -473,7 +521,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
             DenoptimIO.readRCCompatibilityMatrix(rcCompMatrixFile, rcCpMap);
         }
 
-        List<Vertex> cappLib = new ArrayList<Vertex>();
+        List<Vertex> cappLib;
         if (cappingLibFile.length() > 0)
         {
             try
@@ -489,6 +537,25 @@ public class FragmentSpaceParameters extends RunTimeParameters
             {
                 throw new DENOPTIMException("Cound not read library of capping "
                         + "groups from file '" + cappingLibFile + "'.", e);
+            }
+        }
+        else
+        {
+            // Keep the library installed at construction: the bundled default,
+            // or the empty list prepared for manual construction.
+            cappLib = buildingBlocksSpace.getCappingLibrary();
+            if (cappLib == null)
+            {
+                try
+                {
+                    cappLib = getDefaultCappingGroups(
+                            this.getClass().getClassLoader());
+                }
+                catch (IOException e)
+                {
+                    throw new DENOPTIMException("Cannot load default library of "
+                            + "capping groups.", e);
+                }
             }
         }
 
@@ -542,6 +609,73 @@ public class FragmentSpaceParameters extends RunTimeParameters
         buildingBlocksSpace.define(scaffLib, fragLib, cappLib, cpMap, capMap, forbEnds,
                 rcCpMap, isolatedSymCnstrMap);
         processOtherParameters();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Default capping groups bundled in {@code data/capping_groups.sdf}.
+     * The file is read once for this class's own class loader. A different
+     * loader still reads its own resource. The returned list is a new list
+     * of clones, so callers can edit the vertices without affecting the cache
+     * or other parameter objects.
+     * @param classLoader used to find the bundled resource
+     * @return a mutable list of the default capping groups
+     */
+    public List<Vertex> getDefaultCappingGroups(ClassLoader classLoader)
+            throws IOException, DENOPTIMException
+    {
+        List<Vertex> shared = sharedBundledCappingGroups(classLoader);
+        List<Vertex> copy = new ArrayList<Vertex>(shared.size());
+        for (Vertex vertex : shared)
+        {
+            copy.add(vertex.clone());
+        }
+        return copy;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<Vertex> sharedBundledCappingGroups(
+            ClassLoader classLoader) throws IOException, DENOPTIMException
+    {
+        ClassLoader owner = FragmentSpaceParameters.class.getClassLoader();
+        if (classLoader != owner)
+        {
+            return readBundledCappingGroups(classLoader);
+        }
+        List<Vertex> loaded = cachedBundledCappingGroups;
+        if (loaded == null)
+        {
+            synchronized (FragmentSpaceParameters.class)
+            {
+                loaded = cachedBundledCappingGroups;
+                if (loaded == null)
+                {
+                    loaded = Collections.unmodifiableList(
+                            readBundledCappingGroups(owner));
+                    cachedBundledCappingGroups = loaded;
+                }
+            }
+        }
+        return loaded;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<Vertex> readBundledCappingGroups(ClassLoader classLoader)
+            throws IOException, DENOPTIMException
+    {
+        InputStream in = classLoader.getResourceAsStream(
+                "data/capping_groups.sdf");
+        if (in == null)
+        {
+            throw new IOException("Cannot find bundled capping groups "
+                    + "data/capping_groups.sdf");
+        }
+        // readDENOPTIMVertexesFromSDF closes the reader.
+        return DenoptimIO.readDENOPTIMVertexesFromSDF(new InputStreamReader(in),
+                "bundled jar", BBType.CAP);
     }
 
 //------------------------------------------------------------------------------

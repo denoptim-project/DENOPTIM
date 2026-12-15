@@ -25,6 +25,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.Reader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -341,25 +342,45 @@ public class DenoptimIO
     public static List<IAtomContainer> readSDFFile(String fileName)
             throws DENOPTIMException 
     {
+        File file = new File(fileName);
+        try
+        {
+            return readSDF(new FileReader(file), fileName);
+        }
+        catch (FileNotFoundException e)
+        {
+            throw new DENOPTIMException(e);
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads SDF records from {@code reader} and closes it.
+     * @param reader source of SDF text
+     * @param sourceName name used in error messages
+     * @return the molecules found in the stream
+     * @throws DENOPTIMException when the stream cannot be read or is empty
+     */
+    public static List<IAtomContainer> readSDF(Reader reader, String sourceName)
+            throws DENOPTIMException
+    {
         List<IAtomContainer> lstContainers = new ArrayList<>();
 
-        File file = new File(fileName);
-        IteratingSDFReader reader = null;
+        IteratingSDFReader sdfReader = null;
         try {
-            reader = new IteratingSDFReader(
-                new BufferedReader(new FileReader(file)), 
+            sdfReader = new IteratingSDFReader(
+                new BufferedReader(reader),
                 DefaultChemObjectBuilder.getInstance());
-            reader.setErrorHandler(new PartlySilencedChemObjReaderErrorHandler(
+            sdfReader.setErrorHandler(new PartlySilencedChemObjReaderErrorHandler(
                 DefaultChemObjectReader.class));
-            while (reader.hasNext()) {
-                lstContainers.add((IAtomContainer)reader.next());
+            while (sdfReader.hasNext()) {
+                lstContainers.add((IAtomContainer)sdfReader.next());
             }
-        } catch (IOException cdke) {
-            throw new DENOPTIMException(cdke);
         } finally {
             try {
-                if (reader != null) {
-                    reader.close();
+                if (sdfReader != null) {
+                    sdfReader.close();
                 }
             } catch (IOException ioe) {
                 throw new DENOPTIMException(ioe);
@@ -367,7 +388,7 @@ public class DenoptimIO
         }
 
         if (lstContainers.isEmpty()) {
-            throw new DENOPTIMException("No data found in " + fileName);
+            throw new DENOPTIMException("No data found in " + sourceName);
         }
 
         return lstContainers;
@@ -2386,10 +2407,37 @@ public class DenoptimIO
     public static List<Vertex> readDENOPTIMVertexesFromSDFile(
             String fileName, Vertex.BBType bbt) throws DENOPTIMException 
     {
+        return readDENOPTIMVertexesFromSDF(readSDFFile(fileName),
+                "file " + fileName, bbt);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads a list of {@link Vertex}es from SDF text.
+     * @param reader source of SDF text. It is closed.
+     * @param sourceName name used in error messages
+     * @param bbt building-block type assigned to each vertex
+     * @return the vertices found in the stream
+     * @throws DENOPTIMException when a record cannot be converted
+     */
+    public static List<Vertex> readDENOPTIMVertexesFromSDF(Reader reader,
+            String sourceName, Vertex.BBType bbt) throws DENOPTIMException
+    {
+        return readDENOPTIMVertexesFromSDF(readSDF(reader, sourceName),
+                sourceName, bbt);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<Vertex> readDENOPTIMVertexesFromSDF(
+            List<IAtomContainer> mols, String sourceName, Vertex.BBType bbt)
+            throws DENOPTIMException
+    {
         List<Vertex> vertexes = new ArrayList<Vertex>();
         int i=0;
         Gson reader = DENOPTIMgson.getReader();
-        for (IAtomContainer mol : readSDFFile(fileName)) 
+        for (IAtomContainer mol : mols)
         {
             i++;
             Vertex v = null;
@@ -2398,8 +2446,8 @@ public class DenoptimIO
                 v = Vertex.parseVertexFromSDFFormat(mol, reader, bbt);
             } catch (DENOPTIMException e)
             {
-                throw new DENOPTIMException("Unable to read vertex " + i 
-                        + " in file " + fileName,e);
+                throw new DENOPTIMException("Unable to read vertex " + i
+                        + " in " + sourceName, e);
             }
             vertexes.add(v);
         }

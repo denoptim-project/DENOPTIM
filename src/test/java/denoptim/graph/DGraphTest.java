@@ -211,7 +211,9 @@ public class DGraphTest
         EmptyVertex c0 = new EmptyVertex();
         c0.setBuildingBlockType(BBType.CAP);
         c0.addAP(CAPP);
-        fs.appendVertexToLibrary(c0, BBType.CAP, fs.getCappingLibrary());
+        List<Vertex> caps = new ArrayList<Vertex>();
+        caps.add(c0);
+        fs.setCappingLibrary(caps);
         
         return fs;
     }

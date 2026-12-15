@@ -678,7 +678,7 @@ CAP LEtherR:1 Hyd:1
 CAP LEtherAr:0 Hyd:1
 CAP LEtherAr:1 Hyd:1
 # Organics
-CAP L7-L7:0 Methylene:0
+CAP L7-L7:0 Methylidene:1
 CAP rL51-L1:0 Hyd:1
 CAP rL51-L12:0 Hyd:1
 CAP rL51-L14:0 Hyd:1

@@ -405,7 +405,9 @@ public class FSParametersForm extends ParametersForm
         linePar2.add(btnPar2);
         localBlock2.add(linePar2);
 
-        String toolTipPar3 = "Pathname of the file containing the list of capping groups.";
+        String toolTipPar3 = "<html>Pathname of the file containing the list of "
+                + "capping groups.<br>Leave this empty to use the library "
+                + "bundled with DENOPTIM.</html>";
         linePar3 = new JPanel(new FlowLayout(FlowLayout.LEFT));
         lblPar3 = new JLabel("Capping groups library:", SwingConstants.LEFT);
         lblPar3.setPreferredSize(fileLabelSize);

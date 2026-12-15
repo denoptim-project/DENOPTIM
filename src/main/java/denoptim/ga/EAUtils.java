@@ -1092,7 +1092,6 @@ public class EAUtils
         FragmenterParameters frgParams,
         FragmentSpace fragSpace, Monitor mnt, int index) throws DENOPTIMException
     {   
-        //TODO-gg: assume default cutting rules are available
         if ((frgParams.getCuttingRules()==null 
                 || frgParams.getCuttingRules().isEmpty())  
             && (frgParams.getFragmentationTmpls()==null 
