@@ -88,6 +88,7 @@ import denoptim.graph.AttachmentPoint;
 import denoptim.graph.Candidate;
 import denoptim.graph.CandidateLW;
 import denoptim.graph.DGraph;
+import denoptim.graph.Edge.BondType;
 import denoptim.graph.Provenance;
 import denoptim.graph.Template;
 import denoptim.graph.Vertex;
@@ -1309,7 +1310,9 @@ public class DenoptimIO
 
     /**
      * Reads AP-class compatibility rules, capping rules, and forbidden ends
-     * from {@code reader}, then closes it.
+     * from {@code reader}, then closes it. Class names are registered with
+     * {@link BondType#UNDEFINED}, so this reader does not set or replace
+     * the bond type of an AP class.
      * @param reader source of the compatibility-matrix text
      * @param sourceName name used in error messages
      * @param compatMap container for the true entries of the compatibility matrix
@@ -1343,11 +1346,11 @@ public class DenoptimIO
                         throw new DENOPTIMException(err + " " + sourceName);
                     }
 
-                    APClass srcAPC = APClass.make(str[1]);
+                    APClass srcAPC = APClass.make(str[1], BondType.UNDEFINED);
                     List<APClass> trgAPCs = new ArrayList<APClass>();
                     for (String s : str[2].split(","))
                     {
-                        trgAPCs.add(APClass.make(s.trim()));
+                        trgAPCs.add(APClass.make(s.trim(), BondType.UNDEFINED));
                     }
                     compatMap.put(srcAPC, trgAPCs);
                 } else {
@@ -1358,8 +1361,8 @@ public class DenoptimIO
                                     + line +"'.";
                             throw new DENOPTIMException(err + " "+sourceName);
                         }
-                        APClass srcAPC = APClass.make(str[1]);
-                        APClass trgAPC = APClass.make(str[2]);
+                        APClass srcAPC = APClass.make(str[1], BondType.UNDEFINED);
+                        APClass trgAPC = APClass.make(str[2], BondType.UNDEFINED);
                         cappingMap.put(srcAPC, trgAPC);
                     } else {
                         if (line.startsWith(
@@ -1368,10 +1371,10 @@ public class DenoptimIO
                             if (str.length != 2) {
                                 for (int is = 1; is < str.length; is++) {
                                     forbiddenEndList.add(
-                                            APClass.make(str[is]));
+                                            APClass.make(str[is], BondType.UNDEFINED));
                                 }
                             } else {
-                                forbiddenEndList.add(APClass.make(str[1]));
+                                forbiddenEndList.add(APClass.make(str[1], BondType.UNDEFINED));
                             }
                         }
                     }
@@ -1434,13 +1437,13 @@ public class DenoptimIO
                         throw new DENOPTIMException(err + " " + fileName);
                     }
                     
-                    APClass srcAPC = APClass.make(str[1]);
+                    APClass srcAPC = APClass.make(str[1], BondType.UNDEFINED);
 
                     String strRcn[] = str[2].split(",");
                     for (int i = 0; i < strRcn.length; i++) {
                         strRcn[i] = strRcn[i].trim();
 
-                        APClass trgAPC = APClass.make(strRcn[i]);
+                        APClass trgAPC = APClass.make(strRcn[i], BondType.UNDEFINED);
                         if (rcCompatMap.containsKey(srcAPC)) {
                             rcCompatMap.get(srcAPC).add(trgAPC);
                         } else {

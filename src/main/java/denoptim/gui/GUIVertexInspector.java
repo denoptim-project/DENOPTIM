@@ -649,7 +649,6 @@ public class GUIVertexInspector extends GUICardPanel
                 FragmenterParameters settings = new FragmenterParameters();
                 boolean result = dialogToDefineCuttingRules(
                         settings, 
-                        this.getClass().getClassLoader(), 
                         btnChop, 
                         false);
                 if (!result)
@@ -1398,7 +1397,6 @@ public class GUIVertexInspector extends GUICardPanel
     /**
      * Starts a dialog to define the on-the-fly fragmentation settings.
      * @param settings where settings will be stored
-     * @param classLoader used to find resources
      * @param parent used to place dialog windows in the relevant position.
      * @param setMolToGraphSettings if <code>true</code> enabled the setting of
      * parameters that make sense only when we convert molecules to 
@@ -1406,12 +1404,12 @@ public class GUIVertexInspector extends GUICardPanel
      * @return <code>true</code> if it all went well.
      */
     public static boolean dialogToDefineCuttingRules(
-            FragmenterParameters settings, ClassLoader classLoader,
+            FragmenterParameters settings,
             Component parent,
             boolean setMolToGraphSettings)
     {
         return dialogToDefineCuttingRules(null, settings, 
-            classLoader, parent, setMolToGraphSettings);
+            parent, setMolToGraphSettings);
     }
 
 //-----------------------------------------------------------------------------
@@ -1420,7 +1418,6 @@ public class GUIVertexInspector extends GUICardPanel
 	 * Starts a dialog to define the on-the-fly fragmentation settings.
      * @param molIterator the iterator over the molecules to fragment.
 	 * @param settings where settings will be stored
-	 * @param classLoader used to find resources
 	 * @param parent used to place dialog windows in the relevant position.
 	 * @param setMolToGraphSettings if <code>true</code> enabled the setting of
 	 * parameters that make sense only when we convert molecules to 
@@ -1429,31 +1426,15 @@ public class GUIVertexInspector extends GUICardPanel
 	 */
 	public static boolean dialogToDefineCuttingRules(
             Iterator<IAtomContainer> molIterator,
-	        FragmenterParameters settings, ClassLoader classLoader,
+	        FragmenterParameters settings,
 	        Component parent,
 	        boolean setMolToGraphSettings)
 	{
         settings.startConsoleLogger("GUI-controlledFragmenterLogger");
         
-        List<CuttingRule> defaultCuttingRules = new ArrayList<CuttingRule>();
-        try
-        {
-            defaultCuttingRules = settings.getDefaultCuttingRules(classLoader);
-        } catch (Exception e )
-        {
-            e.printStackTrace();
-            JOptionPane.showMessageDialog(parent,String.format(
-                    "<html><body width='%1s'>"
-                    + "Could not read default cutting rules from "
-                    + "bundled jar. "
-                    + "Hint: "
-                    + e.getMessage() + "</html>", 400),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE,
-                    UIManager.getIcon("OptionPane.errorIcon"));
-            return false;
-        }
-     
+        List<CuttingRule> defaultCuttingRules =
+                FragmenterParameters.getDefaultCuttingRules();
+
         // Read last used cutting rules
         List<CuttingRule> customCuttingRules = new ArrayList<CuttingRule>();
         boolean useDefaultCuttingRules = true;

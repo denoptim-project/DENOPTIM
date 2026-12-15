@@ -191,10 +191,7 @@ public class APClass implements Cloneable,Comparable<APClass>
      * Checks if there is already a instance with the given rule name and 
      * subclass, if not it 
      * created one. In either case, returns the reference to that instance of 
-     * APClass. This method does not define the bond
-     * type that should be used to make bonds when using the attachment point
-     * belonging to the specified class. Therefore, it creates an incomplete
-     * class definition. 
+     * APClass.
      * To create a complete one, use {@link #make(String, int, BondType)}.
      * @param rule the APClass rule, i.e., a string identifier that typically
      * corresponds to the name of the cutting rule used to break a bond.
@@ -221,8 +218,11 @@ public class APClass implements Cloneable,Comparable<APClass>
      * integer desymmetrizing the two attachment points created by braking 
      * asymmetric bonds.
      * @param bt the bond type to be used when converting edges using APs of
-     * this APClass into bonds, if any.
-     * @throws DENOPTIMException 
+     * this APClass into bonds, if any. Use {@link BondType#UNDEFINED} 
+     * to indicate
+     * that the bond type is not known, so if the class already exists, we 
+     * avoid overwriting the bond type.
+     * @throws DENOPTIMException when syntax of the string is not correct.
      */
     public static APClass make(String ruleAndSubclass, BondType bt) 
             throws DENOPTIMException 
@@ -260,7 +260,7 @@ public class APClass implements Cloneable,Comparable<APClass>
         if (isValidAPRuleString(rule)) {        
             return getUnique(rule, subClass, bt);
         } else {
-            throw new DENOPTIMException("Invalid sttempt to make APClass out "
+            throw new DENOPTIMException("Invalid attempt to make APClass out "
                     + "of '" + rule + "' and '" + subClass + "'.");
         }
     }
@@ -297,14 +297,21 @@ public class APClass implements Cloneable,Comparable<APClass>
                 newApc.setSubClass(subClass);
                 newApc.setBondType(bt);
             } else {
-                // NB: the default bond type for RCAs must not be changed, but
-                // For non-RCA APClasses we do update the bond type.
-                if (bt != newApc.bndTyp && !RingClosingAttractor.RCAAPCLASSSET.contains(newApc))
+                // We can receive requesta to define APClasses from reading input that
+                // does not define the bond type. In those cases, we retain the bond type
+                // of the existing instance of that class only if we intentionally specify
+                // BondType.UNDEFINED in the call to this method.
+                // Otherwise, we impose the requested bond type, possibly notigying about
+                // the change.
+                if (bt != BondType.UNDEFINED) 
                 {
-                    logger.log(Level.WARNING, "Changing bond order of "
-                            + "APClass " + newApc + ": " + newApc.bndTyp 
-                            + " -> " + bt);
-                    newApc.setBondType(bt);
+                    if (bt != newApc.bndTyp && !RingClosingAttractor.RCAAPCLASSSET.contains(newApc))
+                    {
+                        logger.log(Level.WARNING, "Changing bond order of "
+                                + "APClass " + newApc + ": " + newApc.bndTyp 
+                                + " -> " + bt);
+                        newApc.setBondType(bt);
+                    }
                 }
             }
             uniqueAPClasses.add(newApc);

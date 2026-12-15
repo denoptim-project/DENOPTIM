@@ -249,12 +249,7 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
                 }
                     
                 case 3:
-                {
-                    //OK, APClass:subclass:direction_vector
-                    // or APClass:subclass:BondType
-                    features[1] = APClass.make(details[0],Integer.parseInt(
-                            details[1]));
-                    
+                {   
                     String[] coord = details[2].split(
                             Pattern.quote(DENOPTIMConstants.SEPARATORAPPROPXYZ)); 
                     switch (coord.length)
@@ -274,6 +269,10 @@ public class AttachmentPoint implements Cloneable,Comparable<AttachmentPoint>
                                     Double.parseDouble(coord[1]),
                                     Double.parseDouble(coord[2]));
                             break;
+                        
+                        default:
+                            features[1] = APClass.make(details[0],Integer.parseInt(
+                                details[1]));
                     }
                     break;
                 }

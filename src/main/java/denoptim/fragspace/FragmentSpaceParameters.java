@@ -41,6 +41,7 @@ import denoptim.io.DenoptimIO;
 import denoptim.programs.ParameterKey;
 import denoptim.programs.RunTimeParameters;
 import denoptim.programs.RunTimeParameters.ParametersType;
+import denoptim.programs.fragmenter.FragmenterParameters;
 
 
 /**
@@ -217,18 +218,39 @@ public class FragmentSpaceParameters extends RunTimeParameters
     private FragmentSpace buildingBlocksSpace = null;
 
     /**
-     * Bundled capping groups, read once from {@code data/capping_groups.sdf}.
-     * Each caller receives its own clones of these vertices.
+     * Bundled capping groups from {@code data/capping_groups.sdf}.
+     * Read once, when this class is initialized, after the bundled cutting
+     * rules and before the compatibility matrix. The list cannot be edited.
+     * Callers receive clones.
      */
-    private static volatile List<Vertex> cachedBundledCappingGroups;
+    private static final List<Vertex> BUNDLED_CAPPING_GROUPS;
 
     /**
-     * Bundled compatibility rules, read once from
-     * {@code data/compatibility_matrix}. Stored so the maps cannot be edited.
-     * Each caller of {@link #getDefaultCompatibilityRules(ClassLoader)}
-     * receives its own copies.
+     * Bundled compatibility, capping, and forbidden-end rules from
+     * {@code data/compatibility_matrix}. Read once, when this class is
+     * initialized, after the cutting rules and capping groups. The maps
+     * cannot be edited. Callers of {@link #getDefaultCompatibilityRules()}
+     * receive copies.
      */
-    private static volatile CompatibilityRules cachedBundledCompatibilityRules;
+    private static final CompatibilityRules BUNDLED_COMPATIBILITY_RULES;
+
+    static
+    {
+        try
+        {
+            FragmenterParameters.ensureBundledCuttingRulesLoaded();
+            ClassLoader classLoader =
+                    FragmentSpaceParameters.class.getClassLoader();
+            BUNDLED_CAPPING_GROUPS = Collections.unmodifiableList(
+                    readBundledCappingGroups(classLoader));
+            BUNDLED_COMPATIBILITY_RULES =
+                    readBundledCompatibilityRules(classLoader).freeze();
+        }
+        catch (IOException | DENOPTIMException e)
+        {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
 
 //------------------------------------------------------------------------------
 
@@ -242,24 +264,12 @@ public class FragmentSpaceParameters extends RunTimeParameters
         buildingBlocksSpace = new FragmentSpace(this);
         if (installBundledDefaults)
         {
-            try
-            {
-                ClassLoader classLoader = this.getClass().getClassLoader();
-                buildingBlocksSpace.setCappingLibrary(
-                        getDefaultCappingGroups(classLoader));
-                CompatibilityRules rules =
-                        getDefaultCompatibilityRules(classLoader);
-                buildingBlocksSpace.setCompatibilityMatrix(
-                        rules.getCompatibilityMatrix());
-                buildingBlocksSpace.setCappingMap(rules.getCappingRules());
-                buildingBlocksSpace.setForbiddenEndList(
-                        rules.getForbiddenEnds());
-            }
-            catch (Exception e)
-            {
-                throw new IllegalStateException("Cannot load default fragment "
-                        + "space data.", e);
-            }
+            buildingBlocksSpace.setCappingLibrary(getDefaultCappingGroups());
+            CompatibilityRules rules = getDefaultCompatibilityRules();
+            buildingBlocksSpace.setCompatibilityMatrix(
+                    rules.getCompatibilityMatrix());
+            buildingBlocksSpace.setCappingMap(rules.getCappingRules());
+            buildingBlocksSpace.setForbiddenEndList(rules.getForbiddenEnds());
         }
         else
         {
@@ -556,19 +566,10 @@ public class FragmentSpaceParameters extends RunTimeParameters
             forbEnds = buildingBlocksSpace.getForbiddenEndList();
             if (cpMap == null)
             {
-                try
-                {
-                    CompatibilityRules rules = getDefaultCompatibilityRules(
-                            this.getClass().getClassLoader());
-                    cpMap = rules.getCompatibilityMatrix();
-                    capMap = rules.getCappingRules();
-                    forbEnds = rules.getForbiddenEnds();
-                }
-                catch (IOException e)
-                {
-                    throw new DENOPTIMException("Cannot load default "
-                            + "compatibility matrix.", e);
-                }
+                CompatibilityRules rules = getDefaultCompatibilityRules();
+                cpMap = rules.getCompatibilityMatrix();
+                capMap = rules.getCappingRules();
+                forbEnds = rules.getForbiddenEnds();
             }
             else
             {
@@ -615,16 +616,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
             cappLib = buildingBlocksSpace.getCappingLibrary();
             if (cappLib == null)
             {
-                try
-                {
-                    cappLib = getDefaultCappingGroups(
-                            this.getClass().getClassLoader());
-                }
-                catch (IOException e)
-                {
-                    throw new DENOPTIMException("Cannot load default library of "
-                            + "capping groups.", e);
-                }
+                cappLib = getDefaultCappingGroups();
             }
         }
 
@@ -684,50 +676,19 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
     /**
      * Default capping groups bundled in {@code data/capping_groups.sdf}.
-     * The file is read once for this class's own class loader. A different
-     * loader still reads its own resource. The returned list is a new list
-     * of clones, so callers can edit the vertices without affecting the cache
-     * or other parameter objects.
-     * @param classLoader used to find the bundled resource
+     * The groups are the shared list read when this class is initialized.
+     * The returned list is a new list of clones, so callers can edit the
+     * vertices without affecting the shared groups or other parameter objects.
      * @return a mutable list of the default capping groups
      */
-    public List<Vertex> getDefaultCappingGroups(ClassLoader classLoader)
-            throws IOException, DENOPTIMException
+    public List<Vertex> getDefaultCappingGroups()
     {
-        List<Vertex> shared = sharedBundledCappingGroups(classLoader);
-        List<Vertex> copy = new ArrayList<Vertex>(shared.size());
-        for (Vertex vertex : shared)
+        List<Vertex> copy = new ArrayList<Vertex>(BUNDLED_CAPPING_GROUPS.size());
+        for (Vertex vertex : BUNDLED_CAPPING_GROUPS)
         {
             copy.add(vertex.clone());
         }
         return copy;
-    }
-
-//------------------------------------------------------------------------------
-
-    private static List<Vertex> sharedBundledCappingGroups(
-            ClassLoader classLoader) throws IOException, DENOPTIMException
-    {
-        ClassLoader owner = FragmentSpaceParameters.class.getClassLoader();
-        if (classLoader != owner)
-        {
-            return readBundledCappingGroups(classLoader);
-        }
-        List<Vertex> loaded = cachedBundledCappingGroups;
-        if (loaded == null)
-        {
-            synchronized (FragmentSpaceParameters.class)
-            {
-                loaded = cachedBundledCappingGroups;
-                if (loaded == null)
-                {
-                    loaded = Collections.unmodifiableList(
-                            readBundledCappingGroups(owner));
-                    cachedBundledCappingGroups = loaded;
-                }
-            }
-        }
-        return loaded;
     }
 
 //------------------------------------------------------------------------------
@@ -751,43 +712,15 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
     /**
      * Default compatibility, capping, and forbidden-end rules bundled in
-     * {@code data/compatibility_matrix}. The file is read once for this
-     * class's own class loader. A different loader still reads its own
-     * resource. The returned rules are copies, so callers can edit the maps
-     * without affecting the cache or other parameter objects.
-     * @param classLoader used to find the bundled resource
+     * {@code data/compatibility_matrix}. The rules are the shared object
+     * read when this class is initialized, after cutting rules and capping
+     * groups. The returned rules are copies, so callers can edit the maps
+     * without affecting the shared rules or other parameter objects.
      * @return mutable copies of the default rules
      */
-    public CompatibilityRules getDefaultCompatibilityRules(
-            ClassLoader classLoader) throws IOException, DENOPTIMException
+    public CompatibilityRules getDefaultCompatibilityRules()
     {
-        return sharedBundledCompatibilityRules(classLoader).copy();
-    }
-
-//------------------------------------------------------------------------------
-
-    private static CompatibilityRules sharedBundledCompatibilityRules(
-            ClassLoader classLoader) throws IOException, DENOPTIMException
-    {
-        ClassLoader owner = FragmentSpaceParameters.class.getClassLoader();
-        if (classLoader != owner)
-        {
-            return readBundledCompatibilityRules(classLoader).freeze();
-        }
-        CompatibilityRules loaded = cachedBundledCompatibilityRules;
-        if (loaded == null)
-        {
-            synchronized (FragmentSpaceParameters.class)
-            {
-                loaded = cachedBundledCompatibilityRules;
-                if (loaded == null)
-                {
-                    loaded = readBundledCompatibilityRules(owner).freeze();
-                    cachedBundledCompatibilityRules = loaded;
-                }
-            }
-        }
-        return loaded;
+        return BUNDLED_COMPATIBILITY_RULES.copy();
     }
 
 //------------------------------------------------------------------------------
@@ -874,7 +807,7 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
         /**
          * @return these rules with maps and lists that cannot be edited.
-         * The cached bundle is stored in this form. {@link #copy()} still
+         * The shared bundle is stored in this form. {@link #copy()} still
          * returns editable maps.
          */
         private CompatibilityRules freeze()

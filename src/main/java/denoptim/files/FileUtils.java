@@ -239,6 +239,9 @@ public class FileUtils
      * @return <code>true</code> if file exists
      */
     public static boolean checkExists(String fileName) {
+        if (fileName == null) {
+            return false;
+        }
         if (fileName.length() > 0) {
             return (new File(fileName)).exists();
         }

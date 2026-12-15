@@ -65,7 +65,7 @@ public class AttachmentPointTest
             String[] altStrings = {
                     "123#myrule:0:DOUBLE:1.0%2.0%-3.0",
                     "123#myrule:0:1.0%2.0%-3.0",
-                    "123#myrule:0:UNDEFINED",
+                    "123#myruleundef:0:UNDEFINED",
                     "123#myrule:0"};
             
             //NB: we will be changing the bond type of the static APClass

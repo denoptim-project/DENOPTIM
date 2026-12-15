@@ -27,8 +27,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;
+import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -654,6 +657,33 @@ public class DenoptimIOTest
         DenoptimIO.readCuttingRules(tmpFile, readInCutRules);
         
         assertEquals(cutRules.size(), readInCutRules.size());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testCompatibilityMatrixDoesNotSetBondType() throws Exception
+    {
+        APClass defined = APClass.make("matrixKeepsBond:0", BondType.DOUBLE);
+        String matrix = "RCN matrixKeepsBond:0 matrixOnlyEnd:1" + NL
+                + "CAP matrixKeepsBond:0 matrixOnlyCap:1" + NL
+                + "DEL matrixOnlyForbidden:0" + NL;
+        Map<APClass, List<APClass>> compat = new HashMap<>();
+        Map<APClass, APClass> capping = new HashMap<>();
+        Set<APClass> forbidden = new HashSet<>();
+
+        DenoptimIO.readCompatibilityMatrix(new StringReader(matrix), "test",
+                compat, capping, forbidden);
+
+        assertEquals(BondType.DOUBLE, defined.getBondType());
+        assertEquals(BondType.UNDEFINED,
+                compat.get(defined).get(0).getBondType());
+        assertEquals(BondType.UNDEFINED, capping.get(defined).getBondType());
+        assertEquals(BondType.UNDEFINED,
+                forbidden.iterator().next().getBondType());
+        assertEquals(1, compat.size());
+        assertEquals(1, capping.size());
+        assertEquals(1, forbidden.size());
     }
     
 //------------------------------------------------------------------------------

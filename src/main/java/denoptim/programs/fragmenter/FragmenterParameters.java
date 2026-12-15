@@ -1171,10 +1171,13 @@ public class FragmenterParameters extends RunTimeParameters
     private int selectedConnectionsMoleculeIndex = 0;
 
     /**
-     * Bundled cutting rules, read once from {@code data/cutting_rules}.
-     * Each {@link FragmenterParameters} receives its own list of these rules.
+     * Bundled cutting rules from {@code data/cutting_rules}.
+     * Read once, when this class is initialized, and before the bundled
+     * capping groups and compatibility matrix. The list cannot be edited.
+     * Each {@link FragmenterParameters} receives its own copy of the list.
      */
-    private static volatile List<CuttingRule> cachedBundledCuttingRules;
+    private static final List<CuttingRule> BUNDLED_CUTTING_RULES =
+            loadBundledCuttingRules();
 
 
     /**
@@ -1227,15 +1230,7 @@ public class FragmenterParameters extends RunTimeParameters
     public FragmenterParameters()
     {
         super(ParametersType.FRG_PARAMS);
-
-        try {
-            this.cuttingRules = getDefaultCuttingRules(
-                this.getClass().getClassLoader());
-        } catch (Exception e )
-        {
-            throw new IllegalStateException("Cannot load default cutting "
-                    + "rules.", e);
-        }
+        this.cuttingRules = new ArrayList<CuttingRule>(BUNDLED_CUTTING_RULES);
     }
 
 //------------------------------------------------------------------------------
@@ -2046,45 +2041,45 @@ public class FragmenterParameters extends RunTimeParameters
 //------------------------------------------------------------------------------
 
     /**
-     * Default cutting rules bundled in {@code data/cutting_rules}.
-     * The file is read once for this class's own class loader. A different
-     * loader still reads its own resource. The returned list is a new list
-     * of the shared rules, so callers can edit the list without affecting
-     * the cache or other parameter objects.
-     * @param classLoader used to find the bundled resource
-     * @return a mutable list of the default cutting rules
+     * Completes initialization of {@link #BUNDLED_CUTTING_RULES}.
+     * Fragment-space defaults call this before reading capping groups and
+     * the compatibility matrix, so cutting rules define AP-class bond types
+     * first.
      */
-    public List<CuttingRule> getDefaultCuttingRules(ClassLoader classLoader)
-            throws IOException, DENOPTIMException
+    public static void ensureBundledCuttingRulesLoaded()
     {
-        return new ArrayList<CuttingRule>(sharedBundledCuttingRules(classLoader));
+        // Touching the field runs this class's static initialization, which
+        // reads data/cutting_rules.
+        BUNDLED_CUTTING_RULES.size();
     }
 
 //------------------------------------------------------------------------------
 
-    private static List<CuttingRule> sharedBundledCuttingRules(
-            ClassLoader classLoader) throws IOException, DENOPTIMException
+    /**
+     * Default cutting rules bundled in {@code data/cutting_rules}.
+     * The rules are the shared list read when this class is initialized.
+     * The returned list is a new list of those rules, so callers can edit
+     * the list without affecting the shared rules or other parameter objects.
+     * @return a mutable list of the default cutting rules
+     */
+    public static List<CuttingRule> getDefaultCuttingRules()
     {
-        ClassLoader owner = FragmenterParameters.class.getClassLoader();
-        if (classLoader != owner)
+        return new ArrayList<CuttingRule>(BUNDLED_CUTTING_RULES);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<CuttingRule> loadBundledCuttingRules()
+    {
+        try
         {
-            return readBundledCuttingRules(classLoader);
+            return Collections.unmodifiableList(readBundledCuttingRules(
+                    FragmenterParameters.class.getClassLoader()));
         }
-        List<CuttingRule> loaded = cachedBundledCuttingRules;
-        if (loaded == null)
+        catch (IOException | DENOPTIMException e)
         {
-            synchronized (FragmenterParameters.class)
-            {
-                loaded = cachedBundledCuttingRules;
-                if (loaded == null)
-                {
-                    loaded = Collections.unmodifiableList(
-                            readBundledCuttingRules(owner));
-                    cachedBundledCuttingRules = loaded;
-                }
-            }
+            throw new ExceptionInInitializerError(e);
         }
-        return loaded;
     }
 
 //------------------------------------------------------------------------------

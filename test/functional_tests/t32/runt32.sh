@@ -87,7 +87,7 @@ do
     fi
 
     if ! grep -q "Un-matched in list B (0)" "$testName.check.log"; then
-        echo "Test 't32' NOT PASSED (symptom: results differ from expected results)"
+        echo "Test 't32' NOT PASSED (symptom: results differ from expected results for $testName)"
         exit -1
     fi
 done

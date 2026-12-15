@@ -403,7 +403,6 @@ public class GUIGraphHandler extends GUICardPanel
                         boolean result = GUIVertexInspector.dialogToDefineCuttingRules(
                                     mols.iterator(),
                                     settings, 
-                                    this.getClass().getClassLoader(), 
                                     btnAddGraph, 
                                     true);
                         if (!result)
@@ -492,7 +491,6 @@ public class GUIGraphHandler extends GUICardPanel
                                 GUIVertexInspector.dialogToDefineCuttingRules(
                                     molsToConvert.iterator(),
                                     settings, 
-                                    this.getClass().getClassLoader(), 
                                     btnAddGraph, 
                                     true);
                         if (!result)

@@ -105,6 +105,23 @@ public class FragmentSpaceTest
 	private static APClass APCC2;
 
 //------------------------------------------------------------------------------
+
+    @Test
+    public void testBundledDefaultsKeepDefiningBondTypes() throws Exception
+    {
+        FragmentSpaceParameters parameters = new FragmentSpaceParameters();
+
+        assertTrue(parameters.getFragmentSpace().getCappingLibrary().size() > 0);
+        assertTrue(parameters.getFragmentSpace().getCompatibilityMatrix()
+                .size() > 0);
+        // NB: these depend on the content of the bundled cutting rules!!!
+        assertEquals(BondType.DOUBLE,
+                APClass.make("L7-L7:0", BondType.UNDEFINED).getBondType());
+        assertEquals(BondType.DOUBLE,
+                APClass.make("Methylidene:1", BondType.UNDEFINED).getBondType());
+    }
+
+//------------------------------------------------------------------------------
     
     private FragmentSpace buildFragmentSpace() throws DENOPTIMException
     {
