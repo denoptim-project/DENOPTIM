@@ -295,7 +295,7 @@ public class GUIGraphHandler extends GUICardPanel
 		                + "import graphs from a file (Import Graph) </li><li>"
 		                + "use fragmentation to convert molecules from a "
 		                + "file (Convert Structure)</li><li> use fragmentation to "
-                        + "convert a SMILES (Convert SMILES)</li></ul></html>",
+                        + "convert one or more SMILES (Convert SMILES)</li></ul></html>",
 		                "Specify source of new graph",
 		                JOptionPane.DEFAULT_OPTION,
 		                JOptionPane.QUESTION_MESSAGE,
@@ -345,51 +345,58 @@ public class GUIGraphHandler extends GUICardPanel
                     case 3: // Convert SMILES
                     {
                         String smiles = JOptionPane.showInputDialog(btnAddGraph,
-                            "Please input one SMILES: ");
+                            "Please input one or more SMILES, separated by spaces: ");
                             
                         if (smiles == null || smiles.trim().equals(""))
                         {
                             return;
                         }
 
-                        IAtomContainer mol = null;
-                        try
+                        String[] smilesList = smiles.split(" ");
+                        List<IAtomContainer> mols = new ArrayList<IAtomContainer>();
+                        for (String smile : smilesList)
                         {
-                            mol = SmilesTo3DConverter.getInstance().smilesTo3DMolecule(
-                                smiles, SmilesTo3DConverter.Engine.RDKIT);
-                        } catch (DENOPTIMException e1)
-                        {
-                            String errMsg = e1.getMessage();
-                            if (errMsg.length() > 100) {
-                                errMsg = errMsg.substring(0, 100) + "...";
+                            IAtomContainer mol = null;
+                            try
+                            {
+                                mol = SmilesTo3DConverter.getInstance().smilesTo3DMolecule(
+                                    smile, SmilesTo3DConverter.Engine.RDKIT);
+                            } catch (DENOPTIMException e1)
+                            {
+                                String errMsg = e1.getMessage();
+                                if (errMsg.length() > 100) {
+                                    errMsg = errMsg.substring(0, 100) + "...";
+                                }
+                                JOptionPane.showMessageDialog(btnAddGraph,
+                                    "<html>Could not convert SMILES to 3D structure!<br>"
+                                    + "Skipping SMILES: " + smile + "<br>"
+                                    + "Exception: " + errMsg 
+                                    + "'</html>",
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE,
+                                    UIManager.getIcon("OptionPane.errorIcon"));
+                                continue;
                             }
-                            JOptionPane.showMessageDialog(btnAddGraph,
-                                "<html>Could not convert SMILES to 3D structure!<br>"
-                                + "Exception: " + errMsg 
-                                + "'</html>",
-                                "Error",
-                                JOptionPane.ERROR_MESSAGE,
-                                UIManager.getIcon("OptionPane.errorIcon"));
-                            return;
+
+                            if (mol == null)
+                            {
+                                JOptionPane.showMessageDialog(btnAddGraph,
+                                    "<html>Could not convert SMILES to molecule!<br>"
+                                    + "Skipping SMILES: " + smile + "<br>"
+                                    + "Exception thrown when converting the SMILES to a molecule.</html>",
+                                    "Error",
+                                    JOptionPane.ERROR_MESSAGE,
+                                    UIManager.getIcon("OptionPane.errorIcon"));
+                                continue;
+                            }
+                            mols.add(mol);
                         }
 
-                        if (mol == null)
+                        if (mols.size() == 0)
                         {
-                            JOptionPane.showMessageDialog(btnAddGraph,
-                                "<html>Could not convert SMILES to molecule!<br>"
-                                + "Exception thrown when converting the SMILES to a molecule.</html>",
-                                "Error",
-                                JOptionPane.ERROR_MESSAGE,
-                                UIManager.getIcon("OptionPane.errorIcon"));
                             return;
                         }
 
-                        //TODO-gg parse list of SMILES use space-separater syntax
-
-                        // Convert molecules one by one, but there is only one!
-                        List<IAtomContainer> mols = new ArrayList<IAtomContainer>(1);
-                        mols.add(mol);
-                        
                         // All settings of the process are defined in the dialog 
                         // and collected in the FragmenterParameters
                         FragmenterParameters settings = new FragmenterParameters();

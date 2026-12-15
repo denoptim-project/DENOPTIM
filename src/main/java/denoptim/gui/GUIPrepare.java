@@ -136,20 +136,6 @@ public class GUIPrepare extends GUICardPanel
 		});
 		commandsPane.add(btnSaveParams);
 		
-		/*
-		//TODO		
-	    JButton btnValidate = new JButton("Validate Parameters",
-	    btnValidate.setToolTipText("Check the correctness of the parameters");
-		btnValidate.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-				//TODO
-				getNonImplementedError();
-			}
-		});
-		commandsPane.add(btnValidate);
-		*/
-
-		
 		JButton btnRun = new JButton("Run now...");//,
 		//		UIManager.getIcon("Menu.arrowIcon"));
 		// Using the arrowIcon causes problems with adoptopenjdk-1.8

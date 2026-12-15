@@ -95,12 +95,10 @@ public enum FileFormat {
         
         //------------------------------------
         
-        //TODO
         GRAPHJSON.extension = "json";
         
         //------------------------------------
         
-        //TODO
         VRTXJSON.extension = "json";
 
         //------------------------------------

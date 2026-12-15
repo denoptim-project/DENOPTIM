@@ -469,31 +469,6 @@ public class GraphBuildingTask extends FitnessTask
     private void sendToFitnessProvider(Object[] res) throws Throwable
     {   
         String molinchi = res[0].toString().trim();
-
-        //TODO: consider adding this. However, a UID based only on chemical
-        // constitution, might fail to appreciate some difference between the 
-        //generated graphs, in particular differences in free APs and APClasses.
-        /*
-        if (((FitnessParameters) ceblSettings.getParameters(
-                        ParametersType.FIT_PARAMS)).checkPreFitnessUID())
-        {
-            try
-            {
-                if (!scs.addNewUniqueEntry(molinchi))
-                {
-                    //TODO: one day we'll have a monitor for FSE
-                    //mnt.increase(CounterID.DUPLICATEPREFITNESS);
-                    return;
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-                //TODO: one day we'll have a monitor for FSE
-                //mnt.increase(CounterID.FAILEDDUPLICATEPREFITNESSDETECTION);
-               
-            }
-        }
-        */
-        
         String molsmiles = res[1].toString().trim();
         fitProvMol = (IAtomContainer) res[2];
         String parentGraphId = res[3].toString().trim();

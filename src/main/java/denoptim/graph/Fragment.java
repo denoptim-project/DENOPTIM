@@ -739,7 +739,6 @@ public class Fragment extends Vertex
             clone.mol = MoleculeUtils.makeSameAs(mol);
         } catch (DENOPTIMException e1)
         {
-            // TODO Auto-generated catch block
             e1.printStackTrace();
         }
     	

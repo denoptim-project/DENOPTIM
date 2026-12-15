@@ -291,7 +291,6 @@ public class Template extends Vertex
                 
             } catch (DENOPTIMException e)
             {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         }

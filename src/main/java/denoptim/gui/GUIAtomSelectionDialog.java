@@ -91,15 +91,8 @@ public class GUIAtomSelectionDialog extends GUIModalDialog
 			@Override
 			public void actionPerformed(ActionEvent e) {
                 // Store the current selection
-                IAtomContainer iac = vertex.getIAtomContainer();
 				List<IAtom> selectedAtms = vertexViewer.getAtomsSelectedFromJMol();
                 result = selectedAtms;
-
-                //TODO del
-                for (IAtom atm : selectedAtms) {
-                    System.out.println(MoleculeUtils.getAtomRef(atm, iac));
-                }
-
                 close();
 			}
 		});

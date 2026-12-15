@@ -1396,7 +1396,7 @@ public class GraphOperations
             FragmentSpace fragSpace, GAParameters settings) 
                     throws DENOPTIMException
     {
-        // get settings //TODO: this should happen inside RunTimeParameters
+        // get settings
         RingClosureParameters rcParams = settings.getParameters(
                 ParametersType.RC_PARAMS);
         Randomizer rng = settings.getRandomizer();
@@ -1617,7 +1617,7 @@ public class GraphOperations
             boolean force, FragmentSpace fragSpace, GAParameters settings) 
                     throws DENOPTIMException
     {
-        // get settings //TODO: this should happen inside RunTimeParameters
+        // get settings
         RingClosureParameters rcParams = settings.getParameters(
                 ParametersType.RC_PARAMS);
         
