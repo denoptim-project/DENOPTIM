@@ -433,11 +433,6 @@ runTest "t12f"
 #
 runTest "t12g"
 
-# #
-# # t12h: Initial population given as molecules to fragment from SDF file
-# #
-# runTest "t12h"
-
 #
 # t12i: Genetic algorithm using ADDFUSEDRING mutation to generat aromatic systems
 #
@@ -464,10 +459,8 @@ runTest "t15"
 runTest "t16"
 
 #
-# t17: Evolution based on random seletion of known graphs
+# t17: removed
 #
-#TODO: refactor DenoptimRND?
-#runTest "t17"
 
 #
 # t18: removed
