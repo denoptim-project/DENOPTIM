@@ -931,6 +931,7 @@ Where:
     *   `HAPTO` specifies that the bond matched by the cutting rule has to be part of multihapto system. Use of this option is not compatible with RING and OMRING options.
     *   `RING>n` (where `n` is an integer) specifies that the target bond, if part of an organic ring (i.e., not containing any metal atoms), is considered a true match only if the number of ring members is greater than `n`.
     *   `OMRING>n` (where `n` is an integer) works like `RING>n` but is restricted to rings involving one or more metals.
+    *   `APBondType=<BondType>` (keyword and value are case insensitive) sets the bond type of the APClasses derived from this cutting rule. `<BondType>` is one of `NONE`, `UNDEFINED`, `ANY`, `SINGLE`, `DOUBLE`, `TRIPLE`, or `QUADRUPLE`. When this option is absent, that bond type is taken from `bnd_SMARTS`. This option does not change which bonds the rule matches.
 
 Here is an example of the content of a cutting rule file:
 

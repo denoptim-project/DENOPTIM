@@ -70,9 +70,17 @@ public class CuttingRule
     private String smartsBnd;
 
     /**
-     * Bond type implied by {@link #smartsBnd}.
+     * Bond type of the AP classes derived from this rule.
+     * Taken from {@link #smartsBnd} unless an {@code APBondType} option
+     * overrides it.
      */
     private BondType bondType;
+
+    /**
+     * Case-insensitive keyword of the option that overrides {@link #bondType}.
+     * The option has the form {@code APBondType=<BondType>}.
+     */
+    private static final String AP_BOND_TYPE_KEY = "APBondType";
 
     /**
      * Priority index of this rule. The lower the value, the earlier this rule
@@ -120,6 +128,9 @@ public class CuttingRule
         this.priority = priority;
         this.opts = opts;
         this.bondType = bondTypeFromSmarts(smartsBnd);
+        BondType declaredBondType = bondTypeFromAPBondTypeOption(opts);
+        if (declaredBondType != null)
+            this.bondType = declaredBondType;
 
         try
         {
@@ -286,9 +297,10 @@ public class CuttingRule
 //------------------------------------------------------------------------------
 
     /**
-     * Bond order implied by the bond SMARTS. Ring and chain constraints are
-     * ignored. Returns -1 when the expression does not select exactly one
-     * aliphatic order, for example {@code ~} or {@code -,=}.
+     * Bond order of the AP classes derived from this rule. Comes from the
+     * bond SMARTS, ignoring ring and chain constraints, unless an
+     * {@code APBondType} option overrides it. Returns -1 when the bond type
+     * is not one aliphatic order, for example {@link BondType#ANY}.
      */
     public int getBondOrder()
     {
@@ -442,6 +454,74 @@ public class CuttingRule
         if (orders.isEmpty())
             return BondType.UNDEFINED;
         return orders.iterator().next();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Bond type declared by an {@code APBondType} option, if any.
+     * The keyword is case insensitive. The value is a {@link BondType} name,
+     * also case insensitive, for example {@code APBondType=SINGLE}.
+     * This option does not affect which bonds the rule matches.
+     * @param opts cutting-rule options, possibly null.
+     * @return the declared bond type, or null when the option is absent.
+     * @throws IllegalArgumentException when the option is present but its
+     * value is missing, repeated with a different value, or not a known
+     * {@link BondType}.
+     */
+    private static BondType bondTypeFromAPBondTypeOption(List<String> opts)
+    {
+        if (opts == null)
+            return null;
+        BondType declared = null;
+        for (String opt : opts)
+        {
+            if (opt == null)
+                continue;
+            String trimmed = opt.trim();
+            if (!trimmed.regionMatches(true, 0, AP_BOND_TYPE_KEY, 0,
+                    AP_BOND_TYPE_KEY.length()))
+                continue;
+            String rest = trimmed.substring(AP_BOND_TYPE_KEY.length()).trim();
+            if (rest.length() < 2 || rest.charAt(0) != '=')
+            {
+                throw new IllegalArgumentException("Cutting rule option '"
+                        + opt + "' must have the form APBondType=<BondType>.");
+            }
+            BondType parsed = parseBondTypeName(rest.substring(1).trim());
+            if (declared != null && declared != parsed)
+            {
+                throw new IllegalArgumentException("Conflicting APBondType "
+                        + "options: " + declared + " and " + parsed + ".");
+            }
+            declared = parsed;
+        }
+        return declared;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @param value a bond-type name such as {@code SINGLE} or {@code any}.
+     * @return the matching bond type.
+     * @throws IllegalArgumentException when {@code value} is blank or not a
+     * {@link BondType} name.
+     */
+    private static BondType parseBondTypeName(String value)
+    {
+        if (value == null || value.isBlank())
+        {
+            throw new IllegalArgumentException(
+                    "APBondType option requires a bond type.");
+        }
+        for (BondType candidate : BondType.values())
+        {
+            if (candidate.name().equalsIgnoreCase(value))
+                return candidate;
+        }
+        throw new IllegalArgumentException("Unknown APBondType '" + value
+                + "'. Expected one of " + java.util.Arrays.toString(
+                        BondType.values()) + ".");
     }
 
 //------------------------------------------------------------------------------

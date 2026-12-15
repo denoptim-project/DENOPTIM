@@ -82,4 +82,32 @@ public class CuttingRuleTest
 
 //------------------------------------------------------------------------------
 
+    @Test
+    public void testAPBondTypeOptionOverridesSmartsBondType()
+    {
+        CuttingRule overridden = new CuttingRule("bondOverride", "[#6]",
+                "[#7]", "~", 4, List.of("OMRING>5", "apbondtype=single"));
+        assertEquals(BondType.SINGLE, overridden.getAPClass0().getBondType());
+        assertEquals(BondType.SINGLE, overridden.getAPClass1().getBondType());
+        assertEquals(1, overridden.getBondOrder());
+
+        CuttingRule any = new CuttingRule("bondOverrideAny", "[#6]", "[#8]",
+                "-", 5, List.of("APBONDTYPE=ANY"));
+        assertEquals(BondType.ANY, any.getAPClass0().getBondType());
+        assertEquals(BondType.ANY, any.getAPClass1().getBondType());
+        assertEquals(-1, any.getBondOrder());
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new CuttingRule("bondBadType", "[#6]", "[#6]", "-", 6,
+                        List.of("APBondType=not-a-type")));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CuttingRule("bondMissingType", "[#6]", "[#6]", "-",
+                        7, List.of("APBondType")));
+        assertThrows(IllegalArgumentException.class,
+                () -> new CuttingRule("bondConflict", "[#6]", "[#6]", "-", 8,
+                        List.of("APBondType=SINGLE", "APBondType=DOUBLE")));
+    }
+
+//------------------------------------------------------------------------------
+
 }
