@@ -72,13 +72,10 @@ public class Mol3DViewPanel extends MolAndPropTableViewPanel
 	    // slow (2-3 seconds) and degrades user experience substantially. 
 	    // Instead, we keep outdated data and let the incoming data overwrite
 	    // the old ones.
-	    // In case of timing, note that the 'zap' script is executed in another 
-	    // thread, so the timing of the clear method does not reflect the actual
-	    // time it takes to do the operation. The other thread dealing with the 
-	    // 'zap' command will, however, stop the execution of this thread when
-	    // the latter asks viewer.isScriptExecuting() (see below in this method)
+	    // The load waits until the script queue is idle. openStringInline
+	    // replaces Jmol's shape table on this thread, and a draw script still
+	    // running on the queue thread can otherwise hit a null shape.
 		clearAll(true);
-		waitForJmolIdle();
         loadIAtomContainerIntoJmol(mol);
 		setJmolViewer();
 	}
@@ -86,15 +83,15 @@ public class Mol3DViewPanel extends MolAndPropTableViewPanel
 //-----------------------------------------------------------------------------
 
 	/**
-	 * Loads an {@link IAtomContainer} into Jmol via in-memory SDF and
+	 * Loads an {@link IAtomContainer} into Jmol via in-memory SDF.
+	 * The load waits until the script queue is idle before calling
 	 * {@code openStringInline}.
 	 */
 	private void loadIAtomContainerIntoJmol(IAtomContainer mol)
 	{
-		waitForJmolIdle();
 		try {
 			String sdf = DenoptimIO.getSDFString(mol);
-			jmolPanel.viewer.openStringInline(sdf);
+			jmolPanel.openStringInlineWhenIdle(sdf);
 		} catch (DENOPTIMException e) {
 			System.out.println("Could not serialize molecular representation "
 					+ "to SDF string. Thus, could not load it into Jmol viewer.");
@@ -102,24 +99,6 @@ public class Mol3DViewPanel extends MolAndPropTableViewPanel
 			return;
 		}
 		setJmolViewer();
-	}
-
-//-----------------------------------------------------------------------------
-
-	private void waitForJmolIdle()
-	{
-		// This is often needed to wait for the 'zap' script to finish.
-        while (jmolPanel.viewer.isScriptExecuting())
-        {
-            try
-            {
-                Thread.sleep(100);
-            } catch (InterruptedException e)
-            {
-                // should never happen
-                e.printStackTrace();
-            }
-        }
 	}
 
 //-----------------------------------------------------------------------------

@@ -1306,7 +1306,7 @@ class CuttingRulesSelectionDialog extends GUIModalDialog
          */
         private Component refToThis;
         
-        private String templateURL = "https://smarts.plus/smartsview/"
+        private String templateURL = "https://api.smarts.plus/smartsView/"
                 + "download_rest?smarts="
                 + "SMARTS;"
                 + "filetype=svg;"

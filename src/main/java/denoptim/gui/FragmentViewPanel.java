@@ -585,10 +585,9 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
 		}
 
         IAtomContainer mol = fragment.getIAtomContainer();
-        waitForJmolIdle();
 		try {
 			String sdf = DenoptimIO.getSDFString(mol);
-			jmolPanel.viewer.openStringInline(sdf);
+			jmolPanel.openStringInlineWhenIdle(sdf);
 		} catch (DENOPTIMException e) {
 			System.out.println("Could not serialize molecular representation "
 					+ "to SDF string. Thus, could not load it into Jmol viewer.");
@@ -599,24 +598,6 @@ public class FragmentViewPanel extends JSplitPane implements IVertexAPSelection
 		setJmolViewer();
 
         jmolPanel.viewer.evalString("zoom OUT");
-	}
-
-//-----------------------------------------------------------------------------
-
-	private void waitForJmolIdle()
-	{
-		// This is often needed to wait for the 'zap' script to finish.
-        while (jmolPanel.viewer.isScriptExecuting())
-        {
-            try
-            {
-                Thread.sleep(100);
-            } catch (InterruptedException e)
-            {
-                // should never happen
-                e.printStackTrace();
-            }
-        }
 	}
 
 //-----------------------------------------------------------------------------

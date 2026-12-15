@@ -71,5 +71,29 @@ public class JmolPanel extends JPanel
 	}
 
 //------------------------------------------------------------------------------
+
+    /**
+     * Loads inline molecular data after Jmol's script queue has finished.
+     * {@code openStringInline} replaces the shape table on the calling thread.
+     * A {@code draw} script still running on the queue thread can then see a
+     * null shape, and that thread exits without accepting later scripts.
+     * {@code isScriptExecuting()} stays false while a script is only queued,
+     * so polling it does not close the gap. {@code scriptWait} returns only
+     * after the queue thread has exited.
+     *
+     * @param model file contents Jmol can read, such as an SDF string
+     * @return the result of {@link JmolViewer#openStringInline(String)}, or
+     * {@code null} when this panel has been disposed
+     */
+    public String openStringInlineWhenIdle(String model) {
+        if (viewer == null) {
+            return null;
+        }
+        // A comment so the wait runs no viewer command of its own.
+        viewer.scriptWait("/* */");
+        return viewer.openStringInline(model);
+    }
+
+//------------------------------------------------------------------------------
 	
 }
