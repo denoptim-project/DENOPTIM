@@ -1,7 +1,7 @@
 
 # DENOPTIM
 _De novo_ Optimization of In/organic Molecules  
-_Version 4.7.0, October 2026_
+_Version 5.0.0, December 2026_
 
 
 [TOC]
