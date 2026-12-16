@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -41,18 +42,21 @@ import javax.vecmath.Point3d;
 import org.openscience.cdk.DefaultChemObjectBuilder;
 import org.openscience.cdk.PseudoAtom;
 import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IChemObjectBuilder;
 import org.openscience.cdk.smiles.SmiFlavor;
 import org.openscience.cdk.smiles.SmilesGenerator;
 import org.openscience.cdk.smiles.SmilesParser;
 
+import com.fasterxml.jackson.databind.jsontype.impl.AsPropertyTypeDeserializer;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 
+import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.fragmenter.FragmenterTools;
 import denoptim.fragmenter.ScaffoldingPolicy;
@@ -72,6 +76,7 @@ import denoptim.molecularmodeling.ThreeDimTreeBuilder;
 import denoptim.programs.RunTimeParameters.ParametersType;
 import denoptim.programs.denovo.GAParameters;
 import denoptim.programs.fragmenter.FragmenterParameters;
+import denoptim.programs.fragmenter.MatchedBond;
 import denoptim.programs.genetweeker.GeneOpsRunnerParameters;
 import denoptim.utils.GraphUtils;
 import denoptim.utils.MoleculeUtils;
@@ -732,6 +737,11 @@ public class ReinventServerClient
             }
         }
 
+        // TODO: improve efficiency. Ideally, we should run a single round of 
+        // SMARTS queries and reuse the matches, but we are not there yet.
+        // So, we rely on multiple rounds of fragmentation to identify the
+        // fragmentable bonds.
+
         // Each placeholdingAPs is on a SUBGRAPH that we must try to chop further
         // ignoring any attempts to match the template in that subgraph.
         Map<Vertex,DGraph> replacements = new HashMap<>();
@@ -808,33 +818,173 @@ public class ReinventServerClient
             }
         }
 
-        // Re-assign APClass to reflect the AP on the scaffold graph.
-        // This is needed to avoid the placeholding APClass to end up
-        // into the final graph and thus pollute future fragmentations
-        // of derived graphs.
-        for (AttachmentPoint ap : graph.getAttachmentPoints())
+        // Try to match cutting ruls onto the new system to assign a sensible
+        // APClass to the placeholding APs.
+        return assignAPClassesToPlaceholders(graph, fragSpace, frgParams);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Try to match cutting rules onto the new system to assign a sensible
+     * APClass to the placeholding APs.
+     * @param graph The graph to assign APClasses to
+     */
+    public DGraph assignAPClassesToPlaceholders(DGraph graph, 
+        FragmentSpace fragSpace,
+        FragmenterParameters frgParams) 
+    {
+        Map<String, List<MatchedBond>> matchedBonds = new HashMap<>();
+        IAtomContainer wholeSystemIAC;
+        try {
+            wholeSystemIAC = threeDimTreeBuilder.convertGraphTo3DAtomContainer(
+                graph, true);
+            matchedBonds = FragmenterTools.getMatchingBondsAllInOne(wholeSystemIAC, 
+                    frgParams.getCuttingRules(), gaSettings.getLogger());
+        } catch (DENOPTIMException e) {
+            // Cannot convert to 3D: abbandon
+            return null;
+        }
+
+        // Collected by the atom hosting the placeholding AP, we here
+        // collect the placeholderAPs, the corresponding linkedAPs, and the
+        // atom holding the latter AP. There three elements define the triplet
+        Map<IAtom, List<List<Object>>> tripletsByAtoms = new HashMap<>();
+        for (IAtom atom : wholeSystemIAC.atoms())
         {
-            if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
+            Object atomProperty = atom.getProperty(DENOPTIMConstants.ATMPROPAPS);
+            if (atomProperty == null || !(atomProperty instanceof List<?>)) {
+                continue;
+            }
+            List<List<Object>> tripletsOnAtm = new ArrayList<>();
+            for (AttachmentPoint ap : (List<AttachmentPoint>) atomProperty) 
             {
-                if (ap.getLinkedAP() == null) {
-                    throw new IllegalStateException("Unexpected free placeholding AP.");
+                if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME)) 
+                {
+                    AttachmentPoint lnkAp = ap.getLinkedAP();
+                    if (lnkAp == null) {
+                        throw new IllegalStateException(
+                            "Unexpected free placeholding AP.");
+                    }
+
+                    IAtom lnkAtm = null;
+                    for (IAtom nbr : atom.neighbors())
+                    {
+                        Object nbrProperty = nbr.getProperty(DENOPTIMConstants.ATMPROPAPS);
+                        if (nbrProperty == null || !(nbrProperty instanceof List<?>)) {
+                            continue;
+                        }
+                        if (((List<AttachmentPoint>) nbrProperty).contains(lnkAp)) {
+                            lnkAtm = nbr;
+                            break;
+                        }
+                    }
+                    if (lnkAtm == null) {
+                        throw new IllegalStateException(
+                        "Unexpected inability to find linked AP src atom.");
+                    }
+
+                    List<Object> tripletForThisAP = new ArrayList<>();
+                    tripletForThisAP.add(ap);
+                    tripletForThisAP.add(ap.getLinkedAP());
+                    tripletForThisAP.add(lnkAtm);
+                    tripletsOnAtm.add(tripletForThisAP);
                 }
-                APClass apcOnScaff = ap.getLinkedAP().getAPClass();
-                // WARNING: we assume asymmetric cutting rule!
-                int subClass = 1;
-                if (apcOnScaff.getSubClass() == 1) {
-                    subClass = 0;
+            }
+            if (!tripletsOnAtm.isEmpty()) {
+                tripletsByAtoms.put(atom, tripletsOnAtm);
+            }
+        }
+
+        // Collect the APClass assignments for the placeholding APs.
+        Map<AttachmentPoint, APClass> apcReassignements = new HashMap<>();
+        for (String rule : matchedBonds.keySet()) 
+        {
+            if (tripletsByAtoms.isEmpty()) {
+                break;
+            }
+            List<MatchedBond> matchedBondsForRule = matchedBonds.get(rule);
+            for (MatchedBond matchedBond : matchedBondsForRule) 
+            {
+                if (tripletsByAtoms.isEmpty()) {
+                    break;
                 }
-                // TODO-ai: consider getting APClass from cutting rules.
-                try {
-                    ap.setAPClass(APClass.make(apcOnScaff.getRule(), subClass));
-                } catch (DENOPTIMException e2) {
-                    // Not possible
-                    throw new IllegalStateException("Not possible to make APClass: " 
-                        + e2.getMessage());
+                IAtom atm0 = matchedBond.getAtmSubClass0();
+                IAtom atm1 = matchedBond.getAtmSubClass1();
+                
+                IAtom atomWithPlhAP = null;
+                IAtom atomWithLnkAP = null;
+                int idxOfAtomWithPlhAP = -1;
+                if (tripletsByAtoms.keySet().contains(atm0))
+                {
+                    idxOfAtomWithPlhAP = 0;
+                    atomWithPlhAP = atm0;
+                    atomWithLnkAP = atm1;
+                } else if (tripletsByAtoms.keySet().contains(atm1)) {
+                    idxOfAtomWithPlhAP = 1;
+                    atomWithPlhAP = atm1;
+                    atomWithLnkAP = atm0;
+                } else {
+                    continue;
+                }
+
+                // Now, the matchedBond uses the atom holding the placeholder AP,
+                // but might be connecting it to another atom than the intended one.
+
+                List<List<Object>> tripletsOnAtm = tripletsByAtoms.get(atomWithPlhAP);
+                Iterator<List<Object>> triplets = tripletsOnAtm.iterator();
+                while (triplets.hasNext())
+                {
+                    List<Object> triplet = triplets.next();
+                    // Index 2 is the atom holding the linked AP. Index 1 is
+                    // the linked AP itself.
+                    if (!triplet.get(2).equals(atomWithLnkAP)) {
+                        continue;
+                    }
+
+                    // Now, the matchedBond and the triplet describe the same AP pair
+                    AttachmentPoint plhAP = (AttachmentPoint) triplet.get(0);
+                    AttachmentPoint lnkAP = (AttachmentPoint) triplet.get(1);
+                    if (!apcReassignements.containsKey(plhAP)) {
+                        // We use a "unmixable" APClass to avoid potentially
+                        // incompatible chemical environments to be flagged as 
+                        // compatible by assigning an APClass that does not reflect
+                        // their chemistry. If below we find that the chemistry
+                        // corresponds to a cuttable bond, then we get the appropriate
+                        // APclass, otherwise we keep the unmixable APClass.
+                        apcReassignements.put(plhAP, APClass.UNMIXABLE_APCLASS);
+                    }
+
+                    // The matched bond joins the placeholder atom to the
+                    // atom that holds the linked AP, so the AP class on this
+                    // side of the cutting rule can replace the placeholder.
+                    APClass apcForPlaceholder = idxOfAtomWithPlhAP == 0
+                            ? matchedBond.getRule().getAPClass0()
+                            : matchedBond.getRule().getAPClass1();
+
+                    if (!fragSpace.getCompatibleAPClasses(apcForPlaceholder)
+                            .contains(lnkAP.getAPClass())) {
+                        continue;
+                    }
+
+                    apcReassignements.put(plhAP, apcForPlaceholder);
+                    triplets.remove();
+                    if (tripletsOnAtm.isEmpty()) {
+                        tripletsByAtoms.remove(atomWithPlhAP);
+                    }
+                    break;
                 }
             }
         }
+
+        // Assign the APClasses to the placeholding APs.
+        for (Map.Entry<AttachmentPoint, APClass> e : apcReassignements.entrySet())
+        {
+            AttachmentPoint plhAP = e.getKey();
+            APClass apc = e.getValue();
+            plhAP.setAPClass(apc);
+        }
+
         return graph;
     }
 

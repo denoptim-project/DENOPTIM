@@ -22,12 +22,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -55,6 +58,7 @@ import denoptim.graph.EmptyVertex;
 import denoptim.graph.Fragment;
 import denoptim.graph.Vertex;
 import denoptim.graph.Vertex.BBType;
+import denoptim.molecularmodeling.ThreeDimTreeBuilder;
 import denoptim.programs.denovo.GAParameters;
 import denoptim.programs.fragmenter.CuttingRule;
 import denoptim.programs.fragmenter.FragmenterParameters;
@@ -386,6 +390,7 @@ public class ReinventServerClientTest
         int numCCAPClass = 0;
         int numScaffAPClass = 0;
         int numPlaceholderAPClass = 0;
+        int numUnmixableAPClass = 0;
         for (AttachmentPoint ap : graph.getAttachmentPoints())
         {
             if (ap.getAPClass().getRule().equals(CCRULENAME))
@@ -394,15 +399,281 @@ public class ReinventServerClientTest
             } else if (ap.getAPClass().getRule().equals(SCAFFOLDAPCLASSNAME))
             {
                 numScaffAPClass++;
-            } else if (ap.getAPClass().getRule().equals(
+            } else if (ap.getAPClass().getRule().startsWith(
                 ReinventServerClient.PLACEHOLDERAPCLASSNAME))
             {
                 numPlaceholderAPClass++;
+            } else if (ap.getAPClass().equals(APClass.UNMIXABLE_APCLASS))
+            {
+                numUnmixableAPClass++;
             }
         }
         assertEquals(4, numCCAPClass);
-        assertEquals(2, numScaffAPClass);
+        // The C-C class is not listed as compatible with the scaffold class,
+        // so the placeholding AP on that bond becomes unmixable.
+        assertEquals(1, numScaffAPClass);
         assertEquals(0, numPlaceholderAPClass);
+        assertEquals(1, numUnmixableAPClass);
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_replacesPlaceholderOnCarbon() throws Exception
+    {
+        CuttingRule rule = carbonOxygenRule();
+        APClass partnerClass = APClass.make("unitPartner", 0);
+        APClass placeholderClass = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_C", 0);
+        DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
+                new Point3d(1.5, 0, 0), "O", partnerClass,
+                new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint placeholder = graph.getVertexAtPosition(0)
+                .getAttachmentPoints().get(0);
+        AttachmentPoint partner = placeholder.getLinkedAP();
+
+        DGraph returned = clientReadyToFragment().assignAPClassesToPlaceholders(
+                graph, spaceCompatibleWith(rule.getAPClass0(), partnerClass),
+                parametersWith(rule));
+
+        assertSame(graph, returned);
+        assertEquals(rule.getAPClass0(), placeholder.getAPClass());
+        assertEquals(partnerClass, partner.getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_replacesPlaceholderOnOxygen() throws Exception
+    {
+        CuttingRule rule = carbonOxygenRule();
+        APClass anchorClass = APClass.make("unitAnchor", 0);
+        APClass placeholderClass = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_O", 0);
+        DGraph graph = bondedPair("C", anchorClass, new Point3d(0, 0, 0),
+                new Point3d(1.5, 0, 0), "O", placeholderClass,
+                new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint anchor = graph.getVertexAtPosition(0)
+                .getAttachmentPoints().get(0);
+        AttachmentPoint placeholder = anchor.getLinkedAP();
+
+        DGraph returned = clientReadyToFragment().assignAPClassesToPlaceholders(
+                graph, spaceCompatibleWith(rule.getAPClass1(), anchorClass),
+                parametersWith(rule));
+
+        assertSame(graph, returned);
+        assertEquals(rule.getAPClass1(), placeholder.getAPClass());
+        assertEquals(anchorClass, anchor.getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_setsUnmixableWhenIncompatible()
+            throws Exception
+    {
+        CuttingRule rule = carbonOxygenRule();
+        APClass partnerClass = APClass.make("unitPartnerIncompat", 0);
+        APClass placeholderClass = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_incompat", 0);
+        DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
+                new Point3d(1.5, 0, 0), "O", partnerClass,
+                new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint placeholder = graph.getVertexAtPosition(0)
+                .getAttachmentPoints().get(0);
+
+        DGraph returned = clientReadyToFragment().assignAPClassesToPlaceholders(
+                graph, new FragmentSpaceParameters().getFragmentSpace(),
+                parametersWith(rule));
+
+        assertSame(graph, returned);
+        // The cutting rule matches, but its APClass is not compatible with
+        // the partner, so the placeholder is marked unmixable.
+        assertEquals(APClass.UNMIXABLE_APCLASS, placeholder.getAPClass());
+        assertEquals(partnerClass, placeholder.getLinkedAP().getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_keepsPlaceholderWhenRuleDoesNotMatch()
+            throws Exception
+    {
+        CuttingRule rule = new CuttingRule("unitNN", "[#7]", "[#7]", "-", 0,
+                new ArrayList<String>());
+        APClass partnerClass = APClass.make("unitPartnerNoMatch", 0);
+        APClass placeholderClass = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_nomatch", 0);
+        DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
+                new Point3d(1.5, 0, 0), "O", partnerClass,
+                new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint placeholder = graph.getVertexAtPosition(0)
+                .getAttachmentPoints().get(0);
+
+        DGraph returned = clientReadyToFragment().assignAPClassesToPlaceholders(
+                graph, spaceCompatibleWith(rule.getAPClass0(), partnerClass),
+                parametersWith(rule));
+
+        assertSame(graph, returned);
+        assertEquals(placeholderClass, placeholder.getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_assignsEveryPlaceholderOnTheSameAtom()
+            throws Exception
+    {
+        CuttingRule carbonOxygen = carbonOxygenRule();
+        CuttingRule carbonNitrogen = new CuttingRule("unitCN", "[#6]", "[#7]",
+                "-", 0, new ArrayList<String>());
+        APClass partnerClass = APClass.make("unitPartnerMulti", 0);
+        APClass towardOxygen = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_multiO", 0);
+        APClass towardNitrogen = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_multiN", 0);
+
+        Fragment carbon = new Fragment();
+        carbon.addAtom(new Atom("C", new Point3d(0, 0, 0)));
+        AttachmentPoint carbonToOxygen = carbon.addAP(0,
+                new Point3d(1.5, 0, 0), towardOxygen);
+        AttachmentPoint carbonToNitrogen = carbon.addAP(0,
+                new Point3d(0, 1.5, 0), towardNitrogen);
+
+        Fragment oxygen = new Fragment();
+        oxygen.addAtom(new Atom("O", new Point3d(1.5, 0, 0)));
+        AttachmentPoint oxygenAp = oxygen.addAP(0, new Point3d(0, 0, 0),
+                partnerClass);
+
+        Fragment nitrogen = new Fragment();
+        nitrogen.addAtom(new Atom("N", new Point3d(0, 1.5, 0)));
+        AttachmentPoint nitrogenAp = nitrogen.addAP(0, new Point3d(0, 0, 0),
+                partnerClass);
+
+        DGraph graph = new DGraph();
+        graph.addVertex(carbon);
+        graph.appendVertexOnAP(carbonToOxygen, oxygenAp);
+        graph.appendVertexOnAP(carbonToNitrogen, nitrogenAp);
+
+        Map<APClass, List<APClass>> matrix = new HashMap<APClass, List<APClass>>();
+        matrix.put(carbonOxygen.getAPClass0(), Arrays.asList(partnerClass));
+        matrix.put(carbonNitrogen.getAPClass0(), Arrays.asList(partnerClass));
+
+        clientReadyToFragment().assignAPClassesToPlaceholders(graph,
+                spaceWith(matrix),
+                parametersWith(carbonOxygen, carbonNitrogen));
+
+        assertEquals(carbonOxygen.getAPClass0(), carbonToOxygen.getAPClass());
+        assertEquals(carbonNitrogen.getAPClass0(),
+                carbonToNitrogen.getAPClass());
+        assertEquals(partnerClass, oxygenAp.getAPClass());
+        assertEquals(partnerClass, nitrogenAp.getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_freePlaceholderThrows() throws Exception
+    {
+        Fragment carbon = new Fragment();
+        carbon.addAtom(new Atom("C", new Point3d(0, 0, 0)));
+        carbon.addAP(0, new Point3d(1.5, 0, 0), APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_free", 0));
+        DGraph graph = new DGraph();
+        graph.addVertex(carbon);
+
+        IllegalStateException thrown = assertThrows(IllegalStateException.class,
+                () -> clientReadyToFragment().assignAPClassesToPlaceholders(
+                        graph, new FragmentSpaceParameters().getFragmentSpace(),
+                        parametersWith(carbonOxygenRule())));
+        assertEquals("Unexpected free placeholding AP.", thrown.getMessage());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testAssignAPClasses_returnsNullWhen3DConversionFails()
+            throws Exception
+    {
+        ReinventServerClient client = clientReadyToFragment();
+        setField(client, "threeDimTreeBuilder", new ThreeDimTreeBuilder(
+                null, null)
+        {
+            @Override
+            public IAtomContainer convertGraphTo3DAtomContainer(DGraph graph,
+                    boolean removeUsedRCAs) throws DENOPTIMException
+            {
+                throw new DENOPTIMException("forced conversion failure");
+            }
+        });
+        Fragment carbon = new Fragment();
+        carbon.addAtom(new Atom("C", new Point3d(0, 0, 0)));
+        DGraph graph = new DGraph();
+        graph.addVertex(carbon);
+
+        DGraph returned = client.assignAPClassesToPlaceholders(graph,
+                new FragmentSpaceParameters().getFragmentSpace(),
+                parametersWith(carbonOxygenRule()));
+
+        assertNull(returned);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static CuttingRule carbonOxygenRule()
+    {
+        return new CuttingRule("unitCO", "[#6]", "[#8]", "-", 0,
+                new ArrayList<String>());
+    }
+
+//------------------------------------------------------------------------------
+
+    private static FragmenterParameters parametersWith(CuttingRule... rules)
+    {
+        FragmenterParameters parameters = new FragmenterParameters();
+        parameters.setCuttingRules(new ArrayList<CuttingRule>(
+                Arrays.asList(rules)));
+        return parameters;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static FragmentSpace spaceCompatibleWith(APClass candidate,
+            APClass partner)
+    {
+        Map<APClass, List<APClass>> matrix = new HashMap<APClass, List<APClass>>();
+        matrix.put(candidate, Arrays.asList(partner));
+        return spaceWith(matrix);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static FragmentSpace spaceWith(Map<APClass, List<APClass>> matrix)
+    {
+        FragmentSpace space = new FragmentSpaceParameters().getFragmentSpace();
+        space.setCompatibilityMatrix(matrix);
+        return space;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static DGraph bondedPair(String leftElement, APClass leftClass,
+            Point3d leftAtomPosition, Point3d leftDirection,
+            String rightElement, APClass rightClass, Point3d rightAtomPosition,
+            Point3d rightDirection) throws DENOPTIMException
+    {
+        Fragment left = new Fragment();
+        left.addAtom(new Atom(leftElement, leftAtomPosition));
+        AttachmentPoint leftAp = left.addAP(0, leftDirection, leftClass);
+
+        Fragment right = new Fragment();
+        right.addAtom(new Atom(rightElement, rightAtomPosition));
+        AttachmentPoint rightAp = right.addAP(0, rightDirection, rightClass);
+
+        DGraph graph = new DGraph();
+        graph.addVertex(left);
+        graph.appendVertexOnAP(leftAp, rightAp);
+        return graph;
     }
 
 //------------------------------------------------------------------------------

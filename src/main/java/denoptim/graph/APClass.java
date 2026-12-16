@@ -133,6 +133,13 @@ public class APClass implements Cloneable,Comparable<APClass>
      */
     public static final Set<APClass> APCAROMBRIDGES = new HashSet<APClass>(
             Arrays.asList(APCAROMBRIDGE2EL, APCAROMBRIDGE3EL, APCAROMBRIDGE4EL));
+
+    /**
+     * APClass meant for APs intended to not be compatible with anything, not even
+     * themselves.
+     */
+    public static final APClass UNMIXABLE_APCLASS = getUnique("unmixable", 0, 
+            BondType.ANY);
     
     /**
      * Bond type to use when converting edge users into formal bonds
