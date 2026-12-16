@@ -153,11 +153,12 @@ public class GUIGraphHandler extends GUICardPanel
 	
     // Components managing loading of the fragment space
     private JButton btnFragSpace;
-    private String loadFSToolTip = "<html>Loads a space of graph building "
+    private String loadFSToolTip = "<html>Replaces the space of graph building "
             + "blocks (BB Space).<br>"
-            + "Graphs can be inspected without loading any space.<br>"
-            + "However, loading a space allows to edit and build"
-            + "graphs manually.</html>";
+            + "The space already contains the bundled compatibility matrix "
+            + "and capping groups.<br>"
+            + "Loading a space replaces those defaults with the chosen "
+            + "libraries and rules.</html>";
 	
 	private JPanel pnlMouseMode;
 	private JButton btnPickMode;
@@ -214,9 +215,13 @@ public class GUIGraphHandler extends GUICardPanel
 	private boolean painted;
 	
 	/**
-	 * The fragment space this handler works with
+	 * The fragment space this handler works with. Starts as the bundled
+	 * default, with the compatibility matrix and capping groups from
+	 * {@code data/compatibility_matrix} and {@code data/capping_groups.sdf}.
+	 * The Load BBSpace button replaces this space.
 	 */
-	private FragmentSpace fragSpace = null;
+	private FragmentSpace fragSpace =
+	        new FragmentSpaceParameters().getFragmentSpace();
 
 //-----------------------------------------------------------------------------
 	
