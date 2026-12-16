@@ -175,6 +175,7 @@ public class GUIGraphHandler extends GUICardPanel
 	
 	private JPanel pnlEditVrtxBtns;
 	private JButton btnAddLibVrtx;
+	private JButton btnAddFileVrtx;
     private JButton btnAddEmptyVrtx;
 	private JButton btnDelSel;
 	private JButton btnAddChord;
@@ -693,6 +694,45 @@ public class GUIGraphHandler extends GUICardPanel
 		        updateMolViewer = true;
 			}
 		});
+
+		btnAddFileVrtx = new JButton("Add Vertex from File");
+		btnAddFileVrtx.setToolTipText("<html>Choose a new vertex from a file "
+		        + "of building blocks and<br>"
+		        + "append it to the "
+				+ "attachment point/s selected in the current graph.</html>");
+		btnAddFileVrtx.setEnabled(false);
+		btnAddFileVrtx.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				List<AttachmentPoint> selAps =
+				        visualPanel.getAPsSelectedInViewer();
+				if (selAps.size() == 0)
+				{
+					JOptionPane.showMessageDialog(btnAddFileVrtx,
+			                "<html>No attachment point selected!<br>"
+			                + "Drag the mouse to select APs.<br> "
+			                + "Click again to unselect.</html>",
+			                "Error",
+			                JOptionPane.ERROR_MESSAGE,
+			                UIManager.getIcon("OptionPane.errorIcon"));
+					return;
+				}
+				if (!extendGraphFromFile(selAps))
+				{
+					return;
+				}
+
+				// Update viewer
+				visualPanel.loadDnGraphToViewer(dnGraph,true);
+
+				// Protect edited system
+		        unsavedChanges = true;
+		        protectEditedSystem();
+
+				// The molecular representation is updated when we save changes
+		        visualPanel.renderMolViewerToNeedUpdate();
+		        updateMolViewer = true;
+			}
+		});
 		
 		
 	    btnAddEmptyVrtx = new JButton("Add Empty Vertex");
@@ -884,6 +924,7 @@ public class GUIGraphHandler extends GUICardPanel
 				.addComponent(edtVertxsLab)
 				.addComponent(btnFragSpace)
 				.addComponent(btnAddLibVrtx)
+				.addComponent(btnAddFileVrtx)
                 .addComponent(btnAddEmptyVrtx)
 				.addComponent(btnDelSel)
 				.addComponent(btnAddChord)
@@ -892,6 +933,7 @@ public class GUIGraphHandler extends GUICardPanel
 				.addComponent(edtVertxsLab)
                 .addComponent(btnFragSpace)
 				.addComponent(btnAddLibVrtx)
+				.addComponent(btnAddFileVrtx)
                 .addComponent(btnAddEmptyVrtx)
 				.addComponent(btnDelSel)
 				.addComponent(btnAddChord)
@@ -1225,6 +1267,7 @@ public class GUIGraphHandler extends GUICardPanel
 	private void enableGraphDependentButtons(boolean enable)
 	{
 		btnAddLibVrtx.setEnabled(enable);
+		btnAddFileVrtx.setEnabled(enable);
         //btnAddEmptyVrtx.setEnabled(enable); //Always enabled
 		btnDelSel.setEnabled(enable);
 		btnAddChord.setEnabled(enable);
@@ -1569,6 +1612,94 @@ public class GUIGraphHandler extends GUICardPanel
 		Vertex chosenVrtx = vertxLib.get(trgFragApIdx.get(0));
 		
 		extendCurrentGraph(chosenVrtx.getAP(trgFragApIdx.get(1)),selAps);
+	}
+
+//-----------------------------------------------------------------------------
+
+	/**
+	 * Extends the current graph by appending a vertex read from a file to the
+	 * selected free attachment points.
+	 * @param selAps attachment points on the growing graph.
+	 * @return <code>true</code> if a vertex was chosen and the append was
+	 * attempted.
+	 */
+	private boolean extendGraphFromFile(List<AttachmentPoint> selAps)
+	{
+		if (selAps.size() == 0)
+		{
+			JOptionPane.showMessageDialog(this,"No AP selected in the "
+					+ "graph.",
+	                "Error",
+	                JOptionPane.PLAIN_MESSAGE,
+	                UIManager.getIcon("OptionPane.errorIcon"));
+			return false;
+		}
+
+		File inFile = GUIFileOpener.pickFile(btnAddFileVrtx);
+		if (inFile == null || inFile.getAbsolutePath().equals(""))
+		{
+			return false;
+		}
+
+		List<Vertex> vertxLib = new ArrayList<Vertex>();
+		try
+		{
+			vertxLib = DenoptimIO.readVertexes(inFile, BBType.FRAGMENT);
+		} catch (Exception e1)
+		{
+			e1.printStackTrace();
+			JOptionPane.showMessageDialog(btnAddFileVrtx,
+					"<html>Could not read building blocks from file"
+					+ "<br>'" + inFile + "'"
+					+ "<br>Hint on cause: " + e1.getMessage()
+					+ "</html>",
+					"Error",
+					JOptionPane.ERROR_MESSAGE,
+					UIManager.getIcon("OptionPane.errorIcon"));
+			return false;
+		}
+
+		if (vertxLib.size() == 0)
+		{
+			JOptionPane.showMessageDialog(btnAddFileVrtx,
+					"<html>No building blocks in file"
+					+ "<br>'" + inFile + "'</html>",
+					"Error",
+					JOptionPane.ERROR_MESSAGE,
+					UIManager.getIcon("OptionPane.errorIcon"));
+			return false;
+		}
+
+		GUIVertexSelector fragSelector = new GUIVertexSelector(this, false);
+		fragSelector.setRequireApSelection(true);
+		fragSelector.load(vertxLib, 0);
+		Object selected = fragSelector.showDialog();
+		if (selected == null)
+		{
+			return false;
+		}
+
+		@SuppressWarnings("unchecked")
+		List<Integer> trgFragApIdx =
+				((List<List<Integer>>)selected).get(0);
+		Vertex chosenVrtx = vertxLib.get(trgFragApIdx.get(0));
+		AttachmentPoint incomingAp;
+		try
+		{
+			incomingAp = chosenVrtx.getAP(trgFragApIdx.get(1));
+		} catch (Exception e1)
+		{
+			JOptionPane.showMessageDialog(btnAddFileVrtx,
+					"<html>The chosen vertex has no attachment point "
+					+ "that can be used to extend the graph.</html>",
+					"Error",
+					JOptionPane.ERROR_MESSAGE,
+					UIManager.getIcon("OptionPane.errorIcon"));
+			return false;
+		}
+
+		extendCurrentGraph(incomingAp, selAps);
+		return true;
 	}
 	
 //-----------------------------------------------------------------------------

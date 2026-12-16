@@ -4524,8 +4524,7 @@ public class DGraph implements Cloneable
 
     public List<AttachmentPoint> getAttachmentPoints()
     {
-        List<AttachmentPoint> lstAPs =
-                new ArrayList<AttachmentPoint>();
+        List<AttachmentPoint> lstAPs = new ArrayList<AttachmentPoint>();
         for (Vertex v : gVertices)
         {
             lstAPs.addAll(v.getAttachmentPoints());

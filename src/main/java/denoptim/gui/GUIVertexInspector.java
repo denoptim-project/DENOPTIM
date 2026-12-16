@@ -1138,8 +1138,8 @@ public class GUIVertexInspector extends GUICardPanel
                 "Cancel"};
             String txt = "<html>Unequal number of atoms in the two sets. Bonds may "
                 + "be treated as:<ul>"
-                + "<li> multihapto bond (create a single AP pair)</li>"
-                + "<li> multiple multidentate bonds (create multiple AP pairs)</li>"
+                + "<li> multihapto bonding (create a single AP pair)</li>"
+                + "<li> multidentate bonding (create multiple AP pairs)</li>"
                 + "</ul>"
                 + "<br>How to threat the selected atoms?</html>";
             int answer = JOptionPane.showOptionDialog(parent,

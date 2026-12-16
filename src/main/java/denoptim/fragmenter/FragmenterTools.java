@@ -1864,7 +1864,7 @@ public class FragmenterTools
      * @return the list of matches.
      */
 
-    static Map<String, List<MatchedBond>> getMatchingBondsAllInOne(
+    public static Map<String, List<MatchedBond>> getMatchingBondsAllInOne(
             IAtomContainer mol, List<CuttingRule> rules, Logger logger)
     {
         // Collect all SMARTS queries
