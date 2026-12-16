@@ -469,6 +469,65 @@ public class ReinventServerClientTest
 //------------------------------------------------------------------------------
 
     @Test
+    public void testAssignAPClasses_usesComplementaryClassOfMatchedBond()
+            throws Exception
+    {
+        CuttingRule matchedRule = carbonOxygenRule();
+        CuttingRule otherRule = new CuttingRule("unitAltCO", "[#6]", "[#8]",
+                "-", 0, new ArrayList<String>());
+        APClass placeholderClass = APClass.make(
+                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_complement", 0);
+
+        // Placeholder on carbon. The oxygen AP already carries class 1 of the
+        // matched bond, so the placeholder must take class 0. The matrix would
+        // otherwise assign the other rule's class 0.
+        APClass oxygenClass = matchedRule.getAPClass1();
+        DGraph carbonPlaceholder = bondedPair("C", placeholderClass,
+                new Point3d(0, 0, 0), new Point3d(1.5, 0, 0), "O", oxygenClass,
+                new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint placeholderOnCarbon = carbonPlaceholder
+                .getVertexAtPosition(0).getAttachmentPoints().get(0);
+        Map<APClass, List<APClass>> preferOtherOnCarbon =
+                new HashMap<APClass, List<APClass>>();
+        preferOtherOnCarbon.put(otherRule.getAPClass0(),
+                Arrays.asList(oxygenClass));
+
+        clientReadyToFragment().assignAPClassesToPlaceholders(carbonPlaceholder,
+                spaceWith(preferOtherOnCarbon),
+                parametersWith(matchedRule, otherRule));
+
+        assertEquals(matchedRule.getAPClass0(),
+                placeholderOnCarbon.getAPClass());
+        assertEquals(oxygenClass,
+                placeholderOnCarbon.getLinkedAP().getAPClass());
+
+        // Placeholder on oxygen. The carbon AP already carries class 0 of the
+        // matched bond, so the placeholder must take class 1.
+        APClass carbonClass = matchedRule.getAPClass0();
+        DGraph oxygenPlaceholder = bondedPair("C", carbonClass,
+                new Point3d(0, 0, 0), new Point3d(1.5, 0, 0), "O",
+                placeholderClass, new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
+        AttachmentPoint placeholderOnOxygen = oxygenPlaceholder
+                .getVertexAtPosition(0).getAttachmentPoints().get(0)
+                .getLinkedAP();
+        Map<APClass, List<APClass>> preferOtherOnOxygen =
+                new HashMap<APClass, List<APClass>>();
+        preferOtherOnOxygen.put(otherRule.getAPClass1(),
+                Arrays.asList(carbonClass));
+
+        clientReadyToFragment().assignAPClassesToPlaceholders(oxygenPlaceholder,
+                spaceWith(preferOtherOnOxygen),
+                parametersWith(matchedRule, otherRule));
+
+        assertEquals(matchedRule.getAPClass1(),
+                placeholderOnOxygen.getAPClass());
+        assertEquals(carbonClass,
+                placeholderOnOxygen.getLinkedAP().getAPClass());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
     public void testAssignAPClasses_setsUnmixableWhenIncompatible()
             throws Exception
     {
@@ -496,7 +555,7 @@ public class ReinventServerClientTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testAssignAPClasses_keepsPlaceholderWhenRuleDoesNotMatch()
+    public void testAssignAPClasses_setsUnmixableWhenRuleDoesNotMatch()
             throws Exception
     {
         CuttingRule rule = new CuttingRule("unitNN", "[#7]", "[#7]", "-", 0,
@@ -515,7 +574,9 @@ public class ReinventServerClientTest
                 parametersWith(rule));
 
         assertSame(graph, returned);
-        assertEquals(placeholderClass, placeholder.getAPClass());
+        // No cutting rule matches this bond, so the preset unmixable class stays.
+        assertEquals(APClass.UNMIXABLE_APCLASS, placeholder.getAPClass());
+        assertEquals(partnerClass, placeholder.getLinkedAP().getAPClass());
     }
 
 //------------------------------------------------------------------------------

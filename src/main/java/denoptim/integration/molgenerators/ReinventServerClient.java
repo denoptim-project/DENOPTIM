@@ -846,17 +846,20 @@ public class ReinventServerClient
             return null;
         }
 
-        // Collected by the atom hosting the placeholding AP, we here
-        // collect the placeholderAPs, the corresponding linkedAPs, and the
-        // atom holding the latter AP. There three elements define the triplet
-        Map<IAtom, List<List<Object>>> tripletsByAtoms = new HashMap<>();
+        // Collected the 4-tuples of related objects:
+        // 0: the atom hosting the placeholding AP, we here
+        // 1: the placeholderAPs, 
+        // 2: the atom hosting the AP linked to the placeholder AP, 
+        // 3: the AP linked to the placeholder AP.
+        Map<IAtom, List<List<Object>>> fourTuplesByAtoms = new HashMap<>();
+        Map<AttachmentPoint, List<Object>> fourTuplesByPlhAPs = new HashMap<>();
         for (IAtom atom : wholeSystemIAC.atoms())
         {
             Object atomProperty = atom.getProperty(DENOPTIMConstants.ATMPROPAPS);
             if (atomProperty == null || !(atomProperty instanceof List<?>)) {
                 continue;
             }
-            List<List<Object>> tripletsOnAtm = new ArrayList<>();
+            List<List<Object>> fourTuplesOnAtm = new ArrayList<>();
             for (AttachmentPoint ap : (List<AttachmentPoint>) atomProperty) 
             {
                 if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME)) 
@@ -884,29 +887,82 @@ public class ReinventServerClient
                         "Unexpected inability to find linked AP src atom.");
                     }
 
-                    List<Object> tripletForThisAP = new ArrayList<>();
-                    tripletForThisAP.add(ap);
-                    tripletForThisAP.add(ap.getLinkedAP());
-                    tripletForThisAP.add(lnkAtm);
-                    tripletsOnAtm.add(tripletForThisAP);
+                    List<Object> fourTupleForThisAP = new ArrayList<>(4);
+                    fourTupleForThisAP.add(atom);
+                    fourTupleForThisAP.add(ap);
+                    fourTupleForThisAP.add(lnkAtm);
+                    fourTupleForThisAP.add(lnkAp);
+
+                    fourTuplesOnAtm.add(fourTupleForThisAP);
+                    fourTuplesByPlhAPs.put(ap, fourTupleForThisAP);
                 }
             }
-            if (!tripletsOnAtm.isEmpty()) {
-                tripletsByAtoms.put(atom, tripletsOnAtm);
+            if (!fourTuplesOnAtm.isEmpty()) {
+                fourTuplesByAtoms.put(atom, fourTuplesOnAtm);
             }
         }
 
         // Collect the APClass assignments for the placeholding APs.
+        // We use a "unmixable" APClass to avoid potentially
+        // incompatible chemical environments to be flagged as 
+        // compatible by assigning an APClass that does not reflect
+        // their chemistry. If below we find that the chemistry
+        // corresponds to a cuttable bond, then we get the appropriate
+        // APclass, otherwise we keep the unmixable APClass.
         Map<AttachmentPoint, APClass> apcReassignements = new HashMap<>();
+        for (IAtom atm : fourTuplesByAtoms.keySet())
+        {
+            for (List<Object> fourTuple : fourTuplesByAtoms.get(atm))
+            {
+                AttachmentPoint plhAP = (AttachmentPoint) fourTuple.get(1);
+                if (!apcReassignements.containsKey(plhAP)) {
+                    apcReassignements.put(plhAP, APClass.UNMIXABLE_APCLASS);
+                }
+            }
+        }
+    
+        // First, try the APClass complementary to that of the linked AP.
+        for (AttachmentPoint plhAP : apcReassignements.keySet())
+        {
+            APClass lnkAPClass = plhAP.getLinkedAP().getAPClass();
+            List<MatchedBond> matchedBondsForRule = matchedBonds.get(lnkAPClass.getRule());
+            if (matchedBondsForRule == null) {
+                continue;
+            }
+            for (MatchedBond matchedBond : matchedBondsForRule) 
+            {
+                IAtom atm0 = matchedBond.getAtmSubClass0();
+                IAtom atm1 = matchedBond.getAtmSubClass1();
+
+                List<Object> fourTuple = fourTuplesByPlhAPs.get(plhAP);
+                IAtom plhApAtm = (IAtom) fourTuple.get(0);
+                IAtom lnkApAtm = (IAtom) fourTuple.get(2);
+                if (plhApAtm.equals(atm0) && lnkApAtm.equals(atm1)
+                    && lnkAPClass.equals(matchedBond.getRule().getAPClass1())) 
+                {
+                    apcReassignements.put(plhAP, matchedBond.getRule().getAPClass0());
+                    removeFourTuple(fourTuple, fourTuplesByAtoms, fourTuplesByPlhAPs);
+                    break;
+                } else if (plhApAtm.equals(atm1) && lnkApAtm.equals(atm0)
+                    && lnkAPClass.equals(matchedBond.getRule().getAPClass0())) 
+                {
+                    apcReassignements.put(plhAP, matchedBond.getRule().getAPClass1());
+                    removeFourTuple(fourTuple, fourTuplesByAtoms, fourTuplesByPlhAPs);
+                    break;
+                }
+            }
+        }
+
+        // Then, try any other compatible APClass for any left-over placeholding APs.
         for (String rule : matchedBonds.keySet()) 
         {
-            if (tripletsByAtoms.isEmpty()) {
+            if (fourTuplesByAtoms.isEmpty()) {
                 break;
             }
             List<MatchedBond> matchedBondsForRule = matchedBonds.get(rule);
             for (MatchedBond matchedBond : matchedBondsForRule) 
             {
-                if (tripletsByAtoms.isEmpty()) {
+                if (fourTuplesByAtoms.isEmpty()) {
                     break;
                 }
                 IAtom atm0 = matchedBond.getAtmSubClass0();
@@ -915,12 +971,12 @@ public class ReinventServerClient
                 IAtom atomWithPlhAP = null;
                 IAtom atomWithLnkAP = null;
                 int idxOfAtomWithPlhAP = -1;
-                if (tripletsByAtoms.keySet().contains(atm0))
+                if (fourTuplesByAtoms.keySet().contains(atm0))
                 {
                     idxOfAtomWithPlhAP = 0;
                     atomWithPlhAP = atm0;
                     atomWithLnkAP = atm1;
-                } else if (tripletsByAtoms.keySet().contains(atm1)) {
+                } else if (fourTuplesByAtoms.keySet().contains(atm1)) {
                     idxOfAtomWithPlhAP = 1;
                     atomWithPlhAP = atm1;
                     atomWithLnkAP = atm0;
@@ -931,29 +987,20 @@ public class ReinventServerClient
                 // Now, the matchedBond uses the atom holding the placeholder AP,
                 // but might be connecting it to another atom than the intended one.
 
-                List<List<Object>> tripletsOnAtm = tripletsByAtoms.get(atomWithPlhAP);
-                Iterator<List<Object>> triplets = tripletsOnAtm.iterator();
-                while (triplets.hasNext())
+                List<List<Object>> fourTuplesOnAtm = fourTuplesByAtoms.get(atomWithPlhAP);
+                Iterator<List<Object>> fourTuples = fourTuplesOnAtm.iterator();
+                while (fourTuples.hasNext())
                 {
-                    List<Object> triplet = triplets.next();
-                    // Index 2 is the atom holding the linked AP. Index 1 is
+                    List<Object> fourTuple = fourTuples.next();
+                    // Index 2 is the atom holding the linked AP. Index 3 is
                     // the linked AP itself.
-                    if (!triplet.get(2).equals(atomWithLnkAP)) {
+                    if (!fourTuple.get(2).equals(atomWithLnkAP)) {
                         continue;
                     }
 
-                    // Now, the matchedBond and the triplet describe the same AP pair
-                    AttachmentPoint plhAP = (AttachmentPoint) triplet.get(0);
-                    AttachmentPoint lnkAP = (AttachmentPoint) triplet.get(1);
-                    if (!apcReassignements.containsKey(plhAP)) {
-                        // We use a "unmixable" APClass to avoid potentially
-                        // incompatible chemical environments to be flagged as 
-                        // compatible by assigning an APClass that does not reflect
-                        // their chemistry. If below we find that the chemistry
-                        // corresponds to a cuttable bond, then we get the appropriate
-                        // APclass, otherwise we keep the unmixable APClass.
-                        apcReassignements.put(plhAP, APClass.UNMIXABLE_APCLASS);
-                    }
+                    // Now, the matchedBond and the fourTuple describe the same AP pair
+                    AttachmentPoint plhAP = (AttachmentPoint) fourTuple.get(1);
+                    AttachmentPoint lnkAP = (AttachmentPoint) fourTuple.get(3);
 
                     // The matched bond joins the placeholder atom to the
                     // atom that holds the linked AP, so the AP class on this
@@ -961,16 +1008,14 @@ public class ReinventServerClient
                     APClass apcForPlaceholder = idxOfAtomWithPlhAP == 0
                             ? matchedBond.getRule().getAPClass0()
                             : matchedBond.getRule().getAPClass1();
-
                     if (!fragSpace.getCompatibleAPClasses(apcForPlaceholder)
                             .contains(lnkAP.getAPClass())) {
                         continue;
                     }
-
                     apcReassignements.put(plhAP, apcForPlaceholder);
-                    triplets.remove();
-                    if (tripletsOnAtm.isEmpty()) {
-                        tripletsByAtoms.remove(atomWithPlhAP);
+                    fourTuples.remove();
+                    if (fourTuplesOnAtm.isEmpty()) {
+                        fourTuplesByAtoms.remove(atomWithPlhAP);
                     }
                     break;
                 }
@@ -986,6 +1031,34 @@ public class ReinventServerClient
         }
 
         return graph;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Removes one four-tuple from both indexes. The atom index stores a list
+     * of four-tuples per atom; that outer list is removed once it is empty.
+     * @param fourTuple the four-tuple to remove. Index 0 is the atom hosting
+     * the placeholding AP, index 1 is the placeholding AP.
+     * @param fourTuplesByAtoms four-tuples grouped by the atom that hosts the
+     * placeholding AP.
+     * @param fourTuplesByPlhAPs four-tuples indexed by the placeholding AP.
+     */
+    private static void removeFourTuple(List<Object> fourTuple,
+            Map<IAtom, List<List<Object>>> fourTuplesByAtoms,
+            Map<AttachmentPoint, List<Object>> fourTuplesByPlhAPs)
+    {
+        fourTuplesByPlhAPs.remove((AttachmentPoint) fourTuple.get(1));
+
+        IAtom plhApAtm = (IAtom) fourTuple.get(0);
+        List<List<Object>> fourTuplesOnAtm = fourTuplesByAtoms.get(plhApAtm);
+        if (fourTuplesOnAtm == null) {
+            return;
+        }
+        fourTuplesOnAtm.removeIf(stored -> stored == fourTuple);
+        if (fourTuplesOnAtm.isEmpty()) {
+            fourTuplesByAtoms.remove(plhApAtm);
+        }
     }
 
 //------------------------------------------------------------------------------
