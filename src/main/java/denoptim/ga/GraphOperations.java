@@ -2013,14 +2013,14 @@ public class GraphOperations
                 if (extendableAPs.contains(apOnInitialGraph)
                     && !apOnModifiedGraph.isAvailable()) // No template embedding from Reinvent
                 {
-                    // Records the mapping betweenthe AP on the placeholder vertex and 
+                    // Records the mapping between the AP on the placeholder vertex and 
                     // the corresponding AP on the modified graph
                     apMapInitToIncoming.put(apOnInitialGraph.getLinkedAP(), 
                         apOnModifiedGraph.getLinkedAP());
                 }
             }
 
-            // Replace plaveholders with newly-created branched
+            // Replace placeholders with newly-created branched
             int successes = 0;
             for (AttachmentPoint apOnLeavingSubGraph : apMapInitToIncoming.keySet())
             {

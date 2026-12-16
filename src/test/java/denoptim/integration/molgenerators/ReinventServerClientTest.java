@@ -419,6 +419,79 @@ public class ReinventServerClientTest
 //------------------------------------------------------------------------------
 
     @Test
+    public void testParseSmilesToGraph_linkerBetweenTwoWarheads() throws Exception
+    {
+        ReinventServerClient client = clientReadyToFragment();
+        APClass junctionClass = APClass.make(CCRULENAME, 0);
+
+        IAtomContainer parentIAC = smilesParser.parseSmiles("C");
+        MoleculeUtils.explicitHydrogens(parentIAC);
+        IAtom parentHydrogen = null;
+        IAtom parentCarbon = null;
+        for (IAtom atom : parentIAC.atoms())
+        {
+            if (atom.getSymbol().equals("H"))
+            {
+                parentHydrogen = atom;
+                parentCarbon = parentIAC.getConnectedAtomsList(parentHydrogen).get(0);
+                break;
+            }
+        }
+        parentIAC.removeAtom(parentHydrogen);
+        Fragment parentFragment = new Fragment(parentIAC, BBType.FRAGMENT);
+        AttachmentPoint parentAp = parentFragment.addAP(
+                parentIAC.indexOf(parentCarbon), new Point3d(0.0, 0.0, 0.0),
+                junctionClass);
+        parentFragment.projectAPsToProperties();
+        DGraph parentWarhead = new DGraph();
+        parentWarhead.addVertex(parentFragment);
+        parentWarhead.addCapOnAllFreeAPs(Arrays.asList(parentFragment),
+                ReinventServerClient.getAPPlaceHolder(0));
+
+        IAtomContainer childIAC = smilesParser.parseSmiles("C");
+        MoleculeUtils.explicitHydrogens(childIAC);
+        IAtom childHydrogen = null;
+        IAtom childCarbon = null;
+        for (IAtom atom : childIAC.atoms())
+        {
+            if (atom.getSymbol().equals("H"))
+            {
+                childHydrogen = atom;
+                childCarbon = childIAC.getConnectedAtomsList(childHydrogen).get(0);
+                break;
+            }
+        }
+        childIAC.removeAtom(childHydrogen);
+        Fragment childFragment = new Fragment(childIAC, BBType.FRAGMENT);
+        AttachmentPoint childAp = childFragment.addAP(
+                childIAC.indexOf(childCarbon), new Point3d(0.0, 0.0, 0.0),
+                junctionClass);
+        childFragment.projectAPsToProperties();
+        DGraph childWarhead = new DGraph();
+        childWarhead.addVertex(childFragment);
+        childWarhead.addCapOnAllFreeAPs(Arrays.asList(childFragment),
+                ReinventServerClient.getAPPlaceHolder(1));
+
+        DGraph graph = client.parseSmilesToGraph("CCC",
+                Arrays.asList(parentWarhead, childWarhead), 0);
+
+        assertNotNull(graph);
+        // The two methyl warheads are attached only while APClasses are
+        // assigned, then removed. The middle carbon remains.
+        assertEquals(1, graph.getVertexCount());
+        assertEquals(0, graph.getEdgeCount());
+        assertEquals(2, graph.getAttachmentPoints().size());
+        for (AttachmentPoint ap : graph.getAttachmentPoints())
+        {
+            assertEquals(CCRULENAME, ap.getAPClass().getRule());
+            Object matched = ap.getProperty(AttachmentPoint.APPROPMATCHEDAP);
+            assertTrue(matched == parentAp || matched == childAp);
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
     public void testAssignAPClasses_replacesPlaceholderOnCarbon() throws Exception
     {
         CuttingRule rule = carbonOxygenRule();

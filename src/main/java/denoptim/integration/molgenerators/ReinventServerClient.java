@@ -739,8 +739,14 @@ public class ReinventServerClient
 
         // TODO: improve efficiency. Ideally, we should run a single round of 
         // SMARTS queries and reuse the matches, but we are not there yet.
-        // So, we rely on multiple rounds of fragmentation to identify the
-        // fragmentable bonds.
+        // So, we rely on multiple fragmentations, at least two based on same 
+        // set of cutting rules, but run at different stages. Also We have the 
+        // template-based fragmentations to identify parent(child) warheads. All of 
+        // this substructure matching should run once on the initial atom container,
+        // but without causing any breaking of the container. Then, the matches should 
+        // be used to build fragments and subgraphs. The problem with this, is the 
+        // handling of template Vertices (i.e., vertices that embed graphs), which
+        // is now deeply embedded into the FragmenterTools.fragmentation() method.
 
         // Each placeholdingAPs is on a SUBGRAPH that we must try to chop further
         // ignoring any attempts to match the template in that subgraph.
@@ -1232,7 +1238,8 @@ public class ReinventServerClient
 
         DGraph linkerGraph = null;
         try {
-            FragmenterParameters frgParamsNoScaffolding = new FragmenterParameters();
+            FragmenterParameters frgParamsNoScaffolding = 
+                new FragmenterParameters();
             frgParamsNoScaffolding.setCuttingRules(frgParams.getCuttingRules());
             frgParamsNoScaffolding.setScaffoldingPolicy(ScaffoldingPolicy.NONE);
             linkerGraph = FragmenterTools.makeGraphFromFragmentationOfMol(
@@ -1251,45 +1258,110 @@ public class ReinventServerClient
             }
         }
 
-        // Re-assign APClass to reflect the AP on the template graph.
-        // This is needed to avoid the placeholding APClasses to end up
-        // into the final graph and thus pollute future fragmentations
-        // of derived graphs.
-        for (AttachmentPoint ap : linkerGraph.getAttachmentPoints())
-        {
-            if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME)
-                || ap.getAPClass().equals(parentSideAPClass))
+        // Record the matched AP from the input warhead subgraphs (we'll
+        // need it for installing the linker in the correct direction) and
+        // attach temporary warheads so the junction bonds are real chemistry
+        // that cutting rules can match when assigning APClasses.
+        // The parent-side class was renamed only to keep it distinct during
+        // child-side fragmentation. Assignment recognizes placeholding APs by
+        // the placeholder prefix, so restore that prefix before attaching.
+        List<Vertex> tmpWarheadVertices = new ArrayList<>();
+        try {
+            for (AttachmentPoint ap : linkerGraph.getAttachmentPoints())
             {
-                APClass apcOnTemplate = null;
-                // Record the matched AP from the input warhead subgraphs: 
-                // we'll need it for installing the linker in the correct direction 
                 if (ap.getAPClass().getRule().startsWith(PLACEHOLDERAPCLASSNAME))
                 {
                     ap.setProperty(AttachmentPoint.APPROPMATCHEDAP, childWarheadAP);
-                    apcOnTemplate = childApOnChildGraph.getAPClass();
+                    List<Vertex> added = attachWarheadCopy(linkerGraph, ap,
+                            childWarhead, childWarheadAP);
+                    if (added == null) {
+                        return null;
+                    }
+                    tmpWarheadVertices.addAll(added);
                 } else if (ap.getAPClass().equals(parentSideAPClass))
                 {
                     ap.setProperty(AttachmentPoint.APPROPMATCHEDAP, parentWarheadAP);
-                    apcOnTemplate = parentApOnParentGraph.getAPClass();
-                }
-
-                // WARNING: we assume asymmetric cutting rule!
-                int subClass = 1;
-                if (apcOnTemplate.getSubClass() == 1) {
-                    subClass = 0;
-                }
-                // TODO-ai: consider getting APClass from cutting rules.
-                try {
-                    ap.setAPClass(APClass.make(apcOnTemplate.getRule(), subClass));
-                } catch (DENOPTIMException e2) {
-                    // Not possible
-                    throw new IllegalStateException("Not possible to make APClass: " 
-                        + e2.getMessage());
+                    try {
+                        ap.setAPClass(APClass.make(
+                                PLACEHOLDERAPCLASSNAME + "_parent", 0));
+                    } catch (DENOPTIMException e) {
+                        throw new IllegalStateException(
+                                "Not possible to make parent placeholder APClass: "
+                                + e.getMessage());
+                    }
+                    List<Vertex> added = attachWarheadCopy(linkerGraph, ap,
+                            parentWarhead, parentWarheadAP);
+                    if (added == null) {
+                        return null;
+                    }
+                    tmpWarheadVertices.addAll(added);
                 }
             }
-        }
 
-        return linkerGraph;
+            if (assignAPClassesToPlaceholders(linkerGraph, fragSpace,
+                    frgParams) == null) {
+                return null;
+            }
+            return linkerGraph;
+        } catch (DENOPTIMException e) {
+            return null;
+        } finally {
+            for (Vertex tmpVertex : tmpWarheadVertices) {
+                linkerGraph.removeVertex(tmpVertex);
+            }
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Attaches a copy of a warhead to one attachment point of the linker.
+     * The copy is connected at the warhead attachment point that corresponds
+     * to {@code warheadAp}. A placeholder cap occupying that attachment point
+     * is removed first, so the new bond joins the linker to the warhead atom.
+     * @param linkerGraph graph that receives the warhead copy.
+     * @param linkerAp attachment point on {@code linkerGraph} used for the
+     * connection.
+     * @param warhead warhead graph to copy. Not modified.
+     * @param warheadAp attachment point on {@code warhead} that defines where
+     * the copy is connected.
+     * @return the vertices added to {@code linkerGraph}, or {@code null} when
+     * the warhead attachment point cannot be used.
+     * @throws DENOPTIMException when the copy cannot be appended.
+     */
+    private static List<Vertex> attachWarheadCopy(DGraph linkerGraph,
+            AttachmentPoint linkerAp, DGraph warhead, AttachmentPoint warheadAp)
+            throws DENOPTIMException
+    {
+        if (warhead == null || warheadAp == null || warheadAp.getOwner() == null) {
+            return null;
+        }
+        DGraph warheadCopy = warhead.clone();
+        Vertex ownerOnCopy = warheadCopy.getVertexWithId(
+                warheadAp.getOwner().getVertexId());
+        if (ownerOnCopy == null) {
+            return null;
+        }
+        int apIndex = warheadAp.getIndexInOwner();
+        if (apIndex < 0 || apIndex >= ownerOnCopy.getNumberOfAPs()) {
+            return null;
+        }
+        AttachmentPoint connectionOnCopy = ownerOnCopy.getAP(apIndex);
+        if (!connectionOnCopy.isAvailable()) {
+            AttachmentPoint linked = connectionOnCopy.getLinkedAP();
+            if (linked == null || !linked.getAPClass().getRule()
+                    .startsWith(PLACEHOLDERAPCLASSNAME)) {
+                return null;
+            }
+            warheadCopy.removeVertex(linked.getOwner());
+        }
+        if (!connectionOnCopy.isAvailable()) {
+            return null;
+        }
+        List<Vertex> added = new ArrayList<>(warheadCopy.getVertexList());
+        linkerGraph.appendGraphOnAP(linkerAp, connectionOnCopy,
+                connectionOnCopy.getBondType());
+        return added;
     }
 
 //------------------------------------------------------------------------------

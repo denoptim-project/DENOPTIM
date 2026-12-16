@@ -103,7 +103,7 @@ M  END
 11
 
 > <GraphENC>
-11 2562_-98_0,2563_-98_1,2564_-98_1,2565_-98_1,2566_-98_1,2567_-98_1,2569_1_2,2570_1_2,2571_1_2,2828_-98_1, 2562_0_2563_1_SINGLE_aminTri:1_aminTri:0,2563_0_2564_2_SINGLE_aminTri:0_aminTri:1,2564_1_2565_1_SINGLE_EthRR:1_EthRR:0,2563_2_2566_1_SINGLE_aminTri:0_aminTri:1,2566_0_2567_0_SINGLE_acAmdM:1_acAmdM:0,2567_2_2569_0_SINGLE_acyAmTri:0_hyd:1,2564_0_2570_0_SINGLE_alcohL:1_hyd:1,2567_1_2571_0_SINGLE_acyAmTri:0_hyd:1,2565_0_2828_0_SINGLE_EthRR:0_EthRR:1, 
+11 2562_-98_0,2563_-98_1,2564_-98_1,2565_-98_1,2566_-98_1,2567_-98_1,2569_1_2,2570_1_2,2571_1_2,2828_-98_1, 2562_0_2563_1_SINGLE_L1-L5:0_L1-L5:1,2563_0_2564_2_SINGLE_L1-L5:1_L1-L5:0,2564_1_2565_1_SINGLE_EthRR:1_EthRR:0,2563_2_2566_1_SINGLE_L1-L5:1_L1-L5:0,2566_0_2567_0_SINGLE_acAmdM:1_acAmdM:0,2567_2_2569_0_SINGLE_acyAmTri:0_hyd:1,2564_0_2570_0_SINGLE_alcohL:1_hyd:1,2567_1_2571_0_SINGLE_acyAmTri:0_hyd:1,2565_0_2828_0_SINGLE_EthRR:0_EthRR:1, 
 
 > <GraphJson>
 {
@@ -116,8 +116,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 0,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 1,
+            "rule": "L1-L5",
+            "subClass": 0,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -418,7 +418,7 @@ M  END
       "buildingBlockType": "SCAFFOLD",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#aminTri:1:SINGLE:0.0000%0.0000%0.0000 ",
+        "ATTACHMENT_POINTS": "1#L1-L5:0:SINGLE:0.0000%0.0000%0.0000 ",
         "OLDVERTEXID": -1
       },
       "uniquefyingPropertyKeys": [],
@@ -442,8 +442,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 17,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 0,
+            "rule": "L1-L5",
+            "subClass": 1,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -457,8 +457,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 17,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 0,
+            "rule": "L1-L5",
+            "subClass": 1,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -472,8 +472,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 17,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 0,
+            "rule": "L1-L5",
+            "subClass": 1,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -509,7 +509,7 @@ M  END
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#aminTri:0:SINGLE:0.0000%0.0000%0.0000,aminTri:0:SINGLE:0.0000%0.0000%0.0000,aminTri:0:SINGLE:0.0000%0.0000%0.0000 ",
+        "ATTACHMENT_POINTS": "1#L1-L5:1:SINGLE:0.0000%0.0000%0.0000,L1-L5:1:SINGLE:0.0000%0.0000%0.0000,L1-L5:1:SINGLE:0.0000%0.0000%0.0000 ",
         "OLDVERTEXID": 1
       },
       "uniquefyingPropertyKeys": [],
@@ -563,8 +563,8 @@ M  END
           "atomPositionNumber": 2,
           "atomPositionNumberInMol": 20,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 1,
+            "rule": "L1-L5",
+            "subClass": 0,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -707,7 +707,7 @@ M  END
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#EthRR:1:SINGLE:0.0000%0.0000%0.0000 2#alcohL:1:SINGLE:0.0000%0.0000%0.0000 3#aminTri:1:SINGLE:0.0000%0.0000%0.0000 ",
+        "ATTACHMENT_POINTS": "1#EthRR:1:SINGLE:0.0000%0.0000%0.0000 2#alcohL:1:SINGLE:0.0000%0.0000%0.0000 3#L1-L5:0:SINGLE:0.0000%0.0000%0.0000 ",
         "OLDVERTEXID": 2
       },
       "uniquefyingPropertyKeys": [],
@@ -821,8 +821,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 35,
           "apClass": {
-            "rule": "aminTri",
-            "subClass": 1,
+            "rule": "L1-L5",
+            "subClass": 0,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -933,7 +933,7 @@ M  END
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#acAmdM:1:SINGLE:0.0000%0.0000%0.0000,aminTri:1:SINGLE:0.0000%0.0000%0.0000 ",
+        "ATTACHMENT_POINTS": "1#acAmdM:1:SINGLE:0.0000%0.0000%0.0000,L1-L5:0:SINGLE:0.0000%0.0000%0.0000 ",
         "OLDVERTEXID": 6
       },
       "uniquefyingPropertyKeys": [],
