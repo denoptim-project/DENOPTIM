@@ -83,6 +83,12 @@ public class CuttingRule
     private static final String AP_BOND_TYPE_KEY = "APBondType";
 
     /**
+     * Case-insensitive keyword of the option that identifies the atoms in the multiatom SMARTS.
+     * The option has the form {@code ATOMIDXS=i,j}.
+     */
+    public static final String ATOMIDXS_KEY = "ATOMIDXS";
+
+    /**
      * Priority index of this rule. The lower the value, the earlier this rule
      * is used and the more dominant it is over other rules.
      */
@@ -256,6 +262,30 @@ public class CuttingRule
             return true;
         else
             return false;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the indices of the atoms in the multiatom SMARTS on each side of the bond 
+     * to cut.
+     */
+    public int[] getMultiatomIdxs()
+    {
+        for (String opt : opts)
+        {
+            if (opt.toUpperCase().startsWith(ATOMIDXS_KEY+"="))
+            {
+                String[] idxs = opt.trim().split("=")[1].trim().split(",");
+                int[] idxsInt = new int[idxs.length];
+                for (int i=0; i<idxs.length; i++)
+                {
+                    idxsInt[i] = Integer.parseInt(idxs[i]);
+                }
+                return idxsInt;
+            }
+        }
+        return null;
     }
 
 //------------------------------------------------------------------------------
@@ -627,6 +657,7 @@ public class CuttingRule
                 checkOMRings = true;
                 minSzOMRing = Integer.parseInt(opt.replace("OMRING>","").trim());
             }
+            // Ootion for multiatom SMARTS is not used here!
         }
         
         // from here it is all about OM/Ring, and these are both incompatible 

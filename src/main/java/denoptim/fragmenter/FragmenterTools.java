@@ -1862,10 +1862,12 @@ public class FragmenterTools
      * @param rules priority-sorted list of cutting rules.
      * @param logger
      * @return the list of matches.
+     * @throws DENOPTIMException 
      */
 
     public static Map<String, List<MatchedBond>> getMatchingBondsAllInOne(
-            IAtomContainer mol, List<CuttingRule> rules, Logger logger)
+            IAtomContainer mol, List<CuttingRule> rules, Logger logger) 
+            throws DENOPTIMException
     {
         // Collect all SMARTS queries
         Map<String,String> smarts = new HashMap<String,String>();
@@ -1908,13 +1910,47 @@ public class FragmenterTools
             {
                 if (pair.length!=2)
                 {
-                    throw new Error("Cutting rule: " + ruleName 
+                    int[] idxs = rule.getMultiatomIdxs();
+                    if (idxs==null || idxs.length!=2)
+                    {
+                        int indxCount = 0;
+                        if (idxs!=null)
+                        {
+                            indxCount = idxs.length;
+                        }
+                        throw new DENOPTIMException("Cutting rule: " + ruleName 
+                        + " has identified " + pair.length + " atoms "
+                        + "but " + indxCount + " atom indices. "
+                        + "Cutting rules using multiatom SMARTS must identify "
+                        + "2 atoms by using the " 
+                        + CuttingRule.ATOMIDXS_KEY + "=i,j option, "
+                        + "where i and j are the indices of the atoms in the "
+                        + "multiatom SMARTS. Modify rule to include the "
+                        + CuttingRule.ATOMIDXS_KEY 
+                        + "=i,j option or to make it find a pair of atoms.");
+                    }
+                    for (int idx : idxs)
+                    {
+                        if (idx > pair.length)
+                        {
+                            throw new DENOPTIMException("Cutting rule: " + ruleName 
                             + " has identified " + pair.length + " atoms "
-                            + "instead of 2. Modify rule to make it find a "
-                            + "pair of atoms.");
+                            + "but "+CuttingRule.ATOMIDXS_KEY+" option "
+                            + "requires " + idx + " atoms. ");
+                        }
+                    }
+                    int[] newPair = new int[2];
+                    newPair[0] = pair[idxs[0]];
+                    newPair[1] = pair[idxs[1]];
+                    pair = newPair;
                 }
                 MatchedBond tb = new MatchedBond(mol.getAtom(pair[0]),
                         mol.getAtom(pair[1]), rule);
+
+                //TODO-gg
+                System.out.println("Matched bond: " 
+                + MoleculeUtils.getAtomRef(mol.getAtom(pair[0]), mol) + " - " 
+                + MoleculeUtils.getAtomRef(mol.getAtom(pair[1]), mol));
                 
                 // Apply any further option of the cutting rule
                 if (tb.satisfiesRuleOptions(logger))

@@ -18,7 +18,9 @@
 
 package denoptim.programs.fragmenter;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.List;
@@ -28,7 +30,7 @@ import org.junit.jupiter.api.Test;
 import denoptim.graph.Edge.BondType;
 
 /**
- * Tests interpretation of the bond SMARTS on a cutting rule.
+ * Tests interpretation of cutting-rule SMARTS and options.
  */
 
 public class CuttingRuleTest
@@ -106,6 +108,40 @@ public class CuttingRuleTest
         assertThrows(IllegalArgumentException.class,
                 () -> new CuttingRule("bondConflict", "[#6]", "[#6]", "-", 8,
                         List.of("APBondType=SINGLE", "APBondType=DOUBLE")));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testGetMultiatomIdxs()
+    {
+        CuttingRule withIdxs = new CuttingRule("multi", "[$(C[O])]", "[*]",
+                "-", 1, List.of("HAPTO", "ATOMIDXS=0,2"));
+        assertArrayEquals(new int[] {0, 2}, withIdxs.getMultiatomIdxs());
+
+        CuttingRule trimmed = new CuttingRule("multiTrim", "[$(C[O])]", "[*]",
+                "-", 1, List.of("ATOMIDXS= 1,4"));
+        assertArrayEquals(new int[] {1, 4}, trimmed.getMultiatomIdxs());
+
+        CuttingRule several = new CuttingRule("multiSeveral", "[#6]", "[#6]",
+                "-", 1, List.of("ATOMIDXS=0,3,5"));
+        assertArrayEquals(new int[] {0, 3, 5}, several.getMultiatomIdxs());
+
+        CuttingRule firstWins = new CuttingRule("multiFirst", "[#6]", "[#6]",
+                "-", 1, List.of("ATOMIDXS=0,1", "ATOMIDXS=2,3"));
+        assertArrayEquals(new int[] {0, 1}, firstWins.getMultiatomIdxs());
+
+        CuttingRule unrelated = new CuttingRule("plain", "[#6]", "[#8]",
+                "-", 1, List.of("HAPTO", "NOTATOMIDXS=1,2"));
+        assertNull(unrelated.getMultiatomIdxs());
+
+        CuttingRule empty = new CuttingRule("emptyOpts", "[#6]", "[#8]",
+                "-", 1, List.of());
+        assertNull(empty.getMultiatomIdxs());
+
+        CuttingRule malformed = new CuttingRule("multiBad", "[#6]", "[#6]",
+                "-", 1, List.of("ATOMIDXS=0,x"));
+        assertThrows(NumberFormatException.class, malformed::getMultiatomIdxs);
     }
 
 //------------------------------------------------------------------------------

@@ -1714,7 +1714,7 @@ public class EAUtils
             }
         }
         
-        // get settings
+        // get settings //TODO: this should happen inside RunTimeParameters
         RingClosureParameters rcParams = settings.getParameters(
                 ParametersType.RC_PARAMS);
 //TODO this works only for scaffolds at the moment. make the preference for 
@@ -1756,7 +1756,7 @@ public class EAUtils
     protected static boolean setupRings(Object[] res, DGraph molGraph, 
             GAParameters settings) throws DENOPTIMException
     {
-        // get settings
+        // get settings //TODO: this should happen inside RunTimeParameters
         RingClosureParameters rcParams = settings.getParameters(
                 ParametersType.RC_PARAMS);
         FragmentSpaceParameters fsParams = settings.getParameters(
