@@ -2,11 +2,11 @@
   "status": "success",
   "molecules": [
     {
-      "SMILES": "O=C(CCCC(=S)Oc1ccccc1)OC(=O)c1cc([N+](=O)[O-])ccc1[N+](=O)[O-]",
+      "SMILES": "O=C(CCCC(=S)Oc1ccccc1)OCc1ccc(Br)cc1",
       "SMILES_state": 1,
-      "Scaffold": "c1ccc(OC(=S)CCCC(O[*])=O)cc1",
-      "R-groups": "O=C(c1cc([N+](=O)[O-])ccc1[N+](=O)[O-])*",
-      "NLL": 14.76
+      "Scaffold": "O(C(CCCC([*])=O)=S)c1ccccc1",
+      "R-groups": "c1c(CO*)ccc(Br)c1",
+      "NLL": 13.59
     }
   ]
 }

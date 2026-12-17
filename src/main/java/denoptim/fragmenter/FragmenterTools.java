@@ -1946,11 +1946,6 @@ public class FragmenterTools
                 }
                 MatchedBond tb = new MatchedBond(mol.getAtom(pair[0]),
                         mol.getAtom(pair[1]), rule);
-
-                //TODO-gg
-                System.out.println("Matched bond: " 
-                + MoleculeUtils.getAtomRef(mol.getAtom(pair[0]), mol) + " - " 
-                + MoleculeUtils.getAtomRef(mol.getAtom(pair[1]), mol));
                 
                 // Apply any further option of the cutting rule
                 if (tb.satisfiesRuleOptions(logger))

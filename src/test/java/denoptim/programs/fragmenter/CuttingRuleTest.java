@@ -20,12 +20,19 @@ package denoptim.programs.fragmenter;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.openscience.cdk.DefaultChemObjectBuilder;
+import org.openscience.cdk.exception.InvalidSmilesException;
+import org.openscience.cdk.interfaces.IAtomContainer;
+import org.openscience.cdk.interfaces.IBond;
+import org.openscience.cdk.smiles.SmilesParser;
 
 import denoptim.graph.Edge.BondType;
 
@@ -142,6 +149,79 @@ public class CuttingRuleTest
         CuttingRule malformed = new CuttingRule("multiBad", "[#6]", "[#6]",
                 "-", 1, List.of("ATOMIDXS=0,x"));
         assertThrows(NumberFormatException.class, malformed::getMultiatomIdxs);
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testRingSizeOptionsAreParsedOnce()
+    {
+        CuttingRule both = new CuttingRule("bothLimits", "[#6]", "[#6]", "-",
+                1, List.of("HAPTO", "RING>11", "OMRING>4"));
+        assertEquals(11, both.getRingSizeLimit());
+        assertEquals(4, both.getOmRingSizeLimit());
+
+        CuttingRule absent = new CuttingRule("noLimits", "[#6]", "[#6]", "-",
+                1, List.of());
+        assertEquals(-1, absent.getRingSizeLimit());
+        assertEquals(-1, absent.getOmRingSizeLimit());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testRingSizeSearchUsesTheMatchedBond() throws InvalidSmilesException
+    {
+        SmilesParser parser = new SmilesParser(
+                DefaultChemObjectBuilder.getInstance());
+        IAtomContainer ring = parser.parseSmiles("C1CCCCC1");
+        IBond ringBond = ring.getBond(0);
+
+        CuttingRule atSix = new CuttingRule("ringAt6", "[#6]", "[#6]", "-",
+                1, List.of("RING>6"));
+        assertFalse(atSix.satisfiesOptions(
+                new MatchedBond(ringBond.getBegin(), ringBond.getEnd(), atSix),
+                null));
+
+        CuttingRule aboveSix = new CuttingRule("ringAbove6", "[#6]", "[#6]",
+                "-", 1, List.of("RING>5"));
+        assertTrue(aboveSix.satisfiesOptions(new MatchedBond(
+                ringBond.getBegin(), ringBond.getEnd(), aboveSix), null));
+
+        CuttingRule hapto = new CuttingRule("ringHapto", "[#6]", "[#6]", "-",
+                1, List.of("HAPTO", "RING>6"));
+        assertTrue(hapto.satisfiesOptions(
+                new MatchedBond(ringBond.getBegin(), ringBond.getEnd(), hapto),
+                null));
+
+        IAtomContainer chain = parser.parseSmiles("CCCC");
+        IBond chainBond = chain.getBond(0);
+        CuttingRule chainRule = new CuttingRule("chain", "[#6]", "[#6]", "-",
+                1, List.of("RING>11"));
+        assertTrue(chainRule.satisfiesOptions(new MatchedBond(
+                chainBond.getBegin(), chainBond.getEnd(), chainRule), null));
+
+        IAtomContainer metallacycle = parser.parseSmiles("C1CC[Fe]1");
+        IBond carbonBond = null;
+        for (IBond bond : metallacycle.bonds())
+        {
+            if (bond.getBegin().getAtomicNumber() == 6
+                    && bond.getEnd().getAtomicNumber() == 6)
+            {
+                carbonBond = bond;
+                break;
+            }
+        }
+        CuttingRule organicOnly = new CuttingRule("metalRingOrganic", "[#6]",
+                "[#6]", "-", 1, List.of("RING>11"));
+        assertTrue(organicOnly.satisfiesOptions(new MatchedBond(
+                carbonBond.getBegin(), carbonBond.getEnd(), organicOnly),
+                null));
+        CuttingRule organometallic = new CuttingRule("metalRing", "[#6]",
+                "[#6]", "-", 1, List.of("OMRING>4"));
+        assertFalse(organometallic.satisfiesOptions(new MatchedBond(
+                carbonBond.getBegin(), carbonBond.getEnd(), organometallic),
+                null));
     }
 
 //------------------------------------------------------------------------------

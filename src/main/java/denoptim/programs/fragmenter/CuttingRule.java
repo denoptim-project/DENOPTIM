@@ -1,17 +1,17 @@
 package denoptim.programs.fragmenter;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import org.openscience.cdk.BondRef;
+import org.openscience.cdk.graph.Cycles;
 import org.openscience.cdk.interfaces.IAtom;
 import org.openscience.cdk.interfaces.IAtomContainer;
 import org.openscience.cdk.interfaces.IBond;
-import org.openscience.cdk.isomorphism.Mappings;
 import org.openscience.cdk.isomorphism.matchers.Expr;
 import org.openscience.cdk.isomorphism.matchers.QueryBond;
 import org.openscience.cdk.silent.SilentChemObjectBuilder;
@@ -21,7 +21,6 @@ import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.DENOPTIMException;
 import denoptim.graph.APClass;
 import denoptim.graph.Edge.BondType;
-import denoptim.utils.ManySMARTSQuery;
 import denoptim.utils.MoleculeUtils;
 
 /**
@@ -99,6 +98,37 @@ public class CuttingRule
      */
     private List<String> opts;
 
+    /**
+     * Keyword of the option that rejects an organic ring of this size or
+     * smaller. The option has the form {@code RING>n}.
+     */
+    private static final String RING_KEY = "RING>";
+
+    /**
+     * Keyword of the option that rejects a metal-containing ring of this size
+     * or smaller. The option has the form {@code OMRING>n}.
+     */
+    private static final String OMRING_KEY = "OMRING>";
+
+    /**
+     * Value of {@code RING>}, or {@code -1} when the rule has no such option.
+     * An organic ring of this size or smaller rejects the matched bond.
+     */
+    private int ringSizeLimit = -1;
+
+    /**
+     * Value of {@code OMRING>}, or {@code -1} when the rule has no such option.
+     * A ring of this size or smaller that contains a metal rejects the
+     * matched bond.
+     */
+    private int omRingSizeLimit = -1;
+
+    /**
+     * {@code true} when the rule carries the {@code HAPTO} option.
+     * Ring-size options are not applied to a haptoligand rule.
+     */
+    private boolean hapto = false;
+
 
 //------------------------------------------------------------------------------
 
@@ -133,6 +163,7 @@ public class CuttingRule
         this.smartsBnd = smartsBnd;
         this.priority = priority;
         this.opts = opts;
+        parseStoredOptions(opts);
         this.bondType = bondTypeFromSmarts(smartsBnd);
         BondType declaredBondType = bondTypeFromAPBondTypeOption(opts);
         if (declaredBondType != null)
@@ -322,6 +353,28 @@ public class CuttingRule
     public List<String> getOptions()
     {
         return opts;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the {@code RING>} size, or {@code -1} when the rule has no
+     * such option.
+     */
+    public int getRingSizeLimit()
+    {
+        return ringSizeLimit;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return the {@code OMRING>} size, or {@code -1} when the rule has no
+     * such option.
+     */
+    public int getOmRingSizeLimit()
+    {
+        return omRingSizeLimit;
     }
 
 //------------------------------------------------------------------------------
@@ -621,6 +674,31 @@ public class CuttingRule
     }
 
 //------------------------------------------------------------------------------
+
+    /**
+     * Reads {@code HAPTO}, {@code RING>}, and {@code OMRING>} once, when the
+     * rule is constructed.
+     */
+    private void parseStoredOptions(List<String> options)
+    {
+        if (options == null)
+            return;
+        for (String opt : options)
+        {
+            if (opt == null)
+                continue;
+            if (opt.startsWith("HAPTO"))
+                hapto = true;
+            else if (opt.startsWith(RING_KEY))
+                ringSizeLimit = Integer.parseInt(
+                        opt.replace(RING_KEY, "").trim());
+            else if (opt.startsWith("OMRING"))
+                omRingSizeLimit = Integer.parseInt(
+                        opt.replace(OMRING_KEY, "").trim());
+        }
+    }
+
+//------------------------------------------------------------------------------
     
     /**
      * Checks if a given bond satisfies the additional options of this rule
@@ -631,123 +709,176 @@ public class CuttingRule
      */
     public Boolean satisfiesOptions(MatchedBond matchedBond, Logger logger)
     {
-        IAtom atmS = matchedBond.getAtmSubClass0();
-        IAtom atmT = matchedBond.getAtmSubClass1();
-        IAtomContainer mol = atmS.getContainer();
-        int idxSInMol = mol.indexOf(atmS);
-        int idxTInMol = mol.indexOf(atmT);
-        
-        boolean hasHapto = false;
-        boolean checkRings = false;
-        int minSzRing = -1;
-        boolean checkOMRings = false;
-        int minSzOMRing = -1;
-        for (String opt : opts)
-        {
-            if (opt.startsWith("HAPTO"))
-                hasHapto = true;
-            
-            if (opt.startsWith("RING>"))
-            {
-                checkRings = true;
-                minSzRing = Integer.parseInt(opt.replace("RING>","").trim());
-                
-            } else if (opt.startsWith("OMRING"))
-            {
-                checkOMRings = true;
-                minSzOMRing = Integer.parseInt(opt.replace("OMRING>","").trim());
-            }
-            // Ootion for multiatom SMARTS is not used here!
-        }
-        
-        // from here it is all about OM/Ring, and these are both incompatible 
-        // with HAPTO. So if we have HAPTO we should not test OM/Ring-options
-        if (hasHapto)
+        // Ring-size options are incompatible with HAPTO.
+        if (hapto || (ringSizeLimit < 0 && omRingSizeLimit < 0))
             return true;
-        
-        // Build SMARTS queries for rings as large as needed to test criteria
-        Map<String,String> allSmarts = new HashMap<String,String>();
-        StringBuilder smartsBuilder = new StringBuilder();
-        // "ring size" i = 1
-        smartsBuilder.append(this.getSMARTSAtom0());
-        smartsBuilder.append("1");
-        smartsBuilder.append(this.getSMARTSBnd());
-        // "ring size" i=2
-        smartsBuilder.append(this.getSMARTSAtom1());
-        smartsBuilder.append("~");
-        // "ring size" from 3 and on
-        for (int i=3; i<Math.max(minSzRing, minSzOMRing)+1; i++)
+
+        IAtom source = matchedBond.getAtmSubClass0();
+        IAtom target = matchedBond.getAtmSubClass1();
+        IAtomContainer mol = source.getContainer();
+        int[] ringSizes = smallestRingsThroughBond(mol, source, target,
+                Math.max(ringSizeLimit, omRingSizeLimit));
+        int organic = ringSizes[0];
+        int withMetal = ringSizes[1];
+
+        if (ringSizeLimit >= 0 && organic <= ringSizeLimit)
         {
-            smartsBuilder.append("[*]~");
-            allSmarts.put("ring"+i, smartsBuilder.toString()+"1");
-        }
-        
-        // Find all rings matching the queries
-        ManySMARTSQuery msq = new ManySMARTSQuery(mol, allSmarts);
-        if (msq.hasProblems())
-        {
-            if (logger!=null)
+            if (logger != null)
             {
-                logger.log(Level.WARNING, "Problem matching SMARTS for OM/RING "
-                        + "options. Ignoring bond for which we cannot check if "
-                        + "we satisfy OM/RING options. " + msq.getMessage());
+                logger.log(Level.FINEST, "Bond between "
+                        + mol.indexOf(source) + " and " + mol.indexOf(target)
+                        + " matches SMARTS of cutting rule '" + ruleName
+                        + "', but does not satisfy RING>" + ringSizeLimit
+                        + " as it is part of a " + organic
+                        + "-member organic-only ring.");
             }
             return false;
         }
-        
-        for (int ringSize=3; ringSize<Math.max(minSzRing, minSzOMRing)+1; ringSize++)
+        if (omRingSizeLimit >= 0 && withMetal <= omRingSizeLimit)
         {
-            String smartsName = "ring"+ringSize;
-            if (msq.getNumMatchesOfQuery(smartsName) == 0)
+            if (logger != null)
             {
-                continue;
+                logger.log(Level.FINEST, "Bond between "
+                        + mol.indexOf(source) + " and " + mol.indexOf(target)
+                        + " matches SMARTS of cutting rule '" + ruleName
+                        + "', but does not satisfy OMRING>" + omRingSizeLimit
+                        + " as it is part of a " + withMetal
+                        + "-member ring including a metal.");
             }
-            
-            // Get atoms matching cutting rule queries
-            Mappings atomsInAllRings = msq.getMatchesOfSMARTS(smartsName);
-            for (int[] atmsInOneRing : atomsInAllRings) 
-            {
-                if (atmsInOneRing[0]==idxSInMol && atmsInOneRing[1]==idxTInMol)
-                {
-                    boolean isOMRing = false;
-                    for (int j=0; j<atmsInOneRing.length; j++)
-                    {
-                        IAtom atmInRing = mol.getAtom(atmsInOneRing[j]);
-                        
-                        if (MoleculeUtils.isElement(atmInRing) 
-                                && DENOPTIMConstants.ALL_METALS.contains(
-                                        atmInRing.getSymbol()))
-                        {
-                            isOMRing = true;
-                            break;
-                        }
-                    }
-                    if (!isOMRing && checkRings && ringSize<=minSzRing)
-                    {
-
-                        logger.log(Level.FINEST,"Bond between " + idxSInMol 
-                                + " and " + idxTInMol + " matches SMARTS of "
-                                + "cutting rule '" + this.ruleName 
-                                + "', but does not satisfy "
-                                + "RING>" + minSzRing + " as it is part of "
-                                + "a " + ringSize + "-member organic-only ring.");
-                        return false;
-                    }
-                    if (isOMRing && checkOMRings && ringSize<=minSzOMRing)
-                    {
-                        logger.log(Level.FINEST,"Bond between " + idxSInMol 
-                                + " and " + idxTInMol + " matches SMARTS of "
-                                + "cutting rule '" + this.ruleName 
-                                + "', but does not satisfy "
-                                + "OMRING>" + minSzOMRing + " as it is part of "
-                                + "a " + ringSize + "-member ring including a "
-                                + "metal.");
-                        return false;
-                    }
-                }
-            }
+            return false;
         }
         return true;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Smallest rings that contain the bond between {@code source} and
+     * {@code target}. The search is a breadth-first distance from that pair,
+     * in the same form as CDK's small-ring search: the direct bond is not
+     * traversed, and the ring size is the distance between the two atoms
+     * plus one. Only bonds CDK has marked as cyclic are followed.
+     * <p>
+     * The result is {@code {organic, withMetal}}. Each entry is the smallest
+     * ring of that kind, or {@link Integer#MAX_VALUE} when none exists at or
+     * below {@code maxSize}. A ring is organic when neither endpoint and no
+     * atom of the path is a metal. The metal flag travels with the path, so
+     * a metallacycle is not reported as an organic ring.
+     * </p>
+     */
+    private static int[] smallestRingsThroughBond(IAtomContainer mol,
+            IAtom source, IAtom target, int maxSize)
+    {
+        int none = Integer.MAX_VALUE;
+        int[] sizes = new int[] {none, none};
+        if (maxSize < 3)
+            return sizes;
+
+        Cycles.markRingAtomsAndBonds(mol);
+        IBond direct = mol.getBond(source, target);
+        if (direct == null || !direct.isInRing())
+            return sizes;
+
+        int sourceIndex = atomIndex(mol, source);
+        int targetIndex = atomIndex(mol, target);
+        int atomCount = mol.getAtomCount();
+        int[][] distance = new int[atomCount][2];
+        // Parent of atom i in metal-state s, packed as (index << 1 | state).
+        // -1 marks the start of the path. Used to keep the path simple: a
+        // walk that returns to an atom it already used is not a ring.
+        int[][] parentToken = new int[atomCount][2];
+        for (int i=0; i<atomCount; i++)
+        {
+            distance[i][0] = none;
+            distance[i][1] = none;
+            parentToken[i][0] = -1;
+            parentToken[i][1] = -1;
+        }
+        int sourceMetal = isMetal(source) ? 1 : 0;
+        distance[sourceIndex][sourceMetal] = 0;
+        Deque<Integer> queue = new ArrayDeque<Integer>();
+        queue.add(sourceIndex << 1 | sourceMetal);
+
+        while (!queue.isEmpty())
+        {
+            int token = queue.poll();
+            int index = token >>> 1;
+            int seenMetal = token & 1;
+            int dist = distance[index][seenMetal];
+            if (dist >= maxSize - 1)
+                continue;
+            IAtom atom = mol.getAtom(index);
+            for (IBond bond : mol.getConnectedBondsList(atom))
+            {
+                if (bond == direct || !bond.isInRing())
+                    continue;
+                IAtom neighbor = bond.getOther(atom);
+                int neighborIndex = atomIndex(mol, neighbor);
+                if (atomOnPath(parentToken, neighborIndex, index, seenMetal))
+                    continue;
+                int neighborMetal = seenMetal;
+                if (neighborMetal == 0 && isMetal(neighbor))
+                    neighborMetal = 1;
+                int nextDist = dist + 1;
+                if (nextDist > maxSize - 1
+                        || nextDist >= distance[neighborIndex][neighborMetal])
+                    continue;
+                distance[neighborIndex][neighborMetal] = nextDist;
+                parentToken[neighborIndex][neighborMetal] = token;
+                if (neighborIndex != targetIndex)
+                    queue.add(neighborIndex << 1 | neighborMetal);
+            }
+        }
+
+        if (sourceMetal == 0 && !isMetal(target)
+                && distance[targetIndex][0] != none)
+            sizes[0] = distance[targetIndex][0] + 1;
+        if (distance[targetIndex][1] != none)
+            sizes[1] = distance[targetIndex][1] + 1;
+        return sizes;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return {@code true} when {@code neighbor} already lies on the path that
+     * reached {@code fromIndex} in {@code fromState}.
+     */
+    private static boolean atomOnPath(int[][] parentToken, int neighbor,
+            int fromIndex, int fromState)
+    {
+        int cursor = fromIndex;
+        int state = fromState;
+        for (int step=0; step<parentToken.length && cursor >= 0; step++)
+        {
+            if (cursor == neighbor)
+                return true;
+            int token = parentToken[cursor][state];
+            if (token < 0)
+                return false;
+            cursor = token >>> 1;
+            state = token & 1;
+        }
+        return false;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static int atomIndex(IAtomContainer mol, IAtom atom)
+    {
+        int index = atom.getIndex();
+        if (index >= 0 && index < mol.getAtomCount()
+                && mol.getAtom(index) == atom)
+            return index;
+        return mol.indexOf(atom);
+    }
+
+//------------------------------------------------------------------------------
+
+    private static boolean isMetal(IAtom atom)
+    {
+        return MoleculeUtils.isElement(atom)
+                && DENOPTIMConstants.ALL_METALS.contains(atom.getSymbol());
     }
 
 //------------------------------------------------------------------------------

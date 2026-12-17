@@ -2,11 +2,11 @@
   "status": "success",
   "molecules": [
     {
-      "SMILES": "COc1nc(-c2ccc(OC(=O)CCCC(=S)Oc3ccccc3)cc2)c(OC(F)F)cc1CCCCCCCCCCCC(=O)OC(=S)CCCC(=O)O",
+      "SMILES": "O=C(O)CCCC(=S)Oc1ccc(Cc2ccc(C(=O)OC(=O)CCCC(=S)Oc3ccccc3)cc2)cc1",
       "SMILES_state": 1,
-      "Warheads": "O=C(CCCC(Oc1ccccc1)=S)Oc1ccc(*)cc1|*OC(=S)CCCC(=O)O",
-      "Linker": "C(CCCc1c(OC)nc([*])c(OC(F)F)c1)CCCCCCCC(=O)[*]",
-      "NLL": 33.51
+      "Warheads": "C(Oc1ccccc1)(CCCC(=O)O*)=S|C(=O)(CCCC(=S)Oc1ccc(*)cc1)O",
+      "Linker": "[*]C(c1ccc(C[*])cc1)=O",
+      "NLL": 7.61
     }
   ]
 }
