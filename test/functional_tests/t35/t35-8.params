@@ -6,7 +6,6 @@ GENOPS-inpFile=graph-8.json
 GENOPS-outFile=graph_mut-8.sdf
 # WARNING: Reinvent can only create linkers between two warheads!
 GENOPS-MutationTarget=4
-GENOPS-APIdxOnTargetVertex=0
 GENOPS-MutationType=CHANGEBRANCH
 # Use this to generate a precomputed response file, although to ensure
 # reproducibility you want to edit such file to make it contain

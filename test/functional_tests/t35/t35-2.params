@@ -1,5 +1,5 @@
 #
-# This is the parameter file for test t35-2
+# This is the parameter file for test t35-2 (change a cap into a branch)
 #
 GENOPS-OP=MUTATION
 GENOPS-inpFile=graph-2.sdf

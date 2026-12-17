@@ -1,5 +1,5 @@
 
-  CDK     11102616463D
+  CDK     12172611553D
 
  56 60  0  0  0  0  0  0  0  0999 V2000
     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
@@ -46,13 +46,13 @@
     0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 O   0  5  0  0  0  0  0  0  0  0  0  0
    -0.1415   -0.3835    0.3871 H   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
-    0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0000    0.0000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 H   0  0  0  0  0  0  0  0  0  0  0  0
     0.0000    0.0000    0.0000 N   0  0  0  0  0  0  0  0  0  0  0  0
@@ -106,18 +106,18 @@
  41 43  1  0  0  0  0
  23 41  1  0  0  0  0
   1 44  1  0  0  0  0
- 45 46  2  0  0  0  0
- 45 47  1  0  0  0  0
- 47 48  1  0  0  0  0
- 48 49  1  0  0  0  0
- 48 50  1  0  0  0  0
- 24 48  1  0  0  0  0
- 51 52  1  0  0  0  0
- 51 53  1  0  0  0  0
- 45 51  1  0  0  0  0
+ 45 46  1  0  0  0  0
+ 46 47  1  0  0  0  0
+ 46 48  1  0  0  0  0
+ 24 46  1  0  0  0  0
+ 49 50  1  0  0  0  0
+ 50 51  2  0  0  0  0
+ 49 52  1  0  0  0  0
+ 49 53  1  0  0  0  0
+ 45 50  1  0  0  0  0
  54 55  1  0  0  0  0
  54 56  1  0  0  0  0
- 51 54  1  0  0  0  0
+ 49 54  1  0  0  0  0
 M  CHG  1  41   1
 M  CHG  1  43  -1
 M  END
@@ -128,7 +128,7 @@ M  END
 5
 
 > <GraphENC>
-5 -1_-98_0,1_-98_1,4_-98_1,5_1_2,178_-98_1,179_-98_1,180_-98_1, -1_0_1_0_SINGLE_sArCl:1_sArCl:0,-1_3_4_0_SINGLE_sArNitro:1_sArNitro:0,-1_1_5_0_SINGLE_sArMe:1_hyd:1,179_1_178_0_SINGLE_aminMo:1_aminMo:0,180_1_179_0_SINGLE_acEstS:0_acEstS:1,-1_2_180_0_SINGLE_sArOH:1_sArOH:0, 
+5 -1_-98_0,1_-98_1,4_-98_1,5_1_2,225_-98_1,226_-98_1,227_-98_1, -1_0_1_0_SINGLE_sArCl:1_sArCl:0,-1_3_4_0_SINGLE_sArNitro:1_sArNitro:0,-1_1_5_0_SINGLE_sArMe:1_hyd:1,226_1_225_0_SINGLE_aminMo:1_aminMo:0,227_1_226_0_SINGLE_L1-L3:1_L1-L3:0,-1_2_227_0_SINGLE_sArOH:1_unmixable:0, 
 
 > <GraphJson>
 {
@@ -857,7 +857,7 @@ M  END
         ]
       },
       "vertexId": -1,
-      "buildingBlockId": -99,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "SCAFFOLD",
       "isRCV": false,
       "properties": {
@@ -912,7 +912,7 @@ M  END
         "bonds": []
       },
       "vertexId": 1,
-      "buildingBlockId": -99,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
@@ -1000,7 +1000,7 @@ M  END
         ]
       },
       "vertexId": 4,
-      "buildingBlockId": -99,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
@@ -1055,7 +1055,7 @@ M  END
         "bonds": []
       },
       "vertexId": 5,
-      "buildingBlockId": 0,
+      "buildingBlockIdx": 0,
       "buildingBlockType": "CAP",
       "isRCV": false,
       "properties": {
@@ -1144,13 +1144,13 @@ M  END
           }
         ]
       },
-      "vertexId": 178,
-      "buildingBlockId": -99,
+      "vertexId": 225,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
         "ATTACHMENT_POINTS": "1#aminMo:0:SINGLE:0.0000%0.0000%0.0000 ",
-        "OLDVERTEXID": 175
+        "OLDVERTEXID": 222
       },
       "uniquefyingPropertyKeys": [],
       "allowedMutationTypes": [
@@ -1170,11 +1170,11 @@ M  END
       "lstAPs": [
         {
           "id": 9,
-          "atomPositionNumber": 0,
-          "atomPositionNumberInMol": 50,
+          "atomPositionNumber": 1,
+          "atomPositionNumberInMol": 49,
           "apClass": {
-            "rule": "acEstS",
-            "subClass": 1,
+            "rule": "L1-L3",
+            "subClass": 0,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -1189,7 +1189,7 @@ M  END
         {
           "id": 10,
           "atomPositionNumber": 0,
-          "atomPositionNumberInMol": 50,
+          "atomPositionNumberInMol": 48,
           "apClass": {
             "rule": "aminMo",
             "subClass": 1,
@@ -1218,6 +1218,24 @@ M  END
             "formalCharge": 0
           },
           {
+            "elSymbol": "C",
+            "p3d": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "formalCharge": 0
+          },
+          {
+            "elSymbol": "O",
+            "p3d": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "formalCharge": 0
+          },
+          {
             "elSymbol": "H",
             "p3d": {
               "x": 0.0,
@@ -1246,20 +1264,34 @@ M  END
           },
           {
             "atomIds": [
-              0,
+              1,
               2
+            ],
+            "bo": "DOUBLE"
+          },
+          {
+            "atomIds": [
+              0,
+              3
+            ],
+            "bo": "SINGLE"
+          },
+          {
+            "atomIds": [
+              0,
+              4
             ],
             "bo": "SINGLE"
           }
         ]
       },
-      "vertexId": 179,
-      "buildingBlockId": -99,
+      "vertexId": 226,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#acEstS:1:SINGLE:0.0000%0.0000%0.0000,aminMo:1:SINGLE:0.0000%0.0000%0.0000 ",
-        "OLDVERTEXID": 176
+        "ATTACHMENT_POINTS": "1#aminMo:1:SINGLE:0.0000%0.0000%0.0000 2#L1-L3:0:SINGLE:0.0000%0.0000%0.0000 ",
+        "OLDVERTEXID": 223
       },
       "uniquefyingPropertyKeys": [],
       "allowedMutationTypes": [
@@ -1279,12 +1311,12 @@ M  END
       "lstAPs": [
         {
           "id": 11,
-          "atomPositionNumber": 3,
-          "atomPositionNumberInMol": 47,
+          "atomPositionNumber": 1,
+          "atomPositionNumberInMol": 45,
           "apClass": {
-            "rule": "sArOH",
+            "rule": "unmixable",
             "subClass": 0,
-            "bndTyp": "SINGLE"
+            "bndTyp": "ANY"
           },
           "dirVec": {
             "x": 0.0,
@@ -1300,8 +1332,8 @@ M  END
           "atomPositionNumber": 0,
           "atomPositionNumberInMol": 44,
           "apClass": {
-            "rule": "acEstS",
-            "subClass": 0,
+            "rule": "L1-L3",
+            "subClass": 1,
             "bndTyp": "SINGLE"
           },
           "dirVec": {
@@ -1317,24 +1349,6 @@ M  END
       "lstSymAPs": [],
       "mol": {
         "atoms": [
-          {
-            "elSymbol": "C",
-            "p3d": {
-              "x": 0.0,
-              "y": 0.0,
-              "z": 0.0
-            },
-            "formalCharge": 0
-          },
-          {
-            "elSymbol": "O",
-            "p3d": {
-              "x": 0.0,
-              "y": 0.0,
-              "z": 0.0
-            },
-            "formalCharge": 0
-          },
           {
             "elSymbol": "O",
             "p3d": {
@@ -1378,45 +1392,31 @@ M  END
               0,
               1
             ],
-            "bo": "DOUBLE"
+            "bo": "SINGLE"
           },
           {
             "atomIds": [
-              0,
+              1,
               2
             ],
             "bo": "SINGLE"
           },
           {
             "atomIds": [
-              2,
+              1,
               3
-            ],
-            "bo": "SINGLE"
-          },
-          {
-            "atomIds": [
-              3,
-              4
-            ],
-            "bo": "SINGLE"
-          },
-          {
-            "atomIds": [
-              3,
-              5
             ],
             "bo": "SINGLE"
           }
         ]
       },
-      "vertexId": 180,
-      "buildingBlockId": -99,
+      "vertexId": 227,
+      "buildingBlockIdx": -99,
       "buildingBlockType": "FRAGMENT",
       "isRCV": false,
       "properties": {
-        "ATTACHMENT_POINTS": "1#acEstS:0:SINGLE:0.0000%0.0000%0.0000 4#sArOH:0:SINGLE:0.0000%0.0000%0.0000 ",
-        "OLDVERTEXID": 177
+        "ATTACHMENT_POINTS": "1#L1-L3:1:SINGLE:0.0000%0.0000%0.0000 2#unmixable:0:ANY:0.0000%0.0000%0.0000 ",
+        "OLDVERTEXID": 224
       },
       "uniquefyingPropertyKeys": [],
       "allowedMutationTypes": [

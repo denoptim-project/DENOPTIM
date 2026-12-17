@@ -1,10 +1,10 @@
 #
-# This is the parameter file for test t35-1
+# This is the parameter file for test t35-1 (extend, by selecting a vertex that is saturated by capping groups)
 #
 GENOPS-OP=MUTATION
 GENOPS-inpFile=graph-1.sdf
 GENOPS-outFile=graph_mut-1.sdf
-GENOPS-MutationTarget=2262
+GENOPS-MutationTarget=9
 GENOPS-MutationType=EXTEND
 # Use this to generate a precomputed response file, although to ensure
 # reproducibility you want to edit such file to make it contain 

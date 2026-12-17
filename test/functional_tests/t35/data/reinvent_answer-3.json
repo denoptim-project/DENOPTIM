@@ -2,39 +2,11 @@
   "status": "SUCCESS",
   "molecules": [
     {
-      "SMILES": "CCOCCCN(Cc1nc2ccccc2[nH]1)C(=O)C(CCOCC)=CNC(N)=O",
-      "SMILES_state": "1",
-      "Warheads": "C(N(CCCOCC)*)c1nc2ccccc2[nH]1|O=C(*)N",
-      "Linker": "C(=CC(=O)[*])N[*]",
-      "NLL": "9.52"
-    },
-    {
-      "SMILES": "CCOCCCN(Cc1nc2ccccc2[nH]1)C(=O)C(CCOCC)=CNC(N)=O",
-      "SMILES_state": "1",
-      "Warheads": "C(N(CCCOCC)*)c1nc2ccccc2[nH]1|O=C(*)N",
-      "Linker": "C(=CC(=O)[*])N[*]",
-      "NLL": "9.52"
-    },
-    {
-      "SMILES": "CCOCCCN(Cc1nc2ccccc2[nH]1)C(=O)C(CCOCC)=CNC(N)=O",
-      "SMILES_state": "1",
-      "Warheads": "C(N(CCCOCC)*)c1nc2ccccc2[nH]1|O=C(*)N",
-      "Linker": "C(=CC(=O)[*])N[*]",
-      "NLL": "9.52"
-    },
-    {
-      "SMILES": "CCOCCCN(Cc1nc2ccccc2[nH]1)C(=O)C(CCOCC)=CNC(N)=O",
-      "SMILES_state": "1",
-      "Warheads": "C(N(CCCOCC)*)c1nc2ccccc2[nH]1|O=C(*)N",
-      "Linker": "C(=CC(=O)[*])N[*]",
-      "NLL": "9.52"
-    },
-    {
-      "SMILES": "CCOCCCN(Cc1nc2ccccc2[nH]1)C(=O)C(CCOCC)=CNC(N)=O",
-      "SMILES_state": "1",
-      "Warheads": "C(N(CCCOCC)*)c1nc2ccccc2[nH]1|O=C(*)N",
-      "Linker": "C(=CC(=O)[*])N[*]",
-      "NLL": "9.52"
+      "SMILES": "CCOC(=O)c1ccc(C(=O)N(Cc2nc3ccccc3[nH]2)C(C)C(N)=O)c(C)n1",
+      "SMILES_state": 1,
+      "Warheads": "O=C(N)C(N(Cc1[nH]c2ccccc2n1)*)C|*OCC",
+      "Linker": "[*]C(=O)c1ccc(C([*])=O)nc1C",
+      "NLL": 15.72
     }
   ]
 }

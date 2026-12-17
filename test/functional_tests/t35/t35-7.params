@@ -1,5 +1,5 @@
 #
-# This is the parameter file for test t35-7 (request for add Link on macrocycle)
+# This is the parameter file for test t35-7 (request for add Link on macrocycle retains macrocyclicity)
 #
 GENOPS-OP=MUTATION
 GENOPS-inpFile=graph-7.json
