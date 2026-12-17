@@ -25,8 +25,8 @@ RDLogger.DisableLog("rdApp.*")
 ROOT = Path(__file__).resolve().parents[2]
 RULES = ROOT / "src/main/resources/data/cutting_rules"
 MATRIX = ROOT / "src/main/resources/data/compatibility_matrix"
-OUT_SVG = ROOT / "endpoint_compatibility.svg"
-OUT_HTML = ROOT / "endpoint_compatibility.html"
+OUT_SVG_NAME = "endpoint_compatibility.svg"
+OUT_HTML_NAME = "endpoint_compatibility.html"
 
 METAL_Z = set(list(range(21, 31)) + list(range(39, 49)) + [57] +
               list(range(72, 81)) + [89] + list(range(58, 72)) +
@@ -1533,23 +1533,24 @@ stage.querySelectorAll(".arc-hit, .loop-hit").forEach((el) => {{
 
 
 def parse_args(argv=None):
+    cwd = Path.cwd()
     parser = argparse.ArgumentParser(
         description="Draw the compatibility between cutting-rule endpoints."
     )
     parser.add_argument(
-        "--cutting-rules", type=Path, default=RULES,
+        "-c", "--cutting-rules", type=Path, default=RULES,
         help="cutting-rules file (default: %(default)s)",
     )
     parser.add_argument(
-        "--compatibility-matrix", type=Path, default=MATRIX,
+        "-m", "--compatibility-matrix", type=Path, default=MATRIX,
         help="compatibility matrix (default: %(default)s)",
     )
     parser.add_argument(
-        "--svg", type=Path, default=OUT_SVG,
+        "--svg", type=Path, default=cwd / OUT_SVG_NAME,
         help="static figure (default: %(default)s)",
     )
     parser.add_argument(
-        "--html", type=Path, default=OUT_HTML,
+        "--html", type=Path, default=cwd / OUT_HTML_NAME,
         help="interactive page (default: %(default)s)",
     )
     return parser.parse_args(argv)
