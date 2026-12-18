@@ -46,16 +46,16 @@ public class ProvenanceTest
     public void testSimpleSources()
     {
         assertRoundTrip(Provenance.construction());
-        assertRoundTrip(Provenance.construction("Reinvent"));
+        assertRoundTrip(Provenance.construction("SMILES generator"));
         assertRoundTrip(Provenance.manual());
         assertRoundTrip(Provenance.input());
         assertRoundTrip(Provenance.input("fragmented"));
 
-        assertEquals("{\"source\":\"CONSTRUCTION\",\"attribute\":\"Reinvent\",\"parents\":[]}",
-                Provenance.construction("Reinvent").toString());
+        assertEquals("{\"source\":\"CONSTRUCTION\",\"attribute\":\"SMILES generator\",\"parents\":[]}",
+                Provenance.construction("SMILES generator").toString());
         assertEquals("{\"source\":\"INPUT\",\"attribute\":\"fragmented\",\"parents\":[]}",
                 Provenance.input("fragmented").toString());
-        assertFalse(Provenance.construction("Reinvent").toString()
+        assertFalse(Provenance.construction("SMILES generator").toString()
                 .contains("\n"));
         assertNull(Provenance.parse(""));
         assertNull(Provenance.parse(null));
@@ -112,7 +112,7 @@ public class ProvenanceTest
     {
         assertEquals("CONSTRUCTION", Provenance.construction().summary());
         assertEquals("CONSTRUCTION",
-                Provenance.construction("Reinvent").summary());
+                Provenance.construction("SMILES generator").summary());
         assertEquals("INPUT", Provenance.input("fragmented").summary());
         assertEquals("CROSSOVER M00000001(0) M00000002(1)", Provenance.crossover(
                 new Parent(0, "M00000001", 12, Arrays.asList(3L, 7L)),

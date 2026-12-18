@@ -66,12 +66,12 @@ import denoptim.utils.MoleculeUtils;
 import denoptim.utils.Randomizer;
 
 /**
- * Unit test for {@link ReinventServerClient}.
+ * Unit test for {@link SMIGeneratorServerClient}.
  * 
  * @author Marco Foscato
  */
 
-public class ReinventServerClientTest
+public class SMIGeneratorServerClientTest
 {
     private static IChemObjectBuilder cdkBuilder = 
         DefaultChemObjectBuilder.getInstance();
@@ -86,7 +86,7 @@ public class ReinventServerClientTest
     @Test
     public void testGetScaffoldsSMILES_noFragmentSpace() throws Exception
     {
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
         GAParameters settings = new GAParameters();
 
         assertNull(client.getSMILESToDGraphMapForScaffolds(settings));
@@ -97,7 +97,7 @@ public class ReinventServerClientTest
     @Test
     public void testGetScaffoldsSMILES_emptyLibrary() throws Exception
     {
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
         GAParameters settings = settingsWithScaffolds(new ArrayList<Vertex>());
 
         assertNull(client.getSMILESToDGraphMapForScaffolds(settings));
@@ -108,7 +108,7 @@ public class ReinventServerClientTest
     @Test
     public void testGetScaffoldsSMILES_skipsScaffoldWithoutAtoms() throws Exception
     {
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
         EmptyVertex empty = new EmptyVertex();
         empty.setBuildingBlockType(BBType.SCAFFOLD);
         List<Vertex> scaffolds = new ArrayList<Vertex>();
@@ -123,7 +123,7 @@ public class ReinventServerClientTest
     @Test
     public void testGetScaffoldsSMILES_returnsRequestedCount() throws Exception
     {
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
         List<Vertex> scaffolds = new ArrayList<Vertex>();
         scaffolds.add(makeSingleAtomVertex("C", 4));
         scaffolds.add(makeSingleAtomVertex("O", 2));
@@ -173,7 +173,7 @@ public class ReinventServerClientTest
     {
         int randomSeed = 1234567890;
 
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
         Gson gson = new Gson();
 
         JsonObject bare = gson.fromJson(client.formulateRequest(null, 7, randomSeed),
@@ -186,7 +186,7 @@ public class ReinventServerClientTest
         assertEquals(1, bareParameters.size());
         assertEquals(7, bareParameters.get("num_smiles").getAsInt());
 
-        setField(client, "configurations", new JsonObject());
+        setFormulation(client, new JsonObject());
         JsonObject emptyConfig = gson.fromJson(
                 client.formulateRequest(Arrays.asList("C", "O"), 5, randomSeed),
                 JsonObject.class);
@@ -204,7 +204,7 @@ public class ReinventServerClientTest
 
         JsonObject overlay = new JsonObject();
         overlay.addProperty("temperature", 0.2);
-        setField(client, "configurations", overlay);
+        setFormulation(client, overlay);
         JsonObject withOverlay = gson.fromJson(
                 client.formulateRequest(new ArrayList<String>(), 4, randomSeed),
                 JsonObject.class);
@@ -219,7 +219,7 @@ public class ReinventServerClientTest
         JsonObject existingParameters = new JsonObject();
         existingParameters.addProperty("model_file", "model.prior");
         configWithParameters.add("parameters", existingParameters);
-        setField(client, "configurations", configWithParameters);
+        setFormulation(client, configWithParameters);
         JsonObject merged = gson.fromJson(
                 client.formulateRequest(Arrays.asList("N"), 2, randomSeed),
                 JsonObject.class);
@@ -235,14 +235,222 @@ public class ReinventServerClientTest
 
 //------------------------------------------------------------------------------
 
-    private static ReinventServerClient newClient() throws Exception
+    @Test
+    public void testFormulateRequestUsesTemplateAndJsonPointerForm()
+            throws Exception
     {
-        Constructor<ReinventServerClient> ctor = ReinventServerClient.class
+        SMIGeneratorServerClient client = newClient();
+        JsonObject template = new JsonObject();
+        template.addProperty("model", "m.prior");
+        JsonObject form = new JsonObject();
+        form.addProperty("rnd_seed", "/rng");
+        form.addProperty("response_size", "/count");
+        form.addProperty("inputs", "/in/list");
+        JsonObject request = new JsonObject();
+        request.add("template", template);
+        request.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("request", request);
+        setFormulation(client, root);
+
+        JsonObject sent = new Gson().fromJson(
+                client.formulateRequest(Arrays.asList("C", "O"), 5, 42),
+                JsonObject.class);
+        assertEquals("m.prior", sent.get("model").getAsString());
+        assertEquals(42, sent.get("rng").getAsInt());
+        assertEquals(3, sent.get("count").getAsInt());
+        assertEquals("C", sent.getAsJsonObject("in").getAsJsonArray("list")
+                .get(0).getAsString());
+        assertEquals("O", sent.getAsJsonObject("in").getAsJsonArray("list")
+                .get(1).getAsString());
+        assertFalse(sent.has("seed"));
+        assertFalse(sent.has("parameters"));
+
+        JsonObject templateOnly = new JsonObject();
+        JsonObject nested = new JsonObject();
+        nested.addProperty("model_file", "model.prior");
+        templateOnly.add("parameters", nested);
+        JsonObject requestOnly = new JsonObject();
+        requestOnly.add("template", templateOnly);
+        JsonObject rootOnly = new JsonObject();
+        rootOnly.add("request", requestOnly);
+        setFormulation(client, rootOnly);
+        JsonObject withDefaultForm = new Gson().fromJson(
+                client.formulateRequest(Arrays.asList("N"), 2, 1),
+                JsonObject.class);
+        JsonObject parameters = withDefaultForm.getAsJsonObject("parameters");
+        assertEquals("model.prior", parameters.get("model_file").getAsString());
+        assertEquals(2, parameters.get("num_smiles").getAsInt());
+        assertEquals("N", parameters.getAsJsonArray("smiles").get(0)
+                .getAsString());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testExplicitFormOmitsFieldsThatAreNotListed() throws Exception
+    {
+        SMIGeneratorServerClient client = newClient();
+        JsonObject form = new JsonObject();
+        form.addProperty("rnd_seed", "/seed");
+        JsonObject request = new JsonObject();
+        request.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("request", request);
+        setFormulation(client, root);
+
+        JsonObject sent = new Gson().fromJson(
+                client.formulateRequest(Arrays.asList("C"), 4, 7),
+                JsonObject.class);
+        assertEquals(1, sent.size());
+        assertEquals(7, sent.get("seed").getAsInt());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testRequestFormRejectsDotPathsAndUnknownFields()
+    {
+        JsonObject form = new JsonObject();
+        form.addProperty("response_size", "parameters.num_smiles");
+        JsonObject request = new JsonObject();
+        request.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("request", request);
+        IllegalArgumentException badPointer = assertThrows(
+                IllegalArgumentException.class,
+                () -> SMIGeneratorServerClient.RequestFormulation.fromJson(root));
+        assertTrue(badPointer.getMessage().contains("JSON Pointer"));
+
+        JsonObject unknown = new JsonObject();
+        unknown.addProperty("batch", "/batch");
+        JsonObject unknownRequest = new JsonObject();
+        unknownRequest.add("form", unknown);
+        JsonObject unknownRoot = new JsonObject();
+        unknownRoot.add("request", unknownRequest);
+        IllegalArgumentException badField = assertThrows(
+                IllegalArgumentException.class,
+                () -> SMIGeneratorServerClient.RequestFormulation.fromJson(
+                        unknownRoot));
+        assertTrue(badField.getMessage().contains("batch"));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testJsonPointerUnescapesSlashInMemberName() throws Exception
+    {
+        SMIGeneratorServerClient client = newClient();
+        JsonObject form = new JsonObject();
+        form.addProperty("rnd_seed", "/a~1b");
+        JsonObject request = new JsonObject();
+        request.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("request", request);
+        setFormulation(client, root);
+
+        JsonObject sent = new Gson().fromJson(
+                client.formulateRequest(null, 1, 9), JsonObject.class);
+        assertEquals(9, sent.get("a/b").getAsInt());
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testResponseFormLocatesScaffoldAndWarheads()
+    {
+        SMIGeneratorServerClient.RequestFormulation defaults =
+                SMIGeneratorServerClient.RequestFormulation.defaults();
+        JsonObject scaffoldAnswer = new JsonObject();
+        scaffoldAnswer.addProperty("Scaffold", "C*");
+        assertEquals("C*", defaults.reportedInput(scaffoldAnswer));
+
+        JsonObject warheadAnswer = new JsonObject();
+        warheadAnswer.addProperty("Warheads", "C*|N*");
+        assertEquals("C*|N*", defaults.reportedInput(warheadAnswer));
+
+        JsonObject both = new JsonObject();
+        both.addProperty("Scaffold", "C*");
+        both.addProperty("Warheads", "C*|N*");
+        assertEquals("C*", defaults.reportedInput(both));
+
+        JsonObject form = new JsonObject();
+        form.addProperty("scaffold", "/context/core");
+        form.addProperty("warheads", "/context/pair");
+        JsonObject response = new JsonObject();
+        response.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("response", response);
+        SMIGeneratorServerClient.RequestFormulation custom =
+                SMIGeneratorServerClient.RequestFormulation.fromJson(root);
+        JsonObject context = new JsonObject();
+        context.addProperty("pair", "O*|S*");
+        JsonObject nested = new JsonObject();
+        nested.add("context", context);
+        assertEquals("O*|S*", custom.reportedInput(nested));
+        assertNull(custom.reportedInput(scaffoldAnswer));
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testRequestFormDefinesWarheadsInput() throws Exception
+    {
+        SMIGeneratorServerClient.RequestFormulation defaults =
+                SMIGeneratorServerClient.RequestFormulation.defaults();
+        assertEquals("C*|N*", defaults.formatWarheads("C*", "N*"));
+        assertEquals("C*", defaults.splitWarheads("C*|N*")[0]);
+        assertEquals("N*", defaults.splitWarheads("C*|N*")[1]);
+        assertNull(defaults.splitWarheads("C*"));
+
+        SMIGeneratorServerClient client = newClient();
+        assertEquals("C*|N*", client.formatWarheadsInput("C*", "N*"));
+
+        JsonObject form = new JsonObject();
+        form.addProperty("inputs", "/parameters/smiles");
+        form.addProperty("warheads", "{child}::{parent}");
+        JsonObject request = new JsonObject();
+        request.add("form", form);
+        JsonObject root = new JsonObject();
+        root.add("request", request);
+        setFormulation(client, root);
+        assertEquals("N*::C*", client.formatWarheadsInput("C*", "N*"));
+
+        SMIGeneratorServerClient.RequestFormulation custom =
+                SMIGeneratorServerClient.RequestFormulation.fromJson(root);
+        assertEquals("C*", custom.splitWarheads("N*::C*")[0]);
+        assertEquals("N*", custom.splitWarheads("N*::C*")[1]);
+        assertNull(custom.splitWarheads("C*|N*"));
+
+        JsonObject sent = new Gson().fromJson(
+                client.formulateRequest(Arrays.asList("N*::C*"), 2, 3),
+                JsonObject.class);
+        assertEquals("N*::C*", sent.getAsJsonObject("parameters")
+                .getAsJsonArray("smiles").get(0).getAsString());
+
+        JsonObject bad = new JsonObject();
+        bad.addProperty("warheads", "{parent}{child}");
+        JsonObject badRequest = new JsonObject();
+        badRequest.add("form", bad);
+        JsonObject badRoot = new JsonObject();
+        badRoot.add("request", badRequest);
+        IllegalArgumentException missingSeparator = assertThrows(
+                IllegalArgumentException.class,
+                () -> SMIGeneratorServerClient.RequestFormulation.fromJson(
+                        badRoot));
+        assertTrue(missingSeparator.getMessage().contains("warheads"));
+    }
+
+//------------------------------------------------------------------------------
+
+    private static SMIGeneratorServerClient newClient() throws Exception
+    {
+        Constructor<SMIGeneratorServerClient> ctor = SMIGeneratorServerClient.class
                 .getDeclaredConstructor(
-                    ReinventServerClient.ServiceType.class,
+                    SMIGeneratorServerClient.ServiceType.class,
                         String.class, Integer.class);
         ctor.setAccessible(true);
-        return ctor.newInstance(ReinventServerClient.ServiceType.DE_NOVO,
+        return ctor.newInstance(SMIGeneratorServerClient.ServiceType.DE_NOVO,
                 "127.0.0.1", 1);
     }
 
@@ -284,19 +492,19 @@ public class ReinventServerClientTest
         List<String> inputs = null;
 
         int n = 10;
-        assertEquals(10, ReinventServerClient.calculateNumMoleculesRequested(inputs, n));
+        assertEquals(10, SMIGeneratorServerClient.calculateResponseSizePerRequest(inputs, n));
 
         inputs = new ArrayList<String>();
-        assertEquals(10, ReinventServerClient.calculateNumMoleculesRequested(inputs, n));
+        assertEquals(10, SMIGeneratorServerClient.calculateResponseSizePerRequest(inputs, n));
 
         inputs.add("foo");
         inputs.add("bar");
         inputs.add("bar");
-        assertEquals(4, ReinventServerClient.calculateNumMoleculesRequested(inputs, n));
+        assertEquals(4, SMIGeneratorServerClient.calculateResponseSizePerRequest(inputs, n));
 
         inputs.add("foo");
         inputs.add("bar"); // 5 input in total
-        assertEquals(1, ReinventServerClient.calculateNumMoleculesRequested(inputs, 1));
+        assertEquals(1, SMIGeneratorServerClient.calculateResponseSizePerRequest(inputs, 1));
     }
 
 //------------------------------------------------------------------------------
@@ -304,7 +512,7 @@ public class ReinventServerClientTest
     @Test
     public void testParseSmilesToGraph_invalidSmiles() throws Exception
     {
-        ReinventServerClient client = clientReadyToFragment();
+        SMIGeneratorServerClient client = clientReadyToFragment();
 
         assertNull(client.parseSmilesToGraph("not a smiles", null, 0));
     }
@@ -314,7 +522,7 @@ public class ReinventServerClientTest
     @Test
     public void testParseSmilesToGraph_ethane() throws Exception
     {
-        ReinventServerClient client = clientReadyToFragment();
+        SMIGeneratorServerClient client = clientReadyToFragment();
 
         DGraph graph = client.parseSmilesToGraph("CC", null, 0);
 
@@ -329,7 +537,7 @@ public class ReinventServerClientTest
     @Test
     public void testParseSmilesToGraph_w_scaffold() throws Exception
     {
-        ReinventServerClient client = clientReadyToFragment();
+        SMIGeneratorServerClient client = clientReadyToFragment();
 
         // Create the scaffold graph
         DGraph scaffoldGraph = new DGraph();
@@ -355,7 +563,7 @@ public class ReinventServerClientTest
         scaffoldFragment.projectAPsToProperties();
         scaffoldGraph.addVertex(scaffoldFragment);
         scaffoldGraph.addCapOnAllFreeAPs(Arrays.asList(scaffoldFragment), 
-            ReinventServerClient.getAPPlaceHolder(0));
+            SMIGeneratorServerClient.getAPPlaceHolder(0));
 
         DGraph graph = client.parseSmilesToGraph("CC(=O)CCC1C=CC1", 
             Arrays.asList(scaffoldGraph), 0);
@@ -400,7 +608,7 @@ public class ReinventServerClientTest
             {
                 numScaffAPClass++;
             } else if (ap.getAPClass().getRule().startsWith(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME))
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME))
             {
                 numPlaceholderAPClass++;
             } else if (ap.getAPClass().equals(APClass.UNMIXABLE_APCLASS))
@@ -421,7 +629,7 @@ public class ReinventServerClientTest
     @Test
     public void testParseSmilesToGraph_linkerBetweenTwoWarheads() throws Exception
     {
-        ReinventServerClient client = clientReadyToFragment();
+        SMIGeneratorServerClient client = clientReadyToFragment();
         APClass junctionClass = APClass.make(CCRULENAME, 0);
 
         IAtomContainer parentIAC = smilesParser.parseSmiles("C");
@@ -446,7 +654,7 @@ public class ReinventServerClientTest
         DGraph parentWarhead = new DGraph();
         parentWarhead.addVertex(parentFragment);
         parentWarhead.addCapOnAllFreeAPs(Arrays.asList(parentFragment),
-                ReinventServerClient.getAPPlaceHolder(0));
+                SMIGeneratorServerClient.getAPPlaceHolder(0));
 
         IAtomContainer childIAC = smilesParser.parseSmiles("C");
         MoleculeUtils.explicitHydrogens(childIAC);
@@ -470,7 +678,7 @@ public class ReinventServerClientTest
         DGraph childWarhead = new DGraph();
         childWarhead.addVertex(childFragment);
         childWarhead.addCapOnAllFreeAPs(Arrays.asList(childFragment),
-                ReinventServerClient.getAPPlaceHolder(1));
+                SMIGeneratorServerClient.getAPPlaceHolder(1));
 
         DGraph graph = client.parseSmilesToGraph("CCC",
                 Arrays.asList(parentWarhead, childWarhead), 0);
@@ -497,7 +705,7 @@ public class ReinventServerClientTest
         CuttingRule rule = carbonOxygenRule();
         APClass partnerClass = APClass.make("unitPartner", 0);
         APClass placeholderClass = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_C", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_C", 0);
         DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
                 new Point3d(1.5, 0, 0), "O", partnerClass,
                 new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
@@ -522,7 +730,7 @@ public class ReinventServerClientTest
         CuttingRule rule = carbonOxygenRule();
         APClass anchorClass = APClass.make("unitAnchor", 0);
         APClass placeholderClass = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_O", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_O", 0);
         DGraph graph = bondedPair("C", anchorClass, new Point3d(0, 0, 0),
                 new Point3d(1.5, 0, 0), "O", placeholderClass,
                 new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
@@ -549,7 +757,7 @@ public class ReinventServerClientTest
         CuttingRule otherRule = new CuttingRule("unitAltCO", "[#6]", "[#8]",
                 "-", 0, new ArrayList<String>());
         APClass placeholderClass = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_complement", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_complement", 0);
 
         // Placeholder on carbon. The oxygen AP already carries class 1 of the
         // matched bond, so the placeholder must take class 0. The matrix would
@@ -607,7 +815,7 @@ public class ReinventServerClientTest
         CuttingRule rule = carbonOxygenRule();
         APClass partnerClass = APClass.make("unitPartnerIncompat", 0);
         APClass placeholderClass = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_incompat", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_incompat", 0);
         DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
                 new Point3d(1.5, 0, 0), "O", partnerClass,
                 new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
@@ -635,7 +843,7 @@ public class ReinventServerClientTest
                 new ArrayList<String>());
         APClass partnerClass = APClass.make("unitPartnerNoMatch", 0);
         APClass placeholderClass = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_nomatch", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_nomatch", 0);
         DGraph graph = bondedPair("C", placeholderClass, new Point3d(0, 0, 0),
                 new Point3d(1.5, 0, 0), "O", partnerClass,
                 new Point3d(1.5, 0, 0), new Point3d(0, 0, 0));
@@ -663,9 +871,9 @@ public class ReinventServerClientTest
                 "-", 0, new ArrayList<String>());
         APClass partnerClass = APClass.make("unitPartnerMulti", 0);
         APClass towardOxygen = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_multiO", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_multiO", 0);
         APClass towardNitrogen = APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_multiN", 0);
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_multiN", 0);
 
         Fragment carbon = new Fragment();
         carbon.addAtom(new Atom("C", new Point3d(0, 0, 0)));
@@ -712,7 +920,7 @@ public class ReinventServerClientTest
         Fragment carbon = new Fragment();
         carbon.addAtom(new Atom("C", new Point3d(0, 0, 0)));
         carbon.addAP(0, new Point3d(1.5, 0, 0), APClass.make(
-                ReinventServerClient.PLACEHOLDERAPCLASSNAME + "_free", 0));
+                SMIGeneratorServerClient.PLACEHOLDERAPCLASSNAME + "_free", 0));
         DGraph graph = new DGraph();
         graph.addVertex(carbon);
 
@@ -729,7 +937,7 @@ public class ReinventServerClientTest
     public void testAssignAPClasses_returnsNullWhen3DConversionFails()
             throws Exception
     {
-        ReinventServerClient client = clientReadyToFragment();
+        SMIGeneratorServerClient client = clientReadyToFragment();
         setField(client, "threeDimTreeBuilder", new ThreeDimTreeBuilder(
                 null, null)
         {
@@ -812,9 +1020,9 @@ public class ReinventServerClientTest
 
 //------------------------------------------------------------------------------
 
-    private static ReinventServerClient clientReadyToFragment() throws Exception
+    private static SMIGeneratorServerClient clientReadyToFragment() throws Exception
     {
-        ReinventServerClient client = newClient();
+        SMIGeneratorServerClient client = newClient();
 
         GAParameters settings = new GAParameters();
 
@@ -835,10 +1043,19 @@ public class ReinventServerClientTest
 
 //------------------------------------------------------------------------------
 
+    private static void setFormulation(SMIGeneratorServerClient client,
+            JsonObject config) throws Exception
+    {
+        setField(client, "requestFormulation",
+                SMIGeneratorServerClient.RequestFormulation.fromJson(config));
+    }
+
+//------------------------------------------------------------------------------
+
     private static void setField(Object target, String name, Object value)
             throws Exception
     {
-        Field field = ReinventServerClient.class.getDeclaredField(name);
+        Field field = SMIGeneratorServerClient.class.getDeclaredField(name);
         field.setAccessible(true);
         field.set(target, value);
     }

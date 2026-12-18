@@ -1240,54 +1240,54 @@ public class GAParameters extends RunTimeParameters
                     Integer.MAX_VALUE);
 
     /**
-     * Pathname to file where to record requests sent to the Reinvent Server.
+     * Pathname to file where to record requests sent to the SMILES generator Server.
      * If <code>null</code>, no file is written.
      */
-    protected String reinventServerRequestsPathname = null;
+    protected String smiGeneratorServerRequestsPathname = null;
 
     /**
      * Parameter key for the pathname to file where to record requests sent
-     * to the Reinvent Server.
+     * to the SMILES generator Server.
      */
-    public static final ParameterKey<String> REINVENT_SERVER_REQUESTS_PATHNAME =
-            gaString("reinventServerRequestsPathname",
-                    "RECORDREINVENTREQUESTSTOFILE=", null);
+    public static final ParameterKey<String> SMIGENERATOR_SERVER_REQUESTS_PATHNAME =
+            gaString("smiGeneratorServerRequestsPathname",
+                    "RECORDSMIGENERATORREQUESTSTOFILE=", null);
 
     /**
-     * Flag requesting to use the Reinvent engine for generating the initial population.
+     * Flag requesting to use the SMILES generator engine for generating the initial population.
      */
-    protected boolean useReinventForConstruction = false;
+    protected boolean useSMIGeneratorForConstruction = false;
 
     /**
-     * Parameter key for the flag requesting to use the Reinvent engine for
+     * Parameter key for the flag requesting to use the SMILES generator engine for
      * generating the initial population.
      */
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_CONSTRUCTION =
-            gaYesNo("useReinventForConstruction", "USEREINVENTFORCONSTRUCTION=",
+    public static final ParameterKey<Boolean> USE_SMIGENERATOR_FOR_CONSTRUCTION =
+            gaYesNo("useSMIGeneratorForConstruction", "USESMIGENERATORFORCONSTRUCTION=",
                     false, false);
 
     /**
-     * When {@code true}, a missing Reinvent server is acceptable because
-     * answers come from {@code GENOPS-PrecomputedReinventAnswerFile}.
+     * When {@code true}, a missing SMILES generator server is acceptable because
+     * answers come from {@code GENOPS-PrecomputedSMIGeneratorAnswerFile}.
      */
-    private boolean reinventServersOptional = false;
+    private boolean smiGeneratorServersOptional = false;
 
     /**
-     * Reinvent de novo server, stored as {@code hostname:port}.
+     * SMILES generator de novo server, stored as {@code hostname:port}.
      */
-    protected String reinventDeNovoServer = "127.0.0.1:5973";
+    protected String smiGeneratorDeNovoServer = "127.0.0.1:5973";
 
     /**
-     * Parameter key for the Reinvent de novo server ({@code hostname:port}).
+     * Parameter key for the SMILES generator de novo server ({@code hostname:port}).
      */
-    public static final ParameterKey<String> REINVENT_DE_NOVO_SERVER =
-            keyed("reinventDeNovoServer", "REINVENTDENOVOSERVER=",
-                    "127.0.0.1:5973", GAParameters::parseReinventServer);
+    public static final ParameterKey<String> SMIGENERATOR_DE_NOVO_SERVER =
+            keyed("smiGeneratorDeNovoServer", "SMIGENERATORDENOVOSERVER=",
+                    "127.0.0.1:5973", GAParameters::parseSMIGeneratorServer);
 
     /**
-     * Parser for a Reinvent server given as {@code hostname:port}.
+     * Parser for a SMILES generator server given as {@code hostname:port}.
      */
-    private static String parseReinventServer(RunTimeParameters owner,
+    private static String parseSMIGeneratorServer(RunTimeParameters owner,
             String current, String value) throws DENOPTIMException
     {
         if (value == null || value.trim().isEmpty())
@@ -1298,7 +1298,7 @@ public class GAParameters extends RunTimeParameters
         int colon = trimmed.lastIndexOf(':');
         if (colon <= 0 || colon == trimmed.length() - 1)
         {
-            throw new DENOPTIMException("Reinvent server must be given as "
+            throw new DENOPTIMException("SMILES generator server must be given as "
                     + "hostname:port. Unable to understand value '"
                     + value + "'");
         }
@@ -1306,7 +1306,7 @@ public class GAParameters extends RunTimeParameters
         String portText = trimmed.substring(colon + 1).trim();
         if (host.isEmpty())
         {
-            throw new DENOPTIMException("Reinvent server must be given as "
+            throw new DENOPTIMException("SMILES generator server must be given as "
                     + "hostname:port. Unable to understand value '"
                     + value + "'");
         }
@@ -1321,101 +1321,106 @@ public class GAParameters extends RunTimeParameters
         }
         catch (NumberFormatException e)
         {
-            throw new DENOPTIMException("Reinvent server port must be an "
+            throw new DENOPTIMException("SMILES generator server port must be an "
                     + "integer from 1 to 65535. Unable to understand value '"
                     + value + "'");
         }
     }
 
     /**
-     * Optional JSON file whose members are copied into each de novo request.
-     * Model, device, and the other settings chosen when the server starts are
-     * not read from this file.
+     * Optional JSON file for the de novo request. {@code request.template}
+     * is copied into each request, {@code request.form} gives the JSON
+     * Pointers for {@code rnd_seed}, {@code response_size}, and {@code inputs},
+     * {@code request.form} {@code warheads} is the format of one linker input,
+     * and {@code response.form} gives the JSON Pointers for {@code scaffold}
+     * and {@code warheads} in each returned molecule.
      */
-    protected String reinventDeNovoConfigPathname = null;
+    protected String smiGeneratorDeNovoConfigPathname = null;
 
     /**
      * Parameter key for the pathname to file where to store the
-     * configuration for the Reinvent de novo engine.
+     * configuration for the SMILES generator de novo engine.
      */
-    public static final ParameterKey<String> REINVENT_DE_NOVO_CONFIG_PATHNAME =
-            gaString("reinventDeNovoConfigPathname", "REINVENTDENOVOCONFIGFILE=",
+    public static final ParameterKey<String> SMIGENERATOR_DE_NOVO_CONFIG_PATHNAME =
+            gaString("smiGeneratorDeNovoConfigPathname", "SMIGENERATORDENOVOCONFIGFILE=",
                     null);
 
     /**
-     * Flag requesting to use the Reinvent graph growth engine.
+     * Flag requesting to use the SMILES generator graph growth engine.
      */
-    protected boolean useReinventForGrowth = false;
+    protected boolean useSMIGeneratorForGrowth = false;
 
     /**
-     * Parameter key for the flag requesting to use the Reinvent graph
+     * Parameter key for the flag requesting to use the SMILES generator graph
      * growth engine.
      */
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_GROWTH =
-            gaYesNo("useReinventForGrowth", "USEREINVENTFORGROWTH=", false, false);
+    public static final ParameterKey<Boolean> USE_SMIGENERATOR_FOR_GROWTH =
+            gaYesNo("useSMIGeneratorForGrowth", "USESMIGENERATORFORGROWTH=", false, false);
 
     /**
-     * Reinvent growth server, stored as {@code hostname:port}.
+     * SMILES generator growth server, stored as {@code hostname:port}.
      */
-    protected String reinventGrowthServer = "127.0.0.1:5974";
+    protected String smiGeneratorGrowthServer = "127.0.0.1:5974";
 
     /**
-     * Parameter key for the Reinvent growth server ({@code hostname:port}).
+     * Parameter key for the SMILES generator growth server ({@code hostname:port}).
      */
-    public static final ParameterKey<String> REINVENT_GROWTH_SERVER =
-            keyed("reinventGrowthServer", "REINVENTGROWTHSERVER=",
-                    "127.0.0.1:5974", GAParameters::parseReinventServer);
+    public static final ParameterKey<String> SMIGENERATOR_GROWTH_SERVER =
+            keyed("smiGeneratorGrowthServer", "SMIGENERATORGROWTHSERVER=",
+                    "127.0.0.1:5974", GAParameters::parseSMIGeneratorServer);
 
     /**
-     * Optional JSON file whose members are copied into each growth request.
+     * Optional JSON file for the growth request. Same structure as the de novo
+     * configuration file.
      */
-    protected String reinventGrowthConfigPathname = null;
+    protected String smiGeneratorGrowthConfigPathname = null;
 
     /**
      * Parameter key for the pathname to file where to store the
-     * configuration for the Reinvent graph growth engine.
+     * configuration for the SMILES generator graph growth engine.
      */
-    public static final ParameterKey<String> REINVENT_GROWTH_CONFIG_PATHNAME =
-            gaString("reinventGrowthConfigPathname", "REINVENTGROWTHCONFIGFILE=",
+    public static final ParameterKey<String> SMIGENERATOR_GROWTH_CONFIG_PATHNAME =
+            gaString("smiGeneratorGrowthConfigPathname", "SMIGENERATORGROWTHCONFIGFILE=",
                     null);
 
     /**
-     * Flag requesting to use the Reinvent linker substitution engine.
+     * Flag requesting to use the SMILES generator linker substitution engine.
      */
-    protected boolean useReinventForLinkers = false;
+    protected boolean useSMIGeneratorForLinkers = false;
 
     /**
-     * Parameter key for the flag requesting to use the Reinvent linker
+     * Parameter key for the flag requesting to use the SMILES generator linker
      * substitution engine.
      */
-    public static final ParameterKey<Boolean> USE_REINVENT_FOR_LINKERS =
-            gaYesNo("useReinventForLinkers", "USEREINVENTFORLINKERS=", false,
+    public static final ParameterKey<Boolean> USE_SMIGENERATOR_FOR_LINKERS =
+            gaYesNo("useSMIGeneratorForLinkers", "USESMIGENERATORFORLINKERS=", false,
                     false);
 
     /**
-     * Reinvent linker server, stored as {@code hostname:port}.
+     * SMILES generator linker server, stored as {@code hostname:port}.
      */
-    protected String reinventLinkersServer = "127.0.0.1:5975";
+    protected String smiGeneratorLinkersServer = "127.0.0.1:5975";
 
     /**
-     * Parameter key for the Reinvent linker server ({@code hostname:port}).
+     * Parameter key for the SMILES generator linker server ({@code hostname:port}).
      */
-    public static final ParameterKey<String> REINVENT_LINKERS_SERVER =
-            keyed("reinventLinkersServer", "REINVENTLINKERSSERVER=",
-                    "127.0.0.1:5975", GAParameters::parseReinventServer);
+    public static final ParameterKey<String> SMIGENERATOR_LINKERS_SERVER =
+            keyed("smiGeneratorLinkersServer", "SMIGENERATORLINKERSSERVER=",
+                    "127.0.0.1:5975", GAParameters::parseSMIGeneratorServer);
 
     /**
-     * Optional JSON file whose members are copied into each linker request.
+     * Optional JSON file for the linker request. Same structure as the de novo
+     * configuration file.
      */
-    protected String reinventLinkersConfigPathname = null;
+    protected String smiGeneratorLinkersConfigPathname = null;
 
     /**
      * Parameter key for the pathname to file where to store the
-     * configuration for the Reinvent linker substitution engine.
+     * configuration for the SMILES generator linker substitution engine.
      */
-    public static final ParameterKey<String> REINVENT_LINKERS_CONFIG_PATHNAME =
-            gaString("reinventLinkersConfigPathname",
-                    "REINVENTLINKERSCONFIGFILE=", null);
+    public static final ParameterKey<String> SMIGENERATOR_LINKERS_CONFIG_PATHNAME =
+            gaString("smiGeneratorLinkersConfigPathname",
+                    "SMIGENERATORLINKERSCONFIGFILE=", null);
 
     /**
      * Flag requesting to write a SDF file that collects all the population 
@@ -1472,29 +1477,29 @@ public class GAParameters extends RunTimeParameters
                     ParameterKey.stringAlways());
 
     /**
-     * Convert each Reinvent SMILES into a 3D model before fragmentation.
+     * Convert each SMILES generator SMILES into a 3D model before fragmentation.
      */
-    protected boolean reinventSmilesTo3D = false;
+    protected boolean smiGeneratorSmilesTo3D = false;
 
     /**
-     * Parameter key for converting Reinvent SMILES into a 3D model.
+     * Parameter key for converting SMILES generator SMILES into a 3D model.
      */
-    public static final ParameterKey<Boolean> REINVENT_SMILES_TO_3D =
-            gaYesNo("reinventSmilesTo3D", "REINVENTSMILESTO3D=", false, false);
+    public static final ParameterKey<Boolean> SMIGENERATOR_SMILES_TO_3D =
+            gaYesNo("smiGeneratorSmilesTo3D", "SMIGENERATORSMILESTO3D=", false, false);
 
     /**
      * Engine to use for converting SMILES to 3D.
      */
-    protected SmilesTo3DConverter.Engine reinventSmilesTo3DEngine =
+    protected SmilesTo3DConverter.Engine smiGeneratorSmilesTo3DEngine =
             SmilesTo3DConverter.Engine.RDKIT;
 
     /**
      * Parameter key for the engine selected by
-     * {@code GA-ReinventSmilesTo3DEngine}.
+     * {@code GA-SMIGeneratorSmilesTo3DEngine}.
      */
-    public static final ParameterKey<SmilesTo3DConverter.Engine> REINVENT_SMILES_TO_3D_ENGINE =
-            keyed("reinventSmilesTo3DEngine",
-                    "REINVENTSMILESTO3DENGINE=",
+    public static final ParameterKey<SmilesTo3DConverter.Engine> SMIGENERATOR_SMILES_TO_3D_ENGINE =
+            keyed("smiGeneratorSmilesTo3DEngine",
+                    "SMIGENERATORSMILESTO3DENGINE=",
                     SmilesTo3DConverter.Engine.RDKIT,
                     GAParameters::parseSmilesTo3DEngine);
 
@@ -2003,23 +2008,23 @@ public class GAParameters extends RunTimeParameters
 //------------------------------------------------------------------------------
 
     /**
-     * Records that {@code GENOPS-PrecomputedReinventAnswerFile} is set, so
-     * the Reinvent server keywords may be left unset.
+     * Records that {@code GENOPS-PrecomputedSMIGeneratorAnswerFile} is set, so
+     * the SMILES generator server keywords may be left unset.
      */
-    public void acceptOmittedReinventServers()
+    public void acceptOmittedSMIGeneratorServers()
     {
-        reinventServersOptional = true;
+        smiGeneratorServersOptional = true;
     }
 
 //------------------------------------------------------------------------------
 
     /**
-     * @return {@code true} when a precomputed Reinvent answer file is
+     * @return {@code true} when a precomputed SMILES generator answer file is
      * configured on the embedded gene-operations parameters
      */
-    public boolean hasPrecomputedReinventAnswer()
+    public boolean hasPrecomputedSMIGeneratorAnswer()
     {
-        if (reinventServersOptional)
+        if (smiGeneratorServersOptional)
         {
             return true;
         }
@@ -2028,113 +2033,113 @@ public class GAParameters extends RunTimeParameters
             return false;
         }
         GeneOpsRunnerParameters goParams = getParameters(ParametersType.GO_PARAMS);
-        String answerFile = goParams.getPrecomputedReinventAnswerFile();
+        String answerFile = goParams.getPrecomputedSMIGeneratorAnswerFile();
         return answerFile != null && !answerFile.trim().isEmpty();
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventDeNovoServerHostname()
+    public String getSMIGeneratorDeNovoServerHostname()
     {
-        return reinventServerHost(reinventDeNovoServer);
+        return smiGeneratorServerHost(smiGeneratorDeNovoServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public Integer getReinventDeNovoServerPort()
+    public Integer getSMIGeneratorDeNovoServerPort()
     {
-        return reinventServerPort(reinventDeNovoServer);
+        return smiGeneratorServerPort(smiGeneratorDeNovoServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventGrowthServerHostname()
+    public String getSMIGeneratorGrowthServerHostname()
     {
-        return reinventServerHost(reinventGrowthServer);
+        return smiGeneratorServerHost(smiGeneratorGrowthServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public Integer getReinventGrowthServerPort()
+    public Integer getSMIGeneratorGrowthServerPort()
     {
-        return reinventServerPort(reinventGrowthServer);
+        return smiGeneratorServerPort(smiGeneratorGrowthServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventLinkersServerHostname()
+    public String getSMIGeneratorLinkersServerHostname()
     {
-        return reinventServerHost(reinventLinkersServer);
+        return smiGeneratorServerHost(smiGeneratorLinkersServer);
     }
 
 //------------------------------------------------------------------------------
 
-    public Integer getReinventLinkersServerPort()
+    public Integer getSMIGeneratorLinkersServerPort()
     {
-        return reinventServerPort(reinventLinkersServer);
+        return smiGeneratorServerPort(smiGeneratorLinkersServer);
     }
 
 //------------------------------------------------------------------------------
 
-    private static String reinventServerHost(String server)
+    private static String smiGeneratorServerHost(String server)
     {
         return server.substring(0, server.lastIndexOf(':'));
     }
 
 //------------------------------------------------------------------------------
 
-    private static Integer reinventServerPort(String server)
+    private static Integer smiGeneratorServerPort(String server)
     {
         return Integer.valueOf(server.substring(server.lastIndexOf(':') + 1));
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventRequestsPathname() 
+    public String getSMIGeneratorRequestsPathname() 
     {
-        return reinventServerRequestsPathname;
+        return smiGeneratorServerRequestsPathname;
     } 
 
 //------------------------------------------------------------------------------
 
-    public boolean useReinventForConstruction() 
+    public boolean useSMIGeneratorForConstruction() 
     {
-        return useReinventForConstruction;
+        return useSMIGeneratorForConstruction;
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventDeNovoConfigPathname() 
+    public String getSMIGeneratorDeNovoConfigPathname() 
     {
-        return reinventDeNovoConfigPathname;
+        return smiGeneratorDeNovoConfigPathname;
     } 
 
 //------------------------------------------------------------------------------
 
-    public boolean useReinventForGrowth() 
+    public boolean useSMIGeneratorForGrowth() 
     {
-        return useReinventForGrowth;
+        return useSMIGeneratorForGrowth;
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventGrowthConfigPathname() 
+    public String getSMIGeneratorGrowthConfigPathname() 
     {
-        return reinventGrowthConfigPathname;
+        return smiGeneratorGrowthConfigPathname;
     } 
 
 //------------------------------------------------------------------------------
 
-    public boolean useReinventForLinkers() 
+    public boolean useSMIGeneratorForLinkers() 
     {
-        return useReinventForLinkers;
+        return useSMIGeneratorForLinkers;
     }
 
 //------------------------------------------------------------------------------
 
-    public String getReinventLinkersConfigPathname() 
+    public String getSMIGeneratorLinkersConfigPathname() 
     {
-        return reinventLinkersConfigPathname;
+        return smiGeneratorLinkersConfigPathname;
     }
 
 //------------------------------------------------------------------------------
@@ -2344,22 +2349,22 @@ public class GAParameters extends RunTimeParameters
         } else if (!useMolSizeBasedProb && !useLevelBasedProb) {
             set(USE_MOL_SIZE_BASED_PROB, Boolean.TRUE);
         }
-        if (!hasPrecomputedReinventAnswer())
+        if (!hasPrecomputedSMIGeneratorAnswer())
         {
-            if (useReinventForConstruction)
+            if (useSMIGeneratorForConstruction)
             {
-                requireReinventServer(reinventDeNovoServer,
-                        "REINVENTDENOVOSERVER=");
+                requireSMIGeneratorServer(smiGeneratorDeNovoServer,
+                        "SMIGENERATORDENOVOSERVER=");
             }
-            if (useReinventForGrowth)
+            if (useSMIGeneratorForGrowth)
             {
-                requireReinventServer(reinventGrowthServer,
-                        "REINVENTGROWTHSERVER=");
+                requireSMIGeneratorServer(smiGeneratorGrowthServer,
+                        "SMIGENERATORGROWTHSERVER=");
             }
-            if (useReinventForLinkers)
+            if (useSMIGeneratorForLinkers)
             {
-                requireReinventServer(reinventLinkersServer,
-                        "REINVENTLINKERSSERVER=");
+                requireSMIGeneratorServer(smiGeneratorLinkersServer,
+                        "SMIGENERATORLINKERSSERVER=");
             }
         }
         checkOtherParameters();
@@ -2368,16 +2373,16 @@ public class GAParameters extends RunTimeParameters
 //------------------------------------------------------------------------------
 
     /**
-     * Rejects a Reinvent engine that has no server address. A blank value is
+     * Rejects a SMILES generator engine that has no server address. A blank value is
      * the same as an omitted keyword. The documented defaults are not blank.
      */
-    private void requireReinventServer(String server, String keyword)
+    private void requireSMIGeneratorServer(String server, String keyword)
             throws DENOPTIMException
     {
         if (server == null || server.trim().isEmpty())
         {
-            throw new DENOPTIMException("Reinvent server is missing. Add GA-"
-                    + keyword + " unless GENOPS-PrecomputedReinventAnswerFile "
+            throw new DENOPTIMException("SMILES generator server is missing. Add GA-"
+                    + keyword + " unless GENOPS-PrecomputedSMIGeneratorAnswerFile "
                     + "is set.");
         }
     }

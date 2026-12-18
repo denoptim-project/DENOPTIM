@@ -28,18 +28,18 @@ GA-ExcludeMutationType=ADDFUSEDRING
 GA-ExcludeMutationType=DELETELINK
 GA-ExcludeMutationType=DELETECHAIN
 
-# Interface with Reinvent
-GA-UseReinventForConstruction=true
-GA-UseReinventForGrowth=true
-GA-UseReinventForLinkers=true
+# Interface with SMILES generator
+GA-UseSMIGeneratorForConstruction=true
+GA-UseSMIGeneratorForGrowth=true
+GA-UseSMIGeneratorForLinkers=true
 
 # There is a default, but we want to ensure this info is shared
-GA-ReinventDeNovoServer=127.0.0.1:5973
-GA-ReinventDeNovoConfigFile=denovo_config.json
-GA-ReinventGrowthServer=127.0.0.1:5974
-GA-ReinventGrowthConfigFile=growth_config.json
-GA-ReinventLinkersServer=127.0.0.1:5975
-GA-ReinventLinkersConfigFile=link_config.json
+GA-SMIGeneratorDeNovoServer=127.0.0.1:5973
+GA-SMIGeneratorDeNovoConfigFile=denovo_config.json
+GA-SMIGeneratorGrowthServer=127.0.0.1:5974
+GA-SMIGeneratorGrowthConfigFile=growth_config.json
+GA-SMIGeneratorLinkersServer=127.0.0.1:5975
+GA-SMIGeneratorLinkersConfigFile=link_config.json
 
 # fitness provider
 FP-EQUATION=${3*Zagreb - 0.2*nAtom}

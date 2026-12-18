@@ -5,9 +5,9 @@
 #
 # WARNING!
 # Here we test functionality related with the integration with 
-# the Reinvent software 
+# the SMILES generator software 
 # (https://github.com/MolecularAI/REINVENT4). However, we do not
-# call or require Reinvent to be available as pre-computed
+# call or require SMILES generator to be available as pre-computed
 # data will be read from file.
 #
 

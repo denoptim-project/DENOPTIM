@@ -540,12 +540,12 @@ runTest "t32"
 runTest "t33"
 
 #
-# t34: GA run with Reinvent as generator biased by scaffolds
+# t34: GA run with SMILES generator as generator biased by scaffolds
 #
 runTest "t34"
 
 #
-# t35: genetic operations with Reinvent
+# t35: genetic operations with SMILES generator
 #
 runTest "t35"
 

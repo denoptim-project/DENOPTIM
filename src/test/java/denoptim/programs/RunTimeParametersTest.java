@@ -100,10 +100,10 @@ public class RunTimeParametersTest
     public void testGetParameterReadsThisGroupWhenTypesMatch() throws Exception
     {
         GAParameters settings = new GAParameters();
-        settings.readParameterLine("GA-REINVENTSMILESTO3D=true");
+        settings.readParameterLine("GA-SMIGENERATORSMILESTO3D=true");
 
         assertTrue(settings.getParameter(ParametersType.GA_PARAMS,
-                GAParameters.REINVENT_SMILES_TO_3D));
+                GAParameters.SMIGENERATOR_SMILES_TO_3D));
         assertFalse(settings.containsParameters(ParametersType.GA_PARAMS));
     }
 
@@ -212,31 +212,31 @@ public class RunTimeParametersTest
 //------------------------------------------------------------------------------
 
     @Test
-    public void testMissingReinventServerIsRejectedUnlessAnswerIsPrecomputed()
+    public void testMissingSMIGeneratorServerIsRejectedUnlessAnswerIsPrecomputed()
             throws Exception
     {
         GAParameters missingServer = new GAParameters();
-        missingServer.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
-        missingServer.set(GAParameters.REINVENT_GROWTH_SERVER, null);
+        missingServer.set(GAParameters.USE_SMIGENERATOR_FOR_GROWTH, Boolean.TRUE);
+        missingServer.set(GAParameters.SMIGENERATOR_GROWTH_SERVER, null);
 
         DENOPTIMException error = assertThrows(DENOPTIMException.class,
                 missingServer::checkParameters);
-        assertTrue(error.getMessage().contains("GA-REINVENTGROWTHSERVER="));
+        assertTrue(error.getMessage().contains("GA-SMIGENERATORGROWTHSERVER="));
 
         GAParameters missingConfig = new GAParameters();
-        missingConfig.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
+        missingConfig.set(GAParameters.USE_SMIGENERATOR_FOR_GROWTH, Boolean.TRUE);
         missingConfig.checkParameters();
 
-        File input = File.createTempFile("reinvent-answer", ".sdf");
+        File input = File.createTempFile("smigenerator-answer", ".sdf");
         input.deleteOnExit();
 
         GAParameters withAnswer = new GAParameters();
-        withAnswer.set(GAParameters.USE_REINVENT_FOR_GROWTH, Boolean.TRUE);
-        withAnswer.set(GAParameters.REINVENT_GROWTH_SERVER, null);
+        withAnswer.set(GAParameters.USE_SMIGENERATOR_FOR_GROWTH, Boolean.TRUE);
+        withAnswer.set(GAParameters.SMIGENERATOR_GROWTH_SERVER, null);
         GeneOpsRunnerParameters embedded = new GeneOpsRunnerParameters();
         embedded.interpretKeyword("OP=", "MUTATION");
         embedded.interpretKeyword("INPFILE=", input.getAbsolutePath());
-        embedded.interpretKeyword("PRECOMPUTEDREINVENTANSWERFILE=",
+        embedded.interpretKeyword("PRECOMPUTEDSMIGENERATORANSWERFILE=",
                 "answers.json");
         withAnswer.setParameters(embedded);
         withAnswer.checkParameters();
@@ -244,11 +244,11 @@ public class RunTimeParametersTest
         GeneOpsRunnerParameters goParams = new GeneOpsRunnerParameters();
         goParams.interpretKeyword("OP=", "MUTATION");
         goParams.interpretKeyword("INPFILE=", input.getAbsolutePath());
-        goParams.interpretKeyword("PRECOMPUTEDREINVENTANSWERFILE=",
+        goParams.interpretKeyword("PRECOMPUTEDSMIGENERATORANSWERFILE=",
                 "answers.json");
         GAParameters child = goParams.getParameters(ParametersType.GA_PARAMS);
-        child.set(GAParameters.USE_REINVENT_FOR_LINKERS, Boolean.TRUE);
-        child.set(GAParameters.REINVENT_LINKERS_SERVER, null);
+        child.set(GAParameters.USE_SMIGENERATOR_FOR_LINKERS, Boolean.TRUE);
+        child.set(GAParameters.SMIGENERATOR_LINKERS_SERVER, null);
         goParams.checkParameters();
     }
 

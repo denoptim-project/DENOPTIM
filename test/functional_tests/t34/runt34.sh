@@ -4,15 +4,14 @@
 # Usually, you should not run this script yourself.
 #
 # WARNING!
-# To run these tests we depend on the Reinvent software 
+# To run these tests we depend on the SMILES generator software 
 # (https://github.com/MolecularAI/REINVENT4), which must be
-# reachable through a socket server. The model, the device, and the
-# other general settings are chosen when that server is started.
-# GA-Reinvent*ConfigFile is optional: when present, its members are
-# copied into the request, and the test does not require the file.
+# reachable through a socket server. The configuration of the server
+# and its interface are described in files given to the 
+# GA-SMIGenerator*ConfigFile parameters.
 #
 
-# TODO: consider using a fake Reinvent server that only answers with 
+# TODO: consider using a fake SMILES generator server that only answers with 
 # pre-computed responses. This would speed up and ensure reproducibility.
 
 wrkDir=`pwd`
@@ -23,32 +22,32 @@ then
     exit 0
 fi
 
-# Check if the Reinvent socket server is reachable
+# Check if the SMILES generator socket server is reachable
 paramFiles=($(ls t*.params))
 for paramFile in "${paramFiles[@]}"
     do
-    servers=$(grep -iE '^[[:space:]]*GA-REINVENT(DENOVO|GROWTH|LINKERS)SERVER=' "$paramFile" | awk -F'=' '{gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); print $2}')
+    servers=$(grep -iE '^[[:space:]]*GA-SMIGENERATOR(DENOVO|GROWTH|LINKERS)SERVER=' "$paramFile" | awk -F'=' '{gsub(/^[[:space:]]+|[[:space:]]+$/, "", $2); print $2}')
     if [[ -z "$servers" ]]
     then
         echo " "
-        echo "Test 't34' NOT PASSED: Reinvent server not found in $paramFile"
+        echo "Test 't34' NOT PASSED: SMILES generator server not found in $paramFile"
         exit 1
     fi
     while IFS= read -r server
     do
         [[ -z "$server" ]] && continue
-        reinventHostname=${server%:*}
-        reinventPort=${server##*:}
-        if [[ -z "$reinventHostname" ]] || [[ -z "$reinventPort" ]]
+        smiGeneratorHostname=${server%:*}
+        smiGeneratorPort=${server##*:}
+        if [[ -z "$smiGeneratorHostname" ]] || [[ -z "$smiGeneratorPort" ]]
         then
             echo " "
-            echo "Test 't34' NOT PASSED: Reinvent server must be hostname:port in $paramFile (found '$server')"
+            echo "Test 't34' NOT PASSED: SMILES generator server must be hostname:port in $paramFile (found '$server')"
             exit 1
         fi
-        if ! nc -z "$reinventHostname" "$reinventPort" > /dev/null 2>&1
+        if ! nc -z "$smiGeneratorHostname" "$smiGeneratorPort" > /dev/null 2>&1
         then
             echo " "
-            echo "Test 't34' SKIPPED: Reinvent socket server ($reinventHostname:$reinventPort) not reachable"
+            echo "Test 't34' SKIPPED: SMILES generator socket server ($smiGeneratorHostname:$smiGeneratorPort) not reachable"
             exit 0
         fi
     done <<< "$servers"
@@ -79,8 +78,8 @@ done
 #
 
 queryPatterns=(
-    '"source":"CONSTRUCTION".*"attribute":"Reinvent (with scaffolds)"'
-    '"source":"CONSTRUCTION".*"attribute":"Reinvent (de novo)"'
+    '"source":"CONSTRUCTION".*"attribute":"SMILES generator (with scaffolds)"'
+    '"source":"CONSTRUCTION".*"attribute":"SMILES generator (de novo)"'
     '"source":"INPUT"'
     '"source":"MUTATION".*"mutationType":"CHANGEBRANCH"'
     '"source":"MUTATION".*"mutationType":"EXTEND"'

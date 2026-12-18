@@ -350,38 +350,38 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
                     ((GeneOpsRunnerParameters) owner).outFileF = value);
 
     /**
-     * File containing precomputed answer from Reinvent's server (for testing purposes)
+     * File containing precomputed answer from SMILES generator's server (for testing purposes)
      */
-    protected String precomputedReinventAnswerFile;
+    protected String precomputedSMIGeneratorAnswerFile;
 
     /**
-     * File of precomputed Reinvent answers, used by tests.
+     * File of precomputed SMILES generator answers, used by tests.
      */
-    public static final ParameterKey<String> PRECOMPUTED_REINVENT_ANSWER_FILE =
+    public static final ParameterKey<String> PRECOMPUTED_SMIGENERATOR_ANSWER_FILE =
             ParameterKey.<String>replace(ParametersType.GO_PARAMS,
-                    "PRECOMPUTEDREINVENTANSWERFILE=", null,
+                    "PRECOMPUTEDSMIGENERATORANSWERFILE=", null,
                     ParameterKey.stringAlways())
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner)
-                            .precomputedReinventAnswerFile = value);
+                            .precomputedSMIGeneratorAnswerFile = value);
 
     /**
-     * Pathname to file where to record answers from the Reinvent Server.
+     * Pathname to file where to record answers from the SMILES generator Server.
      * If <code>null</code>, no file is written.
      */
-    protected String reinventServerAnswersPathname = null;
+    protected String smiGeneratorServerAnswersPathname = null;
 
     /**
-     * Pathname where answers from the Reinvent server are recorded. An empty
+     * Pathname where answers from the SMILES generator server are recorded. An empty
      * value leaves the current pathname in place.
      */
-    public static final ParameterKey<String> RECORD_REINVENT_ANSWERS =
+    public static final ParameterKey<String> RECORD_SMIGENERATOR_ANSWERS =
             ParameterKey.<String>replace(ParametersType.GO_PARAMS,
-                    "RECORDREINVENTANSWERSTOFILE=", null,
+                    "RECORDSMIGENERATORANSWERSTOFILE=", null,
                     ParameterKey.stringOrKeep())
             .mirroredBy((owner, value) ->
                     ((GeneOpsRunnerParameters) owner)
-                            .reinventServerAnswersPathname = value);
+                            .smiGeneratorServerAnswersPathname = value);
 
     
     /**
@@ -402,25 +402,25 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
 //-----------------------------------------------------------------------------
 
     /**
-     * Returns the file containing precomputed answer from Reinvent's server
+     * Returns the file containing precomputed answer from SMILES generator's server
      * meant to be used for testing purposes.
-     * @return the file containing precomputed answer from Reinvent's server
+     * @return the file containing precomputed answer from SMILES generator's server
      */
-    public String getPrecomputedReinventAnswerFile()
+    public String getPrecomputedSMIGeneratorAnswerFile()
     {
-        return precomputedReinventAnswerFile;
+        return precomputedSMIGeneratorAnswerFile;
     }
 
 //-----------------------------------------------------------------------------
 
     /**
-     * Returns the pathname of the file where answers from the Reinvent server
+     * Returns the pathname of the file where answers from the SMILES generator server
      * are recorded. <code>null</code> when recording is disabled.
      * @return the pathname, or <code>null</code>
      */
-    public String getReinventServerAnswersPathname()
+    public String getSMIGeneratorServerAnswersPathname()
     {
-        return reinventServerAnswersPathname;
+        return smiGeneratorServerAnswersPathname;
     }
 
 //-----------------------------------------------------------------------------
@@ -485,11 +485,11 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
             }
         }
 
-        if (precomputedReinventAnswerFile != null
-                && !precomputedReinventAnswerFile.trim().isEmpty())
+        if (precomputedSMIGeneratorAnswerFile != null
+                && !precomputedSMIGeneratorAnswerFile.trim().isEmpty())
         {
             GAParameters gaParams = getParameters(ParametersType.GA_PARAMS);
-            gaParams.acceptOmittedReinventServers();
+            gaParams.acceptOmittedSMIGeneratorServers();
         }
 
         checkOtherParameters();

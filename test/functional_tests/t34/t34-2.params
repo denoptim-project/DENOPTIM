@@ -16,11 +16,11 @@ GA-mutationWeight=0
 GA-ConstructionWeight=1
 GA-InitPoplnFile=OTF_WDIR/initial_pop_2.sdf
 
-# Interface with Reinvent
-GA-UseReinventForConstruction=true
+# Interface with SMILES generator
+GA-UseSMIGeneratorForConstruction=true
 # There is a default, but we want to ensure this info is shared
-GA-ReinventDeNovoServer=127.0.0.1:5973
-GA-ReinventDeNovoConfigFile=denovo_config.json
+GA-SMIGeneratorDeNovoServer=127.0.0.1:5973
+GA-SMIGeneratorDeNovoConfigFile=denovo_config.json
 
 # fitness provider
 FP-EQUATION=${3*Zagreb - 0.2*nAtom}

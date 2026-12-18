@@ -1,7 +1,23 @@
 {
-    "run_type": "sampling",
-    "device": "cpu",
-    "parameters": {
-        "model_file": "/tmp/priors/libinvent.prior"
+    "request": {
+        "template": {
+            "run_type": "sampling",
+            "device": "cpu",
+            "parameters": {
+                "model_file": "/tmp/priors/libinvent.prior"
+            }
+        },
+        "form": {
+            "rnd_seed": "/seed",
+            "response_size": "/parameters/num_smiles",
+            "inputs": "/parameters/smiles",
+            "warheads": "{parent}|{child}"
+        }
+    },
+    "response": {
+        "form": {
+            "scaffold": "/Scaffold",
+            "warheads": "/Warheads"
+        }
     }
 }
