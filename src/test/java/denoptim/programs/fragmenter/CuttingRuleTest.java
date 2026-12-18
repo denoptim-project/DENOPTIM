@@ -226,4 +226,72 @@ public class CuttingRuleTest
 
 //------------------------------------------------------------------------------
 
+    /**
+     * CDK 2.13 reported an 8-membered ring for the chain of {@code BCc1ccccc1}
+     * by adding the two paths that share the exocyclic bond. The phenyl is a
+     * 6-membered ring, and neither the boron nor the carbon between the boron
+     * and the ring is in it. In {@code C2CBCc1ccccc1CCCC2} the boron is in a
+     * 14-membered ring fused to that phenyl, which is still not an 8-membered
+     * ring.
+     */
+    @Test
+    public void testBenzylChainIsNotAnEightMemberedRing()
+            throws InvalidSmilesException
+    {
+        SmilesParser parser = new SmilesParser(
+                DefaultChemObjectBuilder.getInstance());
+        CuttingRule biggerThanSeven = new CuttingRule("ring7", "[#6]", "[#5]", "-", 1,
+                List.of("RING>7"));
+        CuttingRule biggerThanSix = new CuttingRule("ring6", "[#6]", "[#6]", "-", 1,
+                List.of("RING>6"));
+        CuttingRule biggerThanFive = new CuttingRule("ring5", "[#6]", "[#6]", "-", 1,
+                List.of("RING>5"));
+        for (String smiles : List.of("BCc1ccccc1", "C2CBCc1ccccc1CCCC2"))
+        {
+            IAtomContainer mol = parser.parseSmiles(smiles);
+            int boronBonds = 0;
+            int linksToRing = 0;
+            int phenylBonds = 0;
+            for (IBond bond : mol.bonds())
+            {
+                int begin = bond.getBegin().getAtomicNumber();
+                int end = bond.getEnd().getAtomicNumber();
+                boolean beginAromatic = bond.getBegin().isAromatic();
+                boolean endAromatic = bond.getEnd().isAromatic();
+                if ((begin == 5 && end == 6) || (begin == 6 && end == 5))
+                {
+                    boronBonds++;
+                    assertTrue(biggerThanSeven.satisfiesOptions(new MatchedBond(
+                            bond.getBegin(), bond.getEnd(), biggerThanSeven), null),
+                            smiles);
+                    assertTrue(biggerThanSeven.satisfiesOptions(new MatchedBond(
+                            bond.getBegin(), bond.getEnd(), biggerThanSix), null),
+                            smiles);
+                }
+                else if (beginAromatic != endAromatic)
+                {
+                    linksToRing++;
+                    assertTrue(biggerThanSeven.satisfiesOptions(new MatchedBond(
+                            bond.getBegin(), bond.getEnd(), biggerThanSeven), null),
+                            smiles);
+                }
+                else if (beginAromatic && endAromatic)
+                {
+                    phenylBonds++;
+                    assertFalse(biggerThanSix.satisfiesOptions(new MatchedBond(
+                            bond.getBegin(), bond.getEnd(), biggerThanSix), null),
+                            smiles);
+                    assertTrue(biggerThanFive.satisfiesOptions(new MatchedBond(
+                            bond.getBegin(), bond.getEnd(), biggerThanFive), null),
+                            smiles);
+                }
+            }
+            assertTrue(boronBonds > 0, smiles);
+            assertTrue(linksToRing > 0, smiles);
+            assertTrue(phenylBonds > 0, smiles);
+        }
+    }
+
+//------------------------------------------------------------------------------
+
 }
