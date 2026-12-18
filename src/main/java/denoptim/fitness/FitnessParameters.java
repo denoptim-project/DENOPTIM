@@ -21,6 +21,7 @@ package denoptim.fitness;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 import denoptim.exception.DENOPTIMException;
 import denoptim.files.FileUtils;
@@ -57,13 +58,101 @@ public class FitnessParameters extends RunTimeParameters
     private String externalExe = "";
 
     /**
-     * Pathname of an external fitness provider executable.
+     * Pathname of an external fitness provider executable. A recognized script
+     * extension also selects {@link #INTERPRETER}: {@code .sh} uses bash and
+     * {@code .py} uses python. An {@code INTERPRETER} keyword read afterwards
+     * replaces that choice.
      */
     public static final ParameterKey<String> SOURCE =
             ParameterKey.replace(ParametersType.FIT_PARAMS, "SOURCE=", "",
-                    ParameterKey.stringAlways())
+                    FitnessParameters::parseSource)
             .mirroredBy((owner, value) ->
                     ((FitnessParameters) owner).externalExe = value);
+
+    /**
+     * Stores the source pathname and, when its extension identifies a script,
+     * the interpreter that runs it.
+     */
+    private static String parseSource(RunTimeParameters owner, String current,
+            String value)
+    {
+        String path = value == null ? "" : value.trim();
+        String interpreter = interpreterForScript(path);
+        if (interpreter != null)
+        {
+            owner.set(INTERPRETER, interpreter);
+        }
+        return path;
+    }
+
+    /**
+     * @param pathname a fitness-provider path
+     * @return the interpreter for a recognized script extension, or
+     * {@code null} when the path has none
+     */
+    private static String interpreterForScript(String pathname)
+    {
+        int slash = Math.max(pathname.lastIndexOf('/'),
+                pathname.lastIndexOf('\\'));
+        String name = slash >= 0 ? pathname.substring(slash + 1) : pathname;
+        int dot = name.lastIndexOf('.');
+        if (dot < 0 || dot == name.length() - 1)
+        {
+            return null;
+        }
+        switch (name.substring(dot + 1).toLowerCase(Locale.ROOT))
+        {
+            case "sh":
+            case "bash":
+                return "bash";
+            case "py":
+            case "pyw":
+                return "python";
+            case "rb":
+                return "ruby";
+            case "pl":
+            case "pm":
+                return "perl";
+            case "js":
+            case "mjs":
+            case "cjs":
+                return "node";
+            case "r":
+                return "Rscript";
+            case "jl":
+                return "julia";
+            case "lua":
+                return "lua";
+            case "php":
+                return "php";
+            case "groovy":
+            case "gvy":
+                return "groovy";
+            case "ksh":
+                return "ksh";
+            case "zsh":
+                return "zsh";
+            case "csh":
+                return "csh";
+            case "tcsh":
+                return "tcsh";
+            case "ps1":
+                return "powershell";
+            case "bat":
+            case "cmd":
+                return "cmd";
+            case "tcl":
+                return "tclsh";
+            case "awk":
+                return "awk";
+            case "scala":
+                return "scala";
+            case "fish":
+                return "fish";
+            default:
+                return null;
+        }
+    }
 
     /**
      * Interpreter for the external fitness provider
@@ -71,7 +160,8 @@ public class FitnessParameters extends RunTimeParameters
     private String interpreterExternalExe = "bash";
 
     /**
-     * Interpreter for the external fitness provider.
+     * Interpreter for the external fitness provider. {@link #SOURCE} fills this
+     * from the script extension when the extension is recognized.
      */
     public static final ParameterKey<String> INTERPRETER =
             ParameterKey.replace(ParametersType.FIT_PARAMS, "INTERPRETER=",
