@@ -23,6 +23,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.text.SimpleDateFormat;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -1064,6 +1065,13 @@ public class FragmenterParameters extends RunTimeParameters
     private List<CuttingRule> cuttingRules;
 
     /**
+     * Lock for {@link #cuttingRules}. An update holds the write lock until the
+     * new rules are installed, so a reader or another update waits.
+     */
+    private final ReentrantReadWriteLock cuttingRulesLock =
+            new ReentrantReadWriteLock(true);
+
+    /**
      * Unique identifier of cut operation.
      */
     private AtomicInteger nextCutId = null;
@@ -1248,7 +1256,15 @@ public class FragmenterParameters extends RunTimeParameters
         {
             formulae = new LinkedHashMap<String, String>(src.formulae);
         }
-        cuttingRules = new ArrayList<CuttingRule>(src.cuttingRules);
+        src.lockCuttingRulesForUse();
+        try
+        {
+            cuttingRules = new ArrayList<CuttingRule>(src.cuttingRules);
+        }
+        finally
+        {
+            src.unlockCuttingRulesForUse();
+        }
         doAddDuOnLinearity = src.doAddDuOnLinearity;
         linearAngleLimit = src.linearAngleLimit;
         ignorableFragments = new ArrayList<Vertex>(src.ignorableFragments);
@@ -1337,7 +1353,15 @@ public class FragmenterParameters extends RunTimeParameters
      */
     public List<CuttingRule> getCuttingRules()
     {
-        return cuttingRules;
+        lockCuttingRulesForUse();
+        try
+        {
+            return cuttingRules;
+        }
+        finally
+        {
+            unlockCuttingRulesForUse();
+        }
     }
     
 //------------------------------------------------------------------------------
@@ -1347,7 +1371,79 @@ public class FragmenterParameters extends RunTimeParameters
      */
     public void setCuttingRules(List<CuttingRule> cuttingRules)
     {
-        this.cuttingRules = cuttingRules;
+        lockCuttingRulesForUpdate();
+        try
+        {
+            this.cuttingRules = cuttingRules;
+        }
+        finally
+        {
+            unlockCuttingRulesForUpdate();
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Blocks until the cutting rules can be read.
+     */
+    public void lockCuttingRulesForUse()
+    {
+        cuttingRulesLock.readLock().lock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Releases a lock taken with {@link #lockCuttingRulesForUse()}.
+     */
+    public void unlockCuttingRulesForUse()
+    {
+        cuttingRulesLock.readLock().unlock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Blocks until the cutting rules can be replaced. Holds every read or
+     * further update until {@link #unlockCuttingRulesForUpdate()} runs.
+     */
+    public void lockCuttingRulesForUpdate()
+    {
+        cuttingRulesLock.writeLock().lock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Releases a lock taken with {@link #lockCuttingRulesForUpdate()}.
+     */
+    public void unlockCuttingRulesForUpdate()
+    {
+        cuttingRulesLock.writeLock().unlock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads cutting rules from {@code file} and installs them. The write lock
+     * is held from the start of the read until the new list is published.
+     * @param file the cutting-rules file
+     * @throws DENOPTIMException when the file cannot be read
+     */
+    public void replaceCuttingRulesFromFile(File file) throws DENOPTIMException
+    {
+        lockCuttingRulesForUpdate();
+        try
+        {
+            List<CuttingRule> loaded = new ArrayList<CuttingRule>();
+            DenoptimIO.readCuttingRules(file, loaded);
+            this.cuttingRules = loaded;
+        }
+        finally
+        {
+            unlockCuttingRulesForUpdate();
+        }
     }
     
 //------------------------------------------------------------------------------
@@ -2143,8 +2239,9 @@ public class FragmenterParameters extends RunTimeParameters
         
         if (cutRulesFile!=null && !cutRulesFile.isBlank())
         {
-            cuttingRules = new ArrayList<CuttingRule>();
-            DenoptimIO.readCuttingRules(new File(cutRulesFile), cuttingRules);
+            List<CuttingRule> loaded = new ArrayList<CuttingRule>();
+            DenoptimIO.readCuttingRules(new File(cutRulesFile), loaded);
+            setCuttingRules(loaded);
         }
         if (formulaeFile!=null && !formulaeFile.isBlank())
         {

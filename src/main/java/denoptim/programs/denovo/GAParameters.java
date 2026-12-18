@@ -712,6 +712,14 @@ public class GAParameters extends RunTimeParameters
                                     "excludedMutationTypes", value));
 
     /**
+     * Removes one mutation type from {@link #EXCLUDED_MUTATION_TYPES}.
+     * Each occurrence names one type to allow again.
+     */
+    public static final ParameterKey<Boolean> INCLUDE_MUTATION_TYPE =
+            ParameterKey.replace(ParametersType.GA_PARAMS, "INCLUDEMUTATIONTYPE=",
+                    Boolean.TRUE, GAParameters::parseIncludedMutation);
+
+    /**
      * Parser for the mutation types that are excluded everywhere.
      */
     private static List<MutationType> parseExcludedMutation(
@@ -723,8 +731,45 @@ public class GAParameters extends RunTimeParameters
             return current;
         }
         List<MutationType> next = new ArrayList<MutationType>(current);
-        next.add(MutationType.valueOf(value.trim()));
+        next.add(mutationType(value));
         return next;
+    }
+
+    /**
+     * Parser for {@link #INCLUDE_MUTATION_TYPE}. Drops the named type from
+     * the excluded-mutation list.
+     */
+    private static Boolean parseIncludedMutation(RunTimeParameters owner,
+            Boolean current, String value) throws DENOPTIMException
+    {
+        if (value == null || value.trim().isEmpty())
+        {
+            return Boolean.TRUE;
+        }
+        GAParameters ga = (GAParameters) owner;
+        List<MutationType> next = new ArrayList<MutationType>(
+                ga.get(EXCLUDED_MUTATION_TYPES));
+        next.remove(mutationType(value));
+        ga.set(EXCLUDED_MUTATION_TYPES, next);
+        return Boolean.TRUE;
+    }
+
+    /**
+     * @param value the mutation type name from a parameter line
+     * @return the matching type
+     * @throws DENOPTIMException when the name is not a mutation type
+     */
+    private static MutationType mutationType(String value) throws DENOPTIMException
+    {
+        try
+        {
+            return MutationType.valueOf(value.trim().toUpperCase());
+        }
+        catch (IllegalArgumentException e)
+        {
+            throw new DENOPTIMException("Unknown mutation type '"
+                    + value.trim() + "'.");
+        }
     }
 
     /**
@@ -2103,17 +2148,6 @@ public class GAParameters extends RunTimeParameters
 
     public void interpretKeyword(String key, String value) throws DENOPTIMException
     {
-        if ("NANFITNESSKILLSEXPERIMENT".equals(key.toUpperCase()))
-        {
-            set(NAN_FITNESS_KILLS_EXPERIMENT, Boolean.TRUE);
-            if (!applyRegisteredKeyword("LEVELGROWTHMULTIPLIER=", value))
-            {
-                throw new DENOPTIMException("Keyword " + key
-                        + " is not a known GeneticAlgorithm-"
-                        + "related keyword. Check input files.");
-            }
-            return;
-        }
         if (!applyRegisteredKeyword(key, value))
         {
             throw new DENOPTIMException("Keyword " + key

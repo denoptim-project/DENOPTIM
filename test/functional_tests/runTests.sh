@@ -102,7 +102,7 @@ echo "Using conda environment: $envName"
 export tinkerPathDENOPTIM=""
 
 # Directory created for running tests (must be shorter than 40 characters).
-wDir="/tmp/denoptim_test"
+wDir="/tmp/denoptim_cli"
 
 # Environment
 export SHELL="/bin/bash"
@@ -553,6 +553,11 @@ runTest "t35"
 # t36: CLI-driven runs
 #
 runTest "t36"
+
+#
+# t37: live SET_PARAMETERS updates of mutation weight and population size
+#
+runTest "t37"
 
 echo "All done!"
 exit 0

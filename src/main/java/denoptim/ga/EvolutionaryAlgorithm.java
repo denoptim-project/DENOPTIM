@@ -261,6 +261,7 @@ public class EvolutionaryAlgorithm
         mnt.printHeader(settings.getMonitorFile());
         
         // Create initial population of candidates
+        applyPendingParameterUpdates();
         EAUtils.createFolderForGeneration(0, settings);
         Population population;
         try
@@ -472,6 +473,7 @@ public class EvolutionaryAlgorithm
             while (numSubmittedTasks < maxSubmittedTasks 
                 && numBuildBatches < maxBuildBatches)
             {
+                applyPendingParameterUpdates();
                 numBuildBatches++;
              
                 // Decide how to make the new candidates: prioritize fragmenting
@@ -847,6 +849,7 @@ public class EvolutionaryAlgorithm
     private boolean evolvePopulation(Population population, 
             int genId) throws DENOPTIMException
     {
+        applyPendingParameterUpdates();
         EAUtils.createFolderForGeneration(genId, settings);
         
         // Take a snapshot of the initial population members. This to exclude
@@ -884,6 +887,8 @@ public class EvolutionaryAlgorithm
                 {
                     break;
                 }
+
+                applyPendingParameterUpdates();
                 
                 if (checkForException())
                 {
@@ -1167,6 +1172,23 @@ public class EvolutionaryAlgorithm
             }
         }
         return candidates;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Applies parameter updates that arrived through the interface folder.
+     */
+    private void applyPendingParameterUpdates()
+    {
+        if (cmdListener == null)
+        {
+            return;
+        }
+        for (String payload : cmdListener.drainParameterUpdates())
+        {
+            LiveParameterUpdate.apply(settings, payload);
+        }
     }
 
 //------------------------------------------------------------------------------

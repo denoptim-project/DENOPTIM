@@ -834,6 +834,119 @@ public class FragmentSpaceParameters extends RunTimeParameters
 
 //------------------------------------------------------------------------------
 
+    /**
+     * Reloads libraries, matrices, and symmetry constraints from the pathnames
+     * and constraint map stored on this object. {@code parts} names the
+     * keywords to honor, without the {@code FS-} prefix and without {@code =}.
+     * The fragment-space write lock is held from the first read until every
+     * requested replacement is published, so a use or another update waits.
+     * @param parts keywords such as {@code FRAGMENTLIBFILE}
+     * @param replaceSymmetry when {@code true}, the stored symmetry-constraint
+     * map replaces the one in the fragment space
+     * @throws DENOPTIMException when a requested file cannot be read
+     */
+    public void reloadLibraries(Set<String> parts, boolean replaceSymmetry)
+            throws DENOPTIMException
+    {
+        if ((parts == null || parts.isEmpty()) && !replaceSymmetry)
+        {
+            return;
+        }
+        FragmentSpace space = buildingBlocksSpace;
+        space.lockForUpdate();
+        try
+        {
+            if (parts != null && parts.contains("SCAFFOLDLIBFILE"))
+            {
+                space.setScaffoldLibrary(readVertexLibrary(
+                        get(SCAFFOLD_LIB_FILE), BBType.SCAFFOLD));
+            }
+            if (parts != null && parts.contains("CAPPINGFRAGMENTLIBFILE"))
+            {
+                space.setCappingLibrary(readVertexLibrary(
+                        get(CAPPING_LIB_FILE), BBType.CAP));
+            }
+            if (parts != null && parts.contains("FRAGMENTLIBFILE"))
+            {
+                space.clearFragmentClassification();
+                space.setFragmentLibrary(readVertexLibrary(
+                        get(FRAGMENT_LIB_FILE), BBType.FRAGMENT));
+            }
+            if (parts != null && parts.contains("COMPMATRIXFILE"))
+            {
+                Map<APClass, List<APClass>> cpMap =
+                        new HashMap<APClass, List<APClass>>();
+                Map<APClass, APClass> capMap = new HashMap<APClass, APClass>();
+                Set<APClass> forbEnds = new HashSet<APClass>();
+                DenoptimIO.readCompatibilityMatrix(get(COMP_MATRIX_FILE),
+                        cpMap, capMap, forbEnds);
+                space.setCompatibilityMatrix(cpMap);
+                space.setCappingMap(capMap);
+                space.setForbiddenEndList(forbEnds);
+            }
+            if (parts != null && parts.contains("RCCOMPMATRIXFILE"))
+            {
+                Map<APClass, List<APClass>> rcCpMap =
+                        new HashMap<APClass, List<APClass>>();
+                DenoptimIO.readRCCompatibilityMatrix(get(RC_COMP_MATRIX_FILE),
+                        rcCpMap);
+                space.setRCCompatibilityMatrix(rcCpMap);
+            }
+            if (replaceSymmetry)
+            {
+                Map<APClass, Double> stored = get(SYMMETRY_CONSTRAINTS);
+                Map<APClass, Double> copy = new HashMap<APClass, Double>();
+                if (stored != null)
+                {
+                    copy.putAll(stored);
+                }
+                space.setSymmConstraints(copy);
+            }
+            if (parts != null && (parts.contains("FRAGMENTLIBFILE")
+                    || parts.contains("COMPMATRIXFILE")
+                    || parts.contains("RCCOMPMATRIXFILE")))
+            {
+                Map<APClass, List<APClass>> compat =
+                        space.getCompatibilityMatrix();
+                Map<APClass, List<APClass>> rings =
+                        space.getRCCompatibilityMatrix();
+                boolean apClassBased = (compat != null && !compat.isEmpty())
+                        || (rings != null && !rings.isEmpty());
+                space.setAPclassBasedApproach(apClassBased);
+                space.groupAndClassifyFragments(apClassBased);
+            }
+        }
+        finally
+        {
+            space.unlockForUpdate();
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private static List<Vertex> readVertexLibrary(String pathname, BBType type)
+            throws DENOPTIMException
+    {
+        try
+        {
+            List<Vertex> library = DenoptimIO.readVertexes(new File(pathname),
+                    type);
+            for (int i = 0; i < library.size(); i++)
+            {
+                library.get(i).setBuildingBlockIdx(i);
+            }
+            return library;
+        }
+        catch (IllegalArgumentException | UndetectedFileFormatException
+                | IOException | DENOPTIMException e)
+        {
+            throw new DENOPTIMException("Could not read " + type
+                    + " library from file '" + pathname + "'.", e);
+        }
+    }
+
+//------------------------------------------------------------------------------
+
     @Override
     protected void copyOwnValues(RunTimeParameters source)
     {

@@ -1,0 +1,6 @@
+#
+# Live update used by t37: make mutation the only generation method.
+#
+GA-crossoverWeight=0.0
+GA-mutationWeight=1.0
+GA-ConstructionWeight=0.0

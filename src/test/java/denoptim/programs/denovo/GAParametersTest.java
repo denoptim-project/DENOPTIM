@@ -37,6 +37,7 @@ import org.junit.jupiter.api.io.TempDir;
 import denoptim.files.FileUtils;
 import denoptim.io.DenoptimIO;
 import denoptim.programs.RunTimeParameters.ParametersType;
+import denoptim.utils.MutationType;
 
 /**
  * Unit test
@@ -99,6 +100,34 @@ public class GAParametersTest
         assertTrue(Math.abs(3.0-r[2]) < t);
     }
     
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testNanFitnessKillsExperimentDoesNotChangeGrowth()
+            throws Exception
+    {
+        GAParameters gaParams = new GAParameters();
+        double growth = gaParams.getGrowthMultiplier();
+        gaParams.interpretKeyword("NANFITNESSKILLSEXPERIMENT", "");
+        assertTrue(gaParams.nanFitnessKillsExperiment);
+        assertEquals(growth, gaParams.getGrowthMultiplier(), 0.0);
+    }
+
+//------------------------------------------------------------------------------
+
+    @Test
+    public void testIncludeMutationTypeRemovesExclusion() throws Exception
+    {
+        GAParameters gaParams = new GAParameters();
+        gaParams.interpretKeyword("EXCLUDEMUTATIONTYPE=", "DELETE");
+        gaParams.interpretKeyword("EXCLUDEMUTATIONTYPE=", "EXTEND");
+        gaParams.interpretKeyword("INCLUDEMUTATIONTYPE=", "delete");
+        assertFalse(gaParams.getExcludedMutationTypes().contains(
+                MutationType.DELETE));
+        assertTrue(gaParams.getExcludedMutationTypes().contains(
+                MutationType.EXTEND));
+    }
+
 //------------------------------------------------------------------------------
     
     @Test

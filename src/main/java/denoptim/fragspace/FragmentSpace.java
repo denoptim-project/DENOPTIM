@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -142,9 +143,13 @@ public class FragmentSpace
             new HashMap<APClass,List<List<Integer>>>();
     
     /**
-     * Lock for synchronizing tasks
+     * Lock for libraries, compatibility matrices, and symmetry constraints.
+     * A reader holds the read lock for the whole use of that data. A writer
+     * holds the write lock until the replacement is finished, so a use or
+     * another update waits.
      */
-    private final Object LOCK = new Object();
+    private final ReentrantReadWriteLock dataLock =
+            new ReentrantReadWriteLock(true);
     
     /**
      * APclass-specific constraints to constitutional symmetry
@@ -195,23 +200,83 @@ public class FragmentSpace
      */
     void copyContentFrom(FragmentSpace src)
     {
-        List<Vertex> scaffolds = src.scaffoldLib == null
-                ? new ArrayList<Vertex>()
-                : new ArrayList<Vertex>(src.scaffoldLib);
-        List<Vertex> fragments = src.fragmentLib == null
-                ? new ArrayList<Vertex>()
-                : new ArrayList<Vertex>(src.fragmentLib);
-        List<Vertex> capping = src.cappingLib == null
-                ? new ArrayList<Vertex>()
-                : new ArrayList<Vertex>(src.cappingLib);
-        Map<APClass, APClass> cappingRules = src.cappingMap == null
-                ? null : new HashMap<APClass, APClass>(src.cappingMap);
-        Set<APClass> forbidden = src.forbiddenEndList == null
-                ? null : new HashSet<APClass>(src.forbiddenEndList);
-        Map<APClass, Double> symmetry = src.symmConstraints == null
-                ? null : new HashMap<APClass, Double>(src.symmConstraints);
-        define(scaffolds, fragments, capping, copyClassMap(src.apClassCompatibilityMatrix),
-                cappingRules, forbidden, copyClassMap(src.rcCompatMap), symmetry);
+        List<Vertex> scaffolds;
+        List<Vertex> fragments;
+        List<Vertex> capping;
+        Map<APClass, APClass> cappingRules;
+        Set<APClass> forbidden;
+        Map<APClass, Double> symmetry;
+        Map<APClass, List<APClass>> compatCopy;
+        Map<APClass, List<APClass>> rcCopy;
+        src.lockForUse();
+        try
+        {
+            scaffolds = src.scaffoldLib == null
+                    ? new ArrayList<Vertex>()
+                    : new ArrayList<Vertex>(src.scaffoldLib);
+            fragments = src.fragmentLib == null
+                    ? new ArrayList<Vertex>()
+                    : new ArrayList<Vertex>(src.fragmentLib);
+            capping = src.cappingLib == null
+                    ? new ArrayList<Vertex>()
+                    : new ArrayList<Vertex>(src.cappingLib);
+            cappingRules = src.cappingMap == null
+                    ? null : new HashMap<APClass, APClass>(src.cappingMap);
+            forbidden = src.forbiddenEndList == null
+                    ? null : new HashSet<APClass>(src.forbiddenEndList);
+            symmetry = src.symmConstraints == null
+                    ? null : new HashMap<APClass, Double>(src.symmConstraints);
+            compatCopy = copyClassMap(src.apClassCompatibilityMatrix);
+            rcCopy = copyClassMap(src.rcCompatMap);
+        }
+        finally
+        {
+            src.unlockForUse();
+        }
+        define(scaffolds, fragments, capping, compatCopy, cappingRules, forbidden,
+                rcCopy, symmetry);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Blocks until this space can be read. Holds every update of the libraries,
+     * matrices, and symmetry constraints until {@link #unlockForUse()} runs.
+     */
+    public void lockForUse()
+    {
+        dataLock.readLock().lock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Releases a lock taken with {@link #lockForUse()}.
+     */
+    public void unlockForUse()
+    {
+        dataLock.readLock().unlock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Blocks until this space can be replaced. Holds every use or further
+     * update until {@link #unlockForUpdate()} runs.
+     */
+    public void lockForUpdate()
+    {
+        dataLock.writeLock().lock();
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Releases a lock taken with {@link #lockForUpdate()}.
+     */
+    public void unlockForUpdate()
+    {
+        dataLock.writeLock().unlock();
     }
 
 //------------------------------------------------------------------------------
@@ -266,18 +331,26 @@ public class FragmentSpace
             Map<APClass, List<APClass>> rcCpMap,
             Map<APClass, Double> symCntrMap)
     {
-        setScaffoldLibrary(scaffLib);
-        setFragmentLibrary(fragLib);
-        setCappingLibrary(cappLib);
-        setCompatibilityMatrix(cpMap);
-        apClassBasedApproch = (cpMap!=null && cpMap.size()>0)
-                || (rcCpMap!=null && rcCpMap.size()>0);
-        setCappingMap(capMap);
-        setForbiddenEndList(forbEnds);
-        setRCCompatibilityMatrix(rcCpMap);
-        setSymmConstraints(symCntrMap);
+        lockForUpdate();
+        try
+        {
+            setScaffoldLibrary(scaffLib);
+            setFragmentLibrary(fragLib);
+            setCappingLibrary(cappLib);
+            setCompatibilityMatrix(cpMap);
+            apClassBasedApproch = (cpMap!=null && cpMap.size()>0)
+                    || (rcCpMap!=null && rcCpMap.size()>0);
+            setCappingMap(capMap);
+            setForbiddenEndList(forbEnds);
+            setRCCompatibilityMatrix(rcCpMap);
+            setSymmConstraints(symCntrMap);
 
-        groupAndClassifyFragments(apClassBasedApproch);
+            groupAndClassifyFragments(apClassBasedApproch);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
     
 //------------------------------------------------------------------------------
@@ -375,6 +448,22 @@ public class FragmentSpace
      */
 
     public Vertex getVertexFromLibrary(Vertex.BBType bbType, int bbIdx) 
+            throws DENOPTIMException
+    {
+        lockForUse();
+        try
+        {
+        return readVertexFromLibrary(bbType, bbIdx);
+        }
+        finally
+        {
+            unlockForUse();
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private Vertex readVertexFromLibrary(Vertex.BBType bbType, int bbIdx)
             throws DENOPTIMException
     {
         String msg = "";
@@ -507,6 +596,9 @@ public class FragmentSpace
 
     public int getCappingFragment(APClass rcnCap)
     {
+        lockForUse();
+        try
+        {
         if (rcnCap == null)
             return -1;
 
@@ -519,6 +611,11 @@ public class FragmentSpace
         }
 
         return fapidx;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -532,6 +629,9 @@ public class FragmentSpace
     public List<Integer> getCompatibleCappingFragments(
             APClass cmpReac)
     {
+        lockForUse();
+        try
+        {
         List<Integer> lstFragIdx = new ArrayList<>();
         for (int i=0; i<cappingLib.size(); i++)
         {
@@ -541,6 +641,11 @@ public class FragmentSpace
                 lstFragIdx.add(i);
         }
         return lstFragIdx;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -575,6 +680,9 @@ public class FragmentSpace
      */
     public Vertex makeRandomScaffold()
     {
+        lockForUse();
+        try
+        {
         int chosenIdx = settings.getRandomizer().nextInt(scaffoldLib.size());
         Vertex scaffold = null;
         try
@@ -588,51 +696,104 @@ public class FragmentSpace
                 + e.getMessage(), e);
         }
         return scaffold;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public List<Vertex> getScaffoldLibrary()
     {
-        return scaffoldLib;
+        lockForUse();
+        try
+        {
+            return scaffoldLib;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setScaffoldLibrary(List<Vertex> lib)
     {
-        scaffoldLib = new ArrayList<Vertex>();
-        appendVerticesToLibrary(lib, BBType.SCAFFOLD, scaffoldLib);
+        lockForUpdate();
+        try
+        {
+            scaffoldLib = new ArrayList<Vertex>();
+            appendVerticesToLibrary(lib, BBType.SCAFFOLD, scaffoldLib);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public List<Vertex> getFragmentLibrary()
     {
-        return fragmentLib;
+        lockForUse();
+        try
+        {
+            return fragmentLib;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setFragmentLibrary(List<Vertex> lib)
     {
-        fragmentLib = new ArrayList<Vertex>();
-        appendVerticesToLibrary(lib, BBType.FRAGMENT, fragmentLib);
+        lockForUpdate();
+        try
+        {
+            fragmentLib = new ArrayList<Vertex>();
+            appendVerticesToLibrary(lib, BBType.FRAGMENT, fragmentLib);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public List<Vertex> getCappingLibrary()
     {
-        return cappingLib;
+        lockForUse();
+        try
+        {
+            return cappingLib;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setCappingLibrary(List<Vertex> lib)
     {
-        cappingLib = new ArrayList<Vertex>();
-        appendVerticesToLibrary(lib, BBType.CAP, cappingLib);
+        lockForUpdate();
+        try
+        {
+            cappingLib = new ArrayList<Vertex>();
+            appendVerticesToLibrary(lib, BBType.CAP, cappingLib);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -644,16 +805,24 @@ public class FragmentSpace
 
     public List<Integer> getCappingGroupsWithAPClass(APClass capApCls)
     {
-        List<Integer> selected = new ArrayList<>();
-        for (int i = 0; i < cappingLib.size(); i++)
+        lockForUse();
+        try
         {
-            APClass apc = cappingLib.get(i).getAP(0).getAPClass();
-            if (apc.equals(capApCls))
+            List<Integer> selected = new ArrayList<>();
+            for (int i = 0; i < cappingLib.size(); i++)
             {
-                selected.add(i);
+                APClass apc = cappingLib.get(i).getAP(0).getAPClass();
+                if (apc.equals(capApCls))
+                {
+                    selected.add(i);
+                }
             }
+            return selected;
         }
-        return selected;
+        finally
+        {
+            unlockForUse();
+        }
     }
     
 //------------------------------------------------------------------------------
@@ -667,21 +836,29 @@ public class FragmentSpace
 
     public Vertex getCappingVertexWithAPClass(APClass capApCls)
     {
-        for (int i = 0; i < cappingLib.size(); i++)
+        lockForUse();
+        try
         {
-            APClass apc = cappingLib.get(i).getAP(0).getAPClass();
-            if (apc.equals(capApCls))
+            for (int i = 0; i < cappingLib.size(); i++)
             {
-                try
+                APClass apc = cappingLib.get(i).getAP(0).getAPClass();
+                if (apc.equals(capApCls))
                 {
-                    return getVertexFromLibrary(Vertex.BBType.CAP, i);
-                } catch (DENOPTIMException e)
-                {
-                    //This cannot happen
+                    try
+                    {
+                        return getVertexFromLibrary(Vertex.BBType.CAP, i);
+                    } catch (DENOPTIMException e)
+                    {
+                        //This cannot happen
+                    }
                 }
             }
+            return null;
         }
-        return null;
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -699,11 +876,19 @@ public class FragmentSpace
     public void importCompatibilityMatrixFromFile(String inFile)
             throws DENOPTIMException
     {
-        setCompatibilityMatrix(new HashMap<APClass, List<APClass>>());
-        setCappingMap(new HashMap<APClass, APClass>());
-        setForbiddenEndList(new HashSet<APClass>());
-        DenoptimIO.readCompatibilityMatrix(inFile, apClassCompatibilityMatrix,
-                cappingMap, forbiddenEndList);
+        lockForUpdate();
+        try
+        {
+            setCompatibilityMatrix(new HashMap<APClass, List<APClass>>());
+            setCappingMap(new HashMap<APClass, APClass>());
+            setForbiddenEndList(new HashSet<APClass>());
+            DenoptimIO.readCompatibilityMatrix(inFile, apClassCompatibilityMatrix,
+                    cappingMap, forbiddenEndList);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -718,26 +903,50 @@ public class FragmentSpace
     public void importRCCompatibilityMatrixFromFile(String inFile)
             throws DENOPTIMException
     {
-        setRCCompatibilityMatrix(new HashMap<APClass, List<APClass>>());
-        DenoptimIO.readRCCompatibilityMatrix(inFile, rcCompatMap);
+        lockForUpdate();
+        try
+        {
+            setRCCompatibilityMatrix(new HashMap<APClass, List<APClass>>());
+            DenoptimIO.readRCCompatibilityMatrix(inFile, rcCompatMap);
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public Map<APClass, List<APClass>> getCompatibilityMatrix()
     {
-        return apClassCompatibilityMatrix;
+        lockForUse();
+        try
+        {
+            return apClassCompatibilityMatrix;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setCompatibilityMatrix(Map<APClass, List<APClass>> map)
     {
-        apClassCompatibilityMatrix = map;
-        if (map != null && !map.isEmpty())
+        lockForUpdate();
+        try
         {
-            setAPclassBasedApproach(true);
-            groupAndClassifyFragments(true);
+            apClassCompatibilityMatrix = map;
+            if (map != null && !map.isEmpty())
+            {
+                setAPclassBasedApproach(true);
+                groupAndClassifyFragments(true);
+            }
+        }
+        finally
+        {
+            unlockForUpdate();
         }
     }
 
@@ -750,12 +959,20 @@ public class FragmentSpace
      * @return the list of compatible APClasses. Can be empty but not null.
      */
     public List<APClass> getCompatibleAPClasses(APClass apc)
-    {   
-        if (apClassCompatibilityMatrix!= null && apClassCompatibilityMatrix.containsKey(apc))
+    {
+        lockForUse();
+        try
         {
-            return apClassCompatibilityMatrix.get(apc);
+            if (apClassCompatibilityMatrix!= null && apClassCompatibilityMatrix.containsKey(apc))
+            {
+                return apClassCompatibilityMatrix.get(apc);
+            }
+            return new ArrayList<APClass>();
         }
-        return new ArrayList<APClass>();
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -769,7 +986,15 @@ public class FragmentSpace
 
     public Map<APClass, List<APClass>> getRCCompatibilityMatrix()
     {
-        return rcCompatMap;
+        lockForUse();
+        try
+        {
+            return rcCompatMap;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -777,11 +1002,19 @@ public class FragmentSpace
     public void setRCCompatibilityMatrix(Map<APClass, 
             List<APClass>> map)
     {
-        rcCompatMap = map;
-        if (map != null && !map.isEmpty())
+        lockForUpdate();
+        try
         {
-            setAPclassBasedApproach(true);
-            groupAndClassifyFragments(true);
+            rcCompatMap = map;
+            if (map != null && !map.isEmpty())
+            {
+                setAPclassBasedApproach(true);
+                groupAndClassifyFragments(true);
+            }
+        }
+        finally
+        {
+            unlockForUpdate();
         }
     }
 
@@ -789,14 +1022,30 @@ public class FragmentSpace
 
     public Map<APClass, APClass> getCappingMap()
     {
-        return cappingMap;
+        lockForUse();
+        try
+        {
+            return cappingMap;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setCappingMap(Map<APClass, APClass> map)
     {
-        cappingMap = map;
+        lockForUpdate();
+        try
+        {
+            cappingMap = map;
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -809,21 +1058,45 @@ public class FragmentSpace
 
     public APClass getAPClassOfCappingVertex(APClass srcApClass)
     {
-        return cappingMap.get(srcApClass);
+        lockForUse();
+        try
+        {
+            return cappingMap.get(srcApClass);
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public Set<APClass> getForbiddenEndList()
     {
-        return forbiddenEndList;
+        lockForUse();
+        try
+        {
+            return forbiddenEndList;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setForbiddenEndList(Set<APClass> lst)
     {
-        forbiddenEndList = lst;
+        lockForUpdate();
+        try
+        {
+            forbiddenEndList = lst;
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -839,14 +1112,30 @@ public class FragmentSpace
 
     public Set<APClass> getAllAPClassesFromCPMap()
     {
-        return apClassCompatibilityMatrix.keySet();
+        lockForUse();
+        try
+        {
+            return apClassCompatibilityMatrix.keySet();
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public Map<Integer, List<Integer>> getMapOfFragsPerNumAps()
     {
-        return fragPoolPerNumAP;
+        lockForUse();
+        try
+        {
+            return fragPoolPerNumAP;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -860,12 +1149,20 @@ public class FragmentSpace
 
     public List<Integer> getFragsWithNumAps(int nAps)
     {
-        List<Integer> lst = new ArrayList<>();
-        if (fragPoolPerNumAP.containsKey(nAps))
+        lockForUse();
+        try
         {
-            lst = fragPoolPerNumAP.get(nAps);
+            List<Integer> lst = new ArrayList<>();
+            if (fragPoolPerNumAP.containsKey(nAps))
+            {
+                lst = fragPoolPerNumAP.get(nAps);
+            }
+            return lst;
         }
-        return lst;
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -879,9 +1176,14 @@ public class FragmentSpace
 
     public List<APClass> getAPClassesPerFragment(int fragIdx)
     {
-        synchronized (LOCK)
+        lockForUse();
+        try
         {
             return apClassesPerFrag.get(fragIdx);
+        }
+        finally
+        {
+            unlockForUse();
         }
     }
 
@@ -901,7 +1203,8 @@ public class FragmentSpace
     {
         List<IdFragmentAndAP> lst = new ArrayList<IdFragmentAndAP>();
 
-        synchronized (LOCK)
+        lockForUse();
+        try
         {
             if (fragsApsPerApClass.containsKey(apc))
             {
@@ -915,6 +1218,10 @@ public class FragmentSpace
                     lst.add(apIdx);
                 }
             }
+        }
+        finally
+        {
+            unlockForUse();
         }
         return lst;
     }
@@ -931,7 +1238,8 @@ public class FragmentSpace
     {
         List<Vertex> lst = new ArrayList<Vertex>();
         
-        synchronized (LOCK)
+        lockForUse();
+        try
         {
             if (fragsApsPerApClass.containsKey(apc))
             {
@@ -941,6 +1249,10 @@ public class FragmentSpace
                     lst.add(v);
                 }
             }
+        }
+        finally
+        {
+            unlockForUse();
         }
         return lst;
     }
@@ -958,7 +1270,8 @@ public class FragmentSpace
     {
         List<Vertex> lst = new ArrayList<Vertex>();
         
-        synchronized (LOCK)
+        lockForUse();
+        try
         {
             for (APClass apc : apcs)
             {
@@ -978,6 +1291,10 @@ public class FragmentSpace
                 // NB: we mean to do only one loop
                 break;
             }
+        }
+        finally
+        {
+            unlockForUse();
         }
         return lst;
     }
@@ -1028,7 +1345,8 @@ public class FragmentSpace
     public List<Vertex> getVerticesWithAPClassStartingWith(String root)
     {
         List<Vertex> lst = new ArrayList<Vertex>();
-        synchronized (LOCK)
+        lockForUse();
+        try
         {
             for (APClass apc : fragsApsPerApClass.keySet())
             {
@@ -1041,6 +1359,10 @@ public class FragmentSpace
                         lst.add(v);
                 }
             }
+        }
+        finally
+        {
+            unlockForUse();
         }
         return lst;
     }
@@ -1355,6 +1677,9 @@ public class FragmentSpace
 
     public boolean imposeSymmetryOnAPsOfClass(APClass apClass)
     {
+        lockForUse();
+        try
+        {
     	boolean res = true;
         if (hasSymmetryConstrain(apClass))
         {
@@ -1371,6 +1696,11 @@ public class FragmentSpace
             }
         }
         return res;
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -1386,9 +1716,17 @@ public class FragmentSpace
 
     public boolean hasSymmetryConstrain(APClass apClass)
     {
-        if (symmConstraints==null)
-            return false;
-        return symmConstraints.containsKey(apClass);
+        lockForUse();
+        try
+        {
+            if (symmConstraints==null)
+                return false;
+            return symmConstraints.containsKey(apClass);
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -1405,14 +1743,30 @@ public class FragmentSpace
 
     public double getSymmetryConstrain(APClass apClass)
     {
-        return symmConstraints.get(apClass);
+        lockForUse();
+        try
+        {
+            return symmConstraints.get(apClass);
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
 
     public void setSymmConstraints(Map<APClass, Double> map)
     {
-        symmConstraints = map;
+        lockForUpdate();
+        try
+        {
+            symmConstraints = map;
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -1423,6 +1777,9 @@ public class FragmentSpace
      */
     public void clearAll()
     {
+        lockForUpdate();
+        try
+        {
         scaffoldLib = null;
         fragmentLib = null;
         cappingLib = null;
@@ -1434,6 +1791,11 @@ public class FragmentSpace
         apClassesPerFrag = new HashMap<Integer,List<APClass>>();
         fragsApsPerApClass = new HashMap<APClass,List<List<Integer>>>();
         symmConstraints = null;
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
     
 //------------------------------------------------------------------------------
@@ -1470,12 +1832,20 @@ public class FragmentSpace
     public void appendVertexToLibrary(Vertex v, 
             Vertex.BBType bbt, List<Vertex> library)
     {
+        lockForUpdate();
+        try
+        {
         v.setBuildingBlockIdx(library.size());
         v.setBuildingBlockType(bbt);
         library.add(v);
         if (bbt == BBType.FRAGMENT)
         {
             classifyFragment(v, library.size()-1);
+        }
+        }
+        finally
+        {
+            unlockForUpdate();
         }
     }
     
@@ -1588,7 +1958,8 @@ public class FragmentSpace
             List<Vertex> library = type == BBType.FRAGMENT ?
                     fragmentLib : scaffoldLib;
             
-            synchronized (LOCK)
+            lockForUpdate();
+            try
             {
                 if (!hasIsomorph(g, type)) 
                 {   
@@ -1677,6 +2048,10 @@ public class FragmentSpace
                     }
                 }
             }
+            finally
+            {
+                unlockForUpdate();
+            }
         }
     }
     
@@ -1692,12 +2067,20 @@ public class FragmentSpace
      * specified type.
      */
     public boolean hasIsomorph(DGraph graph, BBType type) {
-        return (type == BBType.SCAFFOLD ? scaffoldLib : fragmentLib)
-                .stream()
-                .filter(v -> v instanceof Template)
-                .map(t -> (Template) t)
-                .map(Template::getInnerGraph)
-                .anyMatch(graph::isIsomorphicTo);
+        lockForUse();
+        try
+        {
+            return (type == BBType.SCAFFOLD ? scaffoldLib : fragmentLib)
+                    .stream()
+                    .filter(v -> v instanceof Template)
+                    .map(t -> (Template) t)
+                    .map(Template::getInnerGraph)
+                    .anyMatch(graph::isIsomorphicTo);
+        }
+        finally
+        {
+            unlockForUse();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -1809,13 +2192,17 @@ public class FragmentSpace
      */
     public void clearFragmentClassification()
     {
-
-        synchronized (LOCK)
+        lockForUpdate();
+        try
         {
             apClassesPerFrag.clear();
             fragPoolPerNumAP.clear();
             fragsApsPerApClass.clear();
             rcvs.clear();
+        }
+        finally
+        {
+            unlockForUpdate();
         }
     }
 
@@ -1830,7 +2217,10 @@ public class FragmentSpace
      */
     
     private void classifyFragment(Vertex frg, int idx)
-    {   
+    {
+        lockForUpdate();
+        try
+        {
     	// Classify according to number of APs
         int nAps = frg.getFreeAPCount();
     	if (nAps != 0)
@@ -1851,10 +2241,7 @@ public class FragmentSpace
     	{
     	    // Collect classes per fragment
     	    List<APClass> lstAPC = frg.getAllAPClasses();
-    	    synchronized (LOCK)
-            {
-    	        apClassesPerFrag.put(idx,lstAPC);
-            }
+    	    apClassesPerFrag.put(idx,lstAPC);
             
     	    // Classify according to AP-Classes
             List<AttachmentPoint> lstAPs = frg.getAttachmentPoints();
@@ -1872,23 +2259,25 @@ public class FragmentSpace
     			    continue;
     			}
     			
-    			synchronized (LOCK)
-                {
-        		    if (fragsApsPerApClass.containsKey(cls))
-        			{
-        		        fragsApsPerApClass.get(cls).add(fragApIdxs);
-        			} else {
-        			    List<List<Integer>> outLst = 
-        						    new ArrayList<List<Integer>>();
-        			    outLst.add(fragApIdxs);
-        			    fragsApsPerApClass.put(cls,outLst);
-        			}
-        	    }
+    		    if (fragsApsPerApClass.containsKey(cls))
+    			{
+    		        fragsApsPerApClass.get(cls).add(fragApIdxs);
+    			} else {
+    			    List<List<Integer>> outLst = 
+    						    new ArrayList<List<Integer>>();
+    			    outLst.add(fragApIdxs);
+    			    fragsApsPerApClass.put(cls,outLst);
+    			}
     	    }
     	    
     	    if (frg.isRCV())
     	        registerRCV(frg);
     	}
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------
@@ -1900,13 +2289,21 @@ public class FragmentSpace
      * approach
      */
     public void groupAndClassifyFragments(boolean apClassBasedApproch)
-    {	
-        clearFragmentClassification();
-    	for (int j=0; j<getFragmentLibrary().size(); j++)
-    	{
-    		Vertex frag = getFragmentLibrary().get(j);
-    	    classifyFragment(frag,j);
-    	}
+    {
+        lockForUpdate();
+        try
+        {
+            clearFragmentClassification();
+            for (int j=0; j<getFragmentLibrary().size(); j++)
+            {
+                Vertex frag = getFragmentLibrary().get(j);
+                classifyFragment(frag,j);
+            }
+        }
+        finally
+        {
+            unlockForUpdate();
+        }
     }
 
 //------------------------------------------------------------------------------

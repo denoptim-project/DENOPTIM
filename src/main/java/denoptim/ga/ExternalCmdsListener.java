@@ -28,6 +28,7 @@ import java.nio.file.Path;
 import java.nio.file.WatchEvent;
 import java.nio.file.WatchKey;
 import java.nio.file.WatchService;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
@@ -63,6 +64,11 @@ public class ExternalCmdsListener implements Runnable
     private boolean intendedStop = false; 
     
     private final String NL = System.getProperty("line.separator");
+
+    /**
+     * Parameter text waiting to be applied on the evolutionary-algorithm thread.
+     */
+    private final List<String> parameterUpdates = new ArrayList<String>();
     
     /**
      * Program-specific logger
@@ -198,6 +204,17 @@ public class ExternalCmdsListener implements Runnable
                 }
             }
 	        
+            if (line.startsWith("SET_PARAMETERS"))
+            {
+                String payload = line.substring("SET_PARAMETERS".length()).trim();
+                logger.log(Level.INFO, "Queuing parameter update from '"
+                        + file.getAbsolutePath() + "'." + NL);
+                synchronized (parameterUpdates)
+                {
+                    parameterUpdates.add(payload);
+                }
+            }
+
 	        if (line.startsWith("ADD_CANDIDATE"))
             {
                 String fileNamesLst = line.substring(
@@ -228,6 +245,22 @@ public class ExternalCmdsListener implements Runnable
     public void setReferenceToRunningEAlgorithm(EvolutionaryAlgorithm ea)
     {
     	this.ea = ea;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * @return parameter updates queued since the previous call, in arrival
+     * order
+     */
+    public List<String> drainParameterUpdates()
+    {
+        synchronized (parameterUpdates)
+        {
+            List<String> pending = new ArrayList<String>(parameterUpdates);
+            parameterUpdates.clear();
+            return pending;
+        }
     }
     
 //------------------------------------------------------------------------------
