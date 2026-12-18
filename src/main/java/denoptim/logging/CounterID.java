@@ -76,9 +76,9 @@ public enum CounterID
     FAILEDBUILDATTEMPTS_SETUPRINGS, 
     FAILEDBUILDATTEMPTS_FORBIDENDS,
 
-    BUILDANEWATTEMPTS_REINVENT,
-    FAILEDBUILDATTEMPTS_REINVENT_GENERATE,
-    FAILEDBUILDATTEMPTS_REINVENT_MOL2GRAPH,
+    BUILDANEWATTEMPTS_SMIGENERATOR,
+    FAILEDBUILDATTEMPTS_SMIGENERATOR_GENERATE,
+    FAILEDBUILDATTEMPTS_SMIGENERATOR_MOL2GRAPH,
     
     MANUALADDATTEMPTS,
     FAILEDMANUALADDATTEMPTS, 
@@ -198,12 +198,12 @@ public enum CounterID
         FAILEDBUILDATTEMPTS_FORBIDENDS.description = "Construction of new "
                 + "graphs that led to forbidden ends";
 
-        BUILDANEWATTEMPTS_REINVENT.description = "Attempts to do build graph from "
-                + "scratch using Reinvent service";
-        FAILEDBUILDATTEMPTS_REINVENT_GENERATE.description = "Failed attempts to "
-                + "generate molecules using Reinvent service";
-        FAILEDBUILDATTEMPTS_REINVENT_MOL2GRAPH.description = "Failed attempts to "
-                + "convert Reinvent-generated molecules to graphs ";
+        BUILDANEWATTEMPTS_SMIGENERATOR.description = "Attempts to do build graph from "
+                + "scratch using SMILES generator service";
+        FAILEDBUILDATTEMPTS_SMIGENERATOR_GENERATE.description = "Failed attempts to "
+                + "generate molecules using SMILES generator service";
+        FAILEDBUILDATTEMPTS_SMIGENERATOR_MOL2GRAPH.description = "Failed attempts to "
+                + "convert SMILES generator-generated molecules to graphs ";
 
         MANUALADDATTEMPTS.description = "Number of attempts to provide a "
                 + "manually built candidate";

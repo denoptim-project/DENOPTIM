@@ -311,7 +311,7 @@ public class DenoptimIOTest
         String name = "myName";
         double fitness = 999.123;
         String err = "myError";
-        Provenance provenance = Provenance.construction("Reinvent");
+        Provenance provenance = Provenance.construction("SMILES generator");
         int level = 26;
         iac.setProperty(DENOPTIMConstants.UNIQUEIDTAG, uid);
         iac.setProperty(CDKConstants.TITLE, name);

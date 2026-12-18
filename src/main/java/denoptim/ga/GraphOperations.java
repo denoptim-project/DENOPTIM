@@ -64,7 +64,7 @@ import denoptim.graph.rings.PathSubGraph;
 import denoptim.graph.rings.RandomCombOfRingsIterator;
 import denoptim.graph.rings.RingClosingAttractor;
 import denoptim.graph.rings.RingClosureParameters;
-import denoptim.integration.molgenerators.ReinventServerClient;
+import denoptim.integration.molgenerators.SMIGeneratorServerClient;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.CounterID;
 import denoptim.logging.Monitor;
@@ -741,9 +741,9 @@ public class GraphOperations
         Monitor mnt, FragmentSpace fragSpace, GAParameters settings)
                     throws DENOPTIMException
     {
-        if (settings.useReinventForLinkers())
+        if (settings.useSMIGeneratorForLinkers())
         {
-            return substituteLinkUsingReinvent(vertex, mnt,settings);
+            return substituteLinkUsingSMIGenerator(vertex, mnt,settings);
         } else {
             return substituteLinkUsingFragSpace(vertex, chosenVrtxIdx, mnt, fragSpace);
         }
@@ -753,7 +753,7 @@ public class GraphOperations
 
     /**
      * Substitutes a vertex with a subgraph while keeping its surrounding. 
-     * Uses Reinvent to
+     * Uses SMILES generator to
      * produce a linker to replace the given vertex with.
      * @param vertex the vertex to replace with aa linker.
      * @param chosenVrtxIdx if greater than or equals to zero, 
@@ -767,11 +767,11 @@ public class GraphOperations
      * @throws DENOPTIMException
      */
 
-    public static boolean substituteLinkUsingReinvent(Vertex vertex,
+    public static boolean substituteLinkUsingSMIGenerator(Vertex vertex,
             Monitor mnt, GAParameters settings)
                     throws DENOPTIMException
     {
-        // Reinvent can only handle links to TWO warheads that are not H atoms:
+        // SMILES generator can only handle links to TWO warheads that are not H atoms:
         AttachmentPoint linkerApToParent = null;
         AttachmentPoint linkerApToChild = null;
         for (AttachmentPoint ap : vertex.getAttachmentPoints())
@@ -782,7 +782,7 @@ public class GraphOperations
                 continue;
             }
 
-            // Reinvent can link only warheads that are not just H atoms
+            // SMILES generator can link only warheads that are not just H atoms
             Vertex userVertex = ap.getLinkedAPThroughout().getOwner();
             IAtomContainer userIAC = userVertex.getIAtomContainer();
             if (userIAC.getAtomCount() == 1 
@@ -797,7 +797,7 @@ public class GraphOperations
                 if (linkerApToChild != null)
                 {
                     // Already found: the vertex has more than one outgoing edge
-                    // cannot use Reinvent to link more than two warheads
+                    // cannot use SMILES generator to link more than two warheads
                     return false;
                 }
                 linkerApToChild = ap;
@@ -805,7 +805,7 @@ public class GraphOperations
                 if (linkerApToParent != null)
                 {
                     // Already found: the vertex has more than one incoming edge
-                    // cannot use Reinvent to link more than two warheads
+                    // cannot use SMILES generator to link more than two warheads
                     return false;
                 }
                 linkerApToParent = ap;
@@ -814,7 +814,7 @@ public class GraphOperations
 
         if (linkerApToParent == null || linkerApToChild == null)
         {
-            // Cannot use Reinvent to link
+            // Cannot use SMILES generator to link
             // NB: monitored outside this method: 
             // mnt.increase(CounterID.FAILEDMUTATTEMTS_PERFORM_NOCHANGELINK);
             // TODO: one may desire better resolution to distinguish between
@@ -835,30 +835,31 @@ public class GraphOperations
 
         //TODO-gg: check what happens with a ring involgins both warheads
 
-        // Configure Reinvent microservice
-        ReinventServerClient reinventClient = ReinventServerClient.getInstance(
-            ReinventServerClient.ServiceType.LINK, settings);
-        reinventClient.setRecordRequestsFileName(
-            settings.getReinventRequestsPathname());
+        // Configure SMILES generator microservice
+        SMIGeneratorServerClient smiGeneratorClient = SMIGeneratorServerClient.getInstance(
+            SMIGeneratorServerClient.ServiceType.LINK, settings);
+        smiGeneratorClient.setRecordRequestsFileName(
+            settings.getSMIGeneratorRequestsPathname());
 
         // Define the SMILES representations for the two warheads
         // NB: this changes the warheads graph by adding placeholders!
-        String smilesForParentWarhead = reinventClient.addAPPlaceHoldersAndGetSMILES(
+        String smilesForParentWarhead = smiGeneratorClient.addAPPlaceHoldersAndGetSMILES(
             parentSubgraph, settings);
-        String smilesForChildWarhead = reinventClient.addAPPlaceHoldersAndGetSMILES(
+        String smilesForChildWarhead = smiGeneratorClient.addAPPlaceHoldersAndGetSMILES(
             childSubgraph, settings);
         Map<String, List<DGraph>> smilesDGraphMap = new HashMap<>();
-        smilesDGraphMap.put(smilesForParentWarhead + "|" + smilesForChildWarhead, 
+        smilesDGraphMap.put(smiGeneratorClient.formatWarheadsInput(
+            smilesForParentWarhead, smilesForChildWarhead),
             Arrays.asList(parentSubgraph, childSubgraph));
 
-        // Get the linker subgraphs from Reinvent
+        // Get the linker subgraphs from SMILES generator
         List<DGraph> linkerSubgraphs;
         try {
             // Ask for more than one hoping that at least one survives.
-            linkerSubgraphs = reinventClient.generateGraphs(smilesDGraphMap,5); 
+            linkerSubgraphs = smiGeneratorClient.generateGraphs(smilesDGraphMap,5); 
         } catch (IOException e) {
             throw new DENOPTIMException(
-                "Error extending graph with Reinvent service", e);
+                "Error extending graph with SMILES generator service", e);
         }
 
         // We identify the APs at the parent/linker and linker/child interfaces
@@ -1048,15 +1049,15 @@ public class GraphOperations
         Monitor mnt, FragmentSpace fragSpace, GAParameters settings) 
         throws DENOPTIMException
     {
-        if (settings.useReinventForLinkers())
+        if (settings.useSMIGeneratorForLinkers())
         {
             // If the trg end of the existing link is too small (e.g., H)
             // it is more efficient to threat this as a graph extension
             // because matching the trg end in an hypothetical molecule
-            // from Reinvent will generate a large number of hits, hence
+            // from SMILES generator will generate a large number of hits, hence
             // slow down the process.
             Vertex trgVrt = edge.getTrgAP().getOwner();
-            if (settings.useReinventForGrowth()
+            if (settings.useSMIGeneratorForGrowth()
                 && trgVrt.getAttachmentPoints().size() <= 1)
             {
                 IAtomContainer iac = trgVrt.getIAtomContainer();
@@ -1067,10 +1068,10 @@ public class GraphOperations
                     Vertex srcVrt = edge.getSrcAP().getOwner();
                     DGraph graph = trgVrt.getGraphOwner();
                     graph.removeVertex(trgVrt);
-                    return extendGraphWithReinvent(srcVrt, settings);
+                    return extendGraphWithSMIGenerator(srcVrt, settings);
                 }
             }
-            return extendLinkUsingReinvent(edge, mnt, settings);
+            return extendLinkUsingSMIGenerator(edge, mnt, settings);
         } else {
             return extendLinkUsingFragmentSpace(edge, chosenBBIdx, mnt, fragSpace);
         }
@@ -1080,7 +1081,7 @@ public class GraphOperations
 
     /**
      * Replace an edge with two edges with a new subgraph in between.
-     * Uses Reinvent to produce a subgraph to replace the given edge with.
+     * Uses SMILES generator to produce a subgraph to replace the given edge with.
      * @param edge the edge to replace with a subgraph.
      * @param mnt the monitor keeping track of what happens in EA operations.
      * This does not affect the mutation. It only measures how many attempts and
@@ -1089,7 +1090,7 @@ public class GraphOperations
      * @return <code>true</code> if the mutation is successful.
      * @throws DENOPTIMException
      */
-    public static boolean extendLinkUsingReinvent(Edge edge,
+    public static boolean extendLinkUsingSMIGenerator(Edge edge,
         Monitor mnt, GAParameters settings) throws DENOPTIMException
     {
         // Identify the AP that identify the two warheads. 
@@ -1098,12 +1099,12 @@ public class GraphOperations
         AttachmentPoint linkerApToChild = edge.getSrcAP();
         for (AttachmentPoint ap : Arrays.asList(linkerApToParent, linkerApToChild))
         {
-            // Reinvent can link only warheads that are not just H atoms
+            // SMILES generator can link only warheads that are not just H atoms
             IAtomContainer userIAC = ap.getOwner().getIAtomContainer();
             if (userIAC.getAtomCount() == 1 
                 && MoleculeUtils.getSymbolOrLabel(userIAC.getAtom(0)).equals("H"))
             {
-                // Cannot use Reinvent to add linker in *–H connection.
+                // Cannot use SMILES generator to add linker in *–H connection.
                 return false;
             }
         }
@@ -1118,30 +1119,31 @@ public class GraphOperations
         AttachmentPoint childSubgraphApToLinker = linkerApToChild.getLinkedAP();
         DGraph childSubgraph = graph.extractSubgraph(childSubgraphApToLinker.getOwner());
 
-        // Configure Reinvent microservice
-        ReinventServerClient reinventClient = ReinventServerClient.getInstance(
-            ReinventServerClient.ServiceType.LINK, settings);
-        reinventClient.setRecordRequestsFileName(
-            settings.getReinventRequestsPathname());
+        // Configure SMILES generator microservice
+        SMIGeneratorServerClient smiGeneratorClient = SMIGeneratorServerClient.getInstance(
+            SMIGeneratorServerClient.ServiceType.LINK, settings);
+        smiGeneratorClient.setRecordRequestsFileName(
+            settings.getSMIGeneratorRequestsPathname());
 
         // Define the SMILES representations for the two warheads
         // NB: this changes the warheads graph by adding placeholders!
-        String smilesForParentWarhead = reinventClient.addAPPlaceHoldersAndGetSMILES(
+        String smilesForParentWarhead = smiGeneratorClient.addAPPlaceHoldersAndGetSMILES(
             parentSubgraph, settings);
-        String smilesForChildWarhead = reinventClient.addAPPlaceHoldersAndGetSMILES(
+        String smilesForChildWarhead = smiGeneratorClient.addAPPlaceHoldersAndGetSMILES(
             childSubgraph, settings);
         Map<String, List<DGraph>> smilesDGraphMap = new HashMap<>();
-        smilesDGraphMap.put(smilesForParentWarhead + "|" + smilesForChildWarhead, 
+        smilesDGraphMap.put(smiGeneratorClient.formatWarheadsInput(
+            smilesForParentWarhead, smilesForChildWarhead),
             Arrays.asList(parentSubgraph, childSubgraph));
             
-        // Get the linker subgraphs from Reinvent
+        // Get the linker subgraphs from SMILES generator
         List<DGraph> linkerSubgraphs;
         try {
             // Ask for more than one hoping that at least one survives.
-            linkerSubgraphs = reinventClient.generateGraphs(smilesDGraphMap ,5); 
+            linkerSubgraphs = smiGeneratorClient.generateGraphs(smilesDGraphMap ,5); 
         } catch (IOException e) {
             throw new DENOPTIMException(
-                "Error extending graph with Reinvent service", e);
+                "Error extending graph with SMILES generator service", e);
         }
             
         // We identify the APs at the parent/linker and linker/child interfaces
@@ -1939,9 +1941,9 @@ public class GraphOperations
             return false;
         }
         
-        if (settings.useReinventForGrowth())
+        if (settings.useSMIGeneratorForGrowth())
         {
-            return extendGraphWithReinvent(curVrtx, settings);
+            return extendGraphWithSMIGenerator(curVrtx, settings);
         } else {
             return extendGraphWithFragSpace(curVrtx, extend, symmetryOnAps, force, 
                 chosenVrtxIdx, chosenApIdx, settings);
@@ -1950,7 +1952,7 @@ public class GraphOperations
 
 //------------------------------------------------------------------------------
 
-    private static boolean extendGraphWithReinvent(Vertex curVrtx, 
+    private static boolean extendGraphWithSMIGenerator(Vertex curVrtx, 
         GAParameters settings) throws DENOPTIMException
     {
         FragmentSpaceParameters fsParams = settings.getParameters(
@@ -1969,22 +1971,22 @@ public class GraphOperations
             }
         }
 
-        // Extend the molecule with Reinvent
-        ReinventServerClient reinventClient = ReinventServerClient.getInstance(
-            ReinventServerClient.ServiceType.GROWTH, settings);
-        reinventClient.setRecordRequestsFileName(
-            settings.getReinventRequestsPathname());
+        // Extend the molecule with SMILES generator
+        SMIGeneratorServerClient smiGeneratorClient = SMIGeneratorServerClient.getInstance(
+            SMIGeneratorServerClient.ServiceType.GROWTH, settings);
+        smiGeneratorClient.setRecordRequestsFileName(
+            settings.getSMIGeneratorRequestsPathname());
         Map<String, List<DGraph>> smilesDGraphMap = new HashMap<>();
         // NB: this changes the initial graph by adding placeholders!
-        smilesDGraphMap.put(reinventClient.addAPPlaceHoldersAndGetSMILES(
+        smilesDGraphMap.put(smiGeneratorClient.addAPPlaceHoldersAndGetSMILES(
             graph, settings), Arrays.asList(graph));
         List<DGraph> graphs;
         try {
             // Hard-coded: to make sure we generate more than needed
-            graphs = reinventClient.generateGraphs(smilesDGraphMap ,5); 
+            graphs = smiGeneratorClient.generateGraphs(smilesDGraphMap ,5); 
         } catch (IOException e) {
             throw new DENOPTIMException(
-                "Error extending graph with Reinvent service", e);
+                "Error extending graph with SMILES generator service", e);
         }
 
         // We try any of the results, in random order (they are not sorted)
@@ -2011,7 +2013,7 @@ public class GraphOperations
                 }
                 AttachmentPoint apOnInitialGraph = (AttachmentPoint) objApOnInitialGraph;
                 if (extendableAPs.contains(apOnInitialGraph)
-                    && !apOnModifiedGraph.isAvailable()) // No template embedding from Reinvent
+                    && !apOnModifiedGraph.isAvailable()) // No template embedding from SMILES generator
                 {
                     // Records the mapping between the AP on the placeholder vertex and 
                     // the corresponding AP on the modified graph

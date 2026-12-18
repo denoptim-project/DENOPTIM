@@ -49,11 +49,12 @@ import org.openscience.cdk.smiles.SmiFlavor;
 import org.openscience.cdk.smiles.SmilesGenerator;
 import org.openscience.cdk.smiles.SmilesParser;
 
-import com.fasterxml.jackson.databind.jsontype.impl.AsPropertyTypeDeserializer;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 import com.google.gson.JsonSyntaxException;
 
 import denoptim.constants.DENOPTIMConstants;
@@ -85,13 +86,15 @@ import denoptim.utils.Randomizer;
 
 
 /**
- * Sends the molecular generation requests to a socket server running the Reinvent service.
- * This class follows the singleton pattern.
+ * Sends the molecular generation requests to a socket server running the 
+ * SMILES generator service.
+ * This class follows the singleton pattern, so all requests pass through the
+ * same instance.
  */
-public class ReinventServerClient
+public class SMIGeneratorServerClient
 {
     /**
-     * Kinds of service provided by Reinvent servers.
+     * Kinds of service provided by SMILES generator servers.
      */
     public enum ServiceType {
         DE_NOVO,
@@ -102,7 +105,7 @@ public class ReinventServerClient
     /**
      * Singleton instances
      */
-    private static Map<ServiceType, ReinventServerClient> instances = new HashMap<>();
+    private static Map<ServiceType, SMIGeneratorServerClient> instances = new HashMap<>();
     
     /**
      * Service type
@@ -144,12 +147,12 @@ public class ReinventServerClient
         DefaultChemObjectBuilder.getInstance();
 
     /**
-     * Smiles parser to parse SMILES strings to IAtomContainer objects.
+     * Parser of SMILES strings to IAtomContainer objects.
      */
     private static SmilesParser smilesParser = new SmilesParser(cdkBuilder);
 
     /**
-     * Smiles generator to generate SMILES strings.
+     * Generator of canonical SMILES strings.
      */
     private static final SmilesGenerator CANONICAL_SMGEN = new SmilesGenerator(
         SmiFlavor.Canonical);
@@ -167,32 +170,22 @@ public class ReinventServerClient
     private ThreeDimTreeBuilder threeDimTreeBuilder;
 
     /**
-     * Template configuration for de novo molecualr generation (i.e., unbiased
-     * generation of molecules)
+     * Template copied into each request, where DENOPTIM writes the values it
+     * chooses, and where each answer molecule reports the input it used.
      */
-    private JsonObject configurations;
+    private RequestFormulation requestFormulation;
 
     /**
      * Basename for APClass of placeholder vertexes
      */
-    static final String PLACEHOLDERAPCLASSNAME = "PlaceholderAPForReinvent"; 
-
-    /**
-     * Key for the scaffold SMILES in the Reinvent answer
-     */
-    static final String SCAFFOLD_KEY = "Scaffold";
-    
-    /**
-     * Key for the warheads SMILES in the Reinvent answer
-     */
-    static final String WARHEADS_KEY = "Warheads";
+    static final String PLACEHOLDERAPCLASSNAME = "PlaceholderAPForSMIGenerator";
 
 //------------------------------------------------------------------------------
     
     /**
      * Private constructor for singleton pattern.
      */
-    private ReinventServerClient(ServiceType serviceType, String hostname, Integer port) {
+    private SMIGeneratorServerClient(ServiceType serviceType, String hostname, Integer port) {
         this.serviceType = serviceType;
         this.hostname = hostname;
         this.port = port;
@@ -229,37 +222,37 @@ public class ReinventServerClient
      * @param serviceType The service type
      * @param hostname The hostname or IP address of the socket server
      * @param port The port number of the socket server
-     * @param randomizer The randomizer to control pseudo-number generation at the Reinvent service
+     * @param randomizer The randomizer to control pseudo-number generation at the SMILES generator service
      * @return The singleton instance
      */
-    public static synchronized ReinventServerClient getInstance(
+    public static synchronized SMIGeneratorServerClient getInstance(
         ServiceType serviceType, GAParameters gaSettings)
     {
         if (instances.get(serviceType) == null) {
-            boolean precomputed = gaSettings.hasPrecomputedReinventAnswer();
+            boolean precomputed = gaSettings.hasPrecomputedSMIGeneratorAnswer();
             String hostname = null;
             Integer port = null;
             if (!precomputed)
             {
                 switch (serviceType) {
                     case DE_NOVO:
-                        hostname = gaSettings.getReinventDeNovoServerHostname();
-                        port = gaSettings.getReinventDeNovoServerPort();
+                        hostname = gaSettings.getSMIGeneratorDeNovoServerHostname();
+                        port = gaSettings.getSMIGeneratorDeNovoServerPort();
                         break;
                     case GROWTH:
-                        hostname = gaSettings.getReinventGrowthServerHostname();
-                        port = gaSettings.getReinventGrowthServerPort();
+                        hostname = gaSettings.getSMIGeneratorGrowthServerHostname();
+                        port = gaSettings.getSMIGeneratorGrowthServerPort();
                         break;
                     case LINK:
-                        hostname = gaSettings.getReinventLinkersServerHostname();
-                        port = gaSettings.getReinventLinkersServerPort();
+                        hostname = gaSettings.getSMIGeneratorLinkersServerHostname();
+                        port = gaSettings.getSMIGeneratorLinkersServerPort();
                         break;
                     default:
                         throw new IllegalArgumentException(
-                                "Unknown Reinvent service " + serviceType);
+                                "Unknown SMILES generator service " + serviceType);
                 }
             }
-            ReinventServerClient client = new ReinventServerClient(
+            SMIGeneratorServerClient client = new SMIGeneratorServerClient(
                 serviceType, hostname, port);
             client.randomizer = gaSettings.getRandomizer();
             client.gaSettings = gaSettings;
@@ -267,23 +260,23 @@ public class ReinventServerClient
             String configPathname;
             switch (serviceType) {
                 case DE_NOVO:
-                    configPathname = gaSettings.getReinventDeNovoConfigPathname();
+                    configPathname = gaSettings.getSMIGeneratorDeNovoConfigPathname();
                     break;
                 case GROWTH:
-                    configPathname = gaSettings.getReinventGrowthConfigPathname();
+                    configPathname = gaSettings.getSMIGeneratorGrowthConfigPathname();
                     break;
                 case LINK:
-                    configPathname = gaSettings.getReinventLinkersConfigPathname();
+                    configPathname = gaSettings.getSMIGeneratorLinkersConfigPathname();
                     break;
                 default:
                     throw new IllegalArgumentException(
-                            "Unknown Reinvent service " + serviceType);
+                            "Unknown SMILES generator service " + serviceType);
             }
             boolean configOmitted = configPathname == null
                     || configPathname.trim().isEmpty();
             if (!configOmitted)
             {
-                client.configurations = readReinventConfigurationFile(
+                client.requestFormulation = readSMIGeneratorConfigurationFile(
                         configPathname);
             }
             instances.put(serviceType, client);
@@ -294,31 +287,28 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
-     * Parses an optional Reinvent request overlay. Members of the object are
-     * copied into each request. An empty object adds nothing. Model, device,
-     * and the other settings chosen when the server starts are not required.
+     * Parses a SMILES generator configuration file. A {@code request} object
+     * holds {@code template} (members copied into every request) and
+     * {@code form} (JSON Pointers for the values DENOPTIM fills in). A file
+     * with no {@code request} object is the template, and the default form
+     * is used.
      * @param pathname the pathname of the JSON file.
-     * @return the object in the file, or an empty object when the file has no
-     * content.
+     * @return the template and form from the file.
      */
-    private static JsonObject readReinventConfigurationFile(String pathname) 
+    static RequestFormulation readSMIGeneratorConfigurationFile(String pathname)
     {
         File file = new File(pathname);
         if (!file.exists()) {
             throw new IllegalArgumentException(
-                "Reinvent configuration file does not exist: " + pathname);
+                "SMILES generator configuration file does not exist: " + pathname);
         }
         try (BufferedReader reader = new BufferedReader(new FileReader(pathname)))
         {
             JsonObject config = new Gson().fromJson(reader, JsonObject.class);
-            if (config == null)
-            {
-                return new JsonObject();
-            }
-            return config;
+            return RequestFormulation.fromJson(config);
         } catch (IOException | JsonSyntaxException e) {
             throw new IllegalArgumentException(
-                "Failed to parse Reinvent configuration file: " 
+                "Failed to parse SMILES generator configuration file: "
                 + pathname, e);
         }
     }
@@ -389,7 +379,7 @@ public class ReinventServerClient
             inputSmiles.addAll(smilesDGraphMap.keySet());
         }
 
-        // Reinvent returns scaffolds SMILES that are not the same as those given as input.
+        // SMILES generator returns scaffolds SMILES that are not the same as those given as input.
         // So we generate canonical SMILES to use as keys.
         Map<String, List<DGraph>> canonicalSmilesDGraphMap = new HashMap<>();
         for (String scaffSMI : inputSmiles)
@@ -403,7 +393,7 @@ public class ReinventServerClient
         
         //This might be useful for debugging to get the actual request placed to the server
         gaSettings.getLogger().log(Level.FINE, 
-            "Request to the Reinvent socket server: " + requestAsJSONString);
+            "Request to the server: " + requestAsJSONString);
         if (requestFileName != null) {
             try {
                 DenoptimIO.writeData(requestFileName, 
@@ -451,7 +441,7 @@ public class ReinventServerClient
             // condition, so we return an empty list but do not throw to allow 
             // further attempts.
             gaSettings.getLogger().log(Level.WARNING, 
-                "Could not send request to Reinvent socket server: " + e.getMessage());
+                "Could not send request to server: " + e.getMessage());
             return new ArrayList<>();
         }
 
@@ -464,7 +454,7 @@ public class ReinventServerClient
         }
         if (!answer.has("status"))
         {
-            throw new Error("Reinvent socket server replied without "
+            throw new Error("server replied without "
                     + "including 'status' member. " 
                     + "Aborting! " + answer.toString());
         }
@@ -482,18 +472,18 @@ public class ReinventServerClient
                 return new ArrayList<>();
             }
 
-            throw new Error("Reinvent socket server replied with unhandled error: '" 
+            throw new Error("server replied with unhandled error: '" 
                 + errorMessage + "'. Aborting! " + answer.toString());
         }
         if (!answer.get("status").getAsString().equalsIgnoreCase("SUCCESS"))
         {
-            throw new Error("Reinvent socket server replied with unexpected status=" 
+            throw new Error("server replied with unexpected status=" 
                 + answer.get("status").getAsString() + ". " 
                 + "Aborting! " + answer.toString());
         }
         if (!answer.has("molecules"))
         {
-            throw new Error("Reinvent socket server replied without "
+            throw new Error("server replied without "
                     + "including 'molecules' member. " 
                     + "Aborting! " + answer.toString());
         }
@@ -503,7 +493,7 @@ public class ReinventServerClient
         {
             GeneOpsRunnerParameters goParams = (GeneOpsRunnerParameters)
                 gaSettings.getParameters(ParametersType.GO_PARAMS);
-            String answerFileName = goParams.getReinventServerAnswersPathname();
+            String answerFileName = goParams.getSMIGeneratorServerAnswersPathname();
             if (answerFileName != null && !answerFileName.isEmpty())
             {
                 try {
@@ -529,21 +519,16 @@ public class ReinventServerClient
             String smiles = molecule.get("SMILES").getAsString();
 
             DGraph graph = null;
-            if (molecule.has(SCAFFOLD_KEY) || molecule.has(WARHEADS_KEY))
+            RequestFormulation formulation = formulation();
+            String reportedInput = formulation.reportedInput(molecule);
+            if (reportedInput != null)
             {
-                String inputSMILES = "unset";
-                if (molecule.has(SCAFFOLD_KEY)) {
-                    inputSMILES = molecule.get(SCAFFOLD_KEY).getAsString();
-                } else if (molecule.has(WARHEADS_KEY))
-                {
-                    inputSMILES = molecule.get(WARHEADS_KEY).getAsString();
-                }
-                String inputKey = getCanonicalSMILES(inputSMILES);
-                if (!canonicalSmilesDGraphMap.containsKey(inputKey)) 
+                String inputKey = getCanonicalSMILES(reportedInput);
+                if (!canonicalSmilesDGraphMap.containsKey(inputKey))
                 {
                     continue;
                 }
-                graph = parseSmilesToGraph(smiles, 
+                graph = parseSmilesToGraph(smiles,
                     canonicalSmilesDGraphMap.get(inputKey), i);
             } else {
                 graph = parseSmilesToGraph(smiles, null, i);
@@ -555,7 +540,7 @@ public class ReinventServerClient
         }
         if (graphs.isEmpty()) {
             gaSettings.getLogger().log(Level.WARNING, 
-                "Failed to parse graphs from Reinvent server response.");
+                "Failed to parse graphs from SMILES generator server response.");
             return new ArrayList<>();
         }
         
@@ -565,7 +550,7 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
-     * Exception thrown when the Reinvent socket server cannot be reached.
+     * Exception thrown when the server cannot be reached.
      */
     private class ClientException extends Exception
     {
@@ -583,18 +568,33 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
+     * Builds the input string for a linker request from the two warhead
+     * SMILES. {@code request.form} {@code warheads} sets the format. When
+     * that name is omitted, the format is {@code {parent}|{child}}.
+     * @param parentSmiles SMILES of the parent warhead.
+     * @param childSmiles SMILES of the child warhead.
+     * @return the input string sent for this pair.
+     */
+    public String formatWarheadsInput(String parentSmiles, String childSmiles)
+    {
+        return formulation().formatWarheads(parentSmiles, childSmiles);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
      * Gets the canonical SMILES string for a given SMILES string. Handles also
-     * the combined pair of warheads SMILES (i.e., two smiles separated by '|').
+     * a linker input written with the configured {@code warheads} format.
      * @param smiles The SMILES string
      * @return The canonical SMILES string
      */
     private String getCanonicalSMILES(String smiles)
     {
-        if (smiles.contains("|")) {
-            String[] warheadsSmiles = smiles.split("\\|");
-            String canonicalWarheadsSmiles = getCanonicalSMILES(warheadsSmiles[0]) 
-                + "|" + getCanonicalSMILES(warheadsSmiles[1]);
-            return canonicalWarheadsSmiles;
+        String[] warheadsSmiles = formulation().splitWarheads(smiles);
+        if (warheadsSmiles != null) {
+            return formulation().formatWarheads(
+                    getCanonicalSMILES(warheadsSmiles[0]),
+                    getCanonicalSMILES(warheadsSmiles[1]));
         }
 
         IAtomContainer iac = null;
@@ -602,7 +602,7 @@ public class ReinventServerClient
             iac = smilesParser.parseSmiles(smiles);
         } catch (InvalidSmilesException e) {
             throw new IllegalArgumentException(
-                "Invalid SMILES string for processing with Reinvent: " + smiles, e);
+                "Invalid SMILES string for processing with SMILES generator: " + smiles, e);
         }
         String canonicalSmiles = null;
         try {
@@ -644,12 +644,12 @@ public class ReinventServerClient
         // Prepare molecular fragmentation
         MoleculeUtils.explicitHydrogens(iac);
         Boolean convertTo3D = gaSettings.getParameter(ParametersType.GA_PARAMS,
-            GAParameters.REINVENT_SMILES_TO_3D);
+            GAParameters.SMIGENERATOR_SMILES_TO_3D);
         if (convertTo3D != null && convertTo3D)
         {
             SmilesTo3DConverter.Engine engine = gaSettings.getParameter(
                     ParametersType.GA_PARAMS,
-                    GAParameters.REINVENT_SMILES_TO_3D_ENGINE);
+                    GAParameters.SMIGENERATOR_SMILES_TO_3D_ENGINE);
             SmilesTo3DConverter smilesTo3DConverter = SmilesTo3DConverter.getInstance();
             try {
                 iac = smilesTo3DConverter.smilesTo3DMolecule(smiles, engine);
@@ -1406,48 +1406,60 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
-     * Formulates the request to be sent to the Reinvent socket server.
-     * The object always contains {@code seed}. {@code num_smiles} is placed
-     * under {@code parameters}, creating that object when the configuration
-     * does not already contain it. When {@code inputs} is not empty,
-     * {@code smiles} is placed in the same {@code parameters} object. Other
-     * members of the optional configuration file are copied in as well.
+     * Returns the configuration loaded for this client, or the defaults when
+     * no configuration file was given.
+     */
+    private RequestFormulation formulation()
+    {
+        return requestFormulation == null
+                ? RequestFormulation.defaults()
+                : requestFormulation;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Formulates the request to be sent to the server.
+     * {@code request.template} is copied first. {@code request.form} then
+     * places {@code rnd_seed}, {@code response_size}, and, when {@code inputs} is
+     * not empty, {@code inputs}. With no configuration file, those values
+     * are written at {@code /seed}, {@code /parameters/num_smiles}, and
+     * {@code /parameters/smiles}. A linker input is already formatted with
+     * {@code warheads} before it reaches this method.
      * @param inputs SMILES strings with attachment points, or two warheads in
      * the case of linker generation. May be empty.
      * @param n the number of candidates to generate.
+     * @param randomSeed the seed sent to the generator.
      * @return The request as a JSON string.
      */
     public String formulateRequest(List<String> inputs, int n, int randomSeed)
-    {    
-        // compute the number of molecules to generate so that they are almost equally 
-        // distributed among the scaffolds.
-        int totalNumMols = calculateNumMoleculesRequested(inputs, n);
+    {
+        RequestFormulation formulation = formulation();
+        JsonObject jsonObj = formulation.template.deepCopy();
+        int totalNumMols = calculateResponseSizePerRequest(inputs, n);
 
-        JsonObject jsonObj = configurations == null
-                ? new JsonObject()
-                : configurations.deepCopy();
-
-        jsonObj.addProperty("seed", randomSeed);
-
-        JsonObject parameters;
-        if (jsonObj.has("parameters")
-                && jsonObj.get("parameters").isJsonObject())
+        if (formulation.form.containsKey(RequestFormulation.RND_SEED))
         {
-            parameters = jsonObj.getAsJsonObject("parameters");
-        } else {
-            parameters = new JsonObject();
-            jsonObj.add("parameters", parameters);
+            RequestFormulation.addAtPointer(jsonObj,
+                    formulation.form.get(RequestFormulation.RND_SEED),
+                    new JsonPrimitive(randomSeed));
         }
-        parameters.addProperty("num_smiles", totalNumMols);
-
-        if (inputs != null && !inputs.isEmpty())
+        if (formulation.form.containsKey(RequestFormulation.RESPONSE_SIZE))
         {
-            JsonArray smiles = new JsonArray();
+            RequestFormulation.addAtPointer(jsonObj,
+                    formulation.form.get(RequestFormulation.RESPONSE_SIZE),
+                    new JsonPrimitive(totalNumMols));
+        }
+        if (formulation.form.containsKey(RequestFormulation.INPUTS)
+                && inputs != null && !inputs.isEmpty())
+        {
+            JsonArray inputValues = new JsonArray();
             for (String oneInput : inputs)
             {
-                smiles.add(oneInput);
+                inputValues.add(oneInput);
             }
-            parameters.add("smiles", smiles);
+            RequestFormulation.addAtPointer(jsonObj,
+                    formulation.form.get(RequestFormulation.INPUTS), inputValues);
         }
         return jsonConverter.toJson(jsonObj);
     }
@@ -1455,15 +1467,531 @@ public class ReinventServerClient
 //------------------------------------------------------------------------------
 
     /**
-     * Calculates the number of molecules to request to the Reinvent socket server.
-     * Since Reinvent generates a number of molecules per each input, we want to 
+     * Template and forms used to exchange one SMILES-generator call.
+     * {@code form} maps a value DENOPTIM supplies ({@code rnd_seed},
+     * {@code response_size}, {@code inputs}) to a
+     * <a href="https://datatracker.ietf.org/doc/html/rfc6901">JSON Pointer</a>
+     * in the request. {@code warheads} in that form is the format of one
+     * linker input, with {@code {parent}} and {@code {child}} in place of
+     * the two warhead SMILES. {@code responseForm} maps {@code scaffold} and
+     * {@code warheads} to a JSON Pointer in each molecule of the answer.
+     * An omitted request form uses {@code /seed},
+     * {@code /parameters/num_smiles}, and {@code /parameters/smiles}.
+     * An omitted {@code warheads} format is {@code {parent}|{child}}.
+     * An omitted response form uses {@code /Scaffold} and {@code /Warheads}.
+     * A form that is present lists only the pointer names to use.
+     */
+    static final class RequestFormulation
+    {
+        static final String RND_SEED = "rnd_seed";
+
+        static final String RESPONSE_SIZE = "response_size";
+
+        static final String INPUTS = "inputs";
+
+        static final String SCAFFOLD = "scaffold";
+
+        static final String WARHEADS = "warheads";
+
+        static final String PARENT_PLACEHOLDER = "{parent}";
+
+        static final String CHILD_PLACEHOLDER = "{child}";
+
+        static final String DEFAULT_WARHEADS_FORMAT = "{parent}|{child}";
+
+        private static final List<String> REQUEST_FIELDS = Arrays.asList(
+                RND_SEED, RESPONSE_SIZE, INPUTS, WARHEADS);
+
+        private static final List<String> RESPONSE_FIELDS = Arrays.asList(
+                SCAFFOLD, WARHEADS);
+
+        final JsonObject template;
+
+        final Map<String, String> form;
+
+        final Map<String, String> responseForm;
+
+        final String warheadsFormat;
+
+        private RequestFormulation(JsonObject template, Map<String, String> form,
+                Map<String, String> responseForm, String warheadsFormat)
+        {
+            this.template = template;
+            this.form = form;
+            this.responseForm = responseForm;
+            this.warheadsFormat = warheadsFormat;
+        }
+
+        static RequestFormulation defaults()
+        {
+            return new RequestFormulation(new JsonObject(), defaultForm(),
+                    defaultResponseForm(), DEFAULT_WARHEADS_FORMAT);
+        }
+
+        static RequestFormulation fromJson(JsonObject root)
+        {
+            if (root == null || (!root.has("request") && !root.has("response")))
+            {
+                JsonObject template = root == null
+                        ? new JsonObject()
+                        : root.deepCopy();
+                Map<String, String> form = defaultForm();
+                checkFormAgainstTemplate(form, template);
+                return new RequestFormulation(template, form,
+                        defaultResponseForm(), DEFAULT_WARHEADS_FORMAT);
+            }
+            for (String key : root.keySet())
+            {
+                if (!"request".equals(key) && !"response".equals(key))
+                {
+                    throw new IllegalArgumentException(
+                            "Unknown member '" + key
+                            + "' in the SMILES generator configuration. "
+                            + "Expected 'request' and 'response'.");
+                }
+            }
+            JsonObject template = new JsonObject();
+            Map<String, String> form = null;
+            String warheadsFormat = DEFAULT_WARHEADS_FORMAT;
+            if (root.has("request"))
+            {
+                if (!root.get("request").isJsonObject())
+                {
+                    throw new IllegalArgumentException(
+                            "SMILES generator configuration member 'request' "
+                            + "must be a JSON object.");
+                }
+                JsonObject request = root.getAsJsonObject("request");
+                for (String key : request.keySet())
+                {
+                    if ("template".equals(key))
+                    {
+                        if (!request.get(key).isJsonObject())
+                        {
+                            throw new IllegalArgumentException(
+                                    "SMILES generator configuration member "
+                                    + "'request.template' must be a JSON object.");
+                        }
+                        template = request.getAsJsonObject(key).deepCopy();
+                    }
+                    else if ("form".equals(key))
+                    {
+                        form = parseRequestForm(request.get(key));
+                        if (form.containsKey(WARHEADS))
+                        {
+                            warheadsFormat = form.remove(WARHEADS);
+                        }
+                    }
+                    else
+                    {
+                        throw new IllegalArgumentException(
+                                "Unknown member 'request." + key
+                                + "' in the SMILES generator configuration. "
+                                + "Expected 'template' and 'form'.");
+                    }
+                }
+            }
+            Map<String, String> responseForm = null;
+            if (root.has("response"))
+            {
+                if (!root.get("response").isJsonObject())
+                {
+                    throw new IllegalArgumentException(
+                            "SMILES generator configuration member 'response' "
+                            + "must be a JSON object.");
+                }
+                JsonObject response = root.getAsJsonObject("response");
+                for (String key : response.keySet())
+                {
+                    if ("form".equals(key))
+                    {
+                        responseForm = parseForm(response.get(key),
+                                RESPONSE_FIELDS, "scaffold, warheads");
+                    }
+                    else
+                    {
+                        throw new IllegalArgumentException(
+                                "Unknown member 'response." + key
+                                + "' in the SMILES generator configuration. "
+                                + "Expected 'form'.");
+                    }
+                }
+            }
+            if (form == null)
+            {
+                form = defaultForm();
+            }
+            if (responseForm == null)
+            {
+                responseForm = defaultResponseForm();
+            }
+            checkFormAgainstTemplate(form, template);
+            return new RequestFormulation(template, form, responseForm,
+                    warheadsFormat);
+        }
+
+        /**
+         * Writes {@code parent} and {@code child} into {@link #warheadsFormat}.
+         */
+        String formatWarheads(String parent, String child)
+        {
+            return warheadsFormat
+                    .replace(PARENT_PLACEHOLDER, parent)
+                    .replace(CHILD_PLACEHOLDER, child);
+        }
+
+        /**
+         * Splits a linker input into parent and child SMILES. Returns
+         * {@code null} when {@code input} does not match {@link #warheadsFormat}.
+         */
+        String[] splitWarheads(String input)
+        {
+            if (input == null)
+            {
+                return null;
+            }
+            int parentAt = warheadsFormat.indexOf(PARENT_PLACEHOLDER);
+            int childAt = warheadsFormat.indexOf(CHILD_PLACEHOLDER);
+            boolean parentFirst = parentAt < childAt;
+            String firstPlaceholder = parentFirst
+                    ? PARENT_PLACEHOLDER : CHILD_PLACEHOLDER;
+            String secondPlaceholder = parentFirst
+                    ? CHILD_PLACEHOLDER : PARENT_PLACEHOLDER;
+            int firstAt = warheadsFormat.indexOf(firstPlaceholder);
+            int secondAt = warheadsFormat.indexOf(secondPlaceholder);
+            String prefix = warheadsFormat.substring(0, firstAt);
+            String separator = warheadsFormat.substring(
+                    firstAt + firstPlaceholder.length(), secondAt);
+            String suffix = warheadsFormat.substring(
+                    secondAt + secondPlaceholder.length());
+            if (!input.startsWith(prefix) || !input.endsWith(suffix)
+                    || input.length() < prefix.length() + suffix.length())
+            {
+                return null;
+            }
+            String middle = input.substring(prefix.length(),
+                    input.length() - suffix.length());
+            int separatorAt = middle.indexOf(separator);
+            if (separatorAt < 0)
+            {
+                return null;
+            }
+            String first = middle.substring(0, separatorAt);
+            String second = middle.substring(separatorAt + separator.length());
+            if (first.isEmpty() || second.isEmpty())
+            {
+                return null;
+            }
+            if (parentFirst)
+            {
+                return new String[] {first, second};
+            }
+            return new String[] {second, first};
+        }
+
+        /**
+         * Returns the input string a molecule reports, or {@code null} when
+         * neither the scaffold nor the warheads pointer is present. The
+         * scaffold pointer is used when both are present.
+         */
+        String reportedInput(JsonObject molecule)
+        {
+            String scaffold = stringAt(molecule, responseForm.get(SCAFFOLD));
+            if (scaffold != null)
+            {
+                return scaffold;
+            }
+            return stringAt(molecule, responseForm.get(WARHEADS));
+        }
+
+        private String stringAt(JsonObject molecule, String pointer)
+        {
+            if (pointer == null)
+            {
+                return null;
+            }
+            JsonElement value = getAtPointer(molecule, pointer);
+            if (value == null || value.isJsonNull())
+            {
+                return null;
+            }
+            if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString())
+            {
+                throw new IllegalArgumentException(
+                        "JSON Pointer '" + pointer
+                        + "' in a SMILES generator answer must be a string.");
+            }
+            return value.getAsString();
+        }
+
+        private static Map<String, String> defaultForm()
+        {
+            Map<String, String> form = new HashMap<>();
+            form.put(RND_SEED, "/seed");
+            form.put(RESPONSE_SIZE, "/parameters/num_smiles");
+            form.put(INPUTS, "/parameters/smiles");
+            return form;
+        }
+
+        private static Map<String, String> defaultResponseForm()
+        {
+            Map<String, String> form = new HashMap<>();
+            form.put(SCAFFOLD, "/Scaffold");
+            form.put(WARHEADS, "/Warheads");
+            return form;
+        }
+
+        private static Map<String, String> parseRequestForm(JsonElement formElement)
+        {
+            Map<String, String> form = parseForm(formElement, REQUEST_FIELDS,
+                    "rnd_seed, response_size, inputs, warheads", true);
+            return form;
+        }
+
+        private static Map<String, String> parseForm(JsonElement formElement,
+                List<String> accepted, String acceptedNames)
+        {
+            return parseForm(formElement, accepted, acceptedNames, false);
+        }
+
+        private static Map<String, String> parseForm(JsonElement formElement,
+                List<String> accepted, String acceptedNames,
+                boolean warheadsIsFormat)
+        {
+            if (formElement == null || !formElement.isJsonObject())
+            {
+                throw new IllegalArgumentException(
+                        "A SMILES generator form must be a JSON object.");
+            }
+            Map<String, String> form = new HashMap<>();
+            for (Map.Entry<String, JsonElement> entry
+                    : formElement.getAsJsonObject().entrySet())
+            {
+                String field = entry.getKey();
+                if (!accepted.contains(field))
+                {
+                    throw new IllegalArgumentException(
+                            "Unknown field '" + field
+                            + "' in a SMILES generator form. Expected one of "
+                            + acceptedNames + ".");
+                }
+                JsonElement pointerElement = entry.getValue();
+                if (pointerElement == null || !pointerElement.isJsonPrimitive()
+                        || !pointerElement.getAsJsonPrimitive().isString())
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer for '" + field + "' must be a string.");
+                }
+                String value = pointerElement.getAsString();
+                if (warheadsIsFormat && WARHEADS.equals(field))
+                {
+                    checkWarheadsFormat(value);
+                }
+                else
+                {
+                    pointerTokens(value);
+                }
+                form.put(field, value);
+            }
+            return form;
+        }
+
+        private static void checkWarheadsFormat(String format)
+        {
+            int parentAt = format.indexOf(PARENT_PLACEHOLDER);
+            int childAt = format.indexOf(CHILD_PLACEHOLDER);
+            if (parentAt < 0 || childAt < 0
+                    || format.indexOf(PARENT_PLACEHOLDER,
+                            parentAt + PARENT_PLACEHOLDER.length()) >= 0
+                    || format.indexOf(CHILD_PLACEHOLDER,
+                            childAt + CHILD_PLACEHOLDER.length()) >= 0)
+            {
+                throw new IllegalArgumentException(
+                        "Request form 'warheads' must contain '{parent}' and "
+                        + "'{child}' once each. Found '" + format + "'.");
+            }
+            String withoutPlaceholders = format
+                    .replace(PARENT_PLACEHOLDER, "")
+                    .replace(CHILD_PLACEHOLDER, "");
+            if (withoutPlaceholders.contains("{")
+                    || withoutPlaceholders.contains("}"))
+            {
+                throw new IllegalArgumentException(
+                        "Request form 'warheads' may use only '{parent}' and "
+                        + "'{child}'. Found '" + format + "'.");
+            }
+            int firstAt = Math.min(parentAt, childAt);
+            int secondAt = Math.max(parentAt, childAt);
+            String firstPlaceholder = parentAt < childAt
+                    ? PARENT_PLACEHOLDER : CHILD_PLACEHOLDER;
+            String separator = format.substring(
+                    firstAt + firstPlaceholder.length(), secondAt);
+            if (separator.isEmpty())
+            {
+                throw new IllegalArgumentException(
+                        "Request form 'warheads' must separate '{parent}' and "
+                        + "'{child}'. Found '" + format + "'.");
+            }
+        }
+
+        private static void checkFormAgainstTemplate(Map<String, String> form,
+                JsonObject template)
+        {
+            for (String pointer : form.values())
+            {
+                assertPointerFits(template, pointer);
+            }
+        }
+
+        /**
+         * Returns the value at {@code pointer}, or {@code null} when any
+         * object along the path is missing.
+         */
+        static JsonElement getAtPointer(JsonObject root, String pointer)
+        {
+            List<String> tokens = pointerTokens(pointer);
+            JsonElement current = root;
+            for (String key : tokens)
+            {
+                if (current == null || !current.isJsonObject()
+                        || !current.getAsJsonObject().has(key)
+                        || current.getAsJsonObject().get(key).isJsonNull())
+                {
+                    return null;
+                }
+                current = current.getAsJsonObject().get(key);
+            }
+            return current;
+        }
+
+        /**
+         * Writes {@code value} at {@code pointer}, creating missing objects
+         * along the path. The pointer must be a JSON Pointer to an object
+         * member.
+         */
+        static void addAtPointer(JsonObject root, String pointer,
+                JsonElement value)
+        {
+            List<String> tokens = pointerTokens(pointer);
+            JsonObject current = root;
+            for (int i = 0; i < tokens.size() - 1; i++)
+            {
+                String key = tokens.get(i);
+                if (!current.has(key) || current.get(key).isJsonNull())
+                {
+                    JsonObject child = new JsonObject();
+                    current.add(key, child);
+                    current = child;
+                }
+                else if (!current.get(key).isJsonObject())
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer '" + pointer
+                            + "' crosses a value that is not a JSON object.");
+                }
+                else
+                {
+                    current = current.getAsJsonObject(key);
+                }
+            }
+            current.add(tokens.get(tokens.size() - 1), value);
+        }
+
+        private static void assertPointerFits(JsonObject template, String pointer)
+        {
+            List<String> tokens = pointerTokens(pointer);
+            JsonObject current = template;
+            for (int i = 0; i < tokens.size() - 1; i++)
+            {
+                String key = tokens.get(i);
+                if (!current.has(key) || current.get(key).isJsonNull())
+                {
+                    return;
+                }
+                if (!current.get(key).isJsonObject())
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer '" + pointer
+                            + "' crosses a value that is not a JSON object "
+                            + "in request.template.");
+                }
+                current = current.getAsJsonObject(key);
+            }
+        }
+
+        private static List<String> pointerTokens(String pointer)
+        {
+            if (pointer == null || !pointer.startsWith("/") || pointer.equals("/"))
+            {
+                throw new IllegalArgumentException(
+                        "Request form value must be a JSON Pointer to a member, "
+                        + "for example '/parameters/num_smiles'. Found '"
+                        + pointer + "'.");
+            }
+            String[] raw = pointer.substring(1).split("/", -1);
+            List<String> tokens = new ArrayList<>();
+            for (String token : raw)
+            {
+                if (token.isEmpty())
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer '" + pointer
+                            + "' contains an empty token.");
+                }
+                tokens.add(unescapePointerToken(token, pointer));
+            }
+            return tokens;
+        }
+
+        private static String unescapePointerToken(String token, String pointer)
+        {
+            StringBuilder unescaped = new StringBuilder();
+            for (int i = 0; i < token.length(); i++)
+            {
+                char c = token.charAt(i);
+                if (c != '~')
+                {
+                    unescaped.append(c);
+                    continue;
+                }
+                if (i + 1 >= token.length())
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer '" + pointer
+                            + "' ends with an incomplete escape.");
+                }
+                char next = token.charAt(++i);
+                if (next == '0')
+                {
+                    unescaped.append('~');
+                }
+                else if (next == '1')
+                {
+                    unescaped.append('/');
+                }
+                else
+                {
+                    throw new IllegalArgumentException(
+                            "JSON Pointer '" + pointer
+                            + "' contains an invalid escape '~" + next + "'.");
+                }
+            }
+            return unescaped.toString();
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Calculates the number of molecules to request to the server.
+     * Since SMILES generator generates a number of molecules per each input, we want to 
      * adjust the request to the number of inputs to avoid generating too many
      * molecules just to trash them.
      * @param inputs the input strings based on SMILES with attachment points
      * @param n the number of candidates to generate.
      * @return the number of molecules to request.
      */
-    static int calculateNumMoleculesRequested(List<String> inputs, int n)
+    static int calculateResponseSizePerRequest(List<String> inputs, int n)
     {
         if (inputs == null || inputs.isEmpty())
         {
@@ -1491,11 +2019,11 @@ public class ReinventServerClient
         JsonObject answer = null;
         if (gaSettings.containsParameters(ParametersType.GO_PARAMS)) 
         {
-            // For testing purposes, this bypasses the actual call to Reinvent's 
+            // For testing purposes, this bypasses the actual call to SMILES generator's 
             // server by retrieving the answer from the file specified in the settings.
             GeneOpsRunnerParameters goParams = (GeneOpsRunnerParameters) 
                 gaSettings.getParameters(ParametersType.GO_PARAMS);
-            String answerFileName = goParams.getPrecomputedReinventAnswerFile();
+            String answerFileName = goParams.getPrecomputedSMIGeneratorAnswerFile();
             if (answerFileName != null && !answerFileName.isEmpty()) 
             {
                 File answerFile = new File(answerFileName);
@@ -1647,7 +2175,7 @@ public class ReinventServerClient
                     settings.getLogger().log(Level.WARNING, 
                         "Scaffold decorated with AP placeholders "
                         + "could not be converted to SMILES. Skipping scaffold "
-                        + "for de novo generation with Reinvent.");
+                        + "for de novo generation with SMILES generator.");
                     continue;
                 }
             }

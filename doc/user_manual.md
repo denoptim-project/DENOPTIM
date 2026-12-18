@@ -148,7 +148,7 @@ The design of functional chemical entities depends on the capability of evaluati
 Fitness providers can be of two types:
 
 *   internal fitness provider: it's DENOPTIM's code that is executed within the DENOPTIM virtual machine to calculate descriptors from chemical representation that are built on-the-fly for each chemical entity from its graph representation. The descriptors are then combined into a numerical fitness value according to an equation that must be defined in the input. The internal fitness provider does not perform any molecular modeling, such as geometry optimization and the like.
-*   external fitness provider: it's a software external to DENOPTIM, that DENOPTIM runs as a sub-process to compute the fitness of a chemical entity. Any `bash` or `python` script can be executed as an external fitness provider. An external fitness provider is expected to do the following tasks:
+*   external fitness provider: it's a software external to DENOPTIM, that DENOPTIM runs as a sub-process to compute the fitness of a chemical entity. Any script (`bash`, `python`, `julia`, `perl`, and more) can be executed as an external fitness provider as long as its intepreter is reachable in the environment. An external fitness provider is expected to do the following tasks:
 
     1.  Read the input defining the entity to evaluate from an [SDF file produced by DENOPTIM](#CandidateChemicalEntityFiles).
     2.  Perform any molecular modeling tasks, including, for example, 3D model construction, property calculations, output file parsing, and post processing.
@@ -156,6 +156,42 @@ Fitness providers can be of two types:
     4.  Create an output SDF file (see [Fitness Files](#FitnessFiles)) for storing the fitness value of the candidate entity (or a properly formatted error message) in addition to any useful output data that might be used to post-process the results.
 
     When DENOPTIM algorithms are asked to use an external fitness provider, they execute such task, wait for completion, and retrieve the final results from the [output fitness file](#FitnessFiles). Note that DENOPTIM programs do not interact with the running script.
+
+
+## Integration {#SMILESGeneratorIntegration}
+
+A SMILES generator is an external program that proposes molecules as SMILES strings. DENOPTIM can use those proposals to build the initial population, with or without scaffolds, to grow a graph from an attachment point, and to insert a linker between two fragments. The returned SMILES are fragmented into DENOPTIM graphs. 
+
+One such generator is [REINVENT4](https://github.com/MolecularAI/REINVENT4).
+Other SMILES generators can be integrated by creating a TCP socket server to handle the requests of new SMILES.
+
+Each generator is described by one JSON configuration file. Under `request`, `template` holds the members copied into every request, such as the model file and the device. `form` says where DENOPTIM writes the values it chooses for that call. The values for `rnd_seed`, `response_size` (how many results to generate for each input), and `inputs` (one entry per generation task, written only when the operation has inputs) are [JSON Pointers](https://datatracker.ietf.org/doc/html/rfc6901) (RFC 6901). `warheads` is the format of one linker input: `{parent}` and `{child}` are replaced by the two warhead SMILES, and the text between them must not be empty. When `request.form` is omitted, those values go to `/seed`, `/parameters/num_smiles`, and `/parameters/smiles`, and a linker input is `{parent}|{child}`. A `form` that is present writes only the pointer names it lists, so a server can use a different layout without also receiving the default members. When `warheads` is omitted, the linker format stays `{parent}|{child}`. `response.form` says where each returned molecule reports the input it was built from. The names are `scaffold` and `warheads`, and when `response.form` is omitted they are read from `/Scaffold` and `/Warheads`. If both are present, `scaffold` is used. A file with neither `request` nor `response` is read as the template and uses those default forms.
+
+```json
+{
+  "request": {
+    "template": {
+      "run_type": "sampling",
+      "device": "cpu",
+      "parameters": {
+        "model_file": "/path/to/model.prior"
+      }
+    },
+    "form": {
+      "rnd_seed": "/seed",
+      "response_size": "/parameters/num_smiles",
+      "inputs": "/parameters/smiles",
+      "warheads": "{parent}|{child}"
+    }
+  },
+  "response": {
+    "form": {
+      "scaffold": "/Scaffold",
+      "warheads": "/Warheads"
+    }
+  }
+}
+```
 
 * * *
 
@@ -625,19 +661,19 @@ The following tables list all the keywords grouped according to the main functio
 |`GA-XoverFailureTolerant`| Use `true` (default) to ignore an exception raised by a crossover and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
 |`GA-BuildFailureTolerant`| Use `true` (default) to ignore an exception raised while constructing a graph from scratch and continue the run. The event is still recorded in the GA monitor. Use `false` to stop on that exception.|
 |`GA-Verbosity`| Specifies the verbosity level as an integer [-3, ..., 0, ..., 3] where 0 is normal, -3 is none, and 3 is maximum verbosity. Default is 0.|
-|__Reinvent Integration__||
-|`GA-UseReinventForConstruction`| Use `true` to build the initial population with the Reinvent de novo engine. Default is `false`. The server is `GA-ReinventDeNovoServer` and the engine configuration is `GA-ReinventDeNovoConfigFile`.|
-|`GA-ReinventDeNovoServer`| Reinvent server used for de novo construction, given as `hostname:port`. Default is `127.0.0.1:5973`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
-|`GA-ReinventDeNovoConfigFile`| Optional JSON file whose members are copied into each de novo request. Model file and device architecture are typical settings provided in this configuration file. `seed`, `parameters.num_smiles` and, when inputs are sent, `parameters.smiles` are added the Denoptim client.|
-|`GA-UseReinventForGrowth`| Use `true` to extend graphs with the Reinvent growth engine. Default is `false`. The server is `GA-ReinventGrowthServer` and the engine configuration is `GA-ReinventGrowthConfigFile`.|
-|`GA-ReinventGrowthServer`| Reinvent server used for graph growth, given as `hostname:port`. Default is `127.0.0.1:5974`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
-|`GA-ReinventGrowthConfigFile`| Optional JSON file whose members are copied into each growth request. Model file and device architecture are typical settings provided in this configuration file. `seed`, `parameters.num_smiles` and, when inputs are sent, `parameters.smiles` are added the Denoptim client.|
-|`GA-UseReinventForLinkers`| Use `true` to replace linkers with the Reinvent linker engine. Default is `false`. The server is `GA-ReinventLinkersServer` and the engine configuration is `GA-ReinventLinkersConfigFile`.|
-|`GA-ReinventLinkersServer`| Reinvent server used for linker substitution, given as `hostname:port`. Default is `127.0.0.1:5975`. The keyword may be omitted when `GENOPS-PrecomputedReinventAnswerFile` is set.|
-|`GA-ReinventLinkersConfigFile`| Optional JSON file whose members are copied into each linker request. Model file and device architecture are typical settings provided in this configuration file. `seed`, `parameters.num_smiles` and, when inputs are sent, `parameters.smiles` are added the Denoptim client.|
-|`GA-ReinventSmilesTo3D`| Use `true` to convert each Reinvent SMILES into a 3D model before fragmentation. Default is `false`. The converter is `GA-ReinventSmilesTo3DEngine`.|
-|`GA-ReinventSmilesTo3DEngine`| Engine used when `GA-ReinventSmilesTo3D` is enabled. Acceptable values are `RDKIT` (default), `CDK`, and `CACTVS`. `CACTVS` calls the NCI Chemical Identifier Resolver and needs a network connection.|
-|`GA-RecordReinventRequestsToFile`| Pathname of a file where requests sent to the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
+|__SMILES generator Integration__||
+|`GA-UseSMIGeneratorForConstruction`| Use `true` to build the initial population with the SMILES generator de novo engine. Default is `false`. The server is `GA-SMIGeneratorDeNovoServer` and the engine configuration is `GA-SMIGeneratorDeNovoConfigFile`.|
+|`GA-SMIGeneratorDeNovoServer`| SMILES generator server used for de novo construction, given as `hostname:port`. Default is `127.0.0.1:5973`. The keyword may be omitted when `GENOPS-PrecomputedSMIGeneratorAnswerFile` is set.|
+|`GA-SMIGeneratorDeNovoConfigFile`| Optional JSON file for the de novo request. `request.template` is copied into each request, and `request.form` gives the JSON Pointers for `rnd_seed`, `response_size`, and `inputs`. `request.form` `warheads` is the format of one linker input. `response.form` gives the JSON Pointers for `scaffold` and `warheads` in each returned molecule. See [Integration](#SMILESGeneratorIntegration). When those forms are omitted, the request values are written at `/seed`, `/parameters/num_smiles`, and `/parameters/smiles`, a linker input is `{parent}|{child}`, and the answer is read at `/Scaffold` and `/Warheads`.|
+|`GA-UseSMIGeneratorForGrowth`| Use `true` to extend graphs with the SMILES generator growth engine. Default is `false`. The server is `GA-SMIGeneratorGrowthServer` and the engine configuration is `GA-SMIGeneratorGrowthConfigFile`.|
+|`GA-SMIGeneratorGrowthServer`| SMILES generator server used for graph growth, given as `hostname:port`. Default is `127.0.0.1:5974`. The keyword may be omitted when `GENOPS-PrecomputedSMIGeneratorAnswerFile` is set.|
+|`GA-SMIGeneratorGrowthConfigFile`| Optional JSON file for the growth request. Same structure as `GA-SMIGeneratorDeNovoConfigFile`.|
+|`GA-UseSMIGeneratorForLinkers`| Use `true` to replace linkers with the SMILES generator linker engine. Default is `false`. The server is `GA-SMIGeneratorLinkersServer` and the engine configuration is `GA-SMIGeneratorLinkersConfigFile`.|
+|`GA-SMIGeneratorLinkersServer`| SMILES generator server used for linker substitution, given as `hostname:port`. Default is `127.0.0.1:5975`. The keyword may be omitted when `GENOPS-PrecomputedSMIGeneratorAnswerFile` is set.|
+|`GA-SMIGeneratorLinkersConfigFile`| Optional JSON file for the linker request. Same structure as `GA-SMIGeneratorDeNovoConfigFile`.|
+|`GA-SMIGeneratorSmilesTo3D`| Use `true` to convert each SMILES generator SMILES into a 3D model before fragmentation. Default is `false`. The converter is `GA-SMIGeneratorSmilesTo3DEngine`.|
+|`GA-SMIGeneratorSmilesTo3DEngine`| Engine used when `GA-SMIGeneratorSmilesTo3D` is enabled. Acceptable values are `RDKIT` (default), `CDK`, and `CACTVS`. `CACTVS` calls the NCI Chemical Identifier Resolver and needs a network connection.|
+|`GA-RecordSMIGeneratorRequestsToFile`| Pathname of a file where requests sent to the SMILES generator server are recorded. If this keyword is omitted, no such file is written.|
 |__Interface__||
 |`GA-InitMolsToFragmentFile`| Specifies the pathname of a file containing molecules to be considered individuals for the initial population. Each molecule is converted to a candidate by fragmentation and assembling of a DENOPTIM's graph representation. The candidate is then sent to the fitness provider. Note that the graph's first vertex, i.e., the scaffold is assigned on-the-fly according to the `FRG-ScaffoldingPolicy`. See also `FRG-EmbedRingsInTemplates` and `FRG-RingEmbeddingContract`. If the number of molecules is lower than the size of the populationDENOPTIM will create additional individuals.|
 |`GA-InitPoplnFile`| Specifies the pathname of a file (can be an SDF file or a text file where each line containing the pathname to a single-molecule SDF file) containing previously evaluated individuals to be added to the initial population. If the number of individuals is lower than the specified population side, DENOPTIM will create additional individuals.|
@@ -830,8 +866,8 @@ Default settings apply to the fragmentation process and the management of fragme
 |`GENOPS-VertexFemale`| Comma-separated integer ids of the female vertex where crossover starts.|
 |`GENOPS-SubGraphEndMale`| Comma-separated integer ids of one male subgraph end point. Repeat the keyword to add further end points.|
 |`GENOPS-SubGraphEndFemale`| Comma-separated integer ids of one female subgraph end point. Repeat the keyword to add further end points.|
-|`GENOPS-PrecomputedReinventAnswerFile`| Pathname of a file of precomputed Reinvent answers. Used by tests. When this keyword is set, the `GA-Reinvent*Server` keywords may be omitted, because no request is sent to a Reinvent server. The `GA-Reinvent*ConfigFile` keywords are optional in every run.|
-|`GENOPS-RecordReinventAnswersToFile`| Pathname where answers from the Reinvent server are recorded. If this keyword is omitted, no such file is written.|
+|`GENOPS-PrecomputedSMIGeneratorAnswerFile`| Pathname of a file of precomputed SMILES generator answers. Used by tests. When this keyword is set, the `GA-SMIGenerator*Server` keywords may be omitted, because no request is sent to a SMILES generator server. The `GA-SMIGenerator*ConfigFile` keywords are optional in every run.|
+|`GENOPS-RecordSMIGeneratorAnswersToFile`| Pathname where answers from the SMILES generator server are recorded. If this keyword is omitted, no such file is written.|
 
 
 ## Stand-alone Fitness Runner

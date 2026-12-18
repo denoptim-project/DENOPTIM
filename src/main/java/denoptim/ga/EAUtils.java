@@ -69,7 +69,7 @@ import denoptim.graph.Vertex.BBType;
 import denoptim.graph.rings.CyclicGraphHandler;
 import denoptim.graph.rings.RingClosureParameters;
 import denoptim.graph.rings.RingClosuresArchive;
-import denoptim.integration.molgenerators.ReinventServerClient;
+import denoptim.integration.molgenerators.SMIGeneratorServerClient;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.CounterID;
 import denoptim.logging.Monitor;
@@ -816,7 +816,7 @@ public class EAUtils
     
     /**
      * Builds a list of candidates from scratch. This may imply generation from
-     * fragment space or from Reinvent.
+     * fragment space or from SMILES generator.
      * @param mnt the monitor to use for logging purposes.
      * @param settings the settings to use for the generation.
      * @param requestedSize the number of candidates to generate, but the result
@@ -828,9 +828,9 @@ public class EAUtils
         GAParameters settings, int requestedSize) throws DENOPTIMException
     {
         List<Candidate> candidates = new ArrayList<>();
-        if (settings.useReinventForConstruction())
+        if (settings.useSMIGeneratorForConstruction())
         {
-            candidates.addAll(buildCandidatesFromReinvent(mnt, settings, requestedSize));
+            candidates.addAll(buildCandidatesFromSMIGenerator(mnt, settings, requestedSize));
         } else {
             for (int i = 0; i < requestedSize; i++)
             {
@@ -846,7 +846,7 @@ public class EAUtils
 
 //------------------------------------------------------------------------------
     /**
-     * Uses Reinvent microservice for generation of candidates. If scaffold 
+     * Uses SMILES generator microservice for generation of candidates. If scaffold 
      * are defined in the given GA settings, they are used to generate the 
      * candidates.
      * @param mnt the monitor to use for logging purposes.
@@ -856,33 +856,33 @@ public class EAUtils
      * @return the list of generated candidates, which may be empty.
      * @throws DENOPTIMException
      */
-    protected static List<Candidate> buildCandidatesFromReinvent(Monitor mnt,
+    protected static List<Candidate> buildCandidatesFromSMIGenerator(Monitor mnt,
         GAParameters settings, int nextBatchSize) throws DENOPTIMException
     {
         mnt.increaseBy(CounterID.BUILDANEWATTEMPTS, nextBatchSize);
-        mnt.increaseBy(CounterID.BUILDANEWATTEMPTS_REINVENT, nextBatchSize);
+        mnt.increaseBy(CounterID.BUILDANEWATTEMPTS_SMIGENERATOR, nextBatchSize);
         mnt.increaseBy(CounterID.NEWCANDIDATEATTEMPTS, nextBatchSize);
-        ReinventServerClient reinventClient = ReinventServerClient.getInstance(
-            ReinventServerClient.ServiceType.DE_NOVO,
+        SMIGeneratorServerClient smiGeneratorClient = SMIGeneratorServerClient.getInstance(
+            SMIGeneratorServerClient.ServiceType.DE_NOVO,
             settings);
-        reinventClient.setRecordRequestsFileName(
-            settings.getReinventRequestsPathname());
+        smiGeneratorClient.setRecordRequestsFileName(
+            settings.getSMIGeneratorRequestsPathname());
 
         // This map may be null, meaning no scaffold is defined.
         Map<String, List<DGraph>> smilesDGraphMap = 
-            reinventClient.getSMILESToDGraphMapForScaffolds(settings);
+            smiGeneratorClient.getSMILESToDGraphMapForScaffolds(settings);
 
         List<DGraph> graphs;
         try {
-            graphs = reinventClient.generateGraphs(
+            graphs = smiGeneratorClient.generateGraphs(
                 smilesDGraphMap, 
                 nextBatchSize);
             // No more need to do AP-AP mapping, so cleanup to free-up memory
             graphs.forEach(g -> g.clearAPProperty(AttachmentPoint.APPROPMATCHEDAP));
         } catch (IOException e) {
-            mnt.increaseBy(CounterID.FAILEDBUILDATTEMPTS_REINVENT_GENERATE, nextBatchSize);
+            mnt.increaseBy(CounterID.FAILEDBUILDATTEMPTS_SMIGENERATOR_GENERATE, nextBatchSize);
             throw new DENOPTIMException(
-                "Error generating candidates from Reinvent service", e);
+                "Error generating candidates from SMILES generator service", e);
         }
         List<Candidate> candidates = new ArrayList<>();
         for (DGraph graph : graphs)
@@ -891,7 +891,7 @@ public class EAUtils
             try {
                 candidate = graphToCandidate(graph, mnt, settings);
             } catch (DENOPTIMException e) {
-                mnt.increase(CounterID.FAILEDBUILDATTEMPTS_REINVENT_MOL2GRAPH);
+                mnt.increase(CounterID.FAILEDBUILDATTEMPTS_SMIGENERATOR_MOL2GRAPH);
             }
             if (candidate != null)
             {
@@ -903,11 +903,11 @@ public class EAUtils
         {
             candidates.forEach(c -> c.getGraph().setProvenance(
                 // NB: the attribute string is deteted in functionality tests    
-                Provenance.construction("Reinvent (with scaffolds)")));
+                Provenance.construction("SMILES generator (with scaffolds)")));
         } else {
             candidates.forEach(c -> c.getGraph().setProvenance(
                 // NB: the attribute string is deteted in functionality tests
-                Provenance.construction("Reinvent (de novo)")));
+                Provenance.construction("SMILES generator (de novo)")));
         }
         return candidates;
     }

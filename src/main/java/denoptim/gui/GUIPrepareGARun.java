@@ -63,10 +63,10 @@ public class GUIPrepareGARun extends GUIPrepare
 		super.allParams.add(fseParsPane);
 		super.tabbedPane.addTab("Space of Building Blocks", null, fseParsPane, null);
 		
-		ReinventParametersForm rnParsPane = new ReinventParametersForm(
+		SMIGeneratorParametersForm smiGeneratorParsPane = new SMIGeneratorParametersForm(
 		        mainPanel.getSize());
-		super.allParams.add(rnParsPane);
-		super.tabbedPane.addTab("Reinvent Engine", null, rnParsPane, null);
+		super.allParams.add(smiGeneratorParsPane);
+		super.tabbedPane.addTab("SMILES generator Engine", null, smiGeneratorParsPane, null);
 		
 		FitnessParametersForm fitParsPane = new FitnessParametersForm(
 		        mainPanel.getSize());

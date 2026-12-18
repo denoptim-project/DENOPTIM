@@ -4,14 +4,14 @@
 GENOPS-OP=MUTATION
 GENOPS-inpFile=graph-8.json
 GENOPS-outFile=graph_mut-8.sdf
-# WARNING: Reinvent can only create linkers between two warheads!
+# WARNING: SMILES generator can only create linkers between two warheads!
 GENOPS-MutationTarget=4
 GENOPS-MutationType=CHANGEBRANCH
 # Use this to generate a precomputed response file, although to ensure
 # reproducibility you want to edit such file to make it contain
 # repetitions of the same item instead of N different items.
-#GENOPS-RECORDREINVENTANSWERSTOFILE=reinvent_answer.json
-GENOPS-PrecomputedReinventAnswerFile=reinvent_answer-8.json
+#GENOPS-RECORDSMIGENERATORANSWERSTOFILE=smigenerator_answer.json
+GENOPS-PrecomputedSMIGeneratorAnswerFile=smigenerator_answer-8.json
 
-# Interface with Reinvent
-GA-UseReinventForGrowth=true
+# Interface with SMILES generator
+GA-UseSMIGeneratorForGrowth=true

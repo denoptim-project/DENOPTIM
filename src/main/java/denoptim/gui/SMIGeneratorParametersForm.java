@@ -51,10 +51,10 @@ import denoptim.programs.RunTimeParameters;
 
 
 /**
- * Form collecting the Reinvent settings of a genetic algorithm run.
+ * Form collecting the SMILES generator settings of a genetic algorithm run.
  */
 
-public class ReinventParametersForm extends ParametersForm
+public class SMIGeneratorParametersForm extends ParametersForm
 {
     /**
      * Version
@@ -82,40 +82,40 @@ public class ReinventParametersForm extends ParametersForm
     private JRadioButton rdbSrcOrNew;
     private JTextField txtSource;
 
-    private final String keyUseConstruction = "GA-UseReinventForConstruction";
+    private final String keyUseConstruction = "GA-UseSMIGeneratorForConstruction";
     private JRadioButton rdbUseConstruction;
 
-    private final String keyDeNovoServer = "GA-ReinventDeNovoServer";
+    private final String keyDeNovoServer = "GA-SMIGeneratorDeNovoServer";
     private JTextField txtDeNovoServer;
 
-    private final String keyDeNovoConfig = "GA-ReinventDeNovoConfigFile";
+    private final String keyDeNovoConfig = "GA-SMIGeneratorDeNovoConfigFile";
     private JTextField txtDeNovoConfig;
 
-    private final String keyUseGrowth = "GA-UseReinventForGrowth";
+    private final String keyUseGrowth = "GA-UseSMIGeneratorForGrowth";
     private JRadioButton rdbUseGrowth;
 
-    private final String keyGrowthServer = "GA-ReinventGrowthServer";
+    private final String keyGrowthServer = "GA-SMIGeneratorGrowthServer";
     private JTextField txtGrowthServer;
 
-    private final String keyGrowthConfig = "GA-ReinventGrowthConfigFile";
+    private final String keyGrowthConfig = "GA-SMIGeneratorGrowthConfigFile";
     private JTextField txtGrowthConfig;
 
-    private final String keyUseLinkers = "GA-UseReinventForLinkers";
+    private final String keyUseLinkers = "GA-UseSMIGeneratorForLinkers";
     private JRadioButton rdbUseLinkers;
 
-    private final String keyLinkersServer = "GA-ReinventLinkersServer";
+    private final String keyLinkersServer = "GA-SMIGeneratorLinkersServer";
     private JTextField txtLinkersServer;
 
-    private final String keyLinkersConfig = "GA-ReinventLinkersConfigFile";
+    private final String keyLinkersConfig = "GA-SMIGeneratorLinkersConfigFile";
     private JTextField txtLinkersConfig;
 
-    private final String keySmilesTo3D = "GA-ReinventSmilesTo3D";
+    private final String keySmilesTo3D = "GA-SMIGeneratorSmilesTo3D";
     private JRadioButton rdbSmilesTo3D;
 
-    private final String keySmilesTo3DEngine = "GA-ReinventSmilesTo3DEngine";
+    private final String keySmilesTo3DEngine = "GA-SMIGeneratorSmilesTo3DEngine";
     private JComboBox<String> cmbSmilesTo3DEngine;
 
-    private final String keyRecordRequests = "GA-RecordReinventRequestsToFile";
+    private final String keyRecordRequests = "GA-RecordSMIGeneratorRequestsToFile";
     private JTextField txtRecordRequests;
 
     private final String NL = System.getProperty("line.separator");
@@ -126,7 +126,7 @@ public class ReinventParametersForm extends ParametersForm
      * @param d size offered by the enclosing panel. Kept for the same
      * constructor shape as {@link GAParametersForm}.
      */
-    public ReinventParametersForm(Dimension d)
+    public SMIGeneratorParametersForm(Dimension d)
     {
         mapKeyFieldToValueField = new HashMap<String,Object>();
         yesNoKeys = new HashSet<String>();
@@ -163,7 +163,7 @@ public class ReinventParametersForm extends ParametersForm
         block.add(localBlock2);
 
         String toolTipSource = "<html>Pathname of a DENOPTIM parameter file "
-                + "with Reinvent settings.</html>";
+                + "with SMILES generator settings.</html>";
         JPanel lineSource = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JLabel lblSource = new JLabel("Use parameters from file:",
                 SwingConstants.LEFT);
@@ -210,52 +210,67 @@ public class ReinventParametersForm extends ParametersForm
 
         addSectionTitle(localBlock2, "Construction:");
         rdbUseConstruction = addYesNo(localBlock2, keyUseConstruction,
-                "Use Reinvent for construction",
+                "Use SMILES generator for construction",
                 "<html>Use <code>true</code> to build the initial population "
-                + "with the Reinvent de novo engine.</html>");
+                + "with the SMILES generator de novo engine.</html>");
         txtDeNovoServer = addText(localBlock2, keyDeNovoServer,
                 "Server:",
-                "Reinvent server for de novo construction, as hostname:port.",
+                "SMILES generator server for de novo construction, as hostname:port.",
                 DEFAULT_DE_NOVO_SERVER, false);
         txtDeNovoConfig = addText(localBlock2, keyDeNovoConfig,
                 "Configuration file:",
-                "<html>Optional JSON file. Its members are added to each de novo "
-                + "request, but model and device settings belong to the server "
-                + "configuration.</html>",
+                "<html>Optional JSON file. <code>request.template</code> is copied "
+                + "into each de novo request. <code>request.form</code> maps "
+                + "<code>rnd_seed</code>, <code>response_size</code>, and "
+                + "<code>inputs</code> to JSON Pointers in that request. "
+                + "<code>warheads</code> is the format of one linker input. "
+                + "<code>response.form</code> maps <code>scaffold</code> and "
+                + "<code>warheads</code> to JSON Pointers in each returned "
+                + "molecule.</html>",
                 "", true);
 
         localBlock2.add(new JSeparator());
         addSectionTitle(localBlock2, "Growth:");
         rdbUseGrowth = addYesNo(localBlock2, keyUseGrowth,
-                "Use Reinvent for growth",
+                "Use SMILES generator for growth",
                 "<html>Use <code>true</code> to extend graphs with the "
-                + "Reinvent growth engine.</html>");
+                + "SMILES generator growth engine.</html>");
         txtGrowthServer = addText(localBlock2, keyGrowthServer,
                 "Server:",
-                "Reinvent server for graph growth, as hostname:port.",
+                "SMILES generator server for graph growth, as hostname:port.",
                 DEFAULT_GROWTH_SERVER, false);
         txtGrowthConfig = addText(localBlock2, keyGrowthConfig,
                 "Configuration file:",
-                "<html>Optional JSON file. Its members are added to each growth "
-                + "request, but model and device settings belong to the server "
-                + "configuration.</html>",
+                "<html>Optional JSON file. <code>request.template</code> is copied "
+                + "into each growth request. <code>request.form</code> maps "
+                + "<code>rnd_seed</code>, <code>response_size</code>, and "
+                + "<code>inputs</code> to JSON Pointers in that request. "
+                + "<code>warheads</code> is the format of one linker input. "
+                + "<code>response.form</code> maps <code>scaffold</code> and "
+                + "<code>warheads</code> to JSON Pointers in each returned "
+                + "molecule.</html>",
                 "", true);
 
         localBlock2.add(new JSeparator());
         addSectionTitle(localBlock2, "Linkers:");
         rdbUseLinkers = addYesNo(localBlock2, keyUseLinkers,
-                "Use Reinvent for linkers",
+                "Use SMILES generator for linkers",
                 "<html>Use <code>true</code> to replace linkers with the "
-                + "Reinvent linker engine.</html>");
+                + "SMILES generator linker engine.</html>");
         txtLinkersServer = addText(localBlock2, keyLinkersServer,
                 "Server:",
-                "Reinvent server for linker substitution, as hostname:port.",
+                "SMILES generator server for linker substitution, as hostname:port.",
                 DEFAULT_LINKERS_SERVER, false);
         txtLinkersConfig = addText(localBlock2, keyLinkersConfig,
                 "Configuration file:",
-                "<html>Optional JSON file. Its members are added to each linker "
-                + "request, but model and device settings belong to the server "
-                + "configuration.</html>",
+                "<html>Optional JSON file. <code>request.template</code> is copied "
+                + "into each linker request. <code>request.form</code> maps "
+                + "<code>rnd_seed</code>, <code>response_size</code>, and "
+                + "<code>inputs</code> to JSON Pointers in that request. "
+                + "<code>warheads</code> is the format of one linker input. "
+                + "<code>response.form</code> maps <code>scaffold</code> and "
+                + "<code>warheads</code> to JSON Pointers in each returned "
+                + "molecule.</html>",
                 "", true);
 
         ChangeListener useSwitchListener = new ChangeListener() {
@@ -270,8 +285,8 @@ public class ReinventParametersForm extends ParametersForm
         localBlock2.add(new JSeparator());
         addSectionTitle(localBlock2, "SMILES to 3D");
         rdbSmilesTo3D = addYesNo(localBlock2, keySmilesTo3D,
-                "Convert Reinvent SMILES to 3D",
-                "<html>Use <code>true</code> to convert each Reinvent SMILES "
+                "Convert SMILES generator SMILES to 3D",
+                "<html>Use <code>true</code> to convert each SMILES generator SMILES "
                 + "into a 3D model before fragmentation.</html>");
         cmbSmilesTo3DEngine = addEngineChoice(localBlock2);
         rdbSmilesTo3D.addChangeListener(useSwitchListener);
@@ -280,7 +295,7 @@ public class ReinventParametersForm extends ParametersForm
         localBlock2.add(new JSeparator());
         txtRecordRequests = addText(localBlock2, keyRecordRequests,
                 "Record requests to file:",
-                "<html>Pathname where requests sent to the Reinvent server "
+                "<html>Pathname where requests sent to the SMILES generator server "
                 + "are recorded. Leave empty to write no such file.</html>",
                 "", true);
 
@@ -436,7 +451,7 @@ public class ReinventParametersForm extends ParametersForm
         String upperKey = key.toUpperCase();
         if (!mapKeyFieldToValueField.containsKey(upperKey))
         {
-            if (upperKey.contains("REINVENT"))
+            if (upperKey.contains("SMIGENERATOR"))
             {
                 addToUnformattedTxt(key, value);
             }
@@ -481,12 +496,12 @@ public class ReinventParametersForm extends ParametersForm
     @Override
     public void putParametersToString(StringBuilder sb) throws Exception
     {
-        StringBuilder sbReinvent = new StringBuilder();
+        StringBuilder sbSMIGenerator = new StringBuilder();
         if (rdbSrcOrNew.isSelected())
         {
             if (txtSource.getText() == null || txtSource.getText().equals(""))
             {
-                throw new Exception("<html>No source specified for Reinvent "
+                throw new Exception("<html>No source specified for SMILES generator "
                         + "parameters.<br>Please, specify the file name."
                         + "</html>");
             }
@@ -495,36 +510,36 @@ public class ReinventParametersForm extends ParametersForm
 
         if (rdbUseConstruction.isSelected())
         {
-            sbReinvent.append(keyUseConstruction).append("=true").append(NL);
-            sbReinvent.append(keyDeNovoServer).append("=").append(txtDeNovoServer.getText()).append(NL);
-            sbReinvent.append(keyDeNovoConfig).append("=").append(txtDeNovoConfig.getText()).append(NL);
+            sbSMIGenerator.append(keyUseConstruction).append("=true").append(NL);
+            sbSMIGenerator.append(keyDeNovoServer).append("=").append(txtDeNovoServer.getText()).append(NL);
+            sbSMIGenerator.append(keyDeNovoConfig).append("=").append(txtDeNovoConfig.getText()).append(NL);
         }
         if (rdbUseGrowth.isSelected())
         {
-            sbReinvent.append(keyUseGrowth).append("=true").append(NL);
-            sbReinvent.append(keyGrowthServer).append("=").append(txtGrowthServer.getText()).append(NL);
-            sbReinvent.append(keyGrowthConfig).append("=").append(txtGrowthConfig.getText()).append(NL);
+            sbSMIGenerator.append(keyUseGrowth).append("=true").append(NL);
+            sbSMIGenerator.append(keyGrowthServer).append("=").append(txtGrowthServer.getText()).append(NL);
+            sbSMIGenerator.append(keyGrowthConfig).append("=").append(txtGrowthConfig.getText()).append(NL);
         }
         if (rdbUseLinkers.isSelected())
         {
-            sbReinvent.append(keyUseLinkers).append("=true").append(NL);
-            sbReinvent.append(keyLinkersServer).append("=").append(txtLinkersServer.getText()).append(NL);
-            sbReinvent.append(keyLinkersConfig).append("=").append(txtLinkersConfig.getText()).append(NL);
+            sbSMIGenerator.append(keyUseLinkers).append("=true").append(NL);
+            sbSMIGenerator.append(keyLinkersServer).append("=").append(txtLinkersServer.getText()).append(NL);
+            sbSMIGenerator.append(keyLinkersConfig).append("=").append(txtLinkersConfig.getText()).append(NL);
         }
         if (rdbSmilesTo3D.isSelected())
         {
-            sbReinvent.append(keySmilesTo3D).append("=true").append(NL);
-            sbReinvent.append(keySmilesTo3DEngine).append("=").append(cmbSmilesTo3DEngine.getSelectedItem()).append(NL);
+            sbSMIGenerator.append(keySmilesTo3D).append("=true").append(NL);
+            sbSMIGenerator.append(keySmilesTo3DEngine).append("=").append(cmbSmilesTo3DEngine.getSelectedItem()).append(NL);
         }
         String extra = getTextForUnformattedSettings();
         if (!extra.isEmpty())
         {
-            sbReinvent.append(extra).append(NL);
+            sbSMIGenerator.append(extra).append(NL);
         }
-        if (sbReinvent.length() > 0)
+        if (sbSMIGenerator.length() > 0)
         {
-            sb.append("# Reinvent - parameters").append(NL);
-            sb.append(sbReinvent.toString());
+            sb.append("# SMILES generator - parameters").append(NL);
+            sb.append(sbSMIGenerator.toString());
         }
     }
 
@@ -540,7 +555,7 @@ public class ReinventParametersForm extends ParametersForm
         rdbSrcOrNew.setSelected(false);
         localBlock1.setVisible(false);
         localBlock2.setVisible(true);
-        showUnknownKeyWarning(this, "Reinvent");
+        showUnknownKeyWarning(this, "SMILES generator");
     }
 
 //------------------------------------------------------------------------------
