@@ -21,6 +21,7 @@ package denoptim.programs;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.io.Reader;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -762,11 +763,36 @@ public abstract class RunTimeParameters
      */
     public void readParameterFile(String infile) throws DENOPTIMException
     {
-        String line;
-        BufferedReader br = null;
+        Reader reader;
         try
         {
-            br = new BufferedReader(new FileReader(infile));
+            reader = new FileReader(infile);
+        }
+        catch (IOException ioe)
+        {
+            throw new DENOPTIMException(ioe);
+        }
+        readParameters(reader);
+    }
+
+//-----------------------------------------------------------------------------
+
+    /**
+     * Reads parameter-file text from a character stream, one line at a time,
+     * using the same rules as {@link #readParameterFile(String)}.
+     * Command-line settings are supplied this way so they never need a
+     * temporary file. This method closes {@code reader}.
+     * @param reader source of parameter lines
+     * @throws DENOPTIMException when a line cannot be interpreted, or the
+     * stream cannot be read
+     */
+    public void readParameters(Reader reader) throws DENOPTIMException
+    {
+        try (BufferedReader br = reader instanceof BufferedReader
+                ? (BufferedReader) reader
+                : new BufferedReader(reader))
+        {
+            String line;
             while ((line = br.readLine()) != null)
             {
                 readParameterLine(line);
@@ -775,21 +801,6 @@ public abstract class RunTimeParameters
         catch (NumberFormatException | IOException nfe)
         {
             throw new DENOPTIMException(nfe);
-        }
-        finally
-        {
-            try
-            {
-                if (br != null)
-                {
-                    br.close();
-                    br = null;
-                }
-            }
-            catch (IOException ioe)
-            {
-                throw new DENOPTIMException(ioe);
-            }
         }
     }
     

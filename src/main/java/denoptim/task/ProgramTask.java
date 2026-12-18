@@ -21,6 +21,7 @@ package denoptim.task;
 
 import java.io.File;
 import java.io.PrintWriter;
+import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -31,6 +32,7 @@ import denoptim.files.FileFormat;
 import denoptim.files.FileUtils;
 import denoptim.io.DenoptimIO;
 import denoptim.logging.StaticLogger;
+import denoptim.programs.RunTimeParameters;
 import denoptim.utils.TaskUtils;
 
 /**
@@ -46,6 +48,12 @@ public abstract class ProgramTask extends Task
      * File containing configuration parameters for the program task.
      */
     protected File configFilePathName;
+
+    /**
+     * Parameter-file text taken from {@code --KEYWORD} arguments. Empty when
+     * the command line did not set any. This is not a user-facing file.
+     */
+    private String inlineParameters = "";
     
     /**
      * Identifier of this program's logger
@@ -66,6 +74,82 @@ public abstract class ProgramTask extends Task
         this.workDir = workDir;
         loggerIdentifier = this.getClass().getSimpleName() + "-" + id;
     }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Stores parameter-file text collected from {@code --KEYWORD} arguments.
+     * @param parameterText lines in parameter-file syntax, or null
+     */
+    public void setInlineParameters(String parameterText)
+    {
+        if (parameterText == null)
+        {
+            inlineParameters = "";
+        }
+        else
+        {
+            inlineParameters = parameterText;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads the parameter file, when one was given, and then the in-memory
+     * command-line parameter text. The command-line text is opened as a
+     * character stream and read by {@link RunTimeParameters#readParameters}.
+     * Later lines replace earlier settings the same way a single parameter
+     * file does when a keyword is repeated.
+     * @param settings the parameter collection of this run
+     * @throws DENOPTIMException when no settings were given or a line cannot
+     * be interpreted
+     */
+    protected void readConfiguration(RunTimeParameters settings)
+            throws DENOPTIMException
+    {
+        if (configFilePathName == null && !hasInlineParameters())
+        {
+            throw new DENOPTIMException(
+                    "No configuration parameters provided.");
+        }
+        if (configFilePathName != null)
+        {
+            settings.readParameterFile(configFilePathName.getAbsolutePath());
+        }
+        if (hasInlineParameters())
+        {
+            settings.readParameters(new StringReader(inlineParameters));
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    private boolean hasInlineParameters()
+    {
+        return inlineParameters != null && !inlineParameters.isEmpty();
+    }
+
+//------------------------------------------------------------------------------
+
+    private String describeConfigurationSource()
+    {
+        boolean file = configFilePathName != null;
+        boolean inline = hasInlineParameters();
+        if (file && inline)
+        {
+            return configFilePathName + " + command line";
+        }
+        if (file)
+        {
+            return configFilePathName.toString();
+        }
+        if (inline)
+        {
+            return "command line";
+        }
+        return "none";
+    }
     
 //------------------------------------------------------------------------------
 
@@ -79,7 +163,7 @@ public abstract class ProgramTask extends Task
     {	
     	StaticLogger.appLogger.log(Level.INFO, "Starting " + loggerIdentifier 
     	        + " (input="
-    			+ configFilePathName + ", workSpace=" + workDir + ")");
+    			+ describeConfigurationSource() + ", workSpace=" + workDir + ")");
 		try
         {
             runProgram();

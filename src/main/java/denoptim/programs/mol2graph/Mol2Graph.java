@@ -61,7 +61,7 @@ public class Mol2Graph extends ProgramTask
     public void runProgram() throws Throwable
     {
         Mol2GraphParameters m2gParams = new Mol2GraphParameters();
-        m2gParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(m2gParams);
         m2gParams.checkParameters();
         m2gParams.processParameters();
         m2gParams.startProgramSpecificLogger(loggerIdentifier, false); //to STDOUT

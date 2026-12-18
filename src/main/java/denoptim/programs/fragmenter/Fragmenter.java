@@ -61,7 +61,7 @@ public class Fragmenter extends ProgramTask
         {
             settings.setWorkDirectory(workDir.getAbsolutePath());
         }
-        settings.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(settings);
         settings.checkParameters();
         settings.processParameters();
         settings.startProgramSpecificLogger(loggerIdentifier);

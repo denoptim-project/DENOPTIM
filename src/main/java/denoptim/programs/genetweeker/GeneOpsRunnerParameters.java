@@ -505,6 +505,15 @@ public class GeneOpsRunnerParameters extends RunTimeParameters
     public void processParameters() throws DENOPTIMException
     {
         processOtherParameters();
+        // Attachment-point choices in a mutation are drawn from the fragment
+        // space randomizer. That group is a sibling of the GA parameters, so
+        // the seed started for GA-randomSeed does not reach it on its own.
+        // Share the GA randomizer with every group in this run.
+        if (containsParameters(ParametersType.GA_PARAMS))
+        {
+            GAParameters gaParams = getParameters(ParametersType.GA_PARAMS);
+            setRandomizer(gaParams.getRandomizer());
+        }
     }
     
 //------------------------------------------------------------------------------

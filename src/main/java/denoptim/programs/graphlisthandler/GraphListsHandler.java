@@ -54,7 +54,7 @@ public class GraphListsHandler extends ProgramTask
     public void runProgram() throws Throwable
     {
         GraphListsHandlerParameters glhParams = new GraphListsHandlerParameters();
-        glhParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(glhParams);
         glhParams.checkParameters();
         glhParams.processParameters();
         glhParams.startProgramSpecificLogger(loggerIdentifier,false); //to STDOUT

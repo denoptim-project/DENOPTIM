@@ -66,7 +66,7 @@ public class MolecularModelBuilder extends ProgramTask
             mmbParams.setWorkDirectory(workDir.getAbsolutePath());
         }
         
-        mmbParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(mmbParams);
         mmbParams.checkParameters();
         mmbParams.processParameters();
         mmbParams.startProgramSpecificLogger(loggerIdentifier, false);

@@ -19,6 +19,9 @@
 package denoptim.main;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.apache.commons.cli.CommandLine;
 
 import denoptim.main.Main.RunType;
@@ -55,6 +58,21 @@ public class Behavior
      */
     protected CommandLine cmd = null;
 
+    /**
+     * Parameter-file text collected from {@code --KEYWORD} arguments.
+     * Empty when the command line did not set any. Runs open this text as an
+     * in-memory stream and read it with the parameter-file parser. It is not
+     * written to disk.
+     */
+    protected String inlineParameters = "";
+
+    /**
+     * Path given as the value of {@code -r} when that value is a parameter
+     * file. The run type was read from the file. Null when {@code -r} named
+     * the run type directly.
+     */
+    protected String runOptionFile = null;
+
 //------------------------------------------------------------------------------
 
     /**
@@ -84,6 +102,28 @@ public class Behavior
     public Behavior(RunType runType, CommandLine cmd)
     {
         this(runType, cmd, 0, null, null);
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Paths of the input files for this run. A parameter file given as the
+     * value of {@code -r} is included, ahead of any file named after the
+     * options.
+     * @return the input paths, possibly empty
+     */
+    public List<String> inputPathnames()
+    {
+        List<String> files = new ArrayList<String>();
+        if (runOptionFile != null)
+        {
+            files.add(runOptionFile);
+        }
+        if (cmd != null)
+        {
+            files.addAll(cmd.getArgList());
+        }
+        return files;
     }
 
 //------------------------------------------------------------------------------

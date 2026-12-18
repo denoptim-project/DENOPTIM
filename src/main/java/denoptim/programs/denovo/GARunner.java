@@ -82,7 +82,7 @@ public class GARunner extends ProgramTask
             settings.setWorkingDirectory(workDir.getAbsolutePath());
         }
 
-        settings.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(settings);
         settings.checkParameters();
         settings.processParameters();
         settings.startProgramSpecificLogger(loggerIdentifier);

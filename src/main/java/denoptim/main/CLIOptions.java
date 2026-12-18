@@ -60,10 +60,17 @@ public class CLIOptions extends Options
         this.addOption(help);
         
         run = new Option("r","run",true, "Request a specific type of "
-                + "run. Choose among:" + DENOPTIMConstants.EOL
+                + "run, or give a parameter file whose keywords identify the "
+                + "run. Choose a type among:" + DENOPTIMConstants.EOL
                 + RunType.getRunTypesForUser() + DENOPTIMConstants.EOL
-                + "When using -r, an input parameter file (e.g., input.params) "
-                + "must be specified as an additional argument.");
+                + "When the value of -r is a file, the run type is read from "
+                + "that file. The file must contain a keyword such as GA- or "
+                + "GENOPS-. When using -r, further settings are read from an "
+                + "optional parameter file (for example, input.params) and "
+                + "from --KEYWORD arguments. --KEYWORD VALUE is the parameter "
+                + "line KEYWORD=VALUE. A bare --KEYWORD is a line with no "
+                + "value typically used to control boolean parameters.");
+        run.setArgName("TYPE_OR_FILE");
         run.setRequired(false);
         this.addOption(run);
         

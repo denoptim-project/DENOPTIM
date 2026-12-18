@@ -549,5 +549,10 @@ runTest "t34"
 #
 runTest "t35"
 
+#
+# t36: CLI-driven runs
+#
+runTest "t36"
+
 echo "All done!"
 exit 0
