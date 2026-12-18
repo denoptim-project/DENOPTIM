@@ -104,7 +104,7 @@ public class GraphListsHandler extends ProgramTask
         }
         msg.append(NL).append(
             String.format(" ===> Un-matched in list A (%d): ", 
-                matchedA.size()-glhParams.inGraphsA.size()))
+                glhParams.inGraphsA.size()-matchedA.size()))
             .append(unMatchedA.toString());
 
         StringBuilder unMatchedB = new StringBuilder();
@@ -120,7 +120,7 @@ public class GraphListsHandler extends ProgramTask
         }
         msg.append(NL).append(
             String.format(" ===> Un-matched in list B (%d): ", 
-                matchedB.size()-glhParams.inGraphsB.size()))
+                glhParams.inGraphsB.size()-matchedB.size()))
             .append(unMatchedB.toString());
 
         glhParams.getLogger().log(Level.INFO, msg.toString());
