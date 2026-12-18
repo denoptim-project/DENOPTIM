@@ -18,139 +18,84 @@
 
 package denoptim.fitness;
 
-import java.io.File;
-import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.Set;
 import java.util.TreeSet;
-import java.util.jar.JarEntry;
-import java.util.jar.JarFile;
 
 import org.openscience.cdk.IImplementationSpecification;
 import org.openscience.cdk.qsar.DescriptorEngine;
+import org.openscience.cdk.qsar.IAtomicDescriptor;
+import org.openscience.cdk.qsar.IAtomPairDescriptor;
+import org.openscience.cdk.qsar.IBondDescriptor;
 import org.openscience.cdk.qsar.IDescriptor;
-
-import com.google.common.io.Files;
+import org.openscience.cdk.qsar.IMolecularDescriptor;
 
 import denoptim.exception.DENOPTIMException;
 
 public class DescriptorUtils
 {	
-	private static final String FS = System.getProperty("file.separator");
-	
 	/**
 	 * List of descriptor names that are excluded from default import because
 	 * they have been shown to contain bugs.
 	 */
 	private static List<String> rejectedDescriptors = Arrays.asList(
 	        new String[]{"JPLogP"});
+
+    /**
+     * Descriptor interfaces CDK registers under {@code META-INF/services}.
+     */
+    private static final Class<?>[] DESCRIPTOR_SERVICES = new Class<?>[] {
+            IMolecularDescriptor.class,
+            IAtomicDescriptor.class,
+            IBondDescriptor.class,
+            IAtomPairDescriptor.class
+    };
 	
 //------------------------------------------------------------------------------
-    
-	/**
-	 * Search for packages in the class path and in the appended archives.
-	 * @param packageName package name that uses '.' as separator.
-	 * @param jarFileWildQuery a query to identify the jar file that should
-	 * contain the wanter package.
-	 * @return the list of class names reported in Java format (e.g.,
-	 * 'org.openscience.cdk.qsar.descriptors....'.
-	 */
-    public static List<String> getAllClassNamesInPackage(String packageName, 
-            String jarFileWildQuery)
+
+    /**
+     * Class names published through the CDK service files. DENOPTIM's own
+     * descriptors are included when they are registered on one of those
+     * interfaces.
+     * @param denoptim {@code true} for DENOPTIM implementations, {@code false}
+     * for the CDK implementations.
+     */
+    private static List<String> descriptorClassNames(boolean denoptim)
     {
-        String pkgPath = packageName.replace(".", FS);
-        List<String> jarPathNames = new ArrayList<String>();
-        String classPath = System.getProperty("java.class.path");
-        String[] jarsAndDirs = classPath.split(File.pathSeparator);
-        for (int i = 0; i < jarsAndDirs.length; i++)
-        {
-            String pathName = jarsAndDirs[i];
-            if (!pathName.endsWith(".jar"))
-            {
-                continue;
-            }
-            
-            JarFile jarFile;
-            try {
-                jarFile = new JarFile(pathName);
-                Enumeration<JarEntry> enumeration = jarFile.entries();
-                while (enumeration.hasMoreElements()) {
-                    JarEntry jarEntry = enumeration.nextElement();
-                    
-                    if (jarEntry.toString().replace("/", FS).replace("\\", FS)
-                            .contains(pkgPath))
-                    {
-                        jarPathNames.add(pathName);
-                        break;
-                    }
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
-        
         List<String> classNames = new ArrayList<String>();
-        if (jarPathNames.size()>0)
+        ClassLoader loader = DescriptorUtils.class.getClassLoader();
+        for (Class<?> service : DESCRIPTOR_SERVICES)
         {
-            for (String jarPathName : jarPathNames)
+            for (IDescriptor descriptor : ServiceLoader.load(service.asSubclass(
+                    IDescriptor.class), loader))
             {
-                classNames.addAll(DescriptorEngine
-                        .getDescriptorClassNameByPackage(packageName, 
-                                new String[]{jarPathName}));
+                String className = descriptor.getClass().getName();
+                boolean own = descriptor instanceof IDenoptimDescriptor;
+                if (own != denoptim || classNames.contains(className))
+                    continue;
+                classNames.add(className);
             }
         }
-        
-        ClassLoader cl = new ClassLoader() {};
-        Enumeration<URL> roots = null;
-        try
-        {
-            roots = cl.getResources("");
-            while (roots.hasMoreElements())
-            {
-                URL url = roots.nextElement();
-                File root = new File(url.getPath());
-                for (File f : Files.fileTraverser().breadthFirst(root))
-                {
-                    if (!f.isDirectory() && f.getPath().contains(pkgPath))
-                    {
-                        String tmp = f.getPath()
-                                .substring(f.toString().indexOf(pkgPath))
-                                .replace(File.separator, ".")
-                                .replace(".class", "");
-                        if (tmp.indexOf('$') != -1) continue;
-                        if (tmp.indexOf("Test") != -1) continue;
-                        if (!classNames.contains(tmp)) classNames.add(tmp);
-                    }
-                }
-            }
-        } catch (IOException e)
-        {
-            e.printStackTrace();
-        }
-        
         return classNames;
-	}
+    }
 
 //------------------------------------------------------------------------------
     
     public static List<String> getClassNamesToDenoptimDescriptors()
     {
-        return getAllClassNamesInPackage("denoptim.fitness.descriptors",
-                "DENOPTIM*.jar");
+        return descriptorClassNames(true);
     }
 	
 //------------------------------------------------------------------------------
 	
 	public static List<String> getClassNamesToCDKDescriptors()
 	{
-	    return getAllClassNamesInPackage("org.openscience.cdk.qsar.descriptors",
-	            "cdk*.jar");
+	    return descriptorClassNames(false);
 	}
 	
 //------------------------------------------------------------------------------

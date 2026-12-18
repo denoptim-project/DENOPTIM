@@ -18,6 +18,7 @@
 
 package denoptim.fitness;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -39,7 +40,13 @@ public class DescriptorUtilsTest
     public void testFindDemoptimDescriptors() throws Exception
     {
         List<String> l = DescriptorUtils.getClassNamesToDenoptimDescriptors();
-        assertTrue(l.size() > 0,"Denoptim classes found");
+        assertTrue(l.contains(
+                "denoptim.fitness.descriptors.TanimotoMolSimilarity"),
+                "Denoptim classes found");
+        assertTrue(l.contains(
+                "denoptim.fitness.descriptors.SocketProvidedDescriptor"));
+        assertTrue(l.contains(
+                "denoptim.fitness.descriptors.TanimotoMolSimilarityBySubstructure"));
     }
 	
 //------------------------------------------------------------------------------
@@ -48,7 +55,16 @@ public class DescriptorUtilsTest
 	public void testFindCDKDescriptors() throws Exception
 	{
 		List<String> list = DescriptorUtils.getClassNamesToCDKDescriptors();
-		assertTrue(list.size() > 0,"CDK classes found");
+		assertTrue(list.contains(
+		        "org.openscience.cdk.qsar.descriptors.molecular."
+		        + "HBondAcceptorCountDescriptor"),
+		        "CDK classes found");
+		assertTrue(list.contains(
+		        "org.openscience.cdk.qsar.descriptors.molecular."
+		        + "AminoAcidCountDescriptor"),
+		        "Protein module descriptors are registered too");
+		assertFalse(list.contains(
+		        "denoptim.fitness.descriptors.TanimotoMolSimilarity"));
 	}
  
 //------------------------------------------------------------------------------

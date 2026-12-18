@@ -1,0 +1,3 @@
+denoptim.fitness.descriptors.TanimotoMolSimilarity
+denoptim.fitness.descriptors.TanimotoMolSimilarityBySubstructure
+denoptim.fitness.descriptors.SocketProvidedDescriptor

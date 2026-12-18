@@ -246,6 +246,9 @@
                   <shadedPattern>org.shaded.commons.cli</shadedPattern>
                 </relocation>
               </relocations>
+              <transformers>
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+              </transformers>
             </configuration>
           </execution>
         </executions>
@@ -254,11 +257,12 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-assembly-plugin</artifactId>
+          <version>3.7.1</version>
           <configuration>
             <!-- get all project dependencies -->
-            <descriptorRefs>
-                <descriptorRef>jar-with-dependencies</descriptorRef>
-            </descriptorRefs>
+            <descriptors>
+                <descriptor>src/assembly/jar-with-dependencies.xml</descriptor>
+            </descriptors>
             <!-- MainClass in mainfest make a executable jar -->
             <archive>
               <manifest>
