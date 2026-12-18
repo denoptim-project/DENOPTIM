@@ -22,6 +22,7 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 
 /**
@@ -63,8 +64,10 @@ final class InlineParameterStream
     /**
      * Splits a command line into launcher arguments and parameter-file text.
      * {@code --KEYWORD VALUE} and {@code --KEYWORD=VALUE} become the line
-     * {@code KEYWORD=VALUE}. A {@code --KEYWORD} with no value becomes the
-     * line {@code KEYWORD}. {@code --} stops this collection; later arguments
+     * {@code KEYWORD=VALUE}. The keyword is matched without regard to case,
+     * so {@code --rc-closerings} is the same line as {@code --RC-CLOSERINGS}.
+     * The value is kept as given. A {@code --KEYWORD} with no value becomes
+     * the line {@code KEYWORD}. {@code --} stops this collection; later arguments
      * stay on the launcher side, so a parameter file can follow a flag.
      * @param args the original command-line arguments
      * @return launcher arguments and the parameter text
@@ -188,19 +191,23 @@ final class InlineParameterStream
             String[] args, int index)
     {
         String body = arg.substring(2);
-        String line;
-        if (body.indexOf('=') >= 0)
+        String keyword = body;
+        String value = null;
+        int eq = body.indexOf('=');
+        if (eq >= 0)
         {
-            line = body;
+            keyword = body.substring(0, eq);
+            value = body.substring(eq + 1);
         }
         else if (index + 1 < args.length && isValue(args[index + 1]))
         {
-            line = body + "=" + args[index + 1];
+            value = args[index + 1];
             index++;
         }
-        else
+        String line = keyword.toUpperCase(Locale.ROOT);
+        if (value != null)
         {
-            line = body;
+            line = line + "=" + value;
         }
         if (lines.length() > 0)
         {

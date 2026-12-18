@@ -21,7 +21,6 @@ package denoptim.main;
 import java.awt.EventQueue;
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.lang.reflect.Constructor;
 import java.util.List;
@@ -30,8 +29,9 @@ import java.util.concurrent.ExecutionException;
 import org.apache.commons.cli.CommandLine;
 import org.apache.commons.cli.CommandLineParser;
 import org.apache.commons.cli.DefaultParser;
-import org.apache.commons.cli.HelpFormatter;
 import org.apache.commons.cli.ParseException;
+import org.apache.commons.cli.help.HelpFormatter;
+import org.apache.commons.cli.help.TextHelpAppendable;
 
 import denoptim.constants.DENOPTIMConstants;
 import denoptim.exception.ExceptionUtils;
@@ -660,32 +660,47 @@ public class Main
      * @return the string ready to be printed.
      */
     private static String getHelpString()
-    {   
-        HelpFormatter formatter = new HelpFormatter();
+    {
         StringWriter out = new StringWriter();
-        PrintWriter pw = new PrintWriter(out);
-        
-        formatter.printHelp(pw, 80, "denoptim [input_file]", DENOPTIMConstants.EOL, 
-                CLIOptions.getInstance(), 
-                formatter.getLeftPadding(), formatter.getDescPadding(), 
-                DENOPTIMConstants.EOL +
-                "Run without arguments to launch the graphical user "
-                + "interface (GUI) without opening any file." + DENOPTIMConstants.EOL
-                + "With -r, settings come from a parameter file "
-                + "(for example, input.params), from --KEYWORD arguments, "
-                + "or from both. -r accepts a run type (denoptim -r GA "
-                + "input.params) or a parameter file (denoptim -r "
-                + "input.params). When the value is a file, the run type is "
-                + "read from the keywords in that file. Each --KEYWORD is "
-                + "one parameter-file line. "
-                + "--KEYWORD VALUE and --KEYWORD=VALUE become KEYWORD=VALUE. "
-                + "VALUE is one argument and can contain spaces and any "
-                + "characters. Command-line lines are read after the file, "
-                + "by the same parser. Put the parameter file before "
-                + "--KEYWORD arguments, or after -- ." + DENOPTIMConstants.EOL
-                + "Example: denoptim -r GA --GA-POPULATIONSIZE 20 "
-                + "--RC-CLOSERINGS --GA-UIDFILEIN \"my ids.txt\"", true);
-        pw.flush();
+        TextHelpAppendable appendable = new TextHelpAppendable(out);
+        appendable.setMaxWidth(80);
+        appendable.setLeftPad(1);
+        // A wrapped line that fills the width is printed without this indent,
+        // so a non-zero indent makes the left margin jump from line to line.
+        appendable.setIndent(0);
+        HelpFormatter formatter = HelpFormatter.builder()
+                .setShowSince(false)
+                .setHelpAppendable(appendable)
+                .get();
+        try
+        {
+            formatter.printHelp("denoptim [input_file]", "",
+                    CLIOptions.getInstance(),
+                    DENOPTIMConstants.EOL +
+                    "Run without arguments to launch the graphical user "
+                    + "interface (GUI) without opening any file." + DENOPTIMConstants.EOL
+                    + "With -r, settings come from a parameter file "
+                    + "(for example, input.params), from --KEYWORD arguments, "
+                    + "or from both. -r accepts a run type (denoptim -r GA "
+                    + "input.params) or a parameter file (denoptim -r "
+                    + "input.params). When the value is a file, the run type is "
+                    + "read from the keywords in that file. Each --KEYWORD is "
+                    + "one parameter-file line. "
+                    + "--KEYWORD VALUE and --KEYWORD=VALUE become KEYWORD=VALUE. "
+                    + "VALUE is one argument and can contain spaces and any "
+                    + "characters. Command-line lines are read after the file, "
+                    + "by the same parser. Put the parameter file before "
+                    + "--KEYWORD arguments, or after -- ." + DENOPTIMConstants.EOL
+                    + "Example: "  
+                    + DENOPTIMConstants.EOL 
+                    + "\u00A0" + DENOPTIMConstants.EOL
+                    + "denoptim -r GA --GA-PopulationSize 20 "
+                    + " --FP-Source \"score.sh\"", true);
+        }
+        catch (IOException e)
+        {
+            throw new IllegalStateException("Could not format the help message.", e);
+        }
         return out.toString();
     }
     

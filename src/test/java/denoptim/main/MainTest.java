@@ -124,7 +124,7 @@ public class MainTest
         b = Main.defineProgramBehavior(new String[] {inputPathName,
                 "-"+CLIOptions.run.getOpt(), "FSE", "--something"});
         assertEquals(0, b.exitStatus, "Exit status");
-        assertEquals("something", b.inlineParameters, "Flag line");
+        assertEquals("SOMETHING", b.inlineParameters, "Flag line");
         
         //
         // Test non-existing input file
@@ -236,6 +236,25 @@ public class MainTest
         assertEquals("GA-WRITEPOPULATIONTOFILE", b.inlineParameters, "Flag");
         assertTrue(b.cmd.getArgList().contains(inputPathName),
                 "File after --");
+
+        b = Main.defineProgramBehavior(new String[] {
+                "-r", "GA",
+                "--rc-closerings",
+                "--ga-populationsize", "7",
+                "--Ga-UidFileIn", "MyFile.TXT"});
+        assertEquals(0, b.exitStatus, "Exit status");
+        assertEquals("RC-CLOSERINGS" + "\n"
+                + "GA-POPULATIONSIZE=7" + "\n"
+                + "GA-UIDFILEIN=MyFile.TXT",
+                b.inlineParameters, "Keywords folded to upper case");
+        GAParameters folded = new GAParameters();
+        folded.readParameters(new StringReader(b.inlineParameters));
+        assertEquals(Integer.valueOf(7), folded.get(GAParameters.POPULATION_SIZE),
+                "Lower-case keyword");
+        assertEquals("MyFile.TXT", folded.get(GAParameters.UID_FILE_IN),
+                "Value keeps its case");
+        assertEquals(Boolean.TRUE, folded.getParameter(ParametersType.RC_PARAMS,
+                RingClosureParameters.CLOSE_RINGS), "Lower-case flag");
 
         GAParameters badKey = new GAParameters();
         DENOPTIMException error = assertThrows(DENOPTIMException.class,
