@@ -1,0 +1,14 @@
+# 
+# CompatibilityMatrix for Class Based Builders
+# 
+RCN cc:0 cc:0,F:0
+RCN co:0 co:1
+RCN co:1 cc:0
+RCN ch:0 F:0
+# Capping
+CAP cc:0 hyd:1
+CAP co:1 hyd:1
+CAP ch:0 hyd:1
+DEL cc:0
+DEL co:0
+DEL ch:0

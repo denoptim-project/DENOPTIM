@@ -96,7 +96,7 @@ public class GeneOpsRunner extends ProgramTask
     public void runProgram() throws Throwable
     {
         GeneOpsRunnerParameters goParams = new GeneOpsRunnerParameters();
-        goParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(goParams);
         goParams.checkParameters();
         goParams.processParameters();
         goParams.startProgramSpecificLogger(loggerIdentifier, false); //to STDOUT

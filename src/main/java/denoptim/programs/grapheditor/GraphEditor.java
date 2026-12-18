@@ -56,7 +56,7 @@ public class GraphEditor extends ProgramTask
     public void runProgram() throws Throwable
     {
         GraphEdParameters geParams = new GraphEdParameters();
-        geParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(geParams);
         geParams.checkParameters();
         geParams.processParameters();
         geParams.startProgramSpecificLogger(loggerIdentifier, false); //to STDOUT

@@ -20,6 +20,7 @@ package denoptim.main;
 
 import java.awt.EventQueue;
 import java.io.File;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.lang.reflect.Constructor;
@@ -315,7 +316,7 @@ public class Main
             return;
         }
         
-        List<String> inputFiles = behavior.cmd.getArgList();
+        List<String> inputFiles = behavior.inputPathnames();
         
         // We instantiate also the task manager, even if it might not be used.
         // This is to pre-start the tasks and get a more reliable queue status
@@ -326,30 +327,28 @@ public class Main
         if (ProgramTask.class.isAssignableFrom(
                 behavior.runType.getProgramTaskImpl()))
         {
+            String problem = configurationProblem(behavior);
+            if (problem != null)
+            {
+                reportError(problem, 1);
+            }
             File inpFile = null;
             File wDir = null;
-            if (inputFiles.size()>1)
-            {    
-                reportError("Only one input file allowed when requesting run "
-                        + behavior.runType + ". Found " + inputFiles.size()
-                        + " files: " + inputFiles, 1);
-            }
-            if (behavior.runType.needsInputFile())
+            if (inputFiles.size()==1)
             {
-                if (inputFiles.size()<1)
-                {   
-                    reportError("Need an input file when requesting run "
-                        + behavior.runType + ". Found " + inputFiles.size(), 1);
-                } else if (inputFiles.size()==1) {
-                    inpFile = new File(inputFiles.get(0));
-                    wDir = inpFile.getParentFile();
-                    if (wDir==null)
-                    {
-                        wDir = new File(System.getProperty("user.dir"));
-                    }
+                inpFile = new File(inputFiles.get(0));
+                wDir = inpFile.getParentFile();
+                if (wDir==null)
+                {
+                    wDir = new File(System.getProperty("user.dir"));
                 }
             }
-            runProgramTask(behavior.runType.getProgramTaskImpl(), inpFile, wDir);
+            else if (hasInlineParameters(behavior))
+            {
+                wDir = new File(System.getProperty("user.dir"));
+            }
+            runProgramTask(behavior.runType.getProgramTaskImpl(), inpFile, wDir,
+                    behavior.inlineParameters);
             terminate();
         } else if (RunType.GUI.equals(behavior.runType)) {
             EventQueue.invokeLater(new GUI(behavior.cmd));
@@ -371,7 +370,7 @@ public class Main
      * @throws NoSuchMethodException 
      */
     private static void runProgramTask(Class<?> taskClass, File inputFile,
-            File workDir)
+            File workDir, String inlineParameters)
     {
         if (!ProgramTask.class.isAssignableFrom(taskClass))
         {
@@ -387,6 +386,7 @@ public class Main
             Constructor<?> taskBuilder = taskClass.getConstructor(File.class,
                     File.class);
             task = (ProgramTask) taskBuilder.newInstance(inputFile,workDir);
+            task.setInlineParameters(inlineParameters);
         } catch (Exception e)
         {
             reportError("Could not create a program task for " 
@@ -449,11 +449,12 @@ public class Main
      */
     protected static Behavior defineProgramBehavior(String[] args)
     {   
+        InlineParameterStream inline = InlineParameterStream.from(args);
         CommandLineParser parser = new DefaultParser();
         CommandLine cmd = null;
         
         try {
-            cmd = parser.parse(CLIOptions.getInstance(), args);
+            cmd = parser.parse(CLIOptions.getInstance(), inline.launcherArgs);
         } catch (ParseException e) {
             String helpMsg = getHelpString();
             String errMsg = "Unable to parse command-line arguments. "
@@ -471,7 +472,14 @@ public class Main
         if (cmd.hasOption(CLIOptions.version))
         {
             return new Behavior(RunType.DRY, null, 0, Version.VERSION, null);
-        } 
+        }
+
+        if (!inline.text.isEmpty() && !cmd.hasOption(CLIOptions.run))
+        {
+            return new Behavior(null, null, 1, null,
+                    "Command-line parameters (--KEYWORD) require the "
+                    + "-r/--run option.");
+        }
         
         Behavior result = null;
         if (cmd.getOptions().length==0)
@@ -480,26 +488,61 @@ public class Main
             if (cmd.hasOption(CLIOptions.run))
             {
                 String rts = cmd.getOptionValue(CLIOptions.run).toString();
-                RunType rt = null;
-                try
+                File runOptionFile = new File(rts);
+                if (runOptionFile.isFile())
                 {
-                    rt = RunType.valueOf(rts.toUpperCase());
-                } catch (Exception e)
-                {
-                    String errMsg = "Unacceptable value for "
-                            + CLIOptions.run.getLongOpt() + " option: "
-                            + "'" + rts + "'. Please, modify "
-                            + "your command. ";
-                    return new Behavior(null, null, 1, null, errMsg);
-                }
-            
-                if (rt.isCLIEnabled())
-                {
+                    RunType rt = null;
+                    try
+                    {
+                        rt = runTypeInParameterFile(runOptionFile);
+                    } catch (IOException e)
+                    {
+                        return new Behavior(null, null, 1, null,
+                                "Could not read parameter file '"
+                                + runOptionFile.getAbsolutePath() + "'.");
+                    }
+                    if (rt == null)
+                    {
+                        return new Behavior(null, null, 1, null,
+                                "No run type found in parameter file '"
+                                + runOptionFile.getAbsolutePath()
+                                + "'. The file needs a keyword that identifies "
+                                + "the task, for example GA-, FSE-, GENOPS-, "
+                                + "GRAPHEDIT-, ISOMORPHISM-, GRAPHLISTS-, FR-, "
+                                + "FRG-, M2G-, or 3DB-.");
+                    }
+                    if (!rt.isCLIEnabled())
+                    {
+                        return new Behavior(null, null, 1, null,
+                                "RunType '"+rt+"' is not enabled from CLI. "
+                                + "Please, contacts the developers.");
+                    }
                     result = new Behavior(rt, cmd);
-                } else {
-                    result = new Behavior(null, null, 1, null, 
-                            "RunType '"+rt+"' is not enabled from CLI. "
-                            + "Please, contacts the developers.");
+                    result.runOptionFile = rts;
+                }
+                else
+                {
+                    RunType rt = null;
+                    try
+                    {
+                        rt = RunType.valueOf(rts.toUpperCase());
+                    } catch (Exception e)
+                    {
+                        String errMsg = "Unacceptable value for "
+                                + CLIOptions.run.getLongOpt() + " option: "
+                                + "'" + rts + "'. Please, modify "
+                                + "your command. ";
+                        return new Behavior(null, null, 1, null, errMsg);
+                    }
+
+                    if (rt.isCLIEnabled())
+                    {
+                        result = new Behavior(rt, cmd);
+                    } else {
+                        result = new Behavior(null, null, 1, null,
+                                "RunType '"+rt+"' is not enabled from CLI. "
+                                + "Please, contacts the developers.");
+                    }
                 }
             } else {
                 reportError("Command line has no " + CLIOptions.run + " option, "
@@ -508,11 +551,106 @@ public class Main
             }
         }
 
+        if (result != null)
+        {
+            result.inlineParameters = inline.text;
+        }
+
         List<String> inputFiles = cmd.getArgList();
         for (String pathname : inputFiles)
             result = ensureFileExistsAndIsReadable(new File(pathname), result);
         
         return result;
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reads a parameter file and returns the run type identified by its
+     * keywords. The same priority as {@link FileUtils#detectKindOfParameterFile}
+     * applies, so a file that sets both {@code GENOPS-} and {@code GA-} is a
+     * genetic-operation run.
+     * @param file an existing parameter file
+     * @return the run type, or {@code null} when the file names none
+     * @throws IOException when the file cannot be read
+     */
+    private static RunType runTypeInParameterFile(File file) throws IOException
+    {
+        FileFormat format = FileUtils.detectKindOfParameterFile(
+                file.getAbsolutePath());
+        if (format == null)
+        {
+            return null;
+        }
+        switch (format)
+        {
+            case GA_PARAM:
+                return RunType.GA;
+            case FSE_PARAM:
+                return RunType.FSE;
+            case FR_PARAM:
+                return RunType.FIT;
+            case GO_PARAM:
+                return RunType.GO;
+            case GE_PARAM:
+                return RunType.GE;
+            case GI_PARAM:
+                return RunType.GI;
+            case CLG_PARAM:
+                return RunType.CLG;
+            case B3D_PARAM:
+                return RunType.B3D;
+            case FRG_PARAM:
+                return RunType.FRG;
+            case M2G_PARAM:
+                return RunType.M2G;
+            default:
+                return null;
+        }
+    }
+
+//------------------------------------------------------------------------------
+
+    /**
+     * Reports why a program run cannot start from this behavior, or
+     * {@code null} when the arguments are enough. A parameter file or
+     * {@code --KEYWORD} arguments satisfy a run that needs configuration.
+     * Applies only to {@link ProgramTask} runs.
+     * @param behavior the behavior inferred from the command line
+     * @return the error text, or {@code null} when the run can start
+     */
+    protected static String configurationProblem(Behavior behavior)
+    {
+        if (behavior == null || behavior.cmd == null || behavior.runType == null
+                || behavior.runType.getProgramTaskImpl() == null
+                || !ProgramTask.class.isAssignableFrom(
+                        behavior.runType.getProgramTaskImpl()))
+        {
+            return null;
+        }
+        List<String> inputFiles = behavior.inputPathnames();
+        if (inputFiles.size() > 1)
+        {
+            return "Only one input file allowed when requesting run "
+                    + behavior.runType + ". Found " + inputFiles.size()
+                    + " files: " + inputFiles;
+        }
+        if (behavior.runType.needsInputFile() && inputFiles.isEmpty()
+                && !hasInlineParameters(behavior))
+        {
+            return "Need an input parameter file (for example, input.params) "
+                    + "or --KEYWORD arguments when requesting run "
+                    + behavior.runType + ".";
+        }
+        return null;
+    }
+
+//------------------------------------------------------------------------------
+
+    private static boolean hasInlineParameters(Behavior behavior)
+    {
+        return behavior.inlineParameters != null
+                && !behavior.inlineParameters.isEmpty();
     }
     
 //------------------------------------------------------------------------------
@@ -532,9 +670,21 @@ public class Main
                 formatter.getLeftPadding(), formatter.getDescPadding(), 
                 DENOPTIMConstants.EOL +
                 "Run without arguments to launch the graphical user "
-                + "interface (GUI) without opening any file." + DENOPTIMConstants.EOL +
-                "When using -r option, specify an input parameter file "
-                + "(e.g., input.params) as an additional argument.", true);
+                + "interface (GUI) without opening any file." + DENOPTIMConstants.EOL
+                + "With -r, settings come from a parameter file "
+                + "(for example, input.params), from --KEYWORD arguments, "
+                + "or from both. -r accepts a run type (denoptim -r GA "
+                + "input.params) or a parameter file (denoptim -r "
+                + "input.params). When the value is a file, the run type is "
+                + "read from the keywords in that file. Each --KEYWORD is "
+                + "one parameter-file line. "
+                + "--KEYWORD VALUE and --KEYWORD=VALUE become KEYWORD=VALUE. "
+                + "VALUE is one argument and can contain spaces and any "
+                + "characters. Command-line lines are read after the file, "
+                + "by the same parser. Put the parameter file before "
+                + "--KEYWORD arguments, or after -- ." + DENOPTIMConstants.EOL
+                + "Example: denoptim -r GA --GA-POPULATIONSIZE 20 "
+                + "--RC-CLOSERINGS --GA-UIDFILEIN \"my ids.txt\"", true);
         pw.flush();
         return out.toString();
     }

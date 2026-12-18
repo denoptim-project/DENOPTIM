@@ -61,7 +61,7 @@ public class FitnessRunner extends ProgramTask
             frParams.setWorkDirectory(workDir.getAbsolutePath());
         }
         
-        frParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(frParams);
         frParams.checkParameters();
         frParams.processParameters();
         frParams.startProgramSpecificLogger(loggerIdentifier, false); //toSTDOUT

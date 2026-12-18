@@ -52,7 +52,7 @@ public class Isomorphism extends ProgramTask
     public void runProgram() throws Throwable
     {
         IsomorphismParameters isomParams = new IsomorphismParameters();
-        isomParams.readParameterFile(configFilePathName.getAbsolutePath());
+        readConfiguration(isomParams);
         isomParams.checkParameters();
         isomParams.processParameters();
         isomParams.startProgramSpecificLogger(loggerIdentifier, false); //to STDOUT
